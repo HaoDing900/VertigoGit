@@ -21,6 +21,7 @@ class VERTIGO_API UVTGGameInstanceBase : public UGameInstance
 	GENERATED_BODY()
 
 public:
+	virtual void Init() override;
 	virtual void OnWorldChanged(UWorld* OldWorld, UWorld* NewWorld) override;
 
 	/** The stage the next loaded level should initialise into. Set this before calling Open Level. */
@@ -28,7 +29,7 @@ public:
 	FName CurrentStage = NAME_None;
 
 	UFUNCTION(BlueprintCallable, Category = "Stage")
-	void SetCurrentStage(FName NewStage) { CurrentStage = NewStage; bHasExplicitStage = true; }
+	void SetCurrentStage(FName NewStage);
 
 	bool HasExplicitStage() const { return bHasExplicitStage; }
 

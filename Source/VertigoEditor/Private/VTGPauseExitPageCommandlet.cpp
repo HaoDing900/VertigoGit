@@ -18,7 +18,7 @@
 
 namespace PauseExit
 {
-const TCHAR* BlueprintPath = TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu");
+const TCHAR* BlueprintPath = TEXT("/Game/Widget/WBP_PauseMenu");
 const TCHAR* ExitButton = TEXT("B_Exit");
 /**
  * The authored English. The old text carried an auto-generated key in the empty namespace, which is

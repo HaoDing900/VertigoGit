@@ -47,6 +47,7 @@ struct FVTGStoryAutoSaveRegression
 
   // ---- The reserved slots ---------------------------------------------------------------------
   const int32 Story=Save->GetStoryAutoSaveSlot();
+  check(Story==10 && Save->GetStoryCheckpointSlot()==11);
   check(Save->GetAutoSaveSlot()==0 && Story!=0);
   // Two rotating story slots, so one bad write never destroys the last good beat.
   check(Save->IsStoryAutoSaveSlot(Story) && Save->IsStoryAutoSaveSlot(Story+1));
@@ -81,6 +82,12 @@ struct FVTGStoryAutoSaveRegression
 
   // ---- First arrival saves; the same beat again does not --------------------------------------
   check(Save->StoryAutoSave(Context.World(),TEXT("Stage_A")));Accepted(Save);
+  // Engine order is BeginPlay -> PostLoadMap. The arrival hook must preserve
+  // the autosave that the destination level manager just queued.
+  check(Save->StoryAutoSave(MapA,TEXT("Stage_A")));
+  Save->HandlePostLoadMap(MapA);
+  check(Save->StoryAutoSaveTicker.IsValid());
+  Accepted(Save);
   MarkWritten(Save,MapA,TEXT("Stage_A"));
   check(!Save->StoryAutoSave(Context.World(),TEXT("Stage_A")));  // second BPLM in this map, or walked back in
 
@@ -116,8 +123,26 @@ struct FVTGStoryAutoSaveRegression
   check(!Save->StoryAutoSave(Context.World(),TEXT("Stage_Z")));  // nor a combat retry
   Save->bRetrying=false;
   check(Save->StoryAutoSave(Context.World(),TEXT("Stage_Z")));   // and it recovers afterwards
-  check(!Save->StoryAutoSave(Context.World(),TEXT("Stage_Y")));  // one queued write at a time
+  check(Save->StoryAutoSave(Context.World(),TEXT("Stage_Y"))); // latest checkpoint replaces pending entry
+  check(Save->PendingStoryAutoSaveBeat==Save->StoryAutoSaveBeat(MapB,TEXT("Stage_Y")));
+  check(!Save->StoryAutoSave(Context.World(),TEXT("Stage_Y"))); // repeated pending checkpoint is deduplicated
   Accepted(Save);
+  // Independent channels: a sub-stage never replaces the map/stage request.
+  check(Save->StoryAutoSave(MapB,TEXT("EntryStage")));
+  const FName EntryBeat=Save->PendingStoryAutoSaveBeat;
+  check(Save->StoryAutoSave(MapB,TEXT("BeforeContract"),true));
+  check(Save->StoryAutoSaveTicker.IsValid() && Save->StoryCheckpointTicker.IsValid());
+  check(Save->PendingStoryAutoSaveBeat==EntryBeat);
+  check(Save->StoryAutoSave(MapB,TEXT("AfterContract"),true));
+  check(Save->PendingStoryCheckpointBeat==Save->StoryAutoSaveBeat(MapB,TEXT("AfterContract")));
+  check(!Save->StoryAutoSave(MapB,TEXT("AfterContract"),true));
+  Accepted(Save);check(!Save->StoryCheckpointTicker.IsValid());
+  const FString MenuBefore=Save->MainMenuLevelName;
+  Save->MainMenuLevelName=UGameplayStatics::GetCurrentLevelName(MapB,true);
+  check(!Save->StoryAutoSave(MapB,TEXT("Menu")) && !Save->StoryAutoSave(MapB,TEXT("MenuFlag"),true));
+  Save->MainMenuLevelName=MenuBefore;
+  Save->StoryAutoSaveExcludedMaps.Add(FName(*UGameplayStatics::GetCurrentLevelName(MapB,true)));
+  check(!Save->StoryAutoSave(MapB,TEXT("Utility")));Save->StoryAutoSaveExcludedMaps.Reset();
   Context.SetCurrentWorld(nullptr);
   check(!Save->StoryAutoSave(Context.World(),TEXT("Stage_Z")));  // no world, no beat
 
@@ -173,7 +198,7 @@ struct FVTGStoryAutoSaveRegression
 
   DevRuns->Set(0); // back to the shipped default, so nothing after this run inherits the opt-in
   MapA->DestroyWorld(false);MapB->DestroyWorld(false);GEngine->DestroyWorldContext(MapA);
-  UE_LOG(LogTemp,Display,TEXT("STORY AUTOSAVE PASS: beat = map + stage; fires on first arrival, on a stage advance, on walking into another map and on walking back; refuses a repeated beat, mid-load, mid-retry, a second queued write and no world; stage-less maps count; reserved slots 0 and %d are loadable but not player-writable; new game clears the stamp, the persistent ints and the per-map progress; VTG.AutoSaveInDevRuns=0 suppresses every run launched from the editor - Play, Simulate and Standalone, keyed on the build rather than the world type - statelessly, leaving no stamp and no queued write, and flipping it to 1 is enough on its own. No user save files touched."),Story);
+  UE_LOG(LogTemp,Display,TEXT("STORY AUTOSAVE PASS: fixed entry slot %d and checkpoint slot %d; independent queues and stamps; latest same-channel request wins; main menu/utility maps excluded; manual overwrites rejected; map/stage/sub-stage beat deduplication, new game reset and development-run gate verified. No player save files touched."),Story,Save->GetStoryCheckpointSlot());
   return 0;
  }
 };

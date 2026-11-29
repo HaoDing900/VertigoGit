@@ -20,6 +20,7 @@
 #include "InputAction.h"
 #include "Kismet/GameplayStatics.h"
 #include "UI/VTGLocalizationSubsystem.h"
+#include "Loading/VTGMediaLoadingPageSystem.h"
 
 namespace VTGInfoPage
 {
@@ -121,6 +122,16 @@ UVTGInfoInGamePage* UVTGInfoInGamePage::ShowInfoPage(const UObject* WorldContext
 	}
 	Page->InfoPageId = PageId;
 	Page->AddToViewport(ZOrder);
+	// NativeConstruct runs the legacy Blueprint input setup. Claim the modal input only after
+	// the page is in the viewport, so the final dialogue/game cursor cannot retain capture/focus.
+	UGameplayStatics::SetGamePaused(PC, true);
+	PC->SetShowMouseCursor(true);
+	FInputModeUIOnly Mode;
+	auto* Button = Cast<UButton>(Page->GetWidgetFromName(TEXT("Button_151")));
+	Mode.SetWidgetToFocus(Button ? Button->TakeWidget() : Page->TakeWidget());
+	Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	PC->SetInputMode(Mode);
+	if (Button) Button->SetUserFocus(PC);
 	return Page;
 }
 
@@ -134,6 +145,8 @@ void UVTGInfoInGamePage::NativePreConstruct()
 void UVTGInfoInGamePage::NativeConstruct()
 {
 	Super::NativeConstruct();
+	bDismissing=false;
+	if(auto* Button=Cast<UButton>(GetWidgetFromName(TEXT("Button_151"))))Button->OnClicked.AddUniqueDynamic(this,&ThisClass::DismissPage);
 	if (auto* GameInstance = GetGameInstance())
 	{
 		Languages = GameInstance->GetSubsystem<UVTGLocalizationSubsystem>();
@@ -143,6 +156,21 @@ void UVTGInfoInGamePage::NativeConstruct()
 		Languages->OnLanguageChanged.AddUniqueDynamic(this, &ThisClass::HandleLanguageChanged);
 	}
 	Refresh();
+}
+
+void UVTGInfoInGamePage::DismissPage()
+{
+	if(bDismissing)return;
+	bDismissing=true;
+	FVTGInfoPageRow Row;VTGInfoPage::FindPage(InfoPageId,Row);
+	auto* PC=GetOwningPlayer();
+	RemoveFromParent();
+	if(Row.bReturnToMainMenu && PC)
+	{
+		UGameplayStatics::SetGamePaused(PC,false);
+		PC->SetInputMode(FInputModeGameOnly());PC->SetShowMouseCursor(false);
+		UVTGMediaLoadingPageSystem::OpenLevelWithLoadingScreenByName(PC,TEXT("M_MainMenu"));
+	}
 }
 
 void UVTGInfoInGamePage::NativeDestruct()

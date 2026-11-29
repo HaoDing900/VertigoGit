@@ -20,16 +20,21 @@
 #include "NarrativeUIInputComponent.h"
 #include "UI/VTGTerminalWidget.h"
 #include "Combat/VTGCombatComponent.h"
+#include "Combat/VTGSewerEncounterComponent.h"
 #include "UI/VTGSaveIndicator.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Loading/VTGMediaLoadingPageSystem.h"
 
 #include "NarrativeComponent.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/CoreMisc.h"
+#include "Misc/Paths.h"
 #include "UObject/UnrealType.h"
 
 // Checkpoint bookkeeping lives in the persistent flags, so it is saved and restored with them.
 const FName UVTGSaveCoordinator::CheckpointIdKey(TEXT("VTG.Checkpoint"));
 const FName UVTGSaveCoordinator::StoryAutoSaveStageKey(TEXT("VTG.StoryAutoSaveStage"));
+const FName UVTGSaveCoordinator::StoryCheckpointStageKey(TEXT("VTG.StoryCheckpointStage"));
 const FName UVTGSaveCoordinator::CombatFlagProperty(TEXT("InCombat"));
 const FName UVTGSaveCoordinator::CheckpointLevelKey(TEXT("VTG.CheckpointLevel"));
 const FName UVTGSaveCoordinator::CheckpointOrderKey(TEXT("VTG.CheckpointOrder"));
@@ -102,7 +107,19 @@ FString UVTGSaveCoordinator::NarrativeSaveName(int32 Slot)
 
 void UVTGSaveCoordinator::Initialize(FSubsystemCollectionBase& Collection)
 {
+ CurrentRunId=FGuid::NewGuid();
 	Super::Initialize(Collection);
+#if WITH_EDITOR
+	// Standalone may run without the editor menu module. Read the same project-local preference;
+	// SetByConsole/command-line overrides retain their higher priority.
+	if (!IsRunningCommandlet())
+	{
+		bool bEnabled = false;
+		const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+		if (GConfig->GetBool(TEXT("Vertigo.SaveTesting"), TEXT("AutoSaveInDevRuns"), bEnabled, Preferences))
+			IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.AutoSaveInDevRuns"))->Set(bEnabled ? 1 : 0, ECVF_SetByProjectSetting);
+	}
+#endif
 
 	// PostLoadMapWithWorld fires after a level finishes loading - our cue to apply a pending Load.
 	PostLoadMapHandle = FCoreUObjectDelegates::PostLoadMapWithWorld.AddUObject(this, &UVTGSaveCoordinator::HandlePostLoadMap);
@@ -189,15 +206,12 @@ bool UVTGSaveCoordinator::ShouldTrackDestruction(const AActor* Actor) const
 
 bool UVTGSaveCoordinator::SaveTerminalSlot(int32 Slot,FText& Result)
 {
- UWorld* World=GetGameInstance()?GetGameInstance()->GetWorld():nullptr;
  if(!IsManualSlot(Slot)){
   Result=NSLOCTEXT("VTGTerminal","NotYourSlot","This slot belongs to the game, not to you.");return false;
  }
- // One gate for the terminal and the autosave alike, and it hands back the reason to show.
+ UWorld* World=GetGameInstance()?GetGameInstance()->GetWorld():nullptr;
  if(!CanSaveNow(World,Result)) return false;
- const bool Success=SaveToSlot(Slot,FString::Printf(TEXT("Manual Save %02d"),Slot));
- Result=Success?FText::Format(NSLOCTEXT("VTGTerminal","Success","Saved to slot {0}."),FText::AsNumber(Slot)):NSLOCTEXT("VTGTerminal","WriteFailed","The save could not be written. Please try again.");
- return Success;
+ return bUseFakeManualSave?SaveFakeManualSlot(Slot,Result):SaveTrueManualSlot(Slot,Result);
 }
 
 bool UVTGSaveCoordinator::SaveFromTerminal(FText& Result)
@@ -211,9 +225,7 @@ bool UVTGSaveCoordinator::SaveFromTerminal(FText& Result)
  if(Slot==INDEX_NONE)for(const auto& Meta:Metas)
   if(IsManualSlot(Meta.SlotIndex) && !DoesSlotExist(Meta.SlotIndex)){Slot=Meta.SlotIndex;break;}
  if(Slot==INDEX_NONE){Result=NSLOCTEXT("VTGTerminal","Full","No empty manual save slot is available.");return false;}
- const bool Success=SaveToSlot(Slot,TEXT("Terminal Save"));
- Result=Success?FText::Format(NSLOCTEXT("VTGTerminal","Success","Saved to slot {0}."),FText::AsNumber(Slot)):NSLOCTEXT("VTGTerminal","WriteFailed","The save could not be written. Please try again.");
- return Success;
+ return SaveTerminalSlot(Slot,Result);
 }
 
 bool UVTGSaveCoordinator::SaveToSlot(int32 Slot, const FString& UserLabel)
@@ -223,6 +235,8 @@ bool UVTGSaveCoordinator::SaveToSlot(int32 Slot, const FString& UserLabel)
 	{
 		return false;
 	}
+ const FString SaveMap=UGameplayStatics::GetCurrentLevelName(World,true);
+ if(SaveMap==MainMenuLevelName || StoryAutoSaveExcludedMaps.Contains(FName(*SaveMap)))return false;
 
 	UVTGSaveGame* SaveObj = Cast<UVTGSaveGame>(UGameplayStatics::CreateSaveGameObject(UVTGSaveGame::StaticClass()));
 	if (!SaveObj)
@@ -233,6 +247,7 @@ bool UVTGSaveCoordinator::SaveToSlot(int32 Slot, const FString& UserLabel)
 	// Slot meta (also copied into the standalone manifest file below).
 	FVTGSlotMeta& Meta = SaveObj->Meta;
 	Meta.SlotIndex   = Slot;
+ Meta.RunId=CurrentRunId;
 	Meta.DisplayLabel = UserLabel.IsEmpty() ? FString::Printf(TEXT("Slot %d"), Slot) : UserLabel;
 	Meta.LevelName   = UGameplayStatics::GetCurrentLevelName(World, /*bRemovePrefix=*/true);
 	Meta.SaveTimeUtc = FDateTime::UtcNow();
@@ -448,11 +463,12 @@ bool UVTGSaveCoordinator::LoadFromSlot(int32 Slot)
 		return false;
 	}
 
-	UVTGSaveGame* SaveObj = Cast<UVTGSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName(Slot), 0));
+	UVTGSaveGame* SaveObj = ReadSlotSnapshot(Slot);
 	if (!SaveObj)
 	{
 		return false;
 	}
+ CurrentRunId=SaveObj->Meta.RunId.IsValid()?SaveObj->Meta.RunId:FGuid::NewGuid();
 
 	// Format migration. v2 and older only ever kept the save's own map, in the flat LevelProgress /
 	// InteractionEnabled / DestroyedActors fields; fold that into the per-map container so there is
@@ -494,6 +510,7 @@ void UVTGSaveCoordinator::HandlePreLoadMap(const FString& MapName)
 	CancelPendingRestore();
 	if (!PendingLoad)
 	{
+  PersistentNames.Remove(StoryCheckpointStageKey);
 		// Plain level change (or a checkpoint-less retry): fresh start, no checkpoint in this level yet.
 		ResumedCheckpoint = NAME_None;
 		PersistentNames.Remove(CheckpointIdKey);
@@ -507,9 +524,12 @@ void UVTGSaveCoordinator::CancelPendingRestore()
 	FTSTicker::GetCoreTicker().RemoveTicker(RestoreTicker);
 	FTSTicker::GetCoreTicker().RemoveTicker(RetryRevealTicker);
 	FTSTicker::GetCoreTicker().RemoveTicker(StoryAutoSaveTicker);
+	FTSTicker::GetCoreTicker().RemoveTicker(StoryCheckpointTicker);
 	RestoreTicker.Reset();
 	RetryRevealTicker.Reset();
 	StoryAutoSaveTicker.Reset();
+	PendingStoryAutoSaveBeat=NAME_None;
+ StoryCheckpointTicker.Reset();PendingStoryCheckpointBeat=NAME_None;bStoryCheckpointAnnounced=false;
 	// A cancelled autosave must not leave the spinner on screen forever.
 	bStoryAutoSaveAnnounced = false;
 	FinishSaveIndicator();
@@ -521,7 +541,9 @@ void UVTGSaveCoordinator::HandlePostLoadMap(UWorld* LoadedWorld)
 	{
 		return;
 	}
-	CancelPendingRestore();
+	// PreLoadMap already cancelled work from the departing world. BeginPlay in
+	// the destination runs BEFORE PostLoadMap and may have queued its autosave;
+	// cancelling here silently discards that new arrival checkpoint.
 
 	// Arriving at the main menu with nothing being loaded means no run is in progress, so this is the
 	// moment to forget the last one. Doing it here rather than on a New Game button means it needs no
@@ -553,6 +575,7 @@ void UVTGSaveCoordinator::HandlePostLoadMap(UWorld* LoadedWorld)
 			return false;
 		}
 
+		const bool Restoring=PendingLoad!=nullptr || bRetrying;
 		if (PendingLoad)
 		{
 			const int32 Slot = PendingLoadSlot;
@@ -560,7 +583,8 @@ void UVTGSaveCoordinator::HandlePostLoadMap(UWorld* LoadedWorld)
 			ApplyWorldState(World, PendingLoad);
 			if (UNarrativeComponent* NC = FindNarrativeComponent(World))
 			{
-				NC->Load(NarrativeSaveName(Slot), 0);
+                const FString NarrativeName=ReadNarrativeSaveName(Slot);
+                if(!NarrativeName.IsEmpty())NC->Load(NarrativeName,0);
 			}
 			OnLoadSubsystems.Broadcast(Slot);
 			OnSlotLoaded.Broadcast(Slot);
@@ -601,6 +625,11 @@ void UVTGSaveCoordinator::HandlePostLoadMap(UWorld* LoadedWorld)
 				}));
 			}
 		}
+		if(!Restoring && !StoryAutoSaveTicker.IsValid())
+   {
+    const auto* GI=Cast<UVTGGameInstanceBase>(GetGameInstance());
+    StoryAutoSave(World,GI?GI->CurrentStage:NAME_None);
+   }
 		return false;
 	}));
 }
@@ -752,9 +781,17 @@ bool UVTGSaveCoordinator::IsStoryAutoSaveSuppressed(const UWorld* World) const
 #endif
 }
 
-bool UVTGSaveCoordinator::StoryAutoSave(UWorld* World, FName Stage)
+bool UVTGSaveCoordinator::StoryAutoSave(UWorld* World, FName Stage, bool bCheckpoint)
 {
+ auto& PendingTicker=bCheckpoint?this->StoryCheckpointTicker:this->StoryAutoSaveTicker;
+ auto& PendingBeat=bCheckpoint?this->PendingStoryCheckpointBeat:this->PendingStoryAutoSaveBeat;
+ auto& GiveUpTime=bCheckpoint?this->StoryCheckpointGiveUpTime:this->StoryAutoSaveGiveUpTime;
+ auto& Announced=bCheckpoint?this->bStoryCheckpointAnnounced:this->bStoryAutoSaveAnnounced;
+ const FName StampKey=bCheckpoint?StoryCheckpointStageKey:StoryAutoSaveStageKey;
  if (PendingLoad || bRetrying) return false;
+ if(!World)return false;
+ const FString Map=UGameplayStatics::GetCurrentLevelName(World,true);
+ if(Map==MainMenuLevelName || StoryAutoSaveExcludedMaps.Contains(FName(*Map)))return false;
  const FName Beat = StoryAutoSaveBeat(World, Stage);
  if (Beat.IsNone()) return false;
  // The editor opt-out, checked in exactly one place: this function is the only funnel every automatic
@@ -771,66 +808,81 @@ bool UVTGSaveCoordinator::StoryAutoSave(UWorld* World, FName Stage)
  // Only the LAST beat is remembered, not a history of visits: several BPLMs in one map all report
  // stage begin, and BeginPlay can run again without the map or the stage having changed. Walking back
  // into a map you left does re-save, deliberately - the autosave tracks where the player is now.
- if (GetPersistentName(StoryAutoSaveStageKey) == Beat) return false;
- if (StoryAutoSaveTicker.IsValid()) return false;
+ if (GetPersistentName(StampKey) == Beat)
+ {
+  if(PendingTicker.IsValid() && PendingBeat!=Beat){FTSTicker::GetCoreTicker().RemoveTicker(PendingTicker);PendingTicker.Reset();FinishSaveIndicator();}
+  return false;
+ }
+ if (PendingTicker.IsValid())
+ {
+  if(PendingBeat==Beat)return false;
+  // The latest sub-stage is the recovery point. Do not let a pending map-entry
+  // save discard a newer checkpoint while it waits for a cutscene to finish.
+  UE_LOG(LogTemp,Display,TEXT("Story autosave request %s replaces pending beat %s"),*Beat.ToString(),*PendingBeat.ToString());
+  FTSTicker::GetCoreTicker().RemoveTicker(PendingTicker);PendingTicker.Reset();FinishSaveIndicator();
+ }
+ PendingBeat=Beat;
 
  // Do NOT write now, and do not write on a fixed delay either. Stage begin runs during BeginPlay, and
  // most maps open straight into an auto-playing entry sequence, so any fixed delay lands inside the
  // cutscene. Poll instead, and take the first quiet moment. The world is captured weakly rather than
  // looked up again: if the map changed in between, the world this beat was scheduled for is gone and
  // the save would describe somewhere the player has already left.
- StoryAutoSaveGiveUpTime = FPlatformTime::Seconds() + double(StoryAutoSaveTimeout);
- bStoryAutoSaveAnnounced = false;
- StoryAutoSaveTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this,
-  [this, Stage, Beat, WeakWorld = TWeakObjectPtr<UWorld>(World)](float) -> bool
+ GiveUpTime = FPlatformTime::Seconds() + double(StoryAutoSaveTimeout);
+ Announced = false;
+ PendingTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this,
+  [this, Stage, Beat, StampKey, bCheckpoint, WeakWorld = TWeakObjectPtr<UWorld>(World)](float) -> bool
   {
+   auto& WriteTicker=bCheckpoint?this->StoryCheckpointTicker:this->StoryAutoSaveTicker;
+   auto& WriteDeadline=bCheckpoint?this->StoryCheckpointGiveUpTime:this->StoryAutoSaveGiveUpTime;
+   auto& WriteAnnounced=bCheckpoint?this->bStoryCheckpointAnnounced:this->bStoryAutoSaveAnnounced;
    UWorld* World = WeakWorld.Get();
    if (!World || PendingLoad || bRetrying)
    {
     // A load or a map change has taken over; this beat is no longer the one to save.
-    StoryAutoSaveTicker.Reset();
+    WriteTicker.Reset();
     return false;
    }
    // Recomputed: if the stage advanced while we waited, the beat we queued is stale.
-   if (StoryAutoSaveBeat(World, Stage) != Beat || GetPersistentName(StoryAutoSaveStageKey) == Beat)
+   if (StoryAutoSaveBeat(World, Stage) != Beat || GetPersistentName(StampKey) == Beat)
    {
-    StoryAutoSaveTicker.Reset();
+    WriteTicker.Reset();
     return false;
    }
 
    FText Reason;
    if (!CanSaveNow(World, Reason))
    {
-    if (FPlatformTime::Seconds() < StoryAutoSaveGiveUpTime) return true; // keep waiting
-    StoryAutoSaveTicker.Reset();
+    if (FPlatformTime::Seconds() < WriteDeadline) return true; // keep waiting
+    WriteTicker.Reset();
     UE_LOG(LogTemp, Warning, TEXT("Story autosave for beat %s gave up after %.0fs: %s"), *Beat.ToString(), StoryAutoSaveTimeout, *Reason.ToString());
     return false;
    }
 
    // Put the spinner up and come back next tick. SaveToSlot blocks the game thread, so announcing and
    // writing in the same tick would mean the player's first sight of the indicator is already frozen.
-   if (!bStoryAutoSaveAnnounced)
+   if (!WriteAnnounced)
    {
-    bStoryAutoSaveAnnounced = true;
+    WriteAnnounced = true;
     ShowSaveIndicator(World);
     return true;
    }
 
-   StoryAutoSaveTicker.Reset();
-   const int32 Slot = PickStoryAutoSaveSlot();
+   WriteTicker.Reset();
+   const int32 Slot = bCheckpoint?GetStoryCheckpointSlot():GetStoryAutoSaveSlot();
    // Stamp the beat BEFORE writing, so the file itself records which beat it is. Loading it back
    // therefore does not immediately autosave over it again.
-   const FName Previous = GetPersistentName(StoryAutoSaveStageKey);
-   SetPersistentName(StoryAutoSaveStageKey, Beat);
+   const FName Previous = GetPersistentName(StampKey);
+   SetPersistentName(StampKey, Beat);
    // Read the manifest back afterwards: a half-written slot that still claims to be valid is exactly
    // what the second rotating slot exists to survive, and it should not be mistaken for a good save.
-   const bool bWritten = SaveToSlot(Slot, FString::Printf(TEXT("Story Autosave - %s"), *Beat.ToString())) && DoesSlotExist(Slot);
+   const bool bWritten = SaveToSlot(Slot, FString::Printf(TEXT("%s - %s"), bCheckpoint?TEXT("Checkpoint Autosave"):TEXT("Map/Stage Autosave"), *Beat.ToString())) && DoesSlotExist(Slot);
    FinishSaveIndicator();
    if (!bWritten)
    {
-    if (Previous.IsNone()) PersistentNames.Remove(StoryAutoSaveStageKey);
-    else SetPersistentName(StoryAutoSaveStageKey, Previous);
-    UE_LOG(LogTemp, Warning, TEXT("Story autosave for beat %s could not be written to slot %d; the other rotating slot still holds the previous beat"), *Beat.ToString(), Slot);
+    if (Previous.IsNone()) PersistentNames.Remove(StampKey);
+    else SetPersistentName(StampKey, Previous);
+    UE_LOG(LogTemp, Warning, TEXT("Story autosave for beat %s could not be written to slot %d; the other automatic channel is unchanged"), *Beat.ToString(), Slot);
     return false;
    }
    UE_LOG(LogTemp, Display, TEXT("Story autosave written to slot %d for beat %s"), Slot, *Beat.ToString());
@@ -839,21 +891,6 @@ bool UVTGSaveCoordinator::StoryAutoSave(UWorld* World, FName Stage)
  return true;
 }
 
-
-int32 UVTGSaveCoordinator::PickStoryAutoSaveSlot() const
-{
- // Prefer an empty slot; otherwise overwrite the OLDER one, so the newer beat always survives a bad
- // write. Derived from the manifests rather than remembered, so it is still correct next session.
- int32 Best = StoryAutoSaveSlot;
- FDateTime Oldest = FDateTime::MaxValue();
- for (int32 Slot = StoryAutoSaveSlot; Slot < StoryAutoSaveSlot + StoryAutoSaveSlotCount; ++Slot)
- {
-  const UVTGSlotManifest* Manifest = Cast<UVTGSlotManifest>(UGameplayStatics::LoadGameFromSlot(ManifestSlotName(Slot), 0));
-  if (!Manifest || !Manifest->Meta.bIsValid) return Slot;
-  if (Manifest->Meta.SaveTimeUtc < Oldest) { Oldest = Manifest->Meta.SaveTimeUtc; Best = Slot; }
- }
- return Best;
-}
 
 bool UVTGSaveCoordinator::IsPlayerInCombat(UWorld* World) const
 {
@@ -869,9 +906,54 @@ bool UVTGSaveCoordinator::IsPlayerInCombat(UWorld* World) const
  return CombatFlagCached && CombatFlagCached->GetPropertyValue_InContainer(Pawn);
 }
 
+bool UVTGSaveCoordinator::SaveMapEntryNow(UWorld* World, FName Stage)
+{
+ if (!World || !GetGameInstance() || GetGameInstance()->GetWorld()!=World ||
+     IsStoryAutoSaveSuppressed(World)) return false;
+ const FName Beat=StoryAutoSaveBeat(World,Stage);
+ if (Beat.IsNone() || GetPersistentName(StoryAutoSaveStageKey)==Beat) return false;
+ bool SafeSewerEntrance=false;
+ if (UGameplayStatics::GetCurrentLevelName(World,true)==TEXT("L_SewerUnderApartment") && Stage==TEXT("L3Sewer"))
+  for (TActorIterator<AVTGLevelManagerBase> It(World);It;++It)
+   if (const auto* Encounter=It->FindComponentByClass<UVTGSewerEncounterComponent>())
+    SafeSewerEntrance=Encounter->IsBeforeBossEncounter();
+ FText Reason;
+ // Sewer marks the whole level as combat presentation, even before the boss is
+ // requested. This authored entrance hook is before player input and combat;
+ // normal combat saves and all dialogue/cinematic/restore gates remain blocked.
+ if (!CanSaveNowInternal(World,Reason,true,SafeSewerEntrance))
+ {
+  UE_LOG(LogTemp,Display,TEXT("Entry autosave deferred for %s: %s"),*Beat.ToString(),*Reason.ToString());
+  return false;
+ }
+ const FName Previous=GetPersistentName(StoryAutoSaveStageKey);
+ SetPersistentName(StoryAutoSaveStageKey,Beat);
+ const bool Written=SaveToSlot(GetStoryAutoSaveSlot(),FString::Printf(TEXT("Map/Stage Autosave - %s"),*Beat.ToString())) && DoesSlotExist(GetStoryAutoSaveSlot());
+ if (!Written)
+ {
+  if (Previous.IsNone()) PersistentNames.Remove(StoryAutoSaveStageKey);
+  else SetPersistentName(StoryAutoSaveStageKey,Previous);
+  return false;
+ }
+ if (StoryAutoSaveTicker.IsValid()) FTSTicker::GetCoreTicker().RemoveTicker(StoryAutoSaveTicker);
+ StoryAutoSaveTicker.Reset();PendingStoryAutoSaveBeat=NAME_None;
+ UE_LOG(LogTemp,Display,TEXT("Entry autosave written to slot %d for beat %s before story playback"),GetStoryAutoSaveSlot(),*Beat.ToString());
+ return true;
+}
+
 bool UVTGSaveCoordinator::CanSaveNow(UWorld* World, FText& OutReason) const
 {
+ return CanSaveNowInternal(World,OutReason,false);
+}
+
+bool UVTGSaveCoordinator::CanSaveNowInternal(UWorld* World, FText& OutReason, bool bAllowLoadingCover, bool bSafeSewerEntrance) const
+{
  OutReason = FText::GetEmpty();
+ if(World && UGameplayStatics::GetCurrentLevelName(World,true)==MainMenuLevelName)
+ {OutReason=NSLOCTEXT("VTGTerminal","MenuSaveBlocked","Cannot save in the main menu.");return false;}
+ if(!bAllowLoadingCover && World && World->GetGameInstance())
+  if(auto* Loading=World->GetGameInstance()->GetSubsystem<UVTGMediaLoadingPageSystem>();Loading && Loading->IsLoadingPageVisible())
+  {OutReason=NSLOCTEXT("VTGTerminal","LoadingSaveBlocked","Cannot save during a level transition.");return false;}
  if (!World || !UGameplayStatics::GetPlayerPawn(World, 0))
  {
   OutReason = NSLOCTEXT("VTGTerminal", "NoWorld", "Cannot save right now.");
@@ -884,7 +966,7 @@ bool UVTGSaveCoordinator::CanSaveNow(UWorld* World, FText& OutReason) const
  }
  // Combat. The pawn's own flag, the same one the combat presentation code reads, so the answer here
  // and what the player sees on screen cannot disagree.
- if (IsPlayerInCombat(World))
+ if (!bSafeSewerEntrance && IsPlayerInCombat(World))
  {
   OutReason = NSLOCTEXT("VTGTerminal", "InConflict", "Not available within conflict.");
   return false;
@@ -945,6 +1027,7 @@ void UVTGSaveCoordinator::FinishSaveIndicator()
 
 void UVTGSaveCoordinator::BeginNewGame()
 {
+ CurrentRunId=FGuid::NewGuid();
 	// Everything that outlives a map change and describes a run in progress. The coordinator is a
 	// GameInstance subsystem, so none of it goes away by itself - and nothing used to clear it, which
 	// meant a new game inherited the previous run's PersistentInts. BPLM_L2StreetBarFight keeps its
@@ -1059,15 +1142,24 @@ void UVTGSaveCoordinator::ClearCheckpoint()
 
 bool UVTGSaveCoordinator::DeleteSlot(int32 Slot)
 {
-	const bool bOk = UGameplayStatics::DeleteGameInSlot(SaveSlotName(Slot), 0);
+ bool bOk=false;
+ for(const FString& Name:{ManifestSlotName(Slot),ManifestSlotName(Slot)+TEXT("_Previous")})
+  if(UGameplayStatics::DoesSaveGameExist(Name,0))
+  if(auto* Manifest=Cast<UVTGSlotManifest>(UGameplayStatics::LoadGameFromSlot(Name,0)))
+  {
+   if(!Manifest->PayloadSaveName.IsEmpty())bOk|=UGameplayStatics::DeleteGameInSlot(Manifest->PayloadSaveName,0);
+   if(!Manifest->NarrativePayloadSaveName.IsEmpty())UGameplayStatics::DeleteGameInSlot(Manifest->NarrativePayloadSaveName,0);
+  }
+ bOk|=UGameplayStatics::DeleteGameInSlot(SaveSlotName(Slot), 0);
 	UGameplayStatics::DeleteGameInSlot(ManifestSlotName(Slot), 0);
+ UGameplayStatics::DeleteGameInSlot(ManifestSlotName(Slot)+TEXT("_Previous"),0);
 	UGameplayStatics::DeleteGameInSlot(NarrativeSaveName(Slot), 0);
 	return bOk;
 }
 
 bool UVTGSaveCoordinator::DoesSlotExist(int32 Slot) const
 {
-	return UGameplayStatics::DoesSaveGameExist(SaveSlotName(Slot), 0);
+ return ReadSlotManifest(Slot)!=nullptr || UGameplayStatics::DoesSaveGameExist(SaveSlotName(Slot),0);
 }
 
 void UVTGSaveCoordinator::GetAllSlotMetas(TArray<FVTGSlotMeta>& OutMetas) const
@@ -1078,13 +1170,7 @@ void UVTGSaveCoordinator::GetAllSlotMetas(TArray<FVTGSlotMeta>& OutMetas) const
 		FVTGSlotMeta Meta;
 		Meta.SlotIndex = i;
 
-		if (UGameplayStatics::DoesSaveGameExist(ManifestSlotName(i), 0))
-		{
-			if (UVTGSlotManifest* M = Cast<UVTGSlotManifest>(UGameplayStatics::LoadGameFromSlot(ManifestSlotName(i), 0)))
-			{
-				Meta = M->Meta;
-			}
-		}
+        if(auto* Manifest=ReadSlotManifest(i))Meta=Manifest->Meta;
 
 		OutMetas.Add(Meta);
 	}
@@ -1144,7 +1230,7 @@ int32 UVTGSaveCoordinator::GetLatestValidSlot() const
  for (int32 Slot=0; Slot<MaxSlots; ++Slot)
  {
   if (!DoesSlotExist(Slot)) continue;
-  const auto* Data=Cast<UVTGSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName(Slot),0));
+  const auto* Data=ReadSlotSnapshot(Slot);
   if (!Data || !Data->Meta.bIsValid || Data->Meta.LevelName.IsEmpty() || Data->Meta.SaveVersion>VTG_SAVE_VERSION) continue;
   // Cooked IoStore packages cannot be discovered by scanning loose disk files.
   TArray<FAssetData> Maps;

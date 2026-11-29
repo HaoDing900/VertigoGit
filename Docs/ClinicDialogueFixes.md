@@ -1,5 +1,20 @@
 # Clinic / ShoppingCenter_Yard dialogue fixes
 
+## Standalone follow-up (2026-11-25)
+
+- Yard intro ownership stays with `BPLM_ShoppingCenter_ClinicYard.YardIntroGate`, after loading reveal. The duplicate `1PlayLevelSequence` event on `L5ClinicYard_Still` NPC_38 and its 6.4-second wait are removed. The node's callbacks, ID and NPC_2 successor remain.
+- Main-menu seated Sa has a saved sitting idle, zero gravity/velocity and no default movement. The old BP delayed movement freeze allowed an initial fall. A real `-game` main-menu launch verified the seated character is visible before selecting a menu option.
+- All ten trace calls in BP_Player_Sa now have an unconnected `DrawDebugType=None` input, including interaction/aim selection traces.
+- Quest defaults use explicit notification states: `Automatically Advance From Tasks=false`. Task completion cannot change the selected state. Opt in per Quest Class Defaults for a task-driven state machine. Ensure defaults to exact selection, including re-showing the same state and returning to an earlier state.
+- In notification mode, selecting a graph Success/Failure state is also a regular stage announcement; it does not complete/fail the whole quest or force a restart before the next announcement. Automatic mode retains terminal-state behavior.
+- The original UI displayed the **outgoing** Branch/Task objectives after entering a State, causing the apparent +1. Notification mode now uses `GetPresentationBranches()` to display tasks leading **into** the selected State. State_1 displays the first inquiry objective (`QuestBranch_1`); State_2 displays the room objective (`QuestBranch_0`); State_6 displays the exam-button objective (`QuestBranch_78`). The root falls back to its first outgoing objective. Automatic mode retains the original outgoing-objective semantics. IDs are identities, not array indexes or a sequential counter.
+- Clinic NPC_81 requests State_2; NPC_232 and NPC_356 request State_6, with exact selection enabled. Dialogue text is preserved. This fixes the presentation semantics instead of compensating by shifting IDs.
+- `Cond_PlayedNode` exposes `Save Played Node History`, default false. It still remembers choices during the current runtime component's life. When off, loaded histories do not hide L4 player choice_12. That choice retains its once-per-session condition and NPC_16 continuation.
+
+Reapply/verify: `-run=VTGStandaloneDebug -Apply` / `-Verify`. Focused runtime cases: `-Test`. Logs: `Saved/StandaloneDebug-{build,apply,verify,test,game}.log`. Immediate pre-migration asset copies are in `Scripts/StandaloneDebug/Backup`.
+
+Tests cover exact 1→2→6→1→1 state selection and presentation branch identities, task completion without auto-advance, first/repeated L4 choices, default-off and enabled save round-trips, legacy-save suppression and fixed English/Chinese timestamp formatting. The full Yard story path still needs visual playthrough; its saved event wiring is verified separately.
+
 ## Changes
 
 - Yard: the three authored `Set Idle Anim For ABP` calls now synchronously exit the cinematic branch and evaluate the skeletal pose before the next camera cut. The existing idle assets and actor placement remain authored in the level manager.

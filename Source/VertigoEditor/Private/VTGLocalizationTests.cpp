@@ -81,7 +81,7 @@ bool FVTGLocalizationEditorTest::RunTest(const FString&)
     TestEqual(TEXT("Opening panel preserves source"),*FTextInspector::GetSourceString(Section->Text),FString(TEXT("Origin test")));
     TestEqual(TEXT("Opening panel does not dirty source package"),Section->GetOutermost()->IsDirty(),BeforeDirty);
     // Actual menu must inherit the class that provides the language selector.
-    auto* MenuClass=LoadClass<UUserWidget>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu.WBP_MainMenu_C"));
+    auto* MenuClass=LoadClass<UUserWidget>(nullptr,TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu.WBP_MainMenu_C"));
     TestTrue(TEXT("Existing main menu uses VTGMainMenu"),MenuClass && MenuClass->IsChildOf(UVTGMainMenu::StaticClass()));
     if(MenuClass)
     {

@@ -113,11 +113,15 @@ void UVTGSmartTriggerComponent::SetPromptEnabled(bool Enabled)
     for(const TCHAR* Name:{TEXT("CollisionBox(ChangeSizeHere)"),TEXT("Cube(Don't Change)")})
         if(auto* Shape=Field<UPrimitiveComponent>(Proxy,Name))
             if(Shape->GetCollisionEnabled()!=ECollisionEnabled::QueryOnly)Shape->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-    if(bPromptEnabled==Enabled)return;
+    auto* Interaction=Field<UActorComponent>(Proxy,TEXT("AC_ActorInteractionComponent"));
+    // The proxy Blueprint can refresh its own state after a delay. Compare the
+    // actual flags too: a cached enabled bit alone cannot detect that overwrite.
+    if(bPromptEnabled==Enabled && TriggerFlag(Proxy,TEXT("CanInteract?"))==Enabled
+        && (!Interaction || TriggerFlag(Interaction,TEXT("IsInteractionEnabled"))==Enabled))return;
     bPromptEnabled=Enabled;SetTriggerFlag(Proxy,TEXT("CanInteract?"),Enabled);
     // Keep the target queryable. ISX owns selection/distance and the icon; changing
     // the proxy's collision here makes its candidate/visibility detection unstable.
-    if(auto* Interaction=Field<UActorComponent>(Proxy,TEXT("AC_ActorInteractionComponent")))
+    if(Interaction)
         if(auto* Function=Interaction->FindFunction(TEXT("SetInteractionEnabled")))
         {struct {bool Enabled;} Params{Enabled};Interaction->ProcessEvent(Function,&Params);}
 }

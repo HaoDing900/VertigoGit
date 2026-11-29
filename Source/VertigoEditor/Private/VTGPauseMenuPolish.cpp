@@ -50,8 +50,8 @@ int32 VTGPolishPauseMenu(const FString& Params)
  const FString MainFile=FPaths::ProjectContentDir()/TEXT("ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu.uasset");
  const FString PauseFile=FPaths::ProjectContentDir()/TEXT("ThirdPerson/Blueprints/UI/WBP_PauseMenu.uasset");
  const auto MainHash=FMD5Hash::HashFile(*MainFile);
- auto* Main=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu"));
- auto* BP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu"));check(Main && BP && BP->WidgetTree);
+ auto* Main=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"));
+ auto* BP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/WBP_PauseMenu"));check(Main && BP && BP->WidgetTree);
  if(FParse::Param(*Params,TEXT("LanguageButton")))
  {
   if(!Verify)

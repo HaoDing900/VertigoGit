@@ -5,6 +5,9 @@
 #include "Components/RichTextBlock.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/Text/SRichTextBlock.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Rendering/SlateRenderer.h"
+#include "Fonts/FontMeasure.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
@@ -167,8 +170,8 @@ void UVTGMediaLoadingPageSystem::SetupLoadingPage()
                 if (UUserWidget *Widget = CreateWidget<UUserWidget>(GI, WidgetClass))
                 {
                     ActiveLoadingWidget = Widget;
-                    Attributes.WidgetLoadingScreen = Widget->TakeWidget();
                     ApplyLevelContent(Widget, DestinationLevel);
+                    Attributes.WidgetLoadingScreen = Widget->TakeWidget();
                 }
             }
         }
@@ -217,11 +220,11 @@ void UVTGMediaLoadingPageSystem::PreviewLoadingPage(float Duration, FName LevelN
         ClearPreview();
         return;
     }
+    ApplyLevelContent(PreviewWidget, LevelName.IsNone() ? World->GetPackage()->GetName() : LevelName.ToString());
     PreviewFade =
         SNew(SVTGLoadingFade)
             .Duration(GetDefault<UVTGMediaLoadingPageSettings>()->FadeInDuration)
             .InitialBlackHold(GetDefault<UVTGMediaLoadingPageSettings>()->InitialBlackHoldDuration)[PreviewWidget->TakeWidget()];
-    ApplyLevelContent(PreviewWidget, LevelName.IsNone() ? World->GetPackage()->GetName() : LevelName.ToString());
     ConfigureNewsRotation(PreviewWidget, LevelName.IsNone() ? World->GetPackage()->GetName() : LevelName.ToString(), PreviewFade);
     PreviewViewport = Viewport;
     Viewport->AddViewportWidgetContent(PreviewFade.ToSharedRef(), 10000);
@@ -372,8 +375,8 @@ bool UVTGMediaLoadingPageSystem::StartViewportLoadingPage()
     ActiveLoadingWidget = CreateWidget<UUserWidget>(GetGameInstance(), WidgetClass);
     if (!ActiveLoadingWidget)
         return false;
-    LoadingFade = SNew(SVTGLoadingFade).Duration(Settings->FadeInDuration).InitialBlackHold(Settings->InitialBlackHoldDuration)[ActiveLoadingWidget->TakeWidget()];
     ApplyLevelContent(ActiveLoadingWidget, DestinationLevel);
+    LoadingFade = SNew(SVTGLoadingFade).Duration(Settings->FadeInDuration).InitialBlackHold(Settings->InitialBlackHoldDuration)[ActiveLoadingWidget->TakeWidget()];
     ConfigureNewsRotation(ActiveLoadingWidget, DestinationLevel, LoadingFade);
     FadeViewport = Viewport;
     Viewport->AddViewportWidgetContent(LoadingFade.ToSharedRef(), 10000);
@@ -543,7 +546,24 @@ bool UVTGMediaLoadingPageSystem::IsDestinationReadyToReveal(FString* WaitingFor)
 void UVTGMediaLoadingPageSystem::ApplyLevelContent(UUserWidget *Widget, const FString &LevelName)
 {
     if (const auto *Info = CachedLoadingInfo.Get())
+    {
         Info->ApplyToWidget(Widget, LevelName);
+        // Resolve localized glyphs on the game thread before MoviePlayer paints
+        // the UMG tree on its Slate loading thread, including later news items.
+        if (Widget && Widget->WidgetTree && FSlateApplication::IsInitialized())
+        {
+            const auto Measure=FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+            TArray<UWidget*> Children;Widget->WidgetTree->GetAllWidgets(Children);
+            for (auto* Child:Children)
+                if (auto* Text=Cast<UTextBlock>(Child))
+                {
+                    Measure->Measure(Text->GetText(),Text->GetFont());
+                    if (Text->GetFName()==TEXT("TipText"))
+                        for (const auto& News:Info->GetNewsForLevel(LevelName))Measure->Measure(News.Body,Text->GetFont());
+                }
+        }
+    }
+    if (Widget) {Widget->TakeWidget();Widget->ForceLayoutPrepass();}
 }
 
 void UVTGMediaLoadingPageSystem::ConfigureNewsRotation(UUserWidget *Widget, const FString &LevelName,

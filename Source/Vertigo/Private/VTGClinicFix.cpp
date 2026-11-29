@@ -53,6 +53,11 @@ void UVTGClinicLobbyCameraEvent::ExecuteEvent_Implementation(APawn*,APlayerContr
 {
  // Intentionally inert: retained for loading backups and the explicit asset migration.
 }
+void UVTGClinicButtonEvent::CompleteExamButtonObjective(UNarrativeComponent* Component)
+{
+ if(Component)Component->CompleteNarrativeDataTask(TEXT("ClinicExamButton"),TEXT("Pressed"));
+}
+
 void UVTGClinicButtonEvent::ExecuteEvent_Implementation(APawn*,APlayerController*,UNarrativeComponent*)
 {
  if(!GetWorld())return;

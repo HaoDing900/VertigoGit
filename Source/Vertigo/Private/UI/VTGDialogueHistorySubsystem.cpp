@@ -1,6 +1,8 @@
 #include "UI/VTGDialogueHistorySubsystem.h"
 #include "UI/VTGPauseMenu.h"
 #include "UI/VTGSequenceSkipSubsystem.h"
+#include "UI/VTGTerminalSaveLibrary.h"
+#include "UI/VTGLocalizationSubsystem.h"
 #include "Blueprint/UserWidget.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
@@ -61,6 +63,11 @@ class FInput : public IInputProcessor
     {
         if (!Owner.IsValid() || !Owner->CanHandleInput())
             return false;
+        if(Event.GetKey()==EKeys::Tab)
+        {
+            bConsumeTabUp|=!UVTGTerminalSaveLibrary::CanUseTerminalInput(UGameplayStatics::GetPlayerPawn(Owner.Get(),0));
+            if(bConsumeTabUp)return true;
+        }
         if (Owner->GetGameInstance()->GetSubsystem<UVTGSequenceSkipSubsystem>()->HandleKey(Event.GetKey(), true, Event.IsRepeat())) return true;
         if (Owner->HandleSkipKey(Event.GetKey(), true, Event.IsRepeat())) return true;
         if (Event.GetKey() == EKeys::Escape && !Event.IsRepeat() && Owner->HandleEscape())
@@ -76,6 +83,7 @@ class FInput : public IInputProcessor
     }
     virtual bool HandleKeyUpEvent(FSlateApplication &, const FKeyEvent &Event) override
     {
+        if(Event.GetKey()==EKeys::Tab && bConsumeTabUp){bConsumeTabUp=false;return true;}
         if (Owner.IsValid() && Owner->GetGameInstance()->GetSubsystem<UVTGSequenceSkipSubsystem>()->HandleKey(Event.GetKey(), false)) return true;
         if (Owner.IsValid() && Owner->HandleSkipKey(Event.GetKey(), false)) return true;
         if (Event.GetKey() == EKeys::Escape && bConsumeEscapeUp)
@@ -108,6 +116,7 @@ class FInput : public IInputProcessor
   private:
     TWeakObjectPtr<UVTGDialogueHistorySubsystem> Owner;
     bool bConsumeEscapeUp = false;
+    bool bConsumeTabUp = false;
 };
 
 // IsInViewport only recognizes a top-level UUserWidget. Narrative overlays
@@ -168,6 +177,7 @@ void UVTGDialogueHistorySubsystem::Initialize(FSubsystemCollectionBase &Collecti
 void UVTGDialogueHistorySubsystem::Deinitialize()
 {
     SideTextFit.Restore();
+    LanguageFonts.Restore();
     SetSkipHeld(false);
     HideHistory();
     OnNarrativeLinePresented().Remove(LineHandle);
@@ -339,6 +349,9 @@ void UVTGDialogueHistorySubsystem::HideHistory()
 
 void UVTGDialogueHistorySubsystem::BeforeTravel(const FString &)
 {
+    SideTextFit.Restore();
+    LanguageFonts.Restore();
+    FontLanguage.Empty();
     SetSkipHeld(false);
     RestorePromptLayout();
     RestorePromptBarVisibility();
@@ -367,7 +380,7 @@ bool UVTGDialogueHistorySubsystem::HandleEscape()
     if (UGameplayStatics::IsGamePaused(this)) return false;
     auto* PC = GetGameInstance()->GetFirstLocalPlayerController();
     if (!PC) return false;
-    auto* MenuClass = LoadClass<UUserWidget>(nullptr, TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu.WBP_PauseMenu_C"));
+    auto* MenuClass = LoadClass<UUserWidget>(nullptr, TEXT("/Game/Widget/WBP_PauseMenu.WBP_PauseMenu_C"));
     if (!MenuClass) return false;
     DialoguePauseMenu = CreateWidget<UUserWidget>(PC, MenuClass);
     if (!DialoguePauseMenu) return false;
@@ -451,6 +464,7 @@ void UVTGDialogueHistorySubsystem::TickControls()
 {
     GetGameInstance()->GetSubsystem<UVTGSequenceSkipSubsystem>()->TickInput(CanHandleInput());
     UpdatePromptLayout();
+    UpdateLanguageFonts();
     UpdatePagination();
     BindSkipButton();
     if (bSkipHeld && !CanHandleInput()) SetSkipHeld(false);
@@ -497,6 +511,15 @@ void UVTGDialogueHistorySubsystem::UpdatePromptBarVisibility(bool bShowDockedBar
         const bool bShow = bShowDockedBar && *It == DockedActionBar;
         It->SetVisibility(bShow ? SuppressedPromptBars.FindChecked(*It) : ESlateVisibility::Collapsed);
     }
+    const bool ShowBackground=bShowDockedBar && DockedActionBar && DockedActionBar->GetAllEntries().Num()>0 &&
+        VTGDialogueLog::IsMounted(DockedActionBar) && DockedActionBar->GetRenderOpacity()>0.f;
+    for(TObjectIterator<UUserWidget> It;It;++It)
+        if(!It->IsTemplate() && It->GetWorld()==GetWorld() && It->GetClass()->GetFName()==TEXT("BP_Narrative3Overlay_C"))
+            if(auto* Background=It->GetWidgetFromName(TEXT("BottomBackgroundOfKey")))
+            {
+                Background->SetVisibility(ShowBackground && PromptOverlay.Get()==*It?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
+                if(ShowBackground && PromptSurface)Background->SetRenderOpacity(PromptSurface->GetRenderOpacity());
+            }
 }
 
 void UVTGDialogueHistorySubsystem::RestorePromptBarVisibility()
@@ -600,7 +623,9 @@ void UVTGDialogueHistorySubsystem::UpdatePromptLayout()
         auto* Action = Cast<UCommonActionWidget>(Entry->GetWidgetFromName(TEXT("InputActionWidget")));
         if (!Label || !Action) continue;
         auto LabelFont = Label->GetFont();
-        if (LabelFont.Size != 16) { LabelFont.Size = 16; Label->SetFont(LabelFont); }
+        const auto* Languages=GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>();
+        const int32 PromptSize=Languages && Languages->GetLanguage().StartsWith(TEXT("en"))?14:16;
+        if (LabelFont.Size != PromptSize) { LabelFont.Size = PromptSize; Label->SetFont(LabelFont); }
         auto* InputActions = FindFProperty<FArrayProperty>(Action->GetClass(), TEXT("InputActions"));
         if (!InputActions) continue;
         FScriptArrayHelper Actions(InputActions, InputActions->ContainerPtrToValuePtr<void>(Action));

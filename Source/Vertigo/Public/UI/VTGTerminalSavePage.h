@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
+#include "Components/TextBlock.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Save/VTGSaveTypes.h"
 #include "VTGTerminalSavePage.generated.h"
@@ -10,6 +11,14 @@ class UScrollBox;
 class UBackgroundBlur;
 class UVerticalBox;
 class UVTGTerminalSavePage;
+
+UCLASS()
+class VERTIGO_API UVTGSaveSlotText : public UTextBlock
+{
+ GENERATED_BODY()
+public:
+ void SetWrapWidth(float Width) { WrapTextAt=Width; SynchronizeProperties(); }
+};
 
 UCLASS()
 class VERTIGO_API UVTGTerminalSlotButton : public UButton
@@ -28,6 +37,7 @@ class VERTIGO_API UVTGTerminalSavePage : public UUserWidget
 {
  GENERATED_BODY()
 public:
+ static FText FormatSaveTimestamp(const FDateTime& TimeUtc);
  void OpenForTerminal(UUserWidget* Terminal,UUserWidget* ScreenSource,UUserWidget* DocumentSource=nullptr);
  /**
   * Same page, opened from the main menu instead of the in-game terminal: load only, no terminal
@@ -48,6 +58,8 @@ private:
  friend struct FVTGTerminalSaveRegression;
  void RefreshTerminalFrame();
  void RefreshSlots();
+ void BuildSlotRows();
+ void SortSlotMetas();
  /** Combat can start or end while the page is open, so this is re-checked every tick. */
  void RefreshAvailability();
  void UpdateSelection();
@@ -59,6 +71,9 @@ private:
  UPROPERTY(Transient) TObjectPtr<UButton> CancelButton;
  UPROPERTY(Transient) TObjectPtr<UTextBlock> StatusText;
  UPROPERTY(Transient) TObjectPtr<UTextBlock> DetailText;
+ UPROPERTY(Transient) TObjectPtr<UTextBlock> DetailDate;
+ UPROPERTY(Transient) TObjectPtr<UTextBlock> DetailTitle;
+ UPROPERTY(Transient) TObjectPtr<UTextBlock> DetailNote;
  UPROPERTY(Transient) TObjectPtr<UScrollBox> SlotList;
  /** Shown instead of the page while a fight is on, styled like the Mail tab’s empty state. */
  UPROPERTY(Transient) TObjectPtr<UTextBlock> Unavailable;

@@ -38,6 +38,10 @@ struct VERTIGO_API FVTGInfoPageRow : public FTableRowBase
 	/** 关闭按钮文字 / Label on the button that closes the page. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Info Page", meta = (DisplayName = "关闭按钮 / Dismiss Label"))
 	FText DismissLabel;
+
+	/** Keep normal tutorial dismissal, or return through the loading screen for ending pages. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Info Page", meta=(DisplayName="返回主菜单 / Return To Main Menu"))
+	bool bReturnToMainMenu=false;
 };
 
 /**
@@ -128,6 +132,8 @@ protected:
 	virtual void NativeDestruct() override;
 
 private:
+	UFUNCTION() void DismissPage();
+	bool bDismissing=false;
 	void Refresh();
 	void BuildLines();
 

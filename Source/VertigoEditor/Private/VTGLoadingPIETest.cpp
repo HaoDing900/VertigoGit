@@ -84,7 +84,7 @@ class FVTGCheckPIETravel : public IAutomationLatentCommand
 bool FVTGLoadingPIETest::RunTest(const FString &Parameters)
 {
     AddExpectedError(TEXT("Failed to load cursor"), EAutomationExpectedErrorFlags::Contains, 2);
-    auto *Menu = LoadObject<UBlueprint>(nullptr, TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu"));
+    auto *Menu = LoadObject<UBlueprint>(nullptr, TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"));
     if (!TestNotNull(TEXT("Main menu exists"), Menu))
         return false;
     int32 Connected = 0;

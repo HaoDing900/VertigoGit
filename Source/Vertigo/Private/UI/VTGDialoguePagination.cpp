@@ -174,12 +174,35 @@ void UVTGDialogueHistorySubsystem::UpdatePagination()
  else if(PageIndicator)PageIndicator->SetVisibility(ESlateVisibility::Collapsed);
 }
 
+void UVTGDialogueHistorySubsystem::UpdateLanguageFonts()
+{
+    const auto* Languages=GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>();
+    const FString Language=Languages?Languages->GetLanguage():TEXT("origin");
+    if(FontLanguage!=Language)
+    {
+        SideTextFit.Restore(); // Restore the previous language's base before changing it.
+        FontLanguage=Language;
+    }
+    const bool English=Language.StartsWith(TEXT("en"));
+    for(TObjectIterator<UUserWidget> It;It;++It)
+    {
+        if(It->IsTemplate() || It->GetWorld()!=GetWorld() || !It->WidgetTree)continue;
+        const FString Name=It->GetClass()->GetName();
+        if(Name!=TEXT("BP_Narrative3Overlay_C") && Name!=TEXT("W_NarrativeMenu_Dialogue_C") &&
+            !Name.StartsWith(TEXT("WBP_NarrativeButton_DialogueOption")))continue;
+        It->WidgetTree->ForEachWidget([&](UWidget* Widget){LanguageFonts.Update(Widget,English);});
+    }
+}
+
 void FVTGDialogueTextFit::Restore()
 {
     if(auto* Label=Target.Get())
     {
         Label->SetTextStyleSet(OriginalTable.Get());
         if(HadStyleOverride)Label->SetDefaultTextStyle(OriginalStyle);else Label->ClearAllDefaultStyleOverrides();
+        // Style setters alone invalidate layout, but leave existing rich-text
+        // runs shaped with the fitted font. Reparse when restoring the base.
+        Label->RefreshTextLayout();
     }
     Target.Reset();OriginalTable.Reset();LastText.Empty();Pages.Reset();LastSize=FVector2D::ZeroVector;
 }

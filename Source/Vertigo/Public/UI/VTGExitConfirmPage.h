@@ -29,6 +29,7 @@ protected:
  virtual void NativeDestruct() override;
 private:
  void BuildPage(UTexture2D* Frame);
+ void BindPageWidgets();
  UFUNCTION() void RequestBack();
  UFUNCTION() void ReturnToMainMenu();
  UFUNCTION() void QuitToDesktop();

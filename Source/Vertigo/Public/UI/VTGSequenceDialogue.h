@@ -25,8 +25,10 @@ private:
     friend class UVTGSequenceDialogueEntrySystem;
     bool bPlaybackActive=false;
     TWeakObjectPtr<ULevelSequencePlayer> BoundPlayer;
+    TArray<TWeakObjectPtr<AActor>> ActorsToHideOnFinish;
     UFUNCTION() void OnPlay();
     UFUNCTION() void OnPlaybackEnded();
+    UFUNCTION() void OnSequenceFinished();
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 };
 

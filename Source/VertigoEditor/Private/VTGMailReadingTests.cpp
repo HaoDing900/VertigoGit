@@ -10,6 +10,29 @@
 #include "Camera/CameraComponent.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGApartmentHistoryContinuationTest,"Vertigo.Dialogue.ApartmentHistoryContinuation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FVTGApartmentHistoryContinuationTest::RunTest(const FString&)
+{
+ TGuardValue<bool> Scripts(GAllowActorScriptExecutionInEditor,true);
+ const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(false).CreateNavigation(false).CreateAISystem(false);
+ auto* World=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,nullptr,true,ERHIFeatureLevel::Num,&Init);
+ auto* Reader=World->SpawnActor<AVTGMailReadingTestActor>();auto* Mail=UVTGMailReadingComponent::GetOrCreate(Reader);
+ auto* Source=NewObject<USceneComponent>();auto* Note=NewObject<USceneComponent>();const FName Cleanup=TEXT("FinishMailForTest");
+ UVTGMailReadingComponent::ExpectStoryNoteMailContinuation(Reader,Source);
+ TestTrue(TEXT("Only the opted-in apartment history handoff holds terminal cleanup"),UVTGMailReadingComponent::DeferMailReadingFinish(Reader,Cleanup));
+ Mail->NoteOpened(Note);Mail->NoteClosed(Note);Mail->SetHold(Source,false);
+ TestEqual(TEXT("Closing history and parent note callback do not put away terminal"),Reader->CleanupCount,0);
+ UVTGMailReadingComponent::NotifyNoteMailDialogueStarted(Reader);
+ TestTrue(TEXT("Resumed mail dialogue owns final terminal cleanup"),Reader->IsReadingMail);
+ TestEqual(TEXT("No old cleanup runs into resumed dialogue"),Reader->CleanupCount,0);
+ TestFalse(TEXT("Final mail dialogue is no longer held"),UVTGMailReadingComponent::DeferMailReadingFinish(Reader,Cleanup));
+ Reader->FinishMailForTest();TestEqual(TEXT("Final dialogue performs the existing close exactly once"),Reader->CleanupCount,1);
+ UVTGMailReadingComponent::ExpectStoryNoteMailContinuation(Reader,Source);UVTGMailReadingComponent::DeferMailReadingFinish(Reader,Cleanup);Mail->NoteOpened(Note);Mail->NoteClosed(Note);
+ UVTGMailReadingComponent::CancelStoryNoteMailContinuation(Reader);
+ TestEqual(TEXT("Failed continuation releases normal cleanup"),Reader->CleanupCount,2);
+ TestFalse(TEXT("Other mail sessions retain ordinary close behavior"),UVTGMailReadingComponent::DeferMailReadingFinish(Reader,Cleanup));
+ World->DestroyWorld(false);return true;
+}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGBoundNodeFinishTest, "Vertigo.Dialogue.BoundNodeFinishOptIn",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FVTGBoundNodeFinishTest::RunTest(const FString&)

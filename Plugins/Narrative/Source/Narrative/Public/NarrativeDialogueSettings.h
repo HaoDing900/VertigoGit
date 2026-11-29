@@ -6,6 +6,14 @@
 #include "UObject/NoExportTypes.h"
 #include "NarrativeDialogueSettings.generated.h"
 
+UENUM(BlueprintType)
+enum class ENarrativePortraitResolution : uint8
+{
+    Original UMETA(DisplayName="Original"),
+    Pixels512 UMETA(DisplayName="512"),
+    Pixels1024 UMETA(DisplayName="1024")
+};
+
 /**
  * Runtime dialogue settings for narrative 
  */
@@ -15,6 +23,13 @@ class NARRATIVE_API UNarrativeDialogueSettings : public UObject
 	GENERATED_BODY()
 	
 public:
+
+    /** Choose original portraits or prebuilt, non-streaming 512/1024px portraits.
+     * Applied when a dialogue starts. Original textures remain unchanged.
+     * Narrative.PortraitResolution overrides this setting (-1/0/512/1024).
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, config, Category="Avatar Display")
+    ENarrativePortraitResolution PortraitResolution = ENarrativePortraitResolution::Pixels1024;
 
 	UNarrativeDialogueSettings();
 

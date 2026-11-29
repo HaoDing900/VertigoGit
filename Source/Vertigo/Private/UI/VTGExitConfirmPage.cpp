@@ -25,7 +25,7 @@ namespace VTGExitPage
 {
 FSlateFontInfo Font(const TCHAR* Weight, int32 Size)
 {
- return FSlateFontInfo(LoadObject<UFont>(nullptr, *(FString(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")) + Weight + TEXT("_Font"))), Size);
+ return FSlateFontInfo(LoadObject<UFont>(nullptr, *(FString(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")) + Weight + TEXT("_Font"))), FMath::Max(1,Size-2));
 }
 FText Text(const TCHAR* Value) { return FText::AsCultureInvariant(Value); }
 /** Matches the language page: one switch per string, driven by the localization subsystem. */
@@ -47,9 +47,25 @@ void UVTGExitConfirmPage::Configure(UVTGLocalizationSubsystem* InLanguages, UTex
  Languages=InLanguages;
  MainMenuLevel=InMainMenuLevel;
  if(!WidgetTree->RootWidget)BuildPage(Frame);
+ BindPageWidgets();
  RefreshLanguage(Languages?Languages->GetLanguage():TEXT("en-US"));
 }
 
+void UVTGExitConfirmPage::BindPageWidgets()
+{
+ MainMenuButton=CastChecked<UButton>(GetWidgetFromName(TEXT("ExitToMainMenu")));
+ DesktopButton=CastChecked<UButton>(GetWidgetFromName(TEXT("ExitToDesktop")));
+ BackButton=CastChecked<UButton>(GetWidgetFromName(TEXT("ExitBack")));
+ Heading=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitHeading")));
+ Question=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitQuestion")));
+ MainMenuLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitToMainMenuLabel")));
+ DesktopLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitToDesktopLabel")));
+ BackLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitBackLabel")));
+ WarningLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("ExitWarning")));
+ MainMenuButton->OnClicked.AddUniqueDynamic(this,&ThisClass::ReturnToMainMenu);
+ DesktopButton->OnClicked.AddUniqueDynamic(this,&ThisClass::QuitToDesktop);
+ BackButton->OnClicked.AddUniqueDynamic(this,&ThisClass::RequestBack);
+}
 void UVTGExitConfirmPage::BuildPage(UTexture2D* Frame)
 {
  using namespace VTGExitPage;
@@ -155,19 +171,8 @@ void UVTGExitConfirmPage::NativeDestruct()
 
 void UVTGExitConfirmPage::RefreshLanguage(const FString& Language)
 {
- using namespace VTGExitPage;
- if(!Heading)return;
- const bool Chinese=Language==TEXT("zh-Hans");
- Heading->SetText(Pick(Chinese,TEXT("Exit Game"),TEXT("退出游戏")));
- Question->SetText(Pick(Chinese,TEXT("Where do you want to go?"),TEXT("要去哪里？")));
- MainMenuLabel->SetText(Pick(Chinese,TEXT("Return to Main Menu"),TEXT("返回主菜单")));
- DesktopLabel->SetText(Pick(Chinese,TEXT("Quit to Desktop"),TEXT("退出到桌面")));
- BackLabel->SetText(Pick(Chinese,TEXT("Back"),TEXT("返回")));
- WarningLabel->SetText(Pick(Chinese,TEXT("Progress since your last save will be lost."),TEXT("上次存档之后的进度将会丢失。")));
- MainMenuButton->SetToolTipText(MainMenuLabel->GetText());
- DesktopButton->SetToolTipText(DesktopLabel->GetText());
+ // All labels are authored FTexts in the Widget Blueprint, including warning and buttons.
 }
-
 void UVTGExitConfirmPage::FocusSelection() { if(BackButton)BackButton->SetKeyboardFocus(); }
 
 void UVTGExitConfirmPage::RequestBack() { OnBackRequested.Broadcast(); }

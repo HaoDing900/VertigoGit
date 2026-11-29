@@ -67,10 +67,15 @@ void UVTGLocalizationSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 #endif
     }
     SetLanguage(Saved);
+#if WITH_EDITOR
+    if(GIsEditor)TextRevisionHandle=FTextLocalizationManager::Get().OnTextRevisionChangedEvent.AddUObject(this,&ThisClass::TextResourcesChanged);
+#endif
 }
 
 void UVTGLocalizationSubsystem::Deinitialize()
 {
+    FTextLocalizationManager::Get().OnTextRevisionChangedEvent.Remove(TextRevisionHandle);
+    FTSTicker::GetCoreTicker().RemoveTicker(RefreshTicker);RefreshTicker.Reset();
 #if WITH_EDITOR
     if(GIsEditor)
     {
@@ -84,6 +89,7 @@ void UVTGLocalizationSubsystem::Deinitialize()
 bool UVTGLocalizationSubsystem::SetLanguage(const FString& Language)
 {
     if (!GetLanguages().Contains(Language)) return false;
+    TGuardValue<bool> Applying(bApplyingLanguage,true);
     // Re-selecting the current language must reload resources: editor Compile /
     // RefreshResources may have replaced the game-preview display strings.
     const bool bLanguageChanged=Language!=CurrentLanguage;
@@ -108,4 +114,15 @@ bool UVTGLocalizationSubsystem::SetLanguage(const FString& Language)
     }
     OnLanguageChanged.Broadcast(Language);
     return true;
+}
+
+void UVTGLocalizationSubsystem::TextResourcesChanged()
+{
+    if(bApplyingLanguage || CurrentLanguage.IsEmpty() || CurrentLanguage==TEXT("origin") || RefreshTicker.IsValid())return;
+    // RefreshResources can overwrite game-preview strings with the editor culture.
+    // Restore on the next game-thread tick, outside the localization manager's broadcast.
+    RefreshTicker=FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this,[this](float)
+    {
+        RefreshTicker.Reset();SetLanguage(CurrentLanguage);return false;
+    }));
 }

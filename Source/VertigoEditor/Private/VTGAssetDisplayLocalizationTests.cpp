@@ -19,6 +19,81 @@
 #include "Internationalization/TextLocalizationManager.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGLocalizationLineEndingTest,"Vertigo.Localization.ReviewedLineEndings",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FVTGLocalizationLineEndingTest::RunTest(const FString&)
+{
+    const FString Directory=FPaths::ProjectSavedDir()/TEXT("Automation/ReviewedLineEndings")/FGuid::NewGuid().ToString();
+    VTGManualLocalization::SetTestStorageDirectory(Directory);
+    ON_SCOPE_EXIT {VTGManualLocalization::SetTestStorageDirectory(FString());FTextLocalizationManager::Get().RefreshResources();};
+    auto* Package=CreatePackage(*(TEXT("/Temp/ReviewedLineEndings_")+FGuid::NewGuid().ToString()));
+    auto* Table=NewObject<UDataTable>(Package,TEXT("Table"));Table->RowStruct=FVTGSaveDisplayRow::StaticStruct();
+    const FString Namespace=TEXT("VTG.ReviewedLineEndings.")+FGuid::NewGuid().ToString();
+    const FString Origin=TEXT("内部测试\n\n未完成部分"),English=TEXT("Internal testing\n\nUnfinished work");
+    FVTGSaveDisplayRow Row;Row.Display=FText::ChangeKey(Namespace,TEXT("Body"),FText::FromString(Origin));Table->AddRow(TEXT("Notice"),Row);
+    FString Error;
+    TestTrue(TEXT("Gather LF source"),VTGManualLocalization::GatherAssetAndSave(Table,Error));
+    TestTrue(TEXT("Save reviewed English"),VTGManualLocalization::SetReviewedTranslation(Namespace,TEXT("Body"),Origin,TEXT("en-US"),English,Error));
+    auto* Notice=Table->FindRow<FVTGSaveDisplayRow>(TEXT("Notice"),TEXT("Line ending regression"));
+    auto Display=[&](const FString& Source){
+        Notice->Display=FText::ChangeKey(Namespace,TEXT("Body"),FText::FromString(Source));
+        TestTrue(TEXT("Gather edited source"),VTGManualLocalization::GatherAssetAndSave(Table,Error));
+        TestTrue(TEXT("Compile actual locres"),VTGManualLocalization::Compile(Error));
+        FTextLocalizationResource Resource;TestTrue(TEXT("Read English locres"),Resource.LoadFromFile(Directory/TEXT("Resources/en-US/Vertigo.locres"),0));
+        TestEqual(TEXT("Exact asset source is preserved for locres hashing"),*FTextInspector::GetSourceString(Notice->Display),Source);
+        const auto* Compiled=Resource.Entries.Find(FTextId(FTextKey(Namespace),FTextKey(TEXT("Body"))));
+        TestNotNull(TEXT("English entry exists"),Compiled);
+        if(!Compiled)return FString();
+        TestEqual(TEXT("Compiled hash matches exact asset source"),Compiled->SourceStringHash,FTextLocalizationResource::HashString(Source));
+        return FString(*Compiled->LocalizedString);
+    };
+    TestEqual(TEXT("UMG LF to CRLF save preserves reviewed English"),Display(Origin.Replace(TEXT("\n"),TEXT("\r\n"))),English);
+    TestEqual(TEXT("CRLF to LF also preserves reviewed English"),Display(Origin),English);
+    const FString Changed=TEXT("内部测试\n\n真正修改过的内容");
+    TestEqual(TEXT("Real wording change still rejects stale translation"),Display(Changed),Changed);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGDataTableConflictRecoveryTest,"Vertigo.Localization.DataTableConflictRecovery",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FVTGDataTableConflictRecoveryTest::RunTest(const FString&)
+{
+    const FString Directory=FPaths::ProjectSavedDir()/TEXT("Automation/DataTableConflictRecovery")/FGuid::NewGuid().ToString();
+    VTGManualLocalization::SetTestStorageDirectory(Directory);
+    ON_SCOPE_EXIT {VTGManualLocalization::SetTestStorageDirectory(FString());};
+    auto* Package=CreatePackage(*(TEXT("/Temp/DataTableConflictRecovery_")+FGuid::NewGuid().ToString()));
+    auto* Table=NewObject<UDataTable>(Package,TEXT("Table"));
+    Table->RowStruct=FVTGSaveDisplayRow::StaticStruct();
+    const FString Namespace=TEXT("VTG.DataTableConflictRecovery.")+FGuid::NewGuid().ToString();
+    FVTGSaveDisplayRow Row;
+    Row.Display=FText::ChangeKey(Namespace,TEXT("SharedSender"),FText::FromString(TEXT("Police Station")));
+    Table->AddRow(TEXT("First"),Row);Table->AddRow(TEXT("Fifth"),Row);
+    auto* Fifth=Table->FindRow<FVTGSaveDisplayRow>(TEXT("Fifth"),TEXT("Conflict recovery"));
+    auto Scope=MakeShared<FStructOnScope>(Table->GetRowStruct(),reinterpret_cast<uint8*>(Fifth));Scope->SetPackage(Package);
+    auto& Module=FModuleManager::LoadModuleChecked<FPropertyEditorModule>(TEXT("PropertyEditor"));
+    auto Rows=Module.CreatePropertyRowGenerator(FPropertyRowGeneratorArgs());Rows->SetStructure(Scope);
+    TSharedPtr<IPropertyHandle> Text;
+    TFunction<void(TSharedRef<IDetailTreeNode>)> FindText=[&](TSharedRef<IDetailTreeNode> Node){
+        auto Property=Node->CreatePropertyHandle();
+        if(Property && Property->GetProperty() && Property->GetProperty()->GetFName()==TEXT("Display"))Text=Property;
+        TArray<TSharedRef<IDetailTreeNode>> Children;Node->GetChildren(Children);for(auto Child:Children)FindText(Child);
+    };
+    for(auto Root:Rows->GetRootTreeNodes())FindText(Root);
+    if(!TestTrue(TEXT("DataTable struct text handle resolves"),VTGAssetDisplayLocalizationDetails::IsSafeText(Text)))return false;
+    TArray<UObject*> Owners;Text->GetOuterObjects(Owners);
+    TestEqual(TEXT("Reproduces Row Editor without UObject owner"),Owners.Num(),0);
+    FString Origin,Draft,Error;
+    TestTrue(TEXT("Existing translation saves"),VTGManualLocalization::SaveDialogueDraft(Text,TEXT("zh-Hans"),TEXT("Police Station"),TEXT("警局"),Error));
+    auto* First=Table->FindRow<FVTGSaveDisplayRow>(TEXT("First"),TEXT("Conflict recovery"));
+    First->Display=FText::ChangeKey(Namespace,TEXT("SharedSender"),FText::FromString(TEXT("Police Terminal")));
+    TestTrue(TEXT("Conflicting rows gathered"),VTGManualLocalization::GatherAsset(Table,Error));
+    TestFalse(TEXT("Actual conflicting rows remain locked"),VTGManualLocalization::GetDialogueDraft(Text,TEXT("zh-Hans"),Origin,Draft,Error));
+    TestTrue(TEXT("Reports conflicting text identity"),Error.Contains(TEXT("同一个文本键")));
+    First->Display=Row.Display;
+    TestTrue(TEXT("Opening corrected row clears stale conflict without manual gather"),VTGManualLocalization::GetDialogueDraft(Text,TEXT("zh-Hans"),Origin,Draft,Error));
+    TestEqual(TEXT("Existing translation survives conflict recovery"),Draft,FString(TEXT("警局")));
+    TestTrue(TEXT("Corrected row translation can be saved"),VTGManualLocalization::SaveDialogueDraft(Text,TEXT("en-US"),Origin,TEXT("Station"),Error));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGAssetDisplayTest,"Vertigo.Localization.AssetDisplayInline",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FVTGAssetDisplayTest::RunTest(const FString&)
 {

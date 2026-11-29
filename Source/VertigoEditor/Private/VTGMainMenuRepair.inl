@@ -2,7 +2,7 @@
 int32 RepairMainMenu(bool VerifyOnly)
 {
  using namespace AlleyFix;
- auto* BP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu"));check(BP);
+ auto* BP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"));check(BP);
  auto* Button=CastChecked<UButton>(BP->WidgetTree->FindWidget(TEXT("Button")));
  auto* Label=CastChecked<UTextBlock>(Button->GetContent());
  if(!VerifyOnly)

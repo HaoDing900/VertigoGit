@@ -13,14 +13,15 @@
 static FAutoConsoleCommandWithWorldAndArgs GBarLocProbe(TEXT("VTG.BarLocalizationProbe"),TEXT("Explicit PIE-only real bar dialogue localization diagnosis: start / inspect."),FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args,UWorld* W){
  if(!W || W->WorldType!=EWorldType::PIE || Args.IsEmpty())return;
  auto* GI=W->GetGameInstance();auto* Languages=GI->GetSubsystem<UVTGLocalizationSubsystem>();
- if(Args[0]==TEXT("start"))
+ if(Args[0]==TEXT("start") || Args[0]==TEXT("start-l4"))
  {
-  Languages->SetLanguage(TEXT("en-US"));
+  const bool L4=Args[0]==TEXT("start-l4");
+  if(!L4)Languages->SetLanguage(TEXT("en-US"));
   auto* History=GI->GetSubsystem<UVTGDialogueHistorySubsystem>();if(History->IsAutoAdvanceEnabled())History->ToggleAutoAdvance();
-  auto* Class=LoadClass<UDialogue>(nullptr,TEXT("/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_NPC.L2_Bar_NPC_C"));
+  auto* Class=LoadClass<UDialogue>(nullptr,L4?TEXT("/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4Tunnel_BlackMarketToClinic/L4Tunnel_BlackMarketToClinic.L4Tunnel_BlackMarketToClinic_C"):TEXT("/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_NPC.L2_Bar_NPC_C"));
   for(TObjectIterator<UNarrativeComponent> It;It;++It)if(!It->IsTemplate() && It->GetWorld()==W && It->GetOwningController()==W->GetFirstPlayerController())
   {
-   It->ExitDialogue();FDialoguePlayParams P;P.StartFromID=TEXT("L2_Bar_NPC_DialogueNode_NPC_16");
+   It->ExitDialogue();FDialoguePlayParams P;P.StartFromID=L4?TEXT("L4Tunnel_BlackMarketToClinic_DialogueNode_NPC_12"):TEXT("L2_Bar_NPC_DialogueNode_NPC_16");
    const bool Began=It->BeginDialogue(Class,P);UE_LOG(LogTemp,Display,TEXT("BAR_LIVE_START %s began=%d"),*It->GetPathName(),Began);return;
   }
   UE_LOG(LogTemp,Error,TEXT("BAR_LIVE no player narrative component"));return;

@@ -37,6 +37,10 @@ public:
     UFUNCTION(BlueprintPure, Category="Dialogue|Presentation")
     static FText FilterSpeakerLabel(FName SpeakerID, FText SpeakerName, FText Label);
 
+    /** Catch up a newly bound subtitle widget without replaying dialogue or story events. */
+    UFUNCTION(BlueprintCallable, Category="Dialogue|Presentation")
+    static void SynchronizeDialogueWidget(UUserWidget* Widget, UNarrativeComponent* NarrativeComponent);
+
     UFUNCTION(BlueprintCallable, Category="Audio|Feedback")
     static void ConfirmResponse(UUserWidget* Button, UNarrativeComponent* NarrativeComponent, UDialogueNode_Player* Option);
 

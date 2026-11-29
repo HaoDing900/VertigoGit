@@ -36,7 +36,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVTGOnLoadSubsystems, int32, Slot);
  * a subsystem also means there's nothing to reparent: it auto-instantiates and is reachable from
  * any Blueprint via "Get Game Instance Subsystem -> VTG Save Coordinator".
  */
-UCLASS()
+UCLASS(Config=Game)
 class VERTIGO_API UVTGSaveCoordinator : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
@@ -60,6 +60,9 @@ public:
  bool ContinueLatestSave();
  UFUNCTION(BlueprintCallable, Category="Save")
  bool SaveTerminalSlot(int32 Slot, FText& Result);
+ /** Default player-facing strategy. The original true-save adapter is kept in Save/TrueSave. */
+ UPROPERTY(EditDefaultsOnly, Config, Category="Save|Manual")
+ bool bUseFakeManualSave=true;
 
 	/** Read slot N: opens its map, then restores player + actors + subsystems once it has loaded. */
 	UFUNCTION(BlueprintCallable, Category = "Save")
@@ -108,7 +111,10 @@ public:
   * authoritative answer at that moment and does not depend on the GameInstance world context being
   * wired up yet.
   */
- bool StoryAutoSave(UWorld* World, FName Stage);
+ bool StoryAutoSave(UWorld* World, FName Stage, bool bCheckpoint=false);
+
+ /** Authored safe entrance, before story actions start. May write under the loading cover. */
+ bool SaveMapEntryNow(UWorld* World, FName Stage);
 
  /**
   * True when this run must not write story autosaves: any run launched out of the editor - Play,
@@ -150,12 +156,9 @@ public:
 
  UFUNCTION(BlueprintPure, Category="Save")
  int32 GetStoryAutoSaveSlot() const { return StoryAutoSaveSlot; }
+ int32 GetStoryCheckpointSlot() const { return StoryAutoSaveSlot+1; }
 
- /**
-  * The story autosave alternates between StoryAutoSaveSlotCount slots instead of overwriting one.
-  * A single rolling slot means one bad write - or one save taken in a state nobody anticipated -
-  * destroys the last good one; with two, the previous beat is always still there to fall back to.
-  */
+ /** Reserved automatic channels: map/stage entry and story checkpoint. Both are player-read-only. */
  UFUNCTION(BlueprintPure, Category="Save")
  bool IsStoryAutoSaveSlot(int32 Slot) const { return Slot>=StoryAutoSaveSlot && Slot<StoryAutoSaveSlot+StoryAutoSaveSlotCount; }
 
@@ -282,7 +285,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Save")
 	int32 StoryAutoSaveSlot = 10;
 
-	/** How many slots the story autosave rotates through, starting at StoryAutoSaveSlot. */
+	/** Number of reserved automatic channels, starting at StoryAutoSaveSlot (entry then checkpoint). */
 	UPROPERTY(EditDefaultsOnly, Category = "Save")
 	int32 StoryAutoSaveSlotCount = 2;
 
@@ -300,6 +303,9 @@ protected:
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Save")
 	FString MainMenuLevelName = TEXT("M_MainMenu");
+ /** Short map names for non-playable utility maps. MainMenuLevelName is always excluded as well. */
+ UPROPERTY(EditAnywhere, Config, Category="Story Autosave")
+ TArray<FName> StoryAutoSaveExcludedMaps;
 
 	/**
 	 * Actor classes whose destruction is NOT remembered, i.e. ones the map is allowed to bring back on
@@ -318,6 +324,16 @@ protected:
 	TSet<FName> ExcludedGameInstanceVariables { FName(TEXT("SaveData")) };
 
 private:
+ friend struct FVTGFakeManualSaveRegression;
+ bool SaveFakeManualSlot(int32 Slot,FText& Result);
+ bool SaveTrueManualSlot(int32 Slot,FText& Result);
+ UVTGSlotManifest* ReadSlotManifest(int32 Slot) const;
+ UVTGSaveGame* ReadSlotSnapshot(int32 Slot) const;
+ FString ReadNarrativeSaveName(int32 Slot) const;
+ FGuid CurrentRunId;
+#if WITH_DEV_AUTOMATION_TESTS
+ TFunction<bool(const FString&)> FakeSaveFailWriteForTest;
+#endif
  friend struct FVTGTerminalSaveRegression;
  friend struct FVTGLevelProgressRegression;
  friend struct FVTGGameInstanceSnapshotRegression;
@@ -342,15 +358,20 @@ private:
 	FTSTicker::FDelegateHandle RestoreTicker;
 	FTSTicker::FDelegateHandle RetryRevealTicker;
 	FTSTicker::FDelegateHandle StoryAutoSaveTicker;
+ FName PendingStoryAutoSaveBeat;
+ FTSTicker::FDelegateHandle StoryCheckpointTicker;
+ FName PendingStoryCheckpointBeat;
+ double StoryCheckpointGiveUpTime=0.;
+ bool bStoryCheckpointAnnounced=false;
 
 	/** PersistentNames key holding the stage the last story autosave was written for. */
 	static const FName StoryAutoSaveStageKey;
+ static const FName StoryCheckpointStageKey;
 
 	/** Map name + stage, the unit the story autosave de-duplicates on. None when there is no world. */
 	FName StoryAutoSaveBeat(UWorld* World, FName Stage) const;
+ bool CanSaveNowInternal(UWorld* World, FText& OutReason, bool bAllowLoadingCover, bool bSafeSewerEntrance=false) const;
 
-	/** The rotating slot to write next: the one with no save, else the older of the two. */
-	int32 PickStoryAutoSaveSlot() const;
 
 	/** Deadline for the pending story autosave, in FPlatformTime::Seconds. */
 	double StoryAutoSaveGiveUpTime = 0.0;

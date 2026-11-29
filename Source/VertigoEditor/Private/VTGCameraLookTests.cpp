@@ -85,6 +85,21 @@ bool VTGTestCameraLookPose()
     Expect(BoneDelta.Yaw > 25 && BoneDelta.Yaw < 65 && BoneDelta.Pitch > 8 && BoneDelta.Pitch < 38,
            TEXT("actual final head bone follows camera right/up through existing graph and post process"));
     Expect(P->GetActorTransform().Equals(Body), TEXT("camera head look does not rotate or move the character body"));
+    auto* Cutscene=FindFProperty<FBoolProperty>(A->GetClass(),TEXT("IsCutscene"));
+    check(Cutscene);
+    Cutscene->SetPropertyValue_InContainer(A,true);
+    Frames(1);
+    Expect(A->CameraNeckOffset.IsNearlyZero() && A->CameraHeadOffset.IsNearlyZero(),
+           TEXT("ABP cinematic flag clears accumulated mouse look on its first frame"));
+    SetCamera(FRotator(-25,-60,0));Frames(30);
+    Expect(A->CameraNeckOffset.IsNearlyZero() && A->CameraHeadOffset.IsNearlyZero(),
+           TEXT("moving the mouse during an ABP cinematic cannot affect the authored head pose"));
+    Cutscene->SetPropertyValue_InContainer(A,false);
+    Set(TEXT("IsInCineCutscene_LockInput(NotWorkForMont)"),true);Frames(1);
+    Expect(A->CameraHeadOffset.IsNearlyZero(),TEXT("pawn cinematic input lock independently blocks camera look"));
+    Set(TEXT("IsInCineCutscene_LockInput(NotWorkForMont)"),false);
+    SetCamera(FRotator(20,45,0));Frames(90);
+    Expect(Mesh->GetSocketQuaternion(TEXT("head_x")).Equals(Look,.01f),TEXT("ending a cinematic restores normal camera look"));
     // Fixed-camera mode can keep the pawn as view target, so the existing
     // view-target guard alone is insufficient. Exercise the authored state.
     Set(TEXT("FixedCameraLevel?"), true);

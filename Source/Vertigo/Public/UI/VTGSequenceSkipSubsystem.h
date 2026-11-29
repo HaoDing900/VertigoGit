@@ -22,7 +22,9 @@ public:
     static bool HasActiveDialogue(const UWorld* World);
     static bool AdvanceFrame(ULevelSequencePlayer* Player);
     static bool IsSkipAllowed(ULevelSequence* Sequence);
+    bool IsFastForwardingPlayer(const ULevelSequencePlayer* Player) const;
 private:
+    friend struct FVTGInputAudioSaveRegression;
     friend class FVTGSequenceSkipPromptRegression;
     friend class UVTGSequenceSkipCheckCommandlet;
     enum class EPhase : uint8 { Idle, Holding, FadeToBlack, FastForward, Reveal };

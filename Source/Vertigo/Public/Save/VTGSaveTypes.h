@@ -24,6 +24,10 @@ struct VERTIGO_API FVTGSlotMeta
 
 	UPROPERTY(BlueprintReadWrite, Category = "Save")
 	int32 SlotIndex = 0;
+ /** Identifies one playthrough; prevents a new game's fake save from copying an older run. */
+ UPROPERTY() FGuid RunId;
+ UPROPERTY() bool bIsFakeManualSave=false;
+ UPROPERTY() int32 SourceAutoSlot=INDEX_NONE;
 
 	/** "Autosave", or a player-typed name for a manual save. */
 	UPROPERTY(BlueprintReadWrite, Category = "Save")
@@ -208,4 +212,7 @@ public:
 
 	UPROPERTY()
 	FVTGSlotMeta Meta;
+ /** Optional immutable generation files. Empty fields retain the original true-save layout. */
+ UPROPERTY() FString PayloadSaveName;
+ UPROPERTY() FString NarrativePayloadSaveName;
 };

@@ -24,13 +24,25 @@ bool FVTGLoadingPauseInlineTest::RunTest(const FString&)
     VTGManualLocalization::SetTestStorageDirectory(Directory);
     ON_SCOPE_EXIT {VTGManualLocalization::SetTestStorageDirectory(FString());FTextLocalizationManager::Get().RefreshResources();};
     auto* Loading=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/Loading/WBP_VTGLoadingScreen"));
-    auto* Pause=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu"));
+    auto* Pause=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/WBP_PauseMenu"));
     if(!TestTrue(TEXT("Both requested Widget Blueprints load"),Loading && Pause))return false;
     TArray<UTextBlock*> Labels{Cast<UTextBlock>(Loading->WidgetTree->FindWidget(TEXT("LoadingLabel")))};
     for(const FName Name:{FName(TEXT("B_Continue")),FName(TEXT("B_Language")),FName(TEXT("B_Exit"))})
     {
         const auto* Button=Cast<UButton>(Pause->WidgetTree->FindWidget(Name));
         Labels.Add(Button?Cast<UTextBlock>(Button->GetContent()):nullptr);
+    }
+    for(const auto& Pair:TArray<TPair<FString,FName>>{
+        {TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"),TEXT("TextBlock_143")},
+        {TEXT("/Game/Widget/MainMenu/WBP_ChooseLanguage"),TEXT("PageTitle")},
+        {TEXT("/Game/Widget/MainMenu/WBP_UserAgreement"),TEXT("PageTitle")},
+        {TEXT("/Game/Widget/MainMenu/WBP_NewGameConfirm"),TEXT("AcceptLabel")},
+        {TEXT("/Game/Widget/PauseMenu/WBP_PauseLanguage"),TEXT("LanguageHelp")},
+        {TEXT("/Game/Widget/PauseMenu/WBP_PauseExitConfirm"),TEXT("ExitWarning")}})
+    {
+        auto* BP=LoadObject<UWidgetBlueprint>(nullptr,*Pair.Key);
+        if(!TestNotNull(TEXT("Editable menu page exists at moved/new path"),BP))return false;
+        Labels.Add(Cast<UTextBlock>(BP->WidgetTree->FindWidget(Pair.Value)));
     }
     auto& Module=FModuleManager::LoadModuleChecked<FPropertyEditorModule>(TEXT("PropertyEditor"));
     TArray<TSharedRef<IPropertyRowGenerator>> KeepRows;
@@ -45,8 +57,12 @@ bool FVTGLoadingPauseInlineTest::RunTest(const FString&)
         };
         TFunction<void(TSharedRef<IDetailTreeNode>)> VisitNode=[&](TSharedRef<IDetailTreeNode> Node)
         {
-            auto P=Node->CreatePropertyHandle();if(P && P->IsValidHandle() && P->GetProperty()->GetFName()==TEXT("Text"))Text=P;
-            const auto W=Node->CreateNodeWidgets();if(W.WholeRowWidget)VisitWidget(W.WholeRowWidget.ToSharedRef());if(W.ValueWidget)VisitWidget(W.ValueWidget.ToSharedRef());
+            auto P=Node->CreatePropertyHandle();
+            if(P && P->IsValidHandle() && P->GetProperty()->GetFName()==TEXT("Text"))
+            {
+                Text=P;
+                const auto W=Node->CreateNodeWidgets();if(W.WholeRowWidget)VisitWidget(W.WholeRowWidget.ToSharedRef());if(W.ValueWidget)VisitWidget(W.ValueWidget.ToSharedRef());
+            }
             TArray<TSharedRef<IDetailTreeNode>> Children;Node->GetChildren(Children);for(auto Child:Children)VisitNode(Child);
         };
         for(auto Root:Rows->GetRootTreeNodes())VisitNode(Root);
@@ -88,9 +104,29 @@ bool FVTGLoadingPauseInlineTest::RunTest(const FString&)
     if(TestNotNull(TEXT("Pause heading exists"),Heading))
     {
         auto HeadingText=FindText(Heading,Menus);
-        TestEqual(TEXT("Pause heading outside requested buttons is unchanged"),Menus,0);
-        TestFalse(TEXT("Only requested pause button labels are allowed"),VTGAssetDisplayLocalizationDetails::IsSafeText(HeadingText));
+        TestEqual(TEXT("Pause heading now has its own editable translations"),Menus,1);
+        TestTrue(TEXT("All menu display labels are now allowed"),VTGAssetDisplayLocalizationDetails::IsSafeText(HeadingText));
     }
+    auto* LanguagePage=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/PauseMenu/WBP_PauseLanguage"));
+    auto SettingsRows=Module.CreatePropertyRowGenerator(FPropertyRowGeneratorArgs());
+    SettingsRows->SetObjects({LanguagePage->GeneratedClass->GetDefaultObject()});KeepRows.Add(SettingsRows);
+    int32 EditableSettings=0;
+    TFunction<void(TSharedRef<IDetailTreeNode>)> CheckSettings=[&](TSharedRef<IDetailTreeNode> Node)
+    {
+        auto P=Node->CreatePropertyHandle();
+        if(P && VTGAssetDisplayLocalizationDetails::IsSafeText(P))
+        {
+            FString SettingOrigin,SettingDraft,SettingError;
+            if(TestTrue(TEXT("Language names/error text have an editable translation draft"),VTGManualLocalization::GetDialogueDraft(P,TEXT("en-US"),SettingOrigin,SettingDraft,SettingError)))
+            {
+                TestTrue(TEXT("Language names/error translations save through the real editor API"),VTGManualLocalization::SaveDialogueDraft(P,TEXT("en-US"),SettingOrigin,TEXT("QA menu setting"),SettingError));
+                ++EditableSettings;
+            }
+        }
+        TArray<TSharedRef<IDetailTreeNode>> Children;Node->GetChildren(Children);for(auto Child:Children)CheckSettings(Child);
+    };
+    for(auto Root:SettingsRows->GetRootTreeNodes())CheckSettings(Root);
+    TestTrue(TEXT("Three language names and the error message are editable"),EditableSettings>=4);
     if(!TestTrue(TEXT("Widget translations compile with persisted source validation"),VTGManualLocalization::Compile(Error)))
     {AddError(Error);return false;}
     FTextLocalizationResource Resource;

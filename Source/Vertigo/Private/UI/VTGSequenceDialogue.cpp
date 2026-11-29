@@ -71,12 +71,20 @@ void UVTGSequenceDialogueGate::Install(ALevelSequenceActor* Actor)
     Player->OnPlayReverse.AddUniqueDynamic(Gate,&UVTGSequenceDialogueGate::OnPlay);
     Player->OnStop.AddUniqueDynamic(Gate,&UVTGSequenceDialogueGate::OnPlaybackEnded);
     Player->OnFinished.AddUniqueDynamic(Gate,&UVTGSequenceDialogueGate::OnPlaybackEnded);
+    Player->OnFinished.AddUniqueDynamic(Gate,&UVTGSequenceDialogueGate::OnSequenceFinished);
 }
 void UVTGSequenceDialogueGate::OnPlay()
 {
     // Pause/resume and direction changes belong to the same playback.
     if(bPlaybackActive)return;
     bPlaybackActive=true;
+    ActorsToHideOnFinish.Reset();
+    if(auto* Player=BoundPlayer.Get())
+     if(auto* Sequence=Cast<ULevelSequence>(Player->GetSequence()))
+      if(auto* Settings=Cast<UVTGSequenceSettings>(Sequence->GetAssetUserDataOfClass(UVTGSequenceSettings::StaticClass())))
+       for(const FGuid& Id:Settings->HideActorBindingsOnFinish)
+        for(auto Object:Player->FindBoundObjects(Id,MovieSceneSequenceID::Root))
+         if(auto* Actor=Cast<AActor>(Object.Get()))ActorsToHideOnFinish.AddUnique(Actor);
     if(!ShouldEndDialogue(Cast<ALevelSequenceActor>(GetOwner())))return;
     TArray<TWeakObjectPtr<UNarrativeComponent>> ToExit;
     for(TObjectIterator<UNarrativeComponent> It;It;++It)
@@ -86,6 +94,13 @@ void UVTGSequenceDialogueGate::OnPlay()
     for(auto Comp:ToExit)if(Comp.IsValid())Comp->ForceExitDialogue();
 }
 void UVTGSequenceDialogueGate::OnPlaybackEnded(){bPlaybackActive=false;}
+void UVTGSequenceDialogueGate::OnSequenceFinished()
+{
+    // OnFinished follows final evaluation/restoration, before another rendered
+    // frame. A next-dialogue-node event can be several frames too late.
+    for(auto Actor:ActorsToHideOnFinish)if(Actor.IsValid())Actor->SetActorHiddenInGame(true);
+    ActorsToHideOnFinish.Reset();
+}
 void UVTGSequenceDialogueGate::EndPlay(const EEndPlayReason::Type Reason)
 {
     if(auto* Player=BoundPlayer.Get())

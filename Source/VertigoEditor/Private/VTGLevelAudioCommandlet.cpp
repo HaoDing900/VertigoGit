@@ -34,6 +34,7 @@
 #include "Audio/VTGNarrativeAudio.h"
 #include "Audio/VTGSpatialLoopComponent.h"
 #include "Audio/VTGCutsceneAudio.h"
+#include "Audio/VTGMusicStartup.h"
 #include "ObjectTools.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimNotifies/AnimNotify_PlaySound.h"
@@ -223,6 +224,7 @@ void OneShotUpgrade(UBlueprint* Audio,UBlueprint* LM)
 #include "VTGIndependentAudioUpgrade.inl"
 #include "VTGSpatialAudioSetup.inl"
 #include "VTGRemovePsych.inl"
+#include "VTGMusicStartupFade.inl"
 extern bool VTGVerifyCutsceneAudio();
 extern bool VTGVerifySpatialAudio();
 extern bool VTGVerifyIndependentAudio();
@@ -231,6 +233,10 @@ UVTGLevelAudioCommandlet::UVTGLevelAudioCommandlet(){ IsEditor=true; IsClient=fa
 int32 UVTGLevelAudioCommandlet::Main(const FString& Params)
 {
     using namespace VTGLevelAudio;
+    if(FParse::Param(*Params,TEXT("MusicDelayUpgrade"))) { UpgradeMusicStartupDelay(); return 0; }
+    if(FParse::Param(*Params,TEXT("MusicFadeRefresh"))) { RefreshMusicStartupFadeLabels(); return 0; }
+    if(FParse::Param(*Params,TEXT("MusicFadeSetup"))) { SetupMusicStartupFade(); return 0; }
+    if(FParse::Param(*Params,TEXT("MusicFadeVerify"))) return VerifyMusicStartupFade()?0:1;
     if(FParse::Param(*Params,TEXT("RemovePsych"))) { RemovePsychChannel();return 0; }
     if(FParse::Param(*Params,TEXT("CutsceneVerify"))) return VTGVerifyCutsceneAudio()?0:1;
     if(Params.Contains(TEXT("SpatialVerify"))) return VTGVerifySpatialAudio()?0:1;

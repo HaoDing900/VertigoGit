@@ -303,11 +303,23 @@ bool AVTGLevelManagerBase::StoryCheckpoint(FName InSubStage)
  UVTGSaveCoordinator* Save = GI ? GI->GetSubsystem<UVTGSaveCoordinator>() : nullptr;
  // The sub-stage IS the beat. Keying the autosave on the map plus this name means two checkpoints in
  // one map are always two different beats, and re-reaching the same one does not write again.
- const bool bScheduled = Save && Save->StoryAutoSave(GetWorld(), InSubStage);
+ const bool bScheduled = Save && Save->StoryAutoSave(GetWorld(), InSubStage,true);
  UE_LOG(LogTemp, Display, TEXT("VTG LEVEL %s story checkpoint: subStage=%s stage=%s -> %s"),
   *GetName(), *InSubStage.ToString(), *GetActiveStage().ToString(),
   bScheduled ? TEXT("autosave scheduled") : TEXT("sub-stage recorded, no autosave (see the coordinator's own log line for why)"));
  return bScheduled;
+}
+
+bool AVTGLevelManagerBase::SaveFlagCheckpoint(FName CheckpointId)
+{
+ auto* GI=GetGameInstance();auto* Save=GI?GI->GetSubsystem<UVTGSaveCoordinator>():nullptr;
+ return !CheckpointId.IsNone() && Save && Save->StoryAutoSave(GetWorld(),CheckpointId,true);
+}
+
+bool AVTGLevelManagerBase::SaveMapEntryNow()
+{
+ auto* GI=GetGameInstance();auto* Save=GI?GI->GetSubsystem<UVTGSaveCoordinator>():nullptr;
+ return !bDispatchingEncounterResume && Save && Save->SaveMapEntryNow(GetWorld(),GetActiveStage());
 }
 
 void AVTGLevelManagerBase::SetManualSaveBlocked(bool bBlocked)

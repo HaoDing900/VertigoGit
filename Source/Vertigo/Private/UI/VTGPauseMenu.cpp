@@ -1,4 +1,5 @@
 #include "UI/VTGPauseMenu.h"
+#include "UI/VTGSettingsPage.h"
 #include "UI/VTGLanguageSettingsPage.h"
 #include "UI/VTGExitConfirmPage.h"
 #include "Components/CanvasPanel.h"
@@ -30,7 +31,7 @@ void UVTGPauseMenu::NativeConstruct()
   LanguageButton=WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),TEXT("B_Language"));
   LanguageButton->SetStyle(Continue->GetStyle());LanguageButton->SetColorAndOpacity(Continue->GetColorAndOpacity());LanguageButton->SetBackgroundColor(Continue->GetBackgroundColor());
   LanguageLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("LanguageLabel"));
-  LanguageLabel->SetText(NSLOCTEXT("VTGPauseMenu", "Language", "Language"));
+  LanguageLabel->SetText(NSLOCTEXT("VTG.Settings", "Title", "Settings"));
   LanguageLabel->SetFont(Ref->GetFont());LanguageLabel->SetColorAndOpacity(Ref->GetColorAndOpacity());LanguageLabel->SetShadowColorAndOpacity(Ref->GetShadowColorAndOpacity());LanguageLabel->SetShadowOffset(Ref->GetShadowOffset());LanguageLabel->SetJustification(ETextJustify::Left);
   LanguageButton->SetContent(LanguageLabel);
   auto* RefSlot=CastChecked<UButtonSlot>(Ref->Slot);auto* TextSlot=CastChecked<UButtonSlot>(LanguageLabel->Slot);
@@ -53,6 +54,7 @@ void UVTGPauseMenu::NativeConstruct()
  if(Languages){Languages->OnLanguageChanged.AddUniqueDynamic(this,&ThisClass::RefreshLanguage);RefreshLanguage(Languages->GetLanguage());}
  else RefreshLanguage(TEXT("en-US"));
  if(LanguagePage)LanguagePage->OnBackRequested.AddUniqueDynamic(this,&ThisClass::ShowMainPage);
+ if(SettingsPage)SettingsPage->OnBackRequested.AddUniqueDynamic(this,&ThisClass::ShowMainPage);
  ShowMainPage();
 }
 UCanvasPanel* UVTGPauseMenu::PageCanvas()
@@ -77,11 +79,25 @@ void UVTGPauseMenu::OpenPage(UUserWidget* Page)
 }
 void UVTGPauseMenu::OpenLanguagePage()
 {
+ if(SettingsPageClass)
+ {
+  if(!SettingsPage)
+  {
+   if(!PageCanvas())return;
+   SettingsPage=CreateWidget<UVTGSettingsPage>(this,SettingsPageClass);
+   if(!SettingsPage)return;
+   SettingsPage->OnBackRequested.AddUniqueDynamic(this,&ThisClass::ShowMainPage);OpenPage(SettingsPage);
+  }
+  bSettingsOpen=true;
+  if(auto* List=GetWidgetFromName(TEXT("VerticalBox_137")))List->SetIsEnabled(false);
+  if(auto* List=GetWidgetFromName(TEXT("VerticalBox_137")))List->SetVisibility(ESlateVisibility::Collapsed);
+  SettingsPage->SetVisibility(ESlateVisibility::Visible);SettingsPage->TakeWidget();SettingsPage->FocusPage();return;
+ }
  if(!Languages)return;
  if(!LanguagePage)
  {
   if(!PageCanvas())return;
-  LanguagePage=CreateWidget<UVTGLanguageSettingsPage>(this,UVTGLanguageSettingsPage::StaticClass());
+  LanguagePage=CreateWidget<UVTGLanguageSettingsPage>(this,LanguagePageClass?LanguagePageClass.Get():UVTGLanguageSettingsPage::StaticClass());
   if(!LanguagePage)return;
   LanguagePage->Configure(Languages,SettingsFrame);
   LanguagePage->OnBackRequested.AddUniqueDynamic(this,&ThisClass::ShowMainPage);
@@ -97,7 +113,7 @@ void UVTGPauseMenu::OpenExitPage()
  if(!ExitPage)
  {
   if(!PageCanvas())return;
-  ExitPage=CreateWidget<UVTGExitConfirmPage>(this,UVTGExitConfirmPage::StaticClass());
+  ExitPage=CreateWidget<UVTGExitConfirmPage>(this,ExitPageClass?ExitPageClass.Get():UVTGExitConfirmPage::StaticClass());
   if(!ExitPage)return;
   ExitPage->Configure(Languages,SettingsFrame,MainMenuLevel);
   ExitPage->OnBackRequested.AddUniqueDynamic(this,&ThisClass::ShowMainPage);
@@ -109,7 +125,9 @@ void UVTGPauseMenu::OpenExitPage()
 }
 void UVTGPauseMenu::ShowMainPage()
 {
+ if(SettingsPage)if(auto* List=GetWidgetFromName(TEXT("VerticalBox_137")))List->SetVisibility(ESlateVisibility::Visible);
  const bool RestoreFocus=bSettingsOpen;bSettingsOpen=false;
+ if(SettingsPage)SettingsPage->SetVisibility(ESlateVisibility::Collapsed);
  if(LanguagePage){LanguagePage->CloseDropdown();LanguagePage->SetVisibility(ESlateVisibility::Collapsed);}
  if(ExitPage)ExitPage->SetVisibility(ESlateVisibility::Collapsed);
  if(RestoreFocus)
@@ -119,6 +137,7 @@ void UVTGPauseMenu::ShowMainPage()
 bool UVTGPauseMenu::HandleSettingsBack()
 {
  if(!bSettingsOpen)return false;
+ if(SettingsPage && SettingsPage->GetVisibility()!=ESlateVisibility::Collapsed)return SettingsPage->HandleBack();
  // Only the language card has a popup that Back must close before it leaves the page.
  if(LanguagePage && LanguagePage->GetVisibility()!=ESlateVisibility::Collapsed && LanguagePage->CloseDropdown())return true;
  ShowMainPage();return true;
@@ -141,12 +160,13 @@ void UVTGPauseMenu::RefreshLanguage(const FString& Language)
 {
  if(!LanguageLabel)return;
  // Keep the authored FText identity: Slate refreshes it when localization resources change.
- LanguageButton->SetToolTipText(FText::AsCultureInvariant(Language==TEXT("zh-Hans")?TEXT("打开语言设置"):TEXT("Open language settings")));
+ // Designer owns the label and tooltip; localization updates their FText display strings.
 }
 void UVTGPauseMenu::NativeDestruct()
 {
  if(Languages)Languages->OnLanguageChanged.RemoveDynamic(this,&ThisClass::RefreshLanguage);
  if(LanguageButton)LanguageButton->OnClicked.RemoveDynamic(this,&ThisClass::OpenLanguagePage);
+ if(SettingsPage)SettingsPage->OnBackRequested.RemoveDynamic(this,&ThisClass::ShowMainPage);
  if(LanguagePage){LanguagePage->CloseDropdown();LanguagePage->OnBackRequested.RemoveDynamic(this,&ThisClass::ShowMainPage);}
  if(ExitPage)ExitPage->OnBackRequested.RemoveDynamic(this,&ThisClass::ShowMainPage);
  if(ExitButton)ExitButton->OnClicked.RemoveDynamic(this,&ThisClass::OpenExitPage);

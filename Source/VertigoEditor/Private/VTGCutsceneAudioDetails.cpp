@@ -11,6 +11,8 @@
 #include "DetailLayoutBuilder.h"
 #include "DetailCategoryBuilder.h"
 #include "DetailWidgetRow.h"
+#include "IDetailPropertyRow.h"
+#include "Engine/BlueprintGeneratedClass.h"
 #include "PropertyEditorModule.h"
 #include "Editor.h"
 #include "Misc/CoreDelegates.h"
@@ -76,6 +78,29 @@ public:
            (RegisteredFor==TEXT("AmbientSound") && !AmbientActorView))return;
         Audio.Reset();Sequence.Reset();SequenceActors.Reset();Options.Reset();
         TArray<TWeakObjectPtr<UObject>> Objects;Builder.GetObjectsBeingCustomized(Objects);
+        // Expose the manager's settings where music is configured: AC_Music's Details.
+        // External property rows keep the actor as the single source of truth and retain undo/reset.
+        TArray<UObject*> MusicManagers;
+        auto* ManagerClass=FindObject<UClass>(nullptr,TEXT("/Game/LevelNSequence/LevelAudio/BP_VTG_AudioManager.BP_VTG_AudioManager_C"));
+        for(auto Object:Objects)if(auto* Component=Cast<UAudioComponent>(Object.Get()))
+        {
+            if(!Component->GetName().StartsWith(TEXT("AC_Music")))continue;
+            UObject* Settings=Component->GetOwner();
+            if(!Settings)if(auto* Class=Component->GetTypedOuter<UBlueprintGeneratedClass>())Settings=Class->GetDefaultObject();
+            if(Settings && ManagerClass && Settings->IsA(ManagerClass) && Settings->GetClass()->FindPropertyByName(TEXT("MusicFadeInEnabled")))
+                MusicManagers.AddUnique(Settings);
+        }
+        if(!MusicManagers.IsEmpty())
+        {
+            auto& Music=Builder.EditCategory(TEXT("VTG Music Startup"),NSLOCTEXT("VTGMusic","StartupCategory","Music · 开场淡入"),ECategoryPriority::Important);
+            Music.InitiallyCollapsed(false);
+            if(auto* Row=Music.AddExternalObjectProperty(MusicManagers,TEXT("MusicFadeInEnabled")))
+                Row->DisplayName(NSLOCTEXT("VTGMusic","Enabled","开场音乐淡入 / Music Fade In"));
+            if(auto* Row=Music.AddExternalObjectProperty(MusicManagers,TEXT("MusicFadeInDuration")))
+                Row->DisplayName(NSLOCTEXT("VTGMusic","Duration","淡入时长（秒） / Fade In Duration"));
+            if(auto* Row=Music.AddExternalObjectProperty(MusicManagers,TEXT("MusicStartDelay")))
+                Row->DisplayName(NSLOCTEXT("VTGMusic","Delay","音乐启动延迟（秒） / Music Start Delay"));
+        }
         for(auto Object:Objects)if(auto* O=Object.Get())
         {
             if(auto* A=Cast<AAmbientSound>(O))Audio.AddUnique(A->GetAudioComponent());

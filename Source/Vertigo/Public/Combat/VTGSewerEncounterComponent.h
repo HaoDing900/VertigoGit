@@ -18,6 +18,8 @@ public:
  /** Rebuild physical encounter state after save restoration, without replaying story events. */
  UFUNCTION(BlueprintCallable,Category="L3 Sewer|Encounter") void RestoreEncounterCheckpointScene();
  UFUNCTION(BlueprintPure,Category="L3 Sewer|Eggs") int32 GetMonsterEggKillCount() const;
+ /** Sewer uses the combat presentation flag throughout the level, including its safe entrance. */
+ bool IsBeforeBossEncounter() const;
  UPROPERTY(BlueprintAssignable,Category="L3 Sewer|Eggs") FVTGEggKillCountChanged OnMonsterEggKillCountChanged;
  /** Seconds the defeated boss stays on screen before it is hidden, which is the state a save reload rebuilds. */
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="L3 Sewer|Encounter") float BossBodyHideDelay=5.f;

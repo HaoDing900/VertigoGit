@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UI/VTGDialoguePagination.h"
+#include "UI/VTGDialogueLanguageFonts.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "NarrativeActivatableWidget.h"
 #include "VTGDialogueHistorySubsystem.generated.h"
@@ -49,6 +50,9 @@ class VERTIGO_API UVTGDialogueHistorySubsystem : public UGameInstanceSubsystem
 
   private:
     void UpdatePagination();
+    void UpdateLanguageFonts();
+    FVTGDialogueLanguageFonts LanguageFonts;
+    FString FontLanguage;
     FVTGDialogueTextFit SideTextFit;
     TWeakObjectPtr<class UDialogue> PagedDialogue;
     TWeakObjectPtr<class UDialogueNode> PagedNode;

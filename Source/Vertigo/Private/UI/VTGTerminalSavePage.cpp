@@ -12,7 +12,11 @@
 #include "Components/HorizontalBoxSlot.h"
 #include "Components/CanvasPanel.h"
 #include "Components/OverlaySlot.h"
+#include <ctime>
 #include "Components/ScrollBox.h"
+#include "Components/SizeBox.h"
+#include "Components/ScaleBox.h"
+#include "Components/ScaleBoxSlot.h"
 #include "Components/SceneComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/GameInstance.h"
@@ -34,10 +38,27 @@ void UVTGTerminalSlotButton::Select(){if(PageOwner)PageOwner->SelectSlot(SlotInd
 
 UTextBlock* UVTGTerminalSavePage::Text(FName Name,const FText& Value,int32 Size)
 {
- auto* Label=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),Name);
+ auto* Label=WidgetTree->ConstructWidget<UVTGSaveSlotText>(UVTGSaveSlotText::StaticClass(),Name);
  Label->SetText(Value);auto Font=Label->GetFont();Font.Size=Size;Font.TypefaceFontName=NAME_None;
  Font.FontObject=LoadObject<UFont>(nullptr,Name==TEXT("SaveHeading")?TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-SemiBold_Font"):TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font"));Label->SetFont(Font);
  Label->SetColorAndOpacity(FSlateColor(FLinearColor(.95f,.94f,.90f)));Label->SetAutoWrapText(true);return Label;
+}
+FText UVTGTerminalSavePage::FormatSaveTimestamp(const FDateTime& TimeUtc)
+{
+ // Convert the saved instant using the system timezone, including historical daylight saving.
+ // ICU custom patterns are locale skeletons in UE 5.3 and may reorder fields/separators.
+ const std::time_t Stamp=static_cast<std::time_t>(TimeUtc.ToUnixTimestamp());std::tm Local{};
+#if PLATFORM_WINDOWS
+ const bool Converted=localtime_s(&Local,&Stamp)==0;
+#else
+ const bool Converted=localtime_r(&Stamp,&Local)!=nullptr;
+#endif
+ const int32 Year=Converted?Local.tm_year+1900:TimeUtc.GetYear();
+ const int32 Month=Converted?Local.tm_mon+1:TimeUtc.GetMonth();
+ const int32 Day=Converted?Local.tm_mday:TimeUtc.GetDay();
+ const int32 Hour=Converted?Local.tm_hour:TimeUtc.GetHour();
+ const int32 Minute=Converted?Local.tm_min:TimeUtc.GetMinute();
+ return FText::AsCultureInvariant(FString::Printf(TEXT("%04d/%02d/%02d %02d:%02d%s"),Year,Month,Day,Hour%12?Hour%12:12,Minute,Hour<12?TEXT("AM"):TEXT("PM")));
 }
 namespace
 {
@@ -46,13 +67,13 @@ namespace
  {
   auto* GI=Context?Context->GetWorld()?Context->GetWorld()->GetGameInstance():nullptr:nullptr;
   auto* Save=GI?GI->GetSubsystem<UVTGSaveCoordinator>():nullptr;
-  return Save?Save->IsManualSlot(Slot):Slot>0;
+  return (Save?Save:GetDefault<UVTGSaveCoordinator>())->IsManualSlot(Slot);
  }
  bool VTGSavePageIsStorySlot(const UObject* Context,int32 Slot)
  {
   auto* GI=Context?Context->GetWorld()?Context->GetWorld()->GetGameInstance():nullptr:nullptr;
   auto* Save=GI?GI->GetSubsystem<UVTGSaveCoordinator>():nullptr;
-  return Save && Slot==Save->GetStoryAutoSaveSlot();
+  return (Save?Save:GetDefault<UVTGSaveCoordinator>())->IsStoryAutoSaveSlot(Slot);
  }
 }
 
@@ -100,7 +121,18 @@ TSharedRef<SWidget> UVTGTerminalSavePage::RebuildWidget()
   auto* ListSlot=Columns->AddChildToHorizontalBox(SlotList);ListSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));ListSlot->SetPadding(FMargin(0,0,24,0));
   auto* Details=WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("SaveDetailPanel"));Details->SetBrushColor(FLinearColor(.018f,.014f,.010f,.55f));Details->SetPadding(FMargin(24));
   Columns->AddChildToHorizontalBox(Details)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
-  DetailText=Text(TEXT("SaveDetails"),FText::GetEmpty(),21);Details->SetContent(DetailText);
+  Details->SetClipping(EWidgetClipping::ClipToBoundsAlways);
+  auto* DetailColumn=WidgetTree->ConstructWidget<UVerticalBox>();Details->SetContent(DetailColumn);
+  DetailTitle=Text(TEXT("SaveDetailTitle"),FText::GetEmpty(),17);
+  auto TitleFont=DetailTitle->GetFont();TitleFont.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Bold_Font"));DetailTitle->SetFont(TitleFont);
+  DetailColumn->AddChildToVerticalBox(DetailTitle);
+  DetailNote=Text(TEXT("SaveDetailNote"),FText::GetEmpty(),15);DetailNote->SetRenderOpacity(.5f);
+  DetailColumn->AddChildToVerticalBox(DetailNote)->SetPadding(FMargin(0,12,0,20));
+  auto* DetailScroll=WidgetTree->ConstructWidget<UScrollBox>();DetailColumn->AddChildToVerticalBox(DetailScroll)->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+  auto* DetailBody=WidgetTree->ConstructWidget<UVerticalBox>();DetailScroll->AddChild(DetailBody);
+  DetailText=Text(TEXT("SaveDetails"),FText::GetEmpty(),19);DetailBody->AddChildToVerticalBox(DetailText);
+  DetailDate=Text(TEXT("SaveDetailDate"),FText::GetEmpty(),13);
+  DetailBody->AddChildToVerticalBox(DetailDate)->SetPadding(FMargin(0,24,0,0));
   StatusText=Text(TEXT("SaveStatus"),NSLOCTEXT("VTGTerminal","ChooseSlot","Select a slot to save or load."),17);
   Body->AddChildToVerticalBox(StatusText)->SetPadding(FMargin(0,16,0,12));
   auto* Actions=WidgetTree->ConstructWidget<UHorizontalBox>();Body->AddChildToVerticalBox(Actions);
@@ -171,24 +203,62 @@ void UVTGTerminalSavePage::RefreshAvailability()
  PageBody->SetVisibility(Blocked?ESlateVisibility::Collapsed:ESlateVisibility::SelfHitTestInvisible);
 }
 
+void UVTGTerminalSavePage::SortSlotMetas()
+{
+ Metas.StableSort([this](const FVTGSlotMeta& A,const FVTGSlotMeta& B){
+  const bool AutoA=VTGSavePageIsStorySlot(this,A.SlotIndex),AutoB=VTGSavePageIsStorySlot(this,B.SlotIndex);
+  if(AutoA!=AutoB)return AutoA;
+  if(AutoA){if(A.bIsValid!=B.bIsValid)return A.bIsValid;if(A.SaveTimeUtc!=B.SaveTimeUtc)return A.SaveTimeUtc>B.SaveTimeUtc;}
+  if(A.SlotIndex==0 || B.SlotIndex==0)return B.SlotIndex==0 && A.SlotIndex!=0;
+  return A.SlotIndex<B.SlotIndex;
+ });
+}
+
 void UVTGTerminalSavePage::RefreshSlots()
 {
  if(!SlotList)return;
  auto* GI=GetGameInstance();auto* Save=GI?GI->GetSubsystem<UVTGSaveCoordinator>():nullptr;
  Metas.Reset();if(Save)Save->GetAllSlotMetas(Metas);
- if(Metas.IsEmpty())for(int32 I=0;I<10;++I){FVTGSlotMeta M;M.SlotIndex=I;Metas.Add(M);}
+ if(Metas.IsEmpty())for(int32 I=0;I<12;++I){FVTGSlotMeta M;M.SlotIndex=I;Metas.Add(M);}
+ SortSlotMetas();
  if(SelectedSlot==INDEX_NONE){SelectedSlot=1;FDateTime Latest;for(const auto& M:Metas)if(M.bIsValid&&M.SaveTimeUtc>Latest){Latest=M.SaveTimeUtc;SelectedSlot=M.SlotIndex;}}
+ BuildSlotRows();
+}
+void UVTGTerminalSavePage::BuildSlotRows()
+{
+ auto* Save=GetGameInstance()?GetGameInstance()->GetSubsystem<UVTGSaveCoordinator>():nullptr;
+ const auto* SlotPolicy=Save?Save:GetDefault<UVTGSaveCoordinator>();
  SlotList->ClearChildren();SlotButtons.Reset();
  for(const auto& M:Metas){
   auto* Row=WidgetTree->ConstructWidget<UVTGTerminalSlotButton>();Row->Setup(this,M.SlotIndex);
   const FText Number=FText::AsCultureInvariant(FString::Printf(TEXT("%02d"),M.SlotIndex));
-  const FText Title=M.SlotIndex==0?NSLOCTEXT("VTGTerminal","AutoSave","AUTO SAVE"):VTGSavePageIsStorySlot(this,M.SlotIndex)?NSLOCTEXT("VTGTerminal","StoryAutoSave","STORY AUTOSAVE"):FText::Format(NSLOCTEXT("VTGTerminal","ManualSlot","MANUAL {Slot}"),FFormatNamedArguments{{TEXT("Slot"),Number}});
+  const bool IsAuto=VTGSavePageIsStorySlot(this,M.SlotIndex);
+  const FText Title=M.SlotIndex==0?NSLOCTEXT("VTGTerminal","CombatCheckpointTitle","COMBAT CHECKPOINT")
+   :M.SlotIndex==SlotPolicy->GetStoryAutoSaveSlot()?NSLOCTEXT("VTGTerminal","EntryAutoSaveTitle","MAP / STAGE AUTOSAVE")
+   :IsAuto?NSLOCTEXT("VTGTerminal","CheckpointAutoSaveTitle","STORY CHECKPOINT")
+   :FText::Format(NSLOCTEXT("VTGTerminal","ManualSlot","MANUAL {Slot}"),FFormatNamedArguments{{TEXT("Slot"),Number}});
   FText Summary=NSLOCTEXT("VTGTerminal","EmptySlot","Empty slot");
   // Place and phase come from the authored tables, never from the level or stage asset names.
-  if(M.bIsValid)Summary=FText::Format(NSLOCTEXT("VTGTerminal","SlotSummary","{Level}  |  {Date}"),FFormatNamedArguments{{TEXT("Level"),UVTGSaveDisplayNames::ResolveLocation(M.LevelName)},{TEXT("Date"),FText::AsDateTime(M.SaveTimeUtc,EDateTimeStyle::Short,EDateTimeStyle::Short)}});
-  Row->SetContent(Text(NAME_None,FText::Format(NSLOCTEXT("VTGTerminal","SlotRow","{Title}\n{Summary}"),FFormatNamedArguments{{TEXT("Title"),Title},{TEXT("Summary"),Summary}}),17));CastChecked<UButtonSlot>(Row->GetContent()->Slot)->SetHorizontalAlignment(HAlign_Fill);
-  FButtonStyle Style=Row->GetStyle();Style.NormalPadding=FMargin(16,12);Style.PressedPadding=FMargin(16,14,16,10);Row->SetStyle(Style);
-  SlotList->AddChild(Row);SlotButtons.Add(Row);
+  if(M.bIsValid)Summary=FText::Format(NSLOCTEXT("VTGTerminal","SlotSummary","{Level}  |  {Date}"),FFormatNamedArguments{{TEXT("Level"),UVTGSaveDisplayNames::ResolveLocation(M.LevelName)},{TEXT("Date"),FormatSaveTimestamp(M.SaveTimeUtc)}});
+  auto* TextGroup=WidgetTree->ConstructWidget<UVerticalBox>();
+  auto* RowTitle=Text(NAME_None,Title,13);auto Bold=RowTitle->GetFont();Bold.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Bold_Font"));RowTitle->SetFont(Bold);RowTitle->SetJustification(ETextJustify::Center);
+  auto* RowSummary=Text(NAME_None,Summary,15);RowSummary->SetJustification(ETextJustify::Center);
+  const float Width=SlotList->GetCachedGeometry().GetLocalSize().X;CastChecked<UVTGSaveSlotText>(RowTitle)->SetWrapWidth(Width>64?Width-32:340);CastChecked<UVTGSaveSlotText>(RowSummary)->SetWrapWidth(Width>64?Width-32:340);
+  TextGroup->AddChildToVerticalBox(RowTitle);TextGroup->AddChildToVerticalBox(RowSummary);
+  if(IsAuto)
+  {
+   Row->SetContent(TextGroup);CastChecked<UButtonSlot>(TextGroup->Slot)->SetHorizontalAlignment(HAlign_Fill);CastChecked<UButtonSlot>(TextGroup->Slot)->SetVerticalAlignment(VAlign_Center);
+  }
+  else
+  {
+   auto* Fit=WidgetTree->ConstructWidget<UScaleBox>();Fit->SetStretch(EStretch::ScaleToFit);Fit->SetStretchDirection(EStretchDirection::DownOnly);Fit->SetContent(TextGroup);
+   CastChecked<UScaleBoxSlot>(TextGroup->Slot)->SetHorizontalAlignment(HAlign_Center);CastChecked<UScaleBoxSlot>(TextGroup->Slot)->SetVerticalAlignment(VAlign_Center);
+   Row->SetContent(Fit);CastChecked<UButtonSlot>(Fit->Slot)->SetHorizontalAlignment(HAlign_Center);CastChecked<UButtonSlot>(Fit->Slot)->SetVerticalAlignment(VAlign_Center);
+  }
+  Row->SetClipping(EWidgetClipping::ClipToBoundsAlways);
+  FButtonStyle Style=Row->GetStyle();Style.NormalPadding=FMargin(12,IsAuto?4:8);Style.PressedPadding=FMargin(12,IsAuto?6:10,12,IsAuto?2:6);Row->SetStyle(Style);
+  auto* Height=WidgetTree->ConstructWidget<USizeBox>();Height->SetHeightOverride(IsAuto?96.f:80.f);Height->SetContent(Row);
+  SlotList->AddChild(Height);SlotButtons.Add(Row);
  }
  UpdateSelection();RefreshAvailability();
 }
@@ -198,23 +268,31 @@ void UVTGTerminalSavePage::UpdateSelection()
  if(!SaveButton)return;
  const auto* M=Metas.FindByPredicate([&](const FVTGSlotMeta& Value){return Value.SlotIndex==SelectedSlot;});
  for(int32 I=0;I<SlotButtons.Num();++I){auto* B=SlotButtons[I].Get();auto Style=B->GetStyle();Style.Normal.TintColor=FSlateColor(Metas[I].SlotIndex==SelectedSlot?FLinearColor(.22f,.20f,.17f,.85f):FLinearColor(.025f,.024f,.022f,.60f));Style.Hovered.TintColor=FSlateColor(FLinearColor(.30f,.27f,.24f,.9f));B->SetStyle(Style);}
- const FText Heading=SelectedSlot==0?NSLOCTEXT("VTGTerminal","AutoCheckpoint","AUTO SAVE\n\nRead-only checkpoint")
-  :VTGSavePageIsStorySlot(this,SelectedSlot)?NSLOCTEXT("VTGTerminal","StoryCheckpoint","STORY AUTOSAVE\n\nRead-only, written on entering a new stage")
+ auto* Save=GetGameInstance()?GetGameInstance()->GetSubsystem<UVTGSaveCoordinator>():nullptr;
+ const bool IsEntry=SelectedSlot==(Save?Save:GetDefault<UVTGSaveCoordinator>())->GetStoryAutoSaveSlot();
+ const FText Heading=SelectedSlot==0?NSLOCTEXT("VTGTerminal","CombatCheckpointTitle","COMBAT CHECKPOINT")
+  :IsEntry?NSLOCTEXT("VTGTerminal","EntryAutoSaveTitle","MAP / STAGE AUTOSAVE")
+  :VTGSavePageIsStorySlot(this,SelectedSlot)?NSLOCTEXT("VTGTerminal","CheckpointAutoSaveTitle","STORY CHECKPOINT")
   :FText::Format(NSLOCTEXT("VTGTerminal","ManualSaveHeading","MANUAL SAVE {Slot}"),FFormatNamedArguments{{TEXT("Slot"),FText::AsCultureInvariant(FString::Printf(TEXT("%02d"),SelectedSlot))}});
  FText Info;
+ DetailTitle->SetText(Heading);
+ DetailNote->SetText(SelectedSlot==0?NSLOCTEXT("VTGTerminal","CombatReadOnlyNote","Read-only checkpoint")
+  :IsEntry?NSLOCTEXT("VTGTerminal","EntryReadOnlyNote","Read-only, updated on entering a map or stage")
+  :VTGSavePageIsStorySlot(this,SelectedSlot)?NSLOCTEXT("VTGTerminal","StoryReadOnlyNote","Read-only, updated at story checkpoints"):FText::GetEmpty());
+ DetailNote->SetVisibility(DetailNote->GetText().IsEmpty()?ESlateVisibility::Collapsed:ESlateVisibility::HitTestInvisible);
  if(M&&M->bIsValid)
  {
   // The phase line is dropped when the stage has no row: an unmapped stage name is exactly what the
   // player must not see. DisplayLabel is gone from here - it only ever repeated the heading above it
   // in English, baked into the save file and therefore never translated.
   const FText Phase=UVTGSaveDisplayNames::ResolvePhase(M->Stage);
-  Info=FText::Format(Phase.IsEmpty()
-   ?NSLOCTEXT("VTGTerminal","ValidSlotDetail","{Heading}\n\n{Level}\n\n{Date}")
-   :NSLOCTEXT("VTGTerminal","ValidSlotDetailPhase","{Heading}\n\n{Level}\n{Phase}\n\n{Date}"),
-   FFormatNamedArguments{{TEXT("Heading"),Heading},{TEXT("Level"),UVTGSaveDisplayNames::ResolveLocation(M->LevelName)},{TEXT("Phase"),Phase},{TEXT("Date"),FText::AsDateTime(M->SaveTimeUtc,EDateTimeStyle::Medium,EDateTimeStyle::Short)}});
+  const FText Level=UVTGSaveDisplayNames::ResolveLocation(M->LevelName);
+  Info=Phase.IsEmpty()?Level:FText::Format(FText::AsCultureInvariant(TEXT("{0}\n{1}")),Level,Phase);
  }
- else Info=FText::Format(NSLOCTEXT("VTGTerminal","EmptySlotDetail","{Heading}\n\nEmpty slot\n\nSave your current position and progress here."),FFormatNamedArguments{{TEXT("Heading"),Heading}});
+ else Info=NSLOCTEXT("VTGTerminal","EmptySlotBody","Empty slot\n\nSave your current position and progress here.");
  DetailText->SetText(Info);
+ DetailDate->SetText(M&&M->bIsValid?FormatSaveTimestamp(M->SaveTimeUtc):FText::GetEmpty());
+ DetailDate->SetVisibility(M&&M->bIsValid?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);
  SaveButton->SetIsEnabled(M&&VTGSavePageIsManualSlot(this,SelectedSlot)&&!Busy&&PendingAction!=2);LoadButton->SetIsEnabled(M&&M->bIsValid&&!Busy&&PendingAction!=1);
  CastChecked<UTextBlock>(SaveButton->GetContent())->SetText(PendingAction==1?NSLOCTEXT("VTGTerminal","Overwrite","CONFIRM SAVE"):NSLOCTEXT("VTGTerminal","SaveButton","SAVE GAME"));
  CastChecked<UTextBlock>(LoadButton->GetContent())->SetText(PendingAction==2?NSLOCTEXT("VTGTerminal","ConfirmLoad","CONFIRM LOAD"):NSLOCTEXT("VTGTerminal","LoadButton","LOAD GAME"));

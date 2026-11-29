@@ -139,6 +139,13 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Stage")
 	bool StoryCheckpoint(FName InSubStage);
+ /** Save the current progress bools/values to the checkpoint autosave without changing SubStage. */
+ UFUNCTION(BlueprintCallable, Category="Save|Story")
+ bool SaveFlagCheckpoint(FName CheckpointId);
+
+ /** Call only after positioning the player at a safe entrance, before dialogue or cinematics. */
+ UFUNCTION(BlueprintCallable, Category="Save|Story")
+ bool SaveMapEntryNow();
 
 	/** Forget the checkpoint and go back to the stage's normal setup. Rarely needed - the nested
 	 *  switch already ignores a sub-stage belonging to another stage. */

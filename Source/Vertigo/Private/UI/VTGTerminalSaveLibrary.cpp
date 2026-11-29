@@ -9,6 +9,13 @@
 #include "UI/VTGTerminalWidget.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "NarrativeUIInputComponent.h"
+#include "UI/VTGSequenceSkipSubsystem.h"
+#include "Loading/VTGMediaLoadingPageSystem.h"
+#include "LevelSequenceActor.h"
+#include "LevelSequencePlayer.h"
+#include "EngineUtils.h"
+#include "Engine/World.h"
 
 namespace TerminalSave
 {
@@ -22,10 +29,47 @@ FProperty* Field(UStruct* Struct, const TCHAR* Prefix)
 
 bool UVTGTerminalSaveLibrary::TryAcceptTerminalInput(APawn* Player)
 {
- if(!IsValid(Player))return false;
+ if(!CanUseTerminalInput(Player))return false;
  auto* Gate=Player->FindComponentByClass<UVTGTerminalInputGate>();
  if(!Gate){Gate=NewObject<UVTGTerminalInputGate>(Player);Player->AddInstanceComponent(Gate);Gate->RegisterComponent();}
  return Gate->TryAccept();
+}
+
+bool UVTGTerminalSaveLibrary::CanUseTerminalInput(APawn* Player)
+{
+ if(!IsValid(Player) || !Player->GetWorld())return false;
+ auto* PC=Cast<APlayerController>(Player->GetController());if(!PC)return false;
+ auto* World=Player->GetWorld();
+ if(UVTGSequenceSkipSubsystem::HasActiveDialogue(World))return false;
+ if(auto* GI=World->GetGameInstance())if(auto* Loading=GI->GetSubsystem<UVTGMediaLoadingPageSystem>();Loading && Loading->IsLoadingPageVisible())return false;
+ auto* Input=UNarrativeUIInputComponent::Find(PC);
+ UObject* Owner=Input?Input->GetActiveOwner():nullptr;
+ if(Owner && !Owner->IsA<UVTGTerminalWidget>())return false;
+ if(World->IsPaused() && !Cast<UVTGTerminalWidget>(Owner))return false;
+ for(TActorIterator<ALevelSequenceActor> It(World);It;++It)if(auto* Sequence=It->GetSequencePlayer();Sequence && Sequence->IsPlaying())return false;
+ if(auto* Ready=FindFProperty<FBoolProperty>(Player->GetClass(),TEXT("ISXHUDReady?"));Ready && !Ready->GetPropertyValue_InContainer(Player))return false;
+ if(auto* Reading=FindFProperty<FBoolProperty>(Player->GetClass(),TEXT("IsReadingMail"));Reading && Reading->GetPropertyValue_InContainer(Player))return false;
+ return true;
+}
+
+bool UVTGTerminalSaveLibrary::HasReadableMail(AActor* Player)
+{
+ if(!IsValid(Player))return false;
+ const auto* Property=FindFProperty<FClassProperty>(Player->GetClass(),TEXT("Mail_CurrentDialogue"));
+ return Property && IsValid(Property->GetObjectPropertyValue_InContainer(Player));
+}
+
+void UVTGTerminalSaveLibrary::RecoverFailedMailOpen(APawn* Player)
+{
+ if(!IsValid(Player))return;
+ TMap<FProperty*,FString> PendingMail;
+ for(const TCHAR* Name:{TEXT("HasNewMail"),TEXT("Mail_CurrentDialogue"),TEXT("Mail_CurrentDialogueID"),TEXT("Mail_Sender_Name"),TEXT("Mail_Sender_Avt")})
+  if(auto* P=FindFProperty<FProperty>(Player->GetClass(),Name))
+  {FString Value;P->ExportText_InContainer(0,Value,Player,Player,Player,PPF_None);PendingMail.Add(P,Value);}
+ if(auto* Cleanup=Player->FindFunction(TEXT("On Finish Reading Mail")))Player->ProcessEvent(Cleanup,nullptr);
+ // The normal finish path marks mail as read. A rejected BeginDialogue hasn't
+ // read anything; keep the pending mail while restoring camera and input.
+ for(const auto& Value:PendingMail)Value.Key->ImportText_Direct(*Value.Value,Value.Key->ContainerPtrToValuePtr<void>(Player),Player,PPF_None);
 }
 
 uint8 UVTGTerminalSaveLibrary::ResolveTerminalTabIndex(uint8 Index)

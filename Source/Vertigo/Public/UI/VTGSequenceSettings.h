@@ -15,4 +15,7 @@ public:
     bool bHideQuestUI=true;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Sequence", meta=(DisplayName="End Narrative Dialogue On Start", ToolTip="Default off. End the current dialogue when an external playback starts, ignoring Allow Exit. Instance overrides and Narrative-owned shot protection still apply."))
     bool bEndNarrativeDialogueOnStart=false;
+    /** Hide these possessed actor bindings on natural finish, after Restore State, in the same frame. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Sequence")
+    TArray<FGuid> HideActorBindingsOnFinish;
 };

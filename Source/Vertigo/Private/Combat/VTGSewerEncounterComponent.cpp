@@ -63,6 +63,12 @@ void UVTGSewerEncounterComponent::EndPlay(const EEndPlayReason::Type Reason)
  if(auto* World=GetWorld())World->GetTimerManager().ClearTimer(BossBodyTimer);
  Super::EndPlay(Reason);
 }
+bool UVTGSewerEncounterComponent::IsBeforeBossEncounter() const
+{
+ return GetOwner() && !bEncounterRequested && !bCombatActivated &&
+  !SewerEncounter::Bool(GetOwner(),SewerEncounter::Started) && !SewerEncounter::Bool(GetOwner(),SewerEncounter::Defeated);
+}
+
 bool UVTGSewerEncounterComponent::StartBossEncounter(bool bWaitForIntroDialogue)
 {
  ResolveBoss();if(!IsValid(Boss) || !Behavior || SewerEncounter::Bool(GetOwner(),SewerEncounter::Defeated) || SewerEncounter::Health(Boss)<=0)return false;

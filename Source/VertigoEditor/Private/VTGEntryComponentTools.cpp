@@ -1,4 +1,6 @@
 #include "Loading/VTGLevelEntrySequenceComponent.h"
+#include "Tracks/MovieSceneVisibilityTrack.h"
+#include "Sections/MovieSceneBoolSection.h"
 #include "Loading/VTGMediaLoadingPageSystem.h"
 #include "Engine/Blueprint.h"
 #include "Engine/SimpleConstructionScript.h"
@@ -149,6 +151,13 @@ bool VTGTestEntryComponent()
     C->bResumingSave=false;C->bSkipOnSaveResume=false;
     Expect(C->PlayEntry(),TEXT("entry can be replayed after completion"));Loading->OnLoadingCancelled.Broadcast();
     Expect(!C->bRequested,TEXT("cancel clears pending request"));
+    auto* Pose=NewObject<ULevelSequence>();Pose->Initialize();Pose->GetMovieScene()->SetPlaybackRange(0,24000*2);
+    const FGuid Binding=Pose->GetMovieScene()->AddPossessable(TEXT("OpeningShot"),AActor::StaticClass());Pose->BindPossessableObject(Binding,*Owner,W);
+    auto* Visibility=Pose->GetMovieScene()->AddTrack<UMovieSceneVisibilityTrack>(Binding);Visibility->SetPropertyNameAndPath(TEXT("bHidden"),TEXT("bHidden"));
+    auto* Section=CastChecked<UMovieSceneBoolSection>(Visibility->CreateNewSection());Visibility->AddSection(*Section);Section->SetRange(TRange<FFrameNumber>::All());Section->GetChannel().SetDefault(false);
+    Owner->SetActorHiddenInGame(false);C->EntrySequence=Pose;C->bEvaluateOpeningShotBeforeReveal=true;
+    Expect(C->PlayEntry() && !C->Player->IsPlaying() && Owner->IsHidden(),TEXT("opt-in evaluates opening shot while cover is opaque without advancing playback"));
+    Loading->OnWorldRevealStarted.Broadcast();Expect(C->Player->IsPlaying() && Owner->IsHidden(),TEXT("reveal starts with opening shot already evaluated"));C->SkipEntry();
     C->DestroyComponent();
     GI->Shutdown();W->DestroyWorld(false);GEngine->DestroyWorldContext(W);
     return Fail==0;

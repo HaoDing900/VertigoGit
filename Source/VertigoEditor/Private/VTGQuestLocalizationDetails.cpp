@@ -48,7 +48,7 @@ void AddStateIDHelp(IDetailLayoutBuilder& Layout, UQuestState* State, UQuestBran
             [SNew(STextBlock).AutoWrapText(true).ColorAndOpacity(FLinearColor(1,.65f,.2f))
                 .Text_Lambda([WeakBranch, TargetState]() {
                     return WeakBranch.IsValid() && WeakBranch->DestinationState != TargetState()
-                        ? FText::FromString(TEXT("注意：图上连线与内部 DestinationState 引用不一致。上方复制的是图上目标 ID；请断开并重新连接该 Branch 右侧连线，再编译保存，以同步运行时目标。")) : FText::GetEmpty();
+                        ? FText::FromString(TEXT("注意：图上连线与内部 DestinationState 引用不一致。上方复制的是图上目标 ID；编译保存会按图上连线自动同步运行时目标。")) : FText::GetEmpty();
                 })];
     Category.AddCustomRow(FText::FromString(TEXT("推进任务说明"))).WholeRowContent()
         [SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(bFromBranch

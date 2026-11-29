@@ -43,6 +43,10 @@ void UVTGSequenceSkipSubsystem::Initialize(FSubsystemCollectionBase& Collection)
     Super::Initialize(Collection);
     TravelHandle = FCoreUObjectDelegates::PreLoadMap.AddUObject(this, &ThisClass::BeforeTravel);
 }
+bool UVTGSequenceSkipSubsystem::IsFastForwardingPlayer(const ULevelSequencePlayer* Player) const
+{
+    return Phase==EPhase::FastForward && Targets.ContainsByPredicate([Player](const auto& Target){return Target.Get()==Player;});
+}
 bool UVTGSequenceSkipSubsystem::HasActiveDialogue(const UWorld* World)
 {
     if (!World) return false;

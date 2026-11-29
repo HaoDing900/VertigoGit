@@ -142,6 +142,11 @@ void UQuest::BeginQuest(const FName& QuestStartID /** = NAME_None*/)
 
 void UQuest::TakeBranch(UQuestBranch* Branch)
 {
+ if(!bAutoAdvanceFromTasks)
+ {
+  UE_LOG(LogNarrative,Verbose,TEXT("Quest %s retains explicitly selected state %s (automatic advancement disabled)"),*GetName(),*GetNameSafe(CurrentState));
+  return;
+ }
 	//We're taking a branch, deactivate it, fire off its bound function and events, and then head to the destination state
 	if (Branch)
 	{
@@ -195,11 +200,11 @@ void UQuest::EnterState_Internal(UQuestState* NewState)
 		ReachedStates.Add(CurrentState);
 
 		//Update the quests completion
-		if (NewState->StateNodeType == EStateNodeType::Success)
+		if (bAutoAdvanceFromTasks && NewState->StateNodeType == EStateNodeType::Success)
 		{
 			SucceedQuest(CurrentState->Description);
 		}
-		else if (NewState->StateNodeType == EStateNodeType::Failure)
+		else if (bAutoAdvanceFromTasks && NewState->StateNodeType == EStateNodeType::Failure)
 		{
 			FailQuest(CurrentState->Description);
 		}

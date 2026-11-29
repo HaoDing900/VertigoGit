@@ -78,7 +78,7 @@ int32 UVTGLoadingScreenCommandlet::Main(const FString &Params)
     }
     if (FParse::Param(*Params, TEXT("ConnectMenu")))
     {
-        auto *Menu = LoadObject<UBlueprint>(nullptr, TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu"));
+        auto *Menu = LoadObject<UBlueprint>(nullptr, TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"));
         if (!Menu)
             return 10;
         TArray<UEdGraph *> Graphs;

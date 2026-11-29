@@ -1,4 +1,6 @@
 #include "VTGManualLocalization.h"
+#include "Editor.h"
+#include "Misc/PackageName.h"
 #include "SVTGLocalizationTextBox.h"
 #include "NarrativeDialogueDetailsExtension.h"
 #include "DialogueSM.h"
@@ -88,6 +90,16 @@ struct FEntry
     FString Namespace, Key, Source, Context, LockReason;
     bool Approved=false;
     TMap<FString,FTranslation> Translations;
+    void SetSource(const FString& NewSource)
+    {
+        Source=NewSource;
+        // UMG's multiline editor changes LF into CRLF on save. Keep the exact authored source
+        // for locres hashes, but do not invalidate a reviewed translation for that alone.
+        const FString Normalized=Source.Replace(TEXT("\r\n"),TEXT("\n"));
+        for(auto& Pair:Translations)
+            if(Pair.Value.ReviewedSource!=Source && Pair.Value.ReviewedSource.Replace(TEXT("\r\n"),TEXT("\n"))==Normalized)
+                Pair.Value.ReviewedSource=Source;
+    }
 };
 TArray<TSharedPtr<FEntry>> Entries;
 TArray<TSharedPtr<FEntry>> VisibleEntries;
@@ -98,6 +110,7 @@ TSharedPtr<SVerticalBox> Body;
 TWeakPtr<IPropertyHandle> ActiveProperty;
 FString LockedReason, Status;
 FDelegateHandle ExtensionHandle;
+FDelegateHandle PreBeginPIEHandle;
 bool Loaded=false;
 FString CatalogSnapshot;
 #if WITH_DEV_AUTOMATION_TESTS
@@ -175,7 +188,7 @@ void GatherCode()
         {
             auto E=Find(M.GetCaptureGroup(1),M.GetCaptureGroup(2));
             if(!E){E=MakeShared<FEntry>();E->Namespace=M.GetCaptureGroup(1);E->Key=M.GetCaptureGroup(2);Entries.Add(E);}
-            E->Source=M.GetCaptureGroup(3).ReplaceEscapedCharWithChar();
+            E->SetSource(M.GetCaptureGroup(3).ReplaceEscapedCharWithChar());
             E->Context=File;
         }
     }
@@ -210,6 +223,7 @@ bool Load(FString& Error)
                 if(!T->TryGetStringField(TEXT("text"),Translation.Text)||!T->TryGetStringField(TEXT("reviewedSource"),Translation.ReviewedSource)){Error=TEXT("译文缺少复核原文。");return false;}
                 E->Translations.Add(Pair.Key,Translation);
             }
+            E->SetSource(E->Source);
             Parsed.Add(E);
         }
         Entries=MoveTemp(Parsed);
@@ -224,6 +238,7 @@ FString TranslationStatus(const FEntry& E,const FString& Culture)
     const auto* T=E.Translations.Find(Culture);
     if(!T || T->Text.IsEmpty())return TEXT("未填写；显示 Origin 回退");
     if(T->ReviewedSource!=E.Source)return TEXT("原文已变更，待复核；不会编译旧译文");
+    if(!E.Approved)return TEXT("译文已保存，但尚未批准发布；游戏显示 Origin 回退");
     return TEXT("已手工填写并复核");
 }
 
@@ -296,7 +311,7 @@ void SelectProperty(TSharedPtr<IPropertyHandle> Handle,bool OpenTab=true)
                 FString Namespace=TextNamespaceUtil::StripPackageNamespace(NS.GetValue());
                 Selected=Find(Namespace,Key.GetValue());
                 if(!Selected){Selected=MakeShared<FEntry>();Selected->Namespace=Namespace;Selected->Key=Key.GetValue();Entries.Add(Selected);}
-                Selected->Source=*Source;
+                Selected->SetSource(*Source);
                 TArray<UObject*> Owners;Handle->GetOuterObjects(Owners);
                 Selected->Context=(Owners.Num()?Owners[0]->GetPathName():TEXT("Unknown"))+TEXT(" : ")+Handle->GeneratePathToProperty();
                 if(P->HasMetaData(TEXT("VTGLocalizationLocked")))Selected->LockReason=P->GetMetaData(TEXT("VTGLocalizationLocked"));
@@ -375,6 +390,33 @@ bool Validate(const FString& Source,const FString& Translation,FString& Error)
     if(Tokens(Source,TEXT("<[^>]*>"))!=Tokens(Translation,TEXT("<[^>]*>"))){Error=TEXT("保存被阻止：富文本标签被修改、删除或重排。请保留完整标签及嵌套顺序。");return false;}
     FTextFormat Format(FText::AsCultureInvariant(Translation));
     if(!Format.IsValid()){Error=TEXT("保存被阻止：文本格式无效（检查括号与转义）。");return false;}
+    return true;
+}
+
+bool CompileIfOutdated(FString& Error)
+{
+    if(!Load(Error))return false;
+    FDateTime Oldest=FDateTime::MaxValue();
+    auto Languages=Cultures();Languages.AddUnique(TEXT("en"));
+    for(const auto& Culture:Languages)
+    {
+        const FString File=ResourcePath()/Culture/TEXT("Vertigo.locres");
+        if(!IFileManager::Get().FileExists(*File))return Compile(Error);
+        Oldest=FMath::Min(Oldest,IFileManager::Get().GetTimeStamp(*File));
+    }
+    if(IFileManager::Get().GetTimeStamp(*CatalogPath())>Oldest)return Compile(Error);
+    TSet<FString> Packages;
+    for(auto Entry:Entries)if(Entry->Approved && Entry->Context.StartsWith(TEXT("/Game/")))
+    {
+        FString Owner,Field,Package,Rest;
+        if(Entry->Context.Split(TEXT(" : "),&Owner,&Field) && Owner.Split(TEXT("."),&Package,&Rest))Packages.Add(Package);
+    }
+    for(const auto& Package:Packages)
+    {
+        FString Filename;
+        if(FPackageName::DoesPackageExist(Package,&Filename) && IFileManager::Get().GetTimeStamp(*Filename)>Oldest)return Compile(Error);
+        if(auto* LoadedPackage=FindPackage(nullptr,*Package))if(LoadedPackage->IsDirty())return Compile(Error);
+    }
     return true;
 }
 
@@ -475,7 +517,7 @@ bool GatherAsset(UObject* Asset,FString& Error)
             if(!Seen && E->LockReason==ConflictLockReason)E->LockReason.Empty();
             if(Seen && *Seen!=*Source){E->LockReason=ConflictLockReason;E->Approved=false;}
             SeenSources.Add(Identity,*Source);
-            E->Source=*Source;E->Context=Context;
+            E->SetSource(*Source);E->Context=Context;
             if(Property->HasMetaData(TEXT("VTGLocalizationLocked")))E->LockReason=Property->GetMetaData(TEXT("VTGLocalizationLocked"));
         }
         else if(auto* Struct=CastField<FStructProperty>(Property))
@@ -498,6 +540,10 @@ bool GatherAsset(UObject* Asset,FString& Error)
     };
     for(auto* Object:Objects)
     {
+        // Generated DialogueTemplate copies can lag behind the editable template while a
+        // Blueprint is being compiled. Only authoring objects may define catalog sources.
+        auto* Dialogue=Cast<UDialogue>(Object);if(!Dialogue)Dialogue=Object->GetTypedOuter<UDialogue>();
+        if(Dialogue && Dialogue->GetFName()==TEXT("DialogueTemplate") && Dialogue->GetTypedOuter<UBlueprintGeneratedClass>())continue;
         for(TFieldIterator<FProperty> It(Object->GetClass());It;++It)for(int32 Index=0;Index<It->ArrayDim;++Index)
             Visit(*It,It->ContainerPtrToValuePtr<void>(Object,Index),Object->GetPathName()+TEXT(" : ")+It->GetName());
         // DataTable rows are raw struct memory, not reflected UObject properties.
@@ -520,6 +566,33 @@ bool ApproveDisplayText(const FString& Namespace,const FString& Key,FString& Err
     return WriteCatalog(Error);
 }
 
+bool RecoverReviewedDialogueTranslations(FString& Error)
+{
+    if(!Load(Error))return false;
+    int32 Recovered=0;
+    for(auto Entry:Entries)
+    {
+        const bool DialogueDisplay=Entry->Context.StartsWith(TEXT("/Game/Narrative/Dialogues/")) && Entry->Context.Contains(TEXT("DialogueTemplate.")) &&
+            (Entry->Context.Contains(TEXT(" : Line.Text")) || Entry->Context.Contains(TEXT(" : AlternativeLines.")) || Entry->Context.Contains(TEXT(" : OptionText")) || Entry->Context.Contains(TEXT(" : HintText")));
+        if(!DialogueDisplay || Entry->Approved || !Entry->LockReason.IsEmpty())continue;
+        const auto* English=Entry->Translations.Find(TEXT("en-US"));
+        if(!English || English->Text.IsEmpty() || English->Text==Entry->Source || English->ReviewedSource!=Entry->Source)continue;
+        Entry->Approved=true;++Recovered;
+        UE_LOG(LogTemp,Display,TEXT("LOCALIZATION_RECOVERED %s key=%s"),*Entry->Context,*Entry->Key);
+    }
+    UE_LOG(LogTemp,Display,TEXT("LOCALIZATION_RECOVERED_COUNT %d"),Recovered);
+    return WriteCatalog(Error);
+}
+
+bool SetReviewedTranslation(const FString& Namespace,const FString& Key,const FString& ExpectedSource,const FString& Culture,const FString& Text,FString& Error)
+{
+ if(!Load(Error))return false;auto Entry=Find(Namespace,Key);
+ if(!Entry || Entry->Source!=ExpectedSource){Error=TEXT("Reviewed import no longer matches Origin: ")+Key;return false;}
+ if(!Entry->LockReason.IsEmpty()){Error=Entry->LockReason;return false;}
+ if(!ApproveDisplayText(Namespace,Key,Error))return false;
+ return SetTranslation(Namespace,Key,Culture,Text,Error);
+}
+
 /**
  * Fills a translation field the way the panel's save does. ReviewedSource is the entry's Origin as
  * it stands now: Compile drops any translation whose ReviewedSource no longer matches, which is how
@@ -538,6 +611,19 @@ bool SetTranslation(const FString& Namespace,const FString& Key,const FString& C
     if(Translation.Text==Text && Translation.ReviewedSource==E->Source)return true;
     Translation.Text=Text;Translation.ReviewedSource=E->Source;
     return WriteCatalog(Error);
+}
+
+bool RelocateAssetContexts(const FString& OldFolder,const FString& NewFolder,int32& OutChanged,FString& Error)
+{
+    if(!Load(Error))return false;
+    OutChanged=0;
+    for(auto& E:Entries)if(E->Context.StartsWith(OldFolder))
+    {
+        const FString Tail=E->Context.Mid(OldFolder.Len());
+        if(!OldFolder.EndsWith(TEXT("/")) && !Tail.StartsWith(TEXT(".")))continue;
+        E->Context=NewFolder+Tail;++OutChanged;
+    }
+    return OutChanged==0 || WriteCatalog(Error);
 }
 
 bool ForgetAsset(const FString& PackageName,int32& OutRemoved,FString& Error)
@@ -594,9 +680,19 @@ bool ReadDialogueEntry(TSharedPtr<IPropertyHandle> Property,TSharedPtr<FEntry>& 
         {
             FString GatherError;GatherAsset(LockOwners[0],GatherError);
         }
+        else
+        {
+            // DataTable row handles expose raw struct memory, with no outer UObject. Resolve
+            // the actual table and recheck every row before clearing a historical conflict.
+            FString Context;UDataTable* Table=nullptr;
+            if(VTGAssetDisplayLocalizationDetails::GetDataTableRowContext(Property,Context,&Table))
+            {
+                FString GatherError;GatherAsset(Table,GatherError);
+            }
+        }
     }
     if(!Entry->LockReason.IsEmpty()){Error=Entry->LockReason;return false;}
-    Entry->Source=*Source;
+    Entry->SetSource(*Source);
     TArray<UObject*> Owners;Property->GetOuterObjects(Owners);
     if(Owners.Num()==1)
     {
@@ -673,7 +769,7 @@ FBadgeState ComputeTextBadgeState(const TArray<FText>& Texts)
             ++State.Total;
             const auto* T=E?E->Translations.Find(Culture):nullptr;
             if(!T || T->Text.IsEmpty())continue;
-            if(T->ReviewedSource==*Source)++State.Done;else State.Stale=true;
+            if(E->Approved && T->ReviewedSource==*Source)++State.Done;else State.Stale=true;
         }
     }
     return State;
@@ -800,7 +896,7 @@ private:
     {
         TSharedPtr<FEntry> E;FString Error;
         if(ReadDialogueEntry(Property,E,Error))if(const auto* T=E->Translations.Find(Culture))
-            if(!T->Text.IsEmpty())return !Dirty.Contains(Culture) && T->ReviewedSource==E->Source?FLinearColor(.25f,1,.5f):FLinearColor(1,.35f,.7f);
+            if(!T->Text.IsEmpty())return E->Approved && !Dirty.Contains(Culture) && T->ReviewedSource==E->Source?FLinearColor(.25f,1,.5f):FLinearColor(1,.35f,.7f);
         return FSlateColor::UseForeground();
     }
     void Rebuild()
@@ -901,6 +997,7 @@ TSharedPtr<SWidget> MakeNodeBadge(UObject* Node)
 void Startup()
 {
     if(IsRunningCommandlet())return;
+    PreBeginPIEHandle=FEditorDelegates::PreBeginPIE.AddLambda([](bool){FString Error;if(!CompileIfOutdated(Error))UE_LOG(LogTemp,Error,TEXT("Cannot publish latest translations before PIE: %s"),*Error);});
     SelectAllInput=MakeShared<FLocalizationSelectAll>();FSlateApplication::Get().RegisterInputPreProcessor(SelectAllInput);
     GetNarrativeLocalizationBadge().BindLambda([](UDialogueNode* Node){return MakeNodeBadge(Node);});
     GetNarrativeQuestLocalizationBadge().BindLambda([](UQuestNode* Node){return MakeNodeBadge(Node);});
@@ -917,6 +1014,7 @@ void Startup()
 void Shutdown()
 {
     if(IsRunningCommandlet())return;
+    FEditorDelegates::PreBeginPIE.Remove(PreBeginPIEHandle);
     if(FModuleManager::Get().IsModuleLoaded(TEXT("PropertyEditor")))FModuleManager::GetModuleChecked<FPropertyEditorModule>(TEXT("PropertyEditor")).GetGlobalRowExtensionDelegate().Remove(ExtensionHandle);
     GetNarrativeQuestLocalizationBadge().Unbind();GetNarrativeLocalizationBadge().Unbind();if(SelectAllInput){if(FSlateApplication::IsInitialized())FSlateApplication::Get().UnregisterInputPreProcessor(SelectAllInput);SelectAllInput.Reset();}
     if(FSlateApplication::IsInitialized())

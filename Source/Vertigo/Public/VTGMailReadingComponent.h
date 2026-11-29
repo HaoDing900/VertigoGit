@@ -15,6 +15,11 @@ public:
     void SetHold(UObject* Source, bool bHold);
     void NoteOpened(UObject* Note);
     void NoteClosed(UObject* Note);
+    /** A story Note that returns to the mail choices keeps the same terminal session. */
+    UFUNCTION(BlueprintCallable,Category="Mail|Story Note")
+    static void ExpectStoryNoteMailContinuation(AActor* Reader,UObject* Source);
+    UFUNCTION(BlueprintCallable,Category="Mail|Story Note")
+    static void CancelStoryNoteMailContinuation(AActor* Reader);
 
     /** True means the cleanup has been queued and must not run from this event. */
     UFUNCTION(BlueprintCallable, Category="Mail", meta=(DefaultToSelf="Reader"))
@@ -53,6 +58,9 @@ public:
 protected:
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
+    TWeakObjectPtr<UObject> ContinuationOwner;
+    FTimerHandle ContinuationFallback;
+    void ArmContinuationFallback();
     TSet<TWeakObjectPtr<UObject>> Holds;
     TWeakObjectPtr<UObject> ActiveNote;
     FName PendingCleanup;

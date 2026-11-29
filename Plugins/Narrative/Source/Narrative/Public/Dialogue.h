@@ -169,6 +169,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue")
 	static UTexture2D* GetActiveProfilePicture(const FSpeakerInfo& Speaker, const FDialogueLine& Line);
 
+    /** Resolve a portrait through the optional prebuilt 512/1024px library. */
+    UFUNCTION(BlueprintPure, Category="Dialogue")
+    static UTexture2D* ResolvePortraitTexture(UTexture2D* Texture);
+
+    /** Preload and substitute all portraits on this dialogue instance before its first line. */
+    void PreparePortraitTextures();
+
 	/**
 	* Visibility for the portrait image: Visible when there's a picture to show (expression OR speaker default),
 	* Collapsed when neither is set. Bind your portrait Image's Visibility to this so it disappears entirely

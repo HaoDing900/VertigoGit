@@ -4,6 +4,13 @@
 #include "Loading/VTGLevelLoadingInfo.h"
 #include "Save/VTGSaveDisplayNames.h"
 #include "UI/VTGInfoInGamePage.h"
+#include "UI/VTGMainMenu.h"
+#include "UI/VTGPauseMenu.h"
+#include "UI/VTGMenuSubPage.h"
+#include "UI/VTGSettingsPage.h"
+#include "UI/VTGBossHealthBarComponent.h"
+#include "UI/VTGLanguageSettingsPage.h"
+#include "UI/VTGExitConfirmPage.h"
 #include "PropertyHandle.h"
 #include "PropertyEditorModule.h"
 #include "IPropertyTypeCustomization.h"
@@ -21,13 +28,14 @@ namespace
 {
 bool IsWidgetTextField(const FProperty* Field)
 {
-    return Field && Field->GetOwnerStruct()==UTextBlock::StaticClass() && Field->GetFName()==TEXT("Text");
+    return Field && ((Field->GetOwnerStruct()==UTextBlock::StaticClass() && Field->GetFName()==TEXT("Text"))
+        || (Field->GetOwnerStruct()==UWidget::StaticClass() && Field->GetFName()==TEXT("ToolTipText")));
 }
 bool IsRequestedWidgetText(const IPropertyHandle& Property)
 {
     TArray<UObject*> Objects;Property.GetOuterObjects(Objects);
     if(Objects.Num()!=1)return false;
-    const auto* Text=Cast<UTextBlock>(Objects[0]);
+    const auto* Text=Cast<UWidget>(Objects[0]);
     if(!Text)return false;
     const auto* BP=Text->GetTypedOuter<UWidgetBlueprint>();
     // The UMG Designer may edit a preview instance instead of the source tree.
@@ -36,11 +44,13 @@ bool IsRequestedWidgetText(const IPropertyHandle& Property)
             if(const auto* Preview=Cast<UUserWidget>(Tree->GetOuter()))BP=Cast<UWidgetBlueprint>(Preview->GetClass()->ClassGeneratedBy);
     if(!BP)return false;
     const FString Path=BP->GetPathName();
+    if(Path==TEXT("/Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail"))return Text->GetFName()==TEXT("TextBlock") || Text->GetFName()==TEXT("NoMessage");
     if(Path==TEXT("/Game/Widget/Loading/WBP_VTGLoadingScreen.WBP_VTGLoadingScreen"))return Text->GetFName()==TEXT("LoadingLabel");
-    if(Path!=TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu.WBP_PauseMenu"))return false;
-    for(const UWidget* Parent=Text->GetParent();Parent;Parent=Parent->GetParent())
-        if(Cast<UButton>(Parent))return Parent->GetFName()==TEXT("B_Continue") || Parent->GetFName()==TEXT("B_Language") || Parent->GetFName()==TEXT("B_Exit");
-    return false;
+    const UClass* Class=BP->GeneratedClass?BP->GeneratedClass.Get():BP->ParentClass.Get();
+    // Class based: moving a menu keeps its inline translation editors available.
+    return Class && (Class->IsChildOf(UVTGMainMenu::StaticClass()) || Class->IsChildOf(UVTGPauseMenu::StaticClass())
+        || Class->IsChildOf(UVTGMenuSubPage::StaticClass()) || Class->IsChildOf(UVTGSettingsPage::StaticClass()) || Class->IsChildOf(UVTGLanguageSettingsPage::StaticClass())
+        || Class->IsChildOf(UVTGExitConfirmPage::StaticClass()));
 }
 bool IsDisplayField(const FProperty* Field)
 {
@@ -56,6 +66,10 @@ bool IsDisplayField(const FProperty* Field)
     if(Path==TEXT("/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C"))return Name==TEXT("Interaction Text");
     if(Path==TEXT("/Game/Narrative/Mail/S_MailRow.S_MailRow"))return Name.ToString().StartsWith(TEXT("SenderDisplayName_"));
     if(Path==TEXT("/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base_C"))return Name==TEXT("EnemyDisplayName");
+    if(Owner==UVTGMainMenu::StaticClass() || Owner==UVTGMenuSubPage::StaticClass())return Name==TEXT("LanguageNames");
+    if(Owner==UVTGLanguageSettingsPage::StaticClass())return Name==TEXT("LanguageNames") || Name==TEXT("ChangeLanguageError");
+    if(Owner==UVTGSettingsPage::StaticClass())return Name==TEXT("DisplayModeNames");
+    if(Owner==UVTGBossHealthBarComponent::StaticClass())return Name==TEXT("DisplayName");
     if(Owner==UVTGLevelLoadingInfo::StaticClass())return Name==GET_MEMBER_NAME_CHECKED(UVTGLevelLoadingInfo,NewsBodies);
     if(Owner==FVTGHintDisplayText::StaticStruct())return Name==TEXT("Text");
     if(Owner==FVTGSaveDisplayRow::StaticStruct())return Name==GET_MEMBER_NAME_CHECKED(FVTGSaveDisplayRow,Display);
@@ -83,8 +97,9 @@ public:
     virtual void CustomizeChildren(TSharedRef<IPropertyHandle>,IDetailChildrenBuilder&,IPropertyTypeCustomizationUtils&)override{}
 };
 }
-bool GetDataTableRowContext(TSharedPtr<IPropertyHandle> Property,FString& Context)
+bool GetDataTableRowContext(TSharedPtr<IPropertyHandle> Property,FString& Context,UDataTable** OutTable)
 {
+    if(OutTable)*OutTable=nullptr;
     // Any whitelisted field owned by a plain struct may live in a DataTable row; the scan below is
     // what decides, by finding the row whose memory this handle points at. Class-owned fields never
     // are, so they leave early rather than walking every object in the package.
@@ -98,7 +113,7 @@ bool GetDataTableRowContext(TSharedPtr<IPropertyHandle> Property,FString& Contex
         for(auto* Object:Objects)if(auto* Table=Cast<UDataTable>(Object))
             if(Table->GetRowStruct()==Property->GetProperty()->GetOwnerStruct())
                 for(const auto& Row:Table->GetRowMap())if(Property->GetProperty()->ContainerPtrToValuePtr<void>(Row.Value)==Values[0])
-                {Context=Table->GetPathName()+TEXT(" : Row[")+Row.Key.ToString()+TEXT("].")+Property->GetProperty()->GetName();return true;}
+                {Context=Table->GetPathName()+TEXT(" : Row[")+Row.Key.ToString()+TEXT("].")+Property->GetProperty()->GetName();if(OutTable)*OutTable=Table;return true;}
     }
     return false;
 }

@@ -138,6 +138,12 @@ public:
 
 	UQuestState();
 
+ /** Notification mode presents the tasks leading INTO this state; automatic mode presents outgoing objectives. */
+ UFUNCTION(BlueprintPure, Category="Quest State")
+ TArray<UQuestBranch*> GetPresentationBranches() const;
+ UFUNCTION(BlueprintPure, Category="Quest State")
+ EStateNodeType GetPresentationStateType() const;
+
 	/**Called when the node activates/deactivates*/
 	virtual void Activate();
 	virtual void Deactivate();

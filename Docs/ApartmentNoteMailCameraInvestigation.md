@@ -70,3 +70,9 @@ executed before a newer reading begins; full visual timing remains a playtest.
 - Camera return does not call Lock/Unlock, Enable/Disable, or modify FixedCameraLevel / direction flags / input lock counters. Existing mode state remains in charge. Sa camera component selection is restored for a same-actor return and at the protected final continuation when still owned.
 - Tests cover original external targets and third-person component selection, repeated Note entry, ordinary-mail isolation, independent input locks, and current/pending external takeovers. These checks do not replace visual PIE validation of the authored Apartment sequence.
 - Backup immediately before this asset patch: `Saved/Backups/NoteMailOriginalCamera/BP_Player_Sa.uasset`. No automatic commit or push.
+
+## 2026-11-24 apartment-only terminal continuation
+
+`BPLM_SaApartment.OpenNote_L3UlisesHistory` now explicitly calls `ExpectStoryNoteMailContinuation` before its existing `OpenStoryNote`. Closing this history note holds the terminal pose/camera through the existing delayed return to the mail dialogue. A successful `BeginDialogue` transfers finish ownership to that dialogue and drops the old pending close; failure releases the normal cleanup, with a timed fallback if no return starts.
+
+The shared terminal close event remains intact. Other notes/levels do not opt in. When the resumed mail dialogue finally ends, its original finish path closes the terminal normally. `Vertigo.Dialogue.ApartmentHistoryContinuation` covers the handoff, final close and failed return; the existing generic note/mail and camera-return tests cover isolation. Full visual pose timing of the authored sequence still requires playtesting.

@@ -16,6 +16,20 @@ Audio Manager 只管理 **Ambient / Music**，对应 AC_Ambience、AC_Music。Ps
 
 未指定引用时，BPLM 会查找一个 Audio Manager 并缓存。多个管理器或流式关卡同时存在时，请显式设置引用。
 
+### 开场 Music 淡入
+
+选中 Audio Manager 的 **AC_Music 组件**，在 Details 顶部的 **Music · 开场淡入** 中设置；Actor 本身及子蓝图 Class Defaults 的 **Music** 分类也可设置，读取同一份值：
+
+- **开场音乐淡入 / Music Fade In**：默认开启，控制关卡开始时自动播放的 Music 是否淡入。
+- **淡入时长（秒） / Fade In Duration**：默认 **1 秒**，控制从静音渐变到 AC_Music 所配置音量的时长；0 秒为立即播放，负值运行时按 0 处理。
+- **音乐启动延迟（秒） / Music Start Delay**：默认 **1.5 秒**。先等待该时长，再开始播放及淡入；0 秒立即开始。关闭淡入仍会等待这段延迟。
+
+AC_Music 需要配置 Sound 并开启 **Auto Activate**。关闭 Auto Activate 时不会自动启动音乐。子蓝图覆写 BeginPlay 时需保留 **Parent: BeginPlay**，才能执行开场延迟及淡入。
+
+延迟与淡入时长独立。仅处理开场 Music；之后通过 BPLM、Narrative Event 或 Audio_PlayMusic 播放音乐时，继续使用该调用的 FadeTime。手动播放/停止会取消待执行的开场计时，避免之后意外重播。循环由 Sound Wave 的 Looping 或 Sound Cue 内的循环配置决定，不自动开启。
+
+`VTGLevelAudioCommandlet -MusicFadeVerify` 检查已保存资产的父/子蓝图编译、默认值、实例可编辑性及开场接线。听感需在 PIE 中确认。
+
 ## 接口
 
 Audio Manager 与 BPLM 均提供同名接口；从 BPLM 内调用时 Target 为 Self。

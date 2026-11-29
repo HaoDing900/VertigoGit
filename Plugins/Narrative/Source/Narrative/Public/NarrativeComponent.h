@@ -333,6 +333,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Quests")
 	TMap<FString, int32> MasterTaskList;
 
+ /** Cond_PlayedNode explicitly chooses session-only or persistent history, independently of quests. */
+ UFUNCTION(BlueprintPure, Category="Narrative|Dialogue")
+ bool HasPlayedDialogueNode(const FString& NodeID, bool bSavePlayedNodeHistory=false);
+
+ TMap<FString,int32> SessionPlayedNodeHistory;
+ TMap<FString,int32> LoadedPlayedNodeHistory;
+ TSet<FString> PersistentPlayedNodeKeys;
+
 	//We set this flag to true during loading so we don't broadcast any quest update delegates as we load quests back in
 	bool bIsLoading;
 

@@ -18,7 +18,7 @@ int32 UVTGLoadingPauseLocalizationCommandlet::Main(const FString& Params)
 {
     const bool Apply=FParse::Param(*Params,TEXT("Apply"));
     const FString Backup=FPaths::ProjectSavedDir()/TEXT("Backups/LoadingPauseLocalization")/FGuid::NewGuid().ToString();
-    for(const TCHAR* Path:{TEXT("/Game/Widget/Loading/WBP_VTGLoadingScreen"),TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu")})
+    for(const TCHAR* Path:{TEXT("/Game/Widget/Loading/WBP_VTGLoadingScreen"),TEXT("/Game/Widget/WBP_PauseMenu")})
     {
         auto* BP=LoadObject<UWidgetBlueprint>(nullptr,Path);
         if(!BP || !BP->WidgetTree)return 1;

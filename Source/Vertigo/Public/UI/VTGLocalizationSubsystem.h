@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
+#include "Containers/Ticker.h"
 #include "VTGLocalizationSubsystem.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVTGLanguageChanged, const FString&, Language);
@@ -21,6 +22,10 @@ public:
     UPROPERTY(BlueprintAssignable, Category="Localization") FVTGLanguageChanged OnLanguageChanged;
 private:
     FString CurrentLanguage;
+    bool bApplyingLanguage=false;
+    FDelegateHandle TextRevisionHandle;
+    FTSTicker::FDelegateHandle RefreshTicker;
+    void TextResourcesChanged();
 #if WITH_EDITOR
     bool PreviousPreviewEnabled=false;
     FString PreviousPreviewLanguage;

@@ -86,10 +86,10 @@ bool VTGClinicRuntimeTest()
  FindFProperty<FObjectPropertyBase>(ManagerClass,TEXT("ISXColi_L5Button"))->SetObjectPropertyValue_InContainer(Manager,Button);
  auto* CanInteract=FindFProperty<FBoolProperty>(ButtonClass,TEXT("CanInteract?"));check(CanInteract);CanInteract->SetPropertyValue_InContainer(Button,false);
  auto* ButtonEvent=NewObject<UVTGClinicButtonEvent>(D);ButtonEvent->ExecuteEvent(Sa,nullptr,NC);check(CanInteract->GetPropertyValue_InContainer(Button));
- auto* QEvent=NewObject<UVTGEnsureQuestStateEvent>(D);QEvent->Quest=LoadClass<UQuest>(nullptr,TEXT("/Game/Narrative/Dialogues/Levels/L5Clinic/Q_L5Clinic.Q_L5Clinic_C"));QEvent->StateID=TEXT("QuestState_11");QEvent->ExecuteEvent(Sa,nullptr,NC);
- auto* Quest=NC->GetQuestInstance(QEvent->Quest);check(Quest && Quest->GetCurrentState() && Quest->GetCurrentState()->GetID()==TEXT("QuestState_11"));
+ auto* QEvent=NewObject<UVTGEnsureQuestStateEvent>(D);QEvent->Quest=LoadClass<UQuest>(nullptr,TEXT("/Game/Narrative/Dialogues/Levels/L5Clinic/Q_L5Clinic.Q_L5Clinic_C"));QEvent->StateID=TEXT("QuestState_3");QEvent->ExecuteEvent(Sa,nullptr,NC);
+ auto* Quest=NC->GetQuestInstance(QEvent->Quest);check(Quest && Quest->GetCurrentState() && Quest->GetCurrentState()->GetID()==TEXT("QuestState_3"));
  bool Has78=false;for(auto* Branch:Quest->GetCurrentState()->Branches)if(Branch->GetID()==TEXT("QuestBranch_78"))Has78=true;check(Has78);
- UE_LOG(LogTemp,Display,TEXT("CLINIC TEST PASS: disabled real button becomes interactable; runtime quest activates state 11 with branch 78"));
+ UE_LOG(LogTemp,Display,TEXT("CLINIC TEST PASS: disabled real button becomes interactable; runtime quest activates state 3 with branch 78"));
  auto* CameraClass=LoadClass<AActor>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/FixedCamera/BP_0FixedCamera.BP_0FixedCamera_C"));check(CameraClass);
  auto* Camera=W->SpawnActor<AActor>(CameraClass);check(Camera);
  FindFProperty<FObjectPropertyBase>(ManagerClass,TEXT("FixCam_Lobby"))->SetObjectPropertyValue_InContainer(Manager,Camera);

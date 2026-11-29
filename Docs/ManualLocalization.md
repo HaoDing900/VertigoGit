@@ -31,11 +31,17 @@
 
 ### 加载与暂停菜单文字
 
-打开 `WBP_VTGLoadingScreen` → Designer，选中 `LoadingLabel`，在 Details 的 **Text** 字段旁展开“多语言译文”。暂停菜单的实际资产为 `/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu`；在 Designer 中分别选中 `B_Continue`、`B_Language`、`B_Exit` 内的文字控件，同样在 **Text** 字段编辑 Origin、English 和简体中文，再点击“保存并应用译文”。入口只覆盖上述文字。
+打开 `WBP_VTGLoadingScreen` → Designer，选中 `LoadingLabel`，在 Details 的 **Text** 字段旁展开“多语言译文”。暂停菜单的实际资产为 `/Game/Widget/WBP_PauseMenu`；在 Designer 中分别选中 `B_Continue`、`B_Language`、`B_Exit` 内的文字控件，同样在 **Text** 字段编辑 Origin、English 和简体中文，再点击“保存并应用译文”。入口只覆盖上述文字。
 
 Language 按钮现在保留 Designer 中的 FText，运行时不再覆盖为固定英文；没有手工译文时显示 Origin。修改 Origin 后保存蓝图，复核并应用已有译文。译文仍写入 `Localization/ManualTranslations.json`，编译资源仍写入 `Content/Localization/Vertigo`。
 
 维护命令 `-run=VTGLoadingPauseLocalization -Apply` 仅为这四个标签补齐缺失／不可翻译的文本身份，保留已有键、原文和布局；保存前备份到 `Saved/Backups/LoadingPauseLocalization/`。日常翻译无需运行。回归测试 `Vertigo.Localization.LoadingPauseInline` 使用隔离翻译表，检查真实资产的折叠入口、译文保存与编译、FText 解析和未修改布局。
+
+### 主菜单与暂停子页（可直接编辑）
+
+WBP_MainMenu（`/Game/Widget/MainMenu/MainMenu`）、WBP_PauseMenu（`/Game/Widget`）、三个首次启动/确认子页（`/Game/Widget/MainMenu`）和 WBP_PauseLanguage / WBP_PauseExitConfirm（`/Game/Widget/PauseMenu`）均已支持 Designer Text 下的折叠多语言区。标题、正文、按钮文案直接在各自文字控件编辑；原文和译文均不会在运行时被固定字符串覆盖。协议正文现在改 PageBody.Text，原先 Class Defaults 中分开的中英属性已退出显示流程。
+
+语言名称在各页 Class Defaults 的 Language Names 中改显示值；语言代码 Map key 是逻辑标识，不能翻译。暂停语言切换失败文案在 Change Language Error。详情见 [主菜单编辑说明](MainMenuFirstRun.zh-CN.md)。移动菜单后多语言入口仍按父类识别；本次旧路径 context 已保留译文迁移到新位置。
 
 ### 推荐的日常流程
 
@@ -87,6 +93,8 @@ ID、事件名、目标状态、Task 参数和完成数量不参与翻译，面�
 Show Hint 示例：调用节点的 `HintDescription` 填 `Hint_OpenDoor`，在 WBP_HintLayer 默认值的 HintDescriptions 新增一项，ID 填同一个 `Hint_OpenDoor`，Text 填原文，然后展开 Text 的多语言区手工填写译文。不要翻译 ID，也不要创建重复 ID；重复时运行时使用首个匹配且非空的 Text。动态传入的 Name 也需有对应条目，否则沿用原文回退。
 
 Mail 的 SenderDisplayName 首次从旧 SenderName 复制；以后修改显示名应编辑这个 FText。新增邮件行时也需要填写它的 Origin。旧 SenderName 不自动跟随显示名变化，显示名为空时运行时仍回退到旧 SenderName。运行时另外赋值的 Interaction Text 也需要是有稳定本地化身份的 FText，仅修改组件默认值无法覆盖其他代码的赋值。
+
+DataTable 行出现“同一个文本键对应多个不同原文”时，先检查共享 Namespace / Key 的行是否应使用相同 Origin。原文统一后，重新打开该行或点击“重新加载 / 放弃未保存草稿”，翻译区会复查整张表并解除已消失的冲突，保留已有译文；真实冲突继续锁定。2026-11-24 修复了行字段没有 UObject 所属对象、导致历史冲突无法自动解除的问题；加载此编辑器模块修复需要重启编辑器。回归测试：`Vertigo.Localization.DataTableConflictRecovery`。
 
 Mail／Show Hint 的一次性迁移已于 2026-10-17 完成，6 行 Mail 的原字段校验通过，相关蓝图编译成功。原资产备份位于 `Saved/Backups/DisplayLocalization/FB1285954BBAD2FBA1D95D9F368AE335/`。日常翻译不需要重新运行迁移工具。
 
@@ -233,3 +241,15 @@ Additional confirmed timing issue: UE5.3 EnableGameLocalizationPreview schedules
 BP_AI_Base 声明的 Enemy Display Name（EnemyDisplayName，FText）已接入同一套 Origin 和折叠多语言编辑器。父类以及所有继承该字段的敌人蓝图 Class Defaults、关卡实例均可使用；例如 BP_Enm_BarFighter。只加入显示名字段，敌人标识及 AI 参数不加入翻译白名单。
 
 未保存独立译文时使用默认颜色；部分完成/待复核为粉色，所有目标语言已保存且对应当前原文时为绿色。输入译文后保存并应用。运行中的血条 EnemyName 继续使用带本地化身份的 FText，随语言资源更新。原始名称不自动改写，也不自动生成译文。
+
+## Narrative Dialogue 英文字号（2026-11-24）
+
+同日修复：编辑器通用 RefreshResources 可能以编辑器文化覆盖游戏的语言预览，造成所选语言仍为英文、部分对话退回原文。游戏本地化子系统现在在外部资源变更后的下一次 Tick 恢复用户所选语言，并忽略自身切换产生的通知，结束 PIE 时解绑。`Vertigo.Localization.L4TunnelResourceRefresh` 使用 L4Tunnel_BlackMarketToClinic 的 NPC_12 验证；其已有英文译文与原文均保持不变。
+
+正式英文（en-US）的对话 UI 在各控件原有字号上减 2：主对话、旁侧对话、独白、思想、说话人和对话选项；富文本命名样式也各减 2。底部操作提示中文为 16，英文为 14。切回 Origin 或中文恢复原有样式，不改写共享字体或富文本表。旁侧长文本保留已有的自动适配和分页逻辑。`Vertigo.Dialogue.LanguageFonts` 验证减字号、富文本、语言切换恢复及不重复累减。
+
+## 已保存译文的发布与 PIE 更新（2026-11-24）
+
+收集 Narrative 文本时，以可编辑的 DialogueTemplate 为准，跳过 GeneratedClass 下的编译副本，避免尚未更新的编译副本制造原文冲突并撤销发布状态。一次性恢复了 35 个已保存、复核原文一致、没有冲突锁的对话译文条目；没有生成新译文，也没有覆盖用户改写。酒吧 NPC_26、NPC_44 包含在恢复范围内。
+
+未获批准的条目不再显示为绿色“完成”。保存/复核和已编译资源仍是两个状态；现在每次开始 PIE 前会检查目录与相关资产是否比资源新，必要时编译当前保存版本。Ulises History 的两页用户改写保留，避免继续使用上一次编译的旧译文。打包前仍应保存资产并应用译文。

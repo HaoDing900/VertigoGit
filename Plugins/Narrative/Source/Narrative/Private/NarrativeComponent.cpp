@@ -685,6 +685,7 @@ bool UNarrativeComponent::CompleteNarrativeTask_Internal(const FString& RawTaskS
 {
 	if (GetOwnerRole() >= ROLE_Authority || bFromReplication)
 	{
+        if(RawTaskString.StartsWith(TEXT("playdialoguenode_")))SessionPlayedNodeHistory.FindOrAdd(RawTaskString)+=Quantity;
 		if (int32* TimesCompleted = MasterTaskList.Find(RawTaskString))
 		{
 			(*TimesCompleted) += Quantity;
@@ -729,6 +730,13 @@ bool UNarrativeComponent::HasCompletedTask(const UNarrativeDataTask* Task, const
 	}
 
 	return GetNumberOfTimesTaskWasCompleted(Task, Name) >= Quantity;
+}
+
+bool UNarrativeComponent::HasPlayedDialogueNode(const FString& NodeID,bool bSavePlayedNodeHistory)
+{
+ FString Key=(TEXT("playdialoguenode_")+NodeID).ToLower();Key.RemoveSpacesInline();
+ if(bSavePlayedNodeHistory)PersistentPlayedNodeKeys.Add(Key);else PersistentPlayedNodeKeys.Remove(Key);
+ return SessionPlayedNodeHistory.FindRef(Key)+(bSavePlayedNodeHistory?LoadedPlayedNodeHistory.FindRef(Key):0)>0;
 }
 
 int32 UNarrativeComponent::GetNumberOfTimesTaskWasCompleted(const UNarrativeDataTask* Task, const FString& Name)
@@ -1270,10 +1278,17 @@ bool UNarrativeComponent::Save(const FString& SaveName/** = "NarrativeSaveData"*
 	if (UNarrativeSaveGame* NarrativeSaveGame = Cast<UNarrativeSaveGame>(UGameplayStatics::CreateSaveGameObject(UNarrativeSaveGame::StaticClass())))
 	{
 		NarrativeSaveGame->MasterTaskList = MasterTaskList;
+        for(auto It=NarrativeSaveGame->MasterTaskList.CreateIterator();It;++It)
+            if(It.Key().StartsWith(TEXT("playdialoguenode_")))It.RemoveCurrent();
+        for(const auto& Key:PersistentPlayedNodeKeys)
+        {
+            const int32 Count=SessionPlayedNodeHistory.FindRef(Key)+LoadedPlayedNodeHistory.FindRef(Key);
+            if(Count>0)NarrativeSaveGame->MasterTaskList.Add(Key,Count);
+        }
 
 		for (auto& Quest : QuestList)
 		{
-			if (IsValid(Quest))
+			if (IsValid(Quest) && Quest->bSaveQuestProgress)
 			{
 				// A quest may be listed before BeginQuest enters its first state, or
 				// have an invalid authored StartFromID. Never dereference that state.
@@ -1342,8 +1357,8 @@ bool UNarrativeComponent::Load(const FString& SaveName/** = "NarrativeSaveData"*
 			//Send the unpacked save file to the client - need to split MasterTaskList into 2 arrays since TMaps arent networked
 			TArray<FString> Tasks;
 			TArray<int32> Quantities;
-			MasterTaskList.GenerateKeyArray(Tasks);
-			MasterTaskList.GenerateValueArray(Quantities);
+			NarrativeSaveGame->MasterTaskList.GenerateKeyArray(Tasks);
+			NarrativeSaveGame->MasterTaskList.GenerateValueArray(Quantities);
 
 			ClientReceiveSave(NarrativeSaveGame->SavedQuests, Tasks, Quantities);
 		}
@@ -1397,7 +1412,7 @@ bool UNarrativeComponent::Load_Internal(const TArray<FNarrativeSavedQuest>& Save
 	//Remove all our current quests - we're about the load the new ones from the save file 
 	for (int32 i = QuestList.Num() - 1; i >= 0; --i)
 	{
-		if (QuestList.IsValidIndex(i))
+		if (QuestList.IsValidIndex(i) && QuestList[i] && QuestList[i]->bSaveQuestProgress)
 		{
 			ForgetQuest(QuestList[i]->GetClass());
 		}
@@ -1407,9 +1422,13 @@ bool UNarrativeComponent::Load_Internal(const TArray<FNarrativeSavedQuest>& Save
 	MasterTaskList.Empty();
 
 	MasterTaskList = NewMasterList;
+    SessionPlayedNodeHistory.Reset();LoadedPlayedNodeHistory.Reset();PersistentPlayedNodeKeys.Reset();
+    for(auto It=MasterTaskList.CreateIterator();It;++It)
+        if(It.Key().StartsWith(TEXT("playdialoguenode_"))){LoadedPlayedNodeHistory.Add(It.Key(),It.Value());It.RemoveCurrent();}
 
 	for (auto& SaveQuest : SavedQuests)
 	{
+        if(!SaveQuest.QuestClass || !SaveQuest.QuestClass->GetDefaultObject<UQuest>()->bSaveQuestProgress)continue;
 		//Restore the quest from the last state we were in 
 		if (UQuest* BegunQuest = BeginQuest(SaveQuest.QuestClass, SaveQuest.CurrentStateID))
 		{

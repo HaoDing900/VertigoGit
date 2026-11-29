@@ -32,12 +32,15 @@ public:
  void Configure(UVTGLocalizationSubsystem* InLanguages, UTexture2D* Frame);
  void FocusSelection();
  bool CloseDropdown();
+ UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Language|Text") FText ChangeLanguageError;
+ UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Language|Text") TMap<FString,FText> LanguageNames;
  UPROPERTY() FVTGSettingsBack OnBackRequested;
 protected:
  virtual void NativeConstruct() override;
  virtual void NativeDestruct() override;
 private:
  void BuildPage(UTexture2D* Frame);
+ void BindPageWidgets();
  UFUNCTION() void RequestBack();
  UFUNCTION() void SelectLanguage(FString SelectedItem, ESelectInfo::Type SelectionType);
  UFUNCTION() void RefreshLanguage(const FString& Language);

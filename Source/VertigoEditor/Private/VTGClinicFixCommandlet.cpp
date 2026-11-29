@@ -61,19 +61,19 @@ int32 UVTGClinicFixCommandlet::Main(const FString& Params)
  auto* Template=Verify?CastChecked<UDialogueBlueprintGeneratedClass>(D->GeneratedClass)->GetDialogueTemplate():D->DialogueTemplate;
  auto* ButtonNode=Node(Template,TEXT("L5Clinic_Still_DialogueNode_NPC_232"));
  auto* QuestEvent=Event<UVTGEnsureQuestStateEvent>(ButtonNode,Verify);
- if(!Verify)QuestEvent->StateID=TEXT("QuestState_11");check(QuestEvent->StateID==TEXT("QuestState_11"));
+ if(!Verify)QuestEvent->StateID=TEXT("QuestState_3");check(QuestEvent->StateID==TEXT("QuestState_3"));
  auto* Quest=NewObject<UQuest>(GetTransientPackage(),QuestEvent->Quest);check(Quest);
  // Read the authored quest template: branch 78 must leave precisely the state selected above.
  auto* QBP=LoadObject<UBlueprint>(nullptr,TEXT("/Game/Narrative/Dialogues/Levels/L5Clinic/Q_L5Clinic"));check(QBP);
  UObject* QT=FindObject<UObject>(QBP,TEXT("QuestTemplate"));check(QT);
- auto* State=FindObject<UQuestState>(QT,TEXT("QuestState_11"));check(State);
+ auto* State=FindObject<UQuestState>(QT,TEXT("QuestState_3"));check(State);
  bool HasBranch=false;for(auto* B:State->Branches)if(B && B->GetID()==TEXT("QuestBranch_78"))HasBranch=true;check(HasBranch);
  Event<UVTGClinicButtonEvent>(ButtonNode,Verify);
  auto* LobbyNode=Node(Template,TEXT("L2_Street_NPC_DialogueNode_NPC_9"));
  if(!Verify)LobbyNode->Events.RemoveAll([](UNarrativeEvent* E){return E && E->IsA<UVTGClinicLobbyCameraEvent>();});
  for(auto* E:LobbyNode->Events)check(!E->IsA<UVTGClinicLobbyCameraEvent>());
  if(!Verify)Save(D);
- UE_LOG(LogTemp,Display,TEXT("CLINIC PASS: node 232 enables button and targets state 11 / branch 78; lobby uses Narrative camera Tick restoration"));
+ UE_LOG(LogTemp,Display,TEXT("CLINIC PASS: node 232 enables button and targets state 3 / branch 78; lobby uses Narrative camera Tick restoration"));
 
  auto* Yard=LoadObject<UBlueprint>(nullptr,TEXT("/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/BPLM_ShoppingCenter_ClinicYard"));check(Yard);
  UEdGraph* G=Yard->UbergraphPages[0];auto* Schema=GetDefault<UEdGraphSchema_K2>();

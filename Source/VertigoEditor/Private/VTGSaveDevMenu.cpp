@@ -3,6 +3,8 @@
 #include "Framework/Commands/UIAction.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/CoreMisc.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Misc/Paths.h"
 #include "Textures/SlateIcon.h"
 
 #define LOCTEXT_NAMESPACE "VTGSaveDevMenu"
@@ -42,8 +44,8 @@ namespace
 				"pointing at a test.\n\n"
 				"Turn it on to exercise autosaving from the editor, exactly as a packaged build does. "
 				"Manual terminal saves and the slot 0 combat checkpoint always write either way.\n\n"
-				"This is the console variable VTG.AutoSaveInDevRuns, and it resets to off when the editor "
-				"restarts."),
+				"The menu choice is remembered for this project on this computer, including editor Standalone runs. "
+				"The console variable VTG.AutoSaveInDevRuns can override it for the current process."),
 			FSlateIcon(),
 			FUIAction(
 				FExecuteAction::CreateLambda([] { SetAutoSaveEnabled(!IsAutoSaveEnabled()); }),
@@ -65,6 +67,12 @@ void SetAutoSaveEnabled(bool bEnabled)
 	if (IConsoleVariable* Variable = FindAutoSaveVariable())
 	{
 		Variable->Set(bEnabled ? 1 : 0, ECVF_SetByConsole);
+		if (!IsRunningCommandlet())
+		{
+			const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+			GConfig->SetBool(TEXT("Vertigo.SaveTesting"), TEXT("AutoSaveInDevRuns"), bEnabled, Preferences);
+			GConfig->Flush(false, Preferences);
+		}
 	}
 }
 
@@ -104,6 +112,10 @@ void Startup()
 	{
 		return;
 	}
+	bool bEnabled = false;
+	const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+	if (GConfig->GetBool(TEXT("Vertigo.SaveTesting"), TEXT("AutoSaveInDevRuns"), bEnabled, Preferences))
+		if (auto* Variable = FindAutoSaveVariable()) Variable->Set(bEnabled ? 1 : 0, ECVF_SetByProjectSetting);
 	StartupHandle = UToolMenus::RegisterStartupCallback(
 		FSimpleMulticastDelegate::FDelegate::CreateStatic(&Register));
 }

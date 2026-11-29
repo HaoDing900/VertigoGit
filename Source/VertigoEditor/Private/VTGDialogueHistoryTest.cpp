@@ -278,7 +278,8 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
                     {
                         ++IconCount;
                         Test->TestTrue(TEXT("Keyboard art matches WBP_Hint's 45x45 brush"), FVector2D(Icon->GetBrush().ImageSize).Equals(FVector2D(45,45)));
-                        Test->TestTrue(TEXT("Dialogue prompt text is two points smaller"), Label && Label->GetFont().Size == 16);
+                        const bool English=World->GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>()->GetLanguage().StartsWith(TEXT("en"));
+                        Test->TestTrue(TEXT("Dialogue prompts use 16 in Chinese and 14 in English"), Label && Label->GetFont().Size == (English?14:16));
                     }
                 }
                 Test->TestEqual(TEXT("All four dialogue actions display keyboard art"), IconCount, 4);
@@ -330,12 +331,15 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
             PagedPlayback->ManualFinish();System->TickControls();
             Test->TestEqual(TEXT("Actual Continue advances one page"),PagedPlayback->GetPresentationPageIndex(),1);
             auto* Label=CastChecked<URichTextBlock>(VisualOverlay->GetWidgetFromName(TEXT("Line_Main")));
+            const float EnglishFontSize=Label->GetCurrentDefaultTextStyle().Font.Size;
             Test->TestEqual(TEXT("Actual label shows current page"),Label->GetText().ToString(),PagedPlayback->GetPresentationPage().ToString());
             Test->TestEqual(TEXT("No node completed during actual UI paging"),PagedPlayback->FinishedLines,0);
             World->GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>()->SetLanguage(TEXT("origin"));System->TickControls();
+            Test->TestEqual(TEXT("Actual English main dialogue is two points smaller than Origin"),Label->GetCurrentDefaultTextStyle().Font.Size,EnglishFontSize+2.f);
             Test->TestEqual(TEXT("Origin stays unpaged"),PagedPlayback->GetPresentationPageCount(),0);
             Test->TestEqual(TEXT("Origin shows complete line"),Label->GetText().ToString(),PagedPlayback->GetCompletePresentationText().ToString());
             World->GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>()->SetLanguage(TEXT("zh-Hans"));System->TickControls();
+            Test->TestEqual(TEXT("Chinese main dialogue retains its authored size"),Label->GetCurrentDefaultTextStyle().Font.Size,EnglishFontSize+2.f);
             Test->TestEqual(TEXT("Chinese stays unpaged"),PagedPlayback->GetPresentationPageCount(),0);
             World->GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>()->SetLanguage(TEXT("en-US"));System->TickControls();
             Test->TestTrue(TEXT("Switch back to English rebuilds pages"),PagedPlayback->GetPresentationPageCount()>1);
@@ -348,7 +352,7 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
         if(Phase==12)
         {
             auto* Languages=World->GetGameInstance()->GetSubsystem<UVTGLocalizationSubsystem>();
-            Languages->SetLanguage(TEXT("en-US"));
+            Languages->SetLanguage(TEXT("origin"));System->TickControls();
             VisualOverlay->GetWidgetFromName(TEXT("DialogueBox"))->SetVisibility(ESlateVisibility::Collapsed);
             VisualOverlay->GetWidgetFromName(TEXT("Line_Main"))->SetVisibility(ESlateVisibility::Collapsed);
             auto* Side=CastChecked<URichTextBlock>(VisualOverlay->GetWidgetFromName(TEXT("Line_Side")));
@@ -356,6 +360,7 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
             for(auto* Widget:{static_cast<UWidget*>(Side),Frame})
                 for(auto* W=Widget;W;W=W->GetParent()){W->SetVisibility(ESlateVisibility::SelfHitTestInvisible);W->SetRenderOpacity(1.f);}
             Side->TakeWidget();SideBaseFont=Side->GetCurrentDefaultTextStyle().Font.Size;
+            Languages->SetLanguage(TEXT("en-US"));
             LongSideText.Empty();for(int32 I=0;I<10;++I)LongSideText+=TEXT("This translated action-mode side dialogue must fit its original text frame. ");
             Side->SetText(FText::AsCultureInvariant(LongSideText));
             PagedPlayback->SetPresentationPages({});PagedPlayback->Prepare(Component.Get(),true);PagedPlayback->bFreeMovement=true;
@@ -396,6 +401,7 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
             Test->TestTrue(TEXT("No visible prompt bars without a visible dialogue frame"),
                 FirstPromptBar.IsValid() && SecondPromptBar.IsValid() &&
                 !FirstPromptBar->IsVisible() && !SecondPromptBar->IsVisible());
+            Test->TestFalse(TEXT("Key background hides together with the bound action bars"),VisualOverlay->GetWidgetFromName(TEXT("BottomBackgroundOfKey"))->IsVisible());
         };
         auto CheckShown = [&]()
         {
@@ -405,6 +411,7 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
             auto* Footer = VisualOverlay->GetWidgetFromName(TEXT("VTG_DialoguePromptFooter"));
             auto* ActiveBar = FirstPromptBar->IsVisible() ? FirstPromptBar.Get() : SecondPromptBar.Get();
             Test->TestTrue(TEXT("Restored prompts stay inside dialogue footer"), Footer && ActiveBar->GetParent() == Footer);
+            Test->TestTrue(TEXT("Key background appears with the populated action bar"),VisualOverlay->GetWidgetFromName(TEXT("BottomBackgroundOfKey"))->IsVisible());
         };
         auto* Frame = VisualOverlay->GetWidgetFromName(TEXT("DialogueBox"));
         for (auto Visibility : {ESlateVisibility::Hidden, ESlateVisibility::Collapsed})
@@ -444,6 +451,7 @@ class FVTGHistoryScenario : public IAutomationLatentCommand
         Test->TestFalse(TEXT("Esc released after conversation"), System->HandleEscape());
         System->TickControls();
         auto* Bar = Cast<UCommonBoundActionBar>(VisualHUD->GetWidgetFromName(TEXT("CommonBoundActionBar")));
+        Test->TestFalse(TEXT("Key background disappears when dialogue ends"),VisualOverlay->GetWidgetFromName(TEXT("BottomBackgroundOfKey"))->IsVisible());
         Test->TestTrue(TEXT("Dialogue completion restores original HUD action bar parent"), Bar && Bar->GetParent()->GetClass()->GetFName() == TEXT("Overlay"));
         auto* RestoredDuplicate = DuplicateHUD->GetWidgetFromName(TEXT("CommonBoundActionBar"));
         Test->TestTrue(TEXT("No screen-corner prompts remain after dialogue ends"),

@@ -66,6 +66,14 @@ public:
 
 	FORCEINLINE UQuestState* GetCurrentState() const { return CurrentState; }
 
+ /** Opt in to saving/restoring this quest. Disabled quests also ignore legacy saved progress. */
+ UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Quest Details|Save", meta=(DisplayName="Save Quest Progress"))
+ bool bSaveQuestProgress=false;
+
+ /** Notification quests stay at the explicitly selected state. Enable for task-driven state machines. */
+ UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Quest Details", meta=(DisplayName="Automatically Advance From Tasks"))
+ bool bAutoAdvanceFromTasks=false;
+
 	UFUNCTION(BlueprintPure, Category = "Quest")
 	class UQuestState* GetState(FName ID) const;
 

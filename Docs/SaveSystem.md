@@ -16,6 +16,10 @@ Everything routes through one C++ subsystem: **VTGSave Coordinator**.
 
 Chinese usage and maintenance guide for combat checkpoints: [战斗临时存档：使用与维护](CombatCheckpointGuide.zh-CN.md).
 
+2026-11-25: slots 10 and 11 are now independent channels, not a rotating pair. Slot 10 is replaced on map/stage entry; slot 11 is replaced by `StoryCheckpoint(SubStage)` or `SaveFlagCheckpoint(CheckpointId)` on a level manager. The latter captures existing progress values without changing SubStage. Both are read-only for players. The terminal lists these two first, newest first, with 96 px rows versus 80 px manual rows. Slot 0 remains the separate combat retry checkpoint.
+
+`SetCurrentStage` also queues same-map stage changes. Loading cover blocks writes, so setting the destination stage before travel cannot save the departing map as the new stage. Main menu saves are rejected. Additional utility maps can be listed under `[/Script/Vertigo.VTGSaveCoordinator]` using `+StoryAutoSaveExcludedMaps=MapShortName` in DefaultGame.ini.
+
 ---
 
 ## 0. Get the Coordinator (do this in every graph that saves/loads)
@@ -205,11 +209,16 @@ needs to write its own file next to the slot.
   Persistent flag = "sub-progress within a stage." Use a flag for skip-the-intro.
 - **One slot = several files** (`VTG_Slot_N`, `VTG_Manifest_N`, `VTG_Narrative_N`) written
   together. Remove with **Delete Slot**, never by hand.
-- **Reserved slots: 0 (combat checkpoint) and 10–11 (story autosave, rotating).** Manual saves are
+- **Reserved slots: 0 (combat checkpoint), 10 (map/stage entry), 11 (story checkpoint).** Manual saves are
   **1–9 only** — `IsManualSlot` is the one place that answers this, so ask it rather than hardcoding.
 - **Destruction is NOT opt-in.** Any map-placed actor the game destroys is remembered as destroyed,
   whether or not it implements VTG Saveable; a dead combat actor counts as destroyed too. Only an
   actor's *own saved state* needs the interface.
+- Destruction is applied when restoring a save in its destination map. Ordinary OpenLevel travel
+  currently does not restore old per-map destruction records. Do not use Destroy as a temporary
+  visibility switch: a save made in that map will retain the deletion on load. Use Hidden for staging.
+- Arrival autosaves are queued during BeginPlay, before PostLoadMap. Only PreLoadMap cancels the
+  departing world's pending work; PostLoadMap must preserve the destination's queued autosave.
 
 ## Terminal SAVE / LOAD
 

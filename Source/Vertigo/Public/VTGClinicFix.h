@@ -41,4 +41,6 @@ class VERTIGO_API UVTGClinicButtonEvent : public UNarrativeEvent
  GENERATED_BODY()
 public:
  virtual void ExecuteEvent_Implementation(APawn*, APlayerController*, UNarrativeComponent* Component) override;
+ UFUNCTION(BlueprintCallable, Category="Clinic")
+ static void CompleteExamButtonObjective(UNarrativeComponent* Component);
 };

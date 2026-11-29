@@ -92,6 +92,12 @@ bool VTGTestSmartTriggers()
     FindFProperty<FObjectPropertyBase>(DetectionClass,TEXT("Player Pawn"))->SetObjectPropertyValue_InContainer(Detection,Player);
     auto Visible=[&](){auto* Function=Detection->FindFunctionChecked(TEXT("IsVisibleActor"));FStructOnScope Params(Function);FindFProperty<FObjectPropertyBase>(Function,TEXT("Actor"))->SetObjectPropertyValue_InContainer(Params.GetStructMemory(),Proxy);Detection->ProcessEvent(Function,Params.GetStructMemory());return FindFProperty<FBoolProperty>(Function,TEXT("Return"))->GetPropertyValue_InContainer(Params.GetStructMemory());};
     Expect(Visible(),TEXT("real ISX visibility accepts camera inside proxy collision"));
+    Set(Proxy,TEXT("CanInteract?"),false);
+    auto* InteractionProperty=FindFProperty<FObjectPropertyBase>(Proxy->GetClass(),TEXT("AC_ActorInteractionComponent"));
+    auto* Interaction=InteractionProperty->GetObjectPropertyValue_InContainer(Proxy);
+    FindFProperty<FBoolProperty>(Interaction->GetClass(),TEXT("IsInteractionEnabled"))->SetPropertyValue_InContainer(Interaction,false);
+    State->Refresh();
+    Expect(Visible() && FindFProperty<FBoolProperty>(Interaction->GetClass(),TEXT("IsInteractionEnabled"))->GetPropertyValue_InContainer(Interaction),TEXT("delayed proxy state overwrite is repaired without exit/re-entry"));
     ProxyBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);State->Refresh();
     Expect(ProxyBox->IsQueryCollisionEnabled() && Visible(),TEXT("delayed ISX startup cannot disable the manual detection target"));
     auto Blocker=[&](AActor* Owner){auto* Box=NewObject<UBoxComponent>(Owner);Owner->AddInstanceComponent(Box);Box->SetBoxExtent(FVector(8,100,100));Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);Box->SetCollisionResponseToAllChannels(ECR_Ignore);Box->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);Box->RegisterComponent();Box->SetWorldLocation(Proxy->GetActorLocation()+FVector(50,0,0));return Box;};

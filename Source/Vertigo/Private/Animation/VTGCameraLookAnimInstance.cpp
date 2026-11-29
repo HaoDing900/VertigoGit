@@ -7,6 +7,11 @@
 #include "GameFramework/PlayerController.h"
 #include "UObject/UnrealType.h"
 #include "Combat/VTGFistWindComponent.h"
+#include "EngineUtils.h"
+#include "LevelSequenceActor.h"
+#include "LevelSequencePlayer.h"
+#include "LevelSequence.h"
+#include "MovieScene.h"
 
 namespace
 {
@@ -78,8 +83,18 @@ void UVTGCameraLookAnimInstance::NativeUpdateAnimation(float Dt)
     }
     else PunchDownRotation=FRotator::ZeroRotator;
     auto *PC = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
+    bool Cinematic = CameraLookFlag(this,TEXT("IsCutscene")) ||
+        (Pawn && CameraLookFlag(Pawn,TEXT("IsInCineCutscene_LockInput(NotWorkForMont)")));
+    // Camera-cut cinematics can keep Sa as the view target during their opening
+    // frames. Do not depend on a manually authored ABP flag arriving first.
+    if (!Cinematic && Pawn)
+        for (TActorIterator<ALevelSequenceActor> It(Pawn->GetWorld()); It; ++It)
+            if (auto* Player=It->GetSequencePlayer(); Player && (Player->IsPlaying() || Player->IsPaused()))
+                if (auto* Sequence=Player->GetSequence(); Sequence && Sequence->GetMovieScene() && Sequence->GetMovieScene()->GetCameraCutTrack())
+                {Cinematic=true;break;}
+    if (Cinematic) SmoothedLook=FRotator::ZeroRotator;
     FRotator Desired = FRotator::ZeroRotator;
-    const bool Allowed = bCameraLookEnabled && Pawn && Mesh && PC && PC->IsLocalController() &&
+    const bool Allowed = !Cinematic && bCameraLookEnabled && Pawn && Mesh && PC && PC->IsLocalController() &&
                          PC->PlayerCameraManager && PC->GetViewTarget() == Pawn && !Pawn->IsHidden() &&
                          !CameraLookFlag(Pawn, TEXT("IsAttacking")) && !CameraLookFlag(Pawn, TEXT("IsDodging?")) &&
                          !CameraLookFlag(Pawn, TEXT("IsDead?")) && !CameraLookFlag(Pawn, TEXT("HidePlayerNCam")) &&

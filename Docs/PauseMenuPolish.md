@@ -12,6 +12,10 @@
 
 ## Pause Menu
 
+2026-11-26：共享 Settings 的鼠标灵敏度、总音量滑块胶囊图标宽高均扩大为此前的两倍。音量刻度 80% 对应原来的单位增益，100% 对应 1.25 倍增益，0% 静音。GameUserSettings 继续保存实际增益，因此已有音量保持不变，只改变滑块位置及显示百分比。`VTGRequestedRepairs -SettingsSliders` 仅更新设置资产的图标样式和设计器默认音量显示；运行时以玩家保存值为准。验证覆盖共享页面往返、80%/100% 映射、保存重开和实际音频设备增益。
+
+2026-11-24：共享 Settings 页面增加 0–100% 的总音量，立即应用到游戏音频设备并保存至 GameUserSettings，切换地图后继续生效。设置及语言页的额外全屏黑色遮罩已移除；语言页只覆盖设置内容，保留装饰边框。打开设置期间隐藏暂停菜单按钮，返回时恢复。验证：`VTGSharedSettings -Verify` 检查主菜单/暂停入口、往返、音量持久化与控件；`Vertigo.Audio.MasterVolumeDevice` 检查设备实际增益。
+
 仅保存 `/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu`。`WBP_MainMenu` 只读取，修改工具检查其磁盘 MD5 保持一致。
 
 - 原 `B_Continue`、`B_Exit` 控件与事件图保留；复制 Main Menu 的 Normal / Hovered / Pressed 样式（Default / Hover / Selected 贴图）、字体、字号、文字颜色、阴影及按钮内边距。

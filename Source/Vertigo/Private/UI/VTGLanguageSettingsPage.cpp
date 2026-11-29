@@ -22,7 +22,7 @@ namespace VTGLanguagePage
 {
 FSlateFontInfo Font(const TCHAR* Weight, int32 Size)
 {
- return FSlateFontInfo(LoadObject<UFont>(nullptr, *(FString(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")) + Weight + TEXT("_Font"))), Size);
+ return FSlateFontInfo(LoadObject<UFont>(nullptr, *(FString(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")) + Weight + TEXT("_Font"))), FMath::Max(1,Size-2));
 }
 FText Text(const TCHAR* Value) { return FText::AsCultureInvariant(Value); }
 FString LanguageName(const FString& Code)
@@ -52,9 +52,26 @@ void UVTGLanguageSettingsPage::Configure(UVTGLocalizationSubsystem* InLanguages,
 {
  Languages = InLanguages;
  if (!WidgetTree->RootWidget) BuildPage(Frame);
+ BindPageWidgets();
  RefreshLanguage(Languages ? Languages->GetLanguage() : TEXT("en-US"));
 }
 
+void UVTGLanguageSettingsPage::BindPageWidgets()
+{
+ Selection=CastChecked<UVTGLanguageComboBox>(GetWidgetFromName(TEXT("LanguageSelection")));
+ BackButton=CastChecked<UButton>(GetWidgetFromName(TEXT("LanguageBack")));
+ FieldLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("DisplayLanguageLabel")));
+ HelpLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("LanguageHelp")));
+ BackLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("LanguageBackLabel")));
+ StatusLabel=CastChecked<UTextBlock>(GetWidgetFromName(TEXT("LanguageStatus")));
+ Selection->OnGenerateWidgetEvent.BindDynamic(this,&ThisClass::GenerateOption);
+ Selection->OnSelectionChanged.AddUniqueDynamic(this,&ThisClass::SelectLanguage);
+ BackButton->OnClicked.AddUniqueDynamic(this,&ThisClass::RequestBack);
+ TGuardValue<bool> Guard(bSynchronizing,true);
+ Selection->ClearOptions();LanguageCodes=UVTGLocalizationSubsystem::GetLanguages();
+ if(LanguageCodes.Remove(TEXT("origin")))LanguageCodes.Add(TEXT("origin"));
+ for(const auto& Code:LanguageCodes)Selection->AddOption(Code);
+}
 void UVTGLanguageSettingsPage::BuildPage(UTexture2D* Frame)
 {
  using namespace VTGLanguagePage;
@@ -90,6 +107,7 @@ void UVTGLanguageSettingsPage::BuildPage(UTexture2D* Frame)
  Place(Line,FVector2D(100,235),FVector2D(740,1));
  FieldLabel = MakeText(TEXT("DisplayLanguageLabel"),TEXT("Display Language"),24,TEXT("Medium"),FVector2D(100,280),FVector2D(740,46));
  Selection = WidgetTree->ConstructWidget<UVTGLanguageComboBox>(UVTGLanguageComboBox::StaticClass(),TEXT("LanguageSelection"));
+ Selection->Font=Font(TEXT("Regular"),24);
  Selection->SetEnableGamepadNavigationMode(true);Selection->SetHasDownArrow(false);
  Selection->SetMaxListHeight(240); Selection->SetContentPadding(FMargin(16,12,60,12));
  auto Style = Selection->GetWidgetStyle();
@@ -115,7 +133,7 @@ void UVTGLanguageSettingsPage::BuildPage(UTexture2D* Frame)
  LanguageCodes = UVTGLocalizationSubsystem::GetLanguages();
  // Keep player-facing languages first; the original source text remains editor-only.
  if (LanguageCodes.Remove(TEXT("origin"))) LanguageCodes.Add(TEXT("origin"));
- for (const auto& Code : LanguageCodes) Selection->AddOption(LanguageName(Code));
+ for (const auto& Code : LanguageCodes) Selection->AddOption(Code);
  Selection->OnSelectionChanged.AddUniqueDynamic(this,&ThisClass::SelectLanguage);
  Place(Selection,FVector2D(100,340),FVector2D(740,68));
  // Two strokes avoid relying on a symbol glyph or an editor-only Slate brush.
@@ -133,7 +151,7 @@ void UVTGLanguageSettingsPage::BuildPage(UTexture2D* Frame)
  BackButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(),TEXT("LanguageBack"));
  auto ButtonStyle = Style.ComboButtonStyle.ButtonStyle;
  BackButton->SetStyle(ButtonStyle);
- BackLabel = WidgetTree->ConstructWidget<UTextBlock>();
+ BackLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("LanguageBackLabel"));
  BackLabel->SetFont(Font(TEXT("Medium"),22)); BackLabel->SetColorAndOpacity(FSlateColor(FLinearColor(.9f,.95f,.95f,1)));
  BackLabel->SetJustification(ETextJustify::Center); BackButton->SetContent(BackLabel);
  BackButton->OnClicked.AddUniqueDynamic(this,&ThisClass::RequestBack);
@@ -150,8 +168,8 @@ UWidget* UVTGLanguageSettingsPage::GenerateOption(FString Option)
  auto* OptionBorder = WidgetTree->ConstructWidget<UBorder>();
  OptionBorder->SetBrushColor(FLinearColor::Transparent); OptionBorder->SetPadding(FMargin(10,6));
  auto* Label = WidgetTree->ConstructWidget<UTextBlock>();
- Label->SetFont(VTGLanguagePage::Font(TEXT("Regular"),24));
- Label->SetText(FText::AsCultureInvariant(Option));
+ Label->SetFont(Selection->GetFont());
+ Label->SetText(LanguageNames.Contains(Option)?LanguageNames[Option]:FText::AsCultureInvariant(VTGLanguagePage::LanguageName(Option)));
  Label->SetColorAndOpacity(FSlateColor(FLinearColor(.9f,.95f,.95f,1)));
  OptionBorder->SetContent(Label); return OptionBorder;
 }
@@ -184,7 +202,7 @@ void UVTGLanguageSettingsPage::SelectLanguage(FString SelectedItem, ESelectInfo:
  if (!Languages->SetLanguage(LanguageCodes[Index]))
  {
   RefreshLanguage(Languages->GetLanguage());
-  StatusLabel->SetText(VTGLanguagePage::Text(Languages->GetLanguage()==TEXT("zh-Hans") ? TEXT("语言切换失败，请重试。") : TEXT("Could not change language. Please try again.")));
+  StatusLabel->SetText(ChangeLanguageError);
  }
 }
 
@@ -194,11 +212,6 @@ void UVTGLanguageSettingsPage::RefreshLanguage(const FString& Language)
  TGuardValue<bool> Guard(bSynchronizing,true);
  const int32 Index = LanguageCodes.IndexOfByKey(Language);
  if (Index != INDEX_NONE && Selection->GetSelectedIndex()!=Index) Selection->SetSelectedIndex(Index);
- const bool Chinese = Language==TEXT("zh-Hans");
- FieldLabel->SetText(VTGLanguagePage::Text(Chinese ? TEXT("显示语言") : TEXT("Display Language")));
- HelpLabel->SetText(VTGLanguagePage::Text(Chinese ? TEXT("选择后立即生效并自动保存。") : TEXT("Changes apply immediately and are saved automatically.")));
- BackLabel->SetText(VTGLanguagePage::Text(Chinese ? TEXT("返回") : TEXT("Back")));
- Selection->SetToolTipText(FieldLabel->GetText());
  StatusLabel->SetText(FText::GetEmpty());
 }
 

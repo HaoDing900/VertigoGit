@@ -54,7 +54,7 @@ int32 UVTGPauseSettingsCommandlet::Main(const FString& Params)
   auto* Property=FindFProperty<FByteProperty>(Text->GetClass(),TEXT("Justification"));check(Property);
   return ETextJustify::Type(Property->GetPropertyValue_InContainer(Text));
  };
- const FString BPPath=TEXT("/Game/ThirdPerson/Blueprints/UI/WBP_PauseMenu");
+ const FString BPPath=TEXT("/Game/Widget/WBP_PauseMenu");
  const FString FramePath=TEXT("/Game/2DArt/UI/GameOption/ExtendedUIBox");
  auto* BP=LoadObject<UWidgetBlueprint>(nullptr,*BPPath);check(BP);
  if(FParse::Param(*Params,TEXT("AuthorPauseLayout")))

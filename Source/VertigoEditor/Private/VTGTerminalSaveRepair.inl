@@ -1,4 +1,7 @@
 #include "UI/VTGSaveIndicator.h"
+#include "Components/SizeBox.h"
+#include "Components/ScrollBox.h"
+#include "UObject/StructOnScope.h"
 #include "Components/CircularThrobber.h"
 #include "VTGSaveKeyWatcher.h"
 #include "Combat/VTGCombatComponent.h"
@@ -213,12 +216,14 @@ struct FVTGTerminalSaveRegression
   Combat->SetPropertyValue_InContainer(Pawn,false);
   check(!Save->IsPlayerInCombat(World));
   check(Save->CanSaveNow(World,Reason) && Reason.IsEmpty());
+  check(Save->CanSaveNowInternal(World,Reason,true));
 
   // In a fight: refused, and the reason is the line the terminal shows.
   Combat->SetPropertyValue_InContainer(Pawn,true);
   check(Save->IsPlayerInCombat(World));
   check(!Save->CanSaveNow(World,Reason));
   check(Reason.ToString().Contains(TEXT("conflict")));
+  check(!Save->CanSaveNowInternal(World,Reason,true)); // entrance policy cannot bypass combat
   // SaveTerminalSlot refuses as well, but in this harness it refuses earlier - the GameInstance has no
   // world context, so it never reaches the combat test. Assert only that it refuses, and keep the
   // wording assertion on CanSaveNow above, which is the one the page actually shows.
@@ -236,6 +241,7 @@ struct FVTGTerminalSaveRegression
    check(Manager->IsManualSaveBlocked());
    check(!Save->CanSaveNow(World,Reason));
    check(Reason.ToString().Contains(TEXT("sequence")));
+   check(!Save->CanSaveNowInternal(World,Reason,true)); // authored story lock remains authoritative
 
    // The block is not progress: a save written here must not carry it, or loading that save would
    // come back with the terminal dead and no way to reopen it.
@@ -265,6 +271,7 @@ struct FVTGTerminalSaveRegression
    {
     check(!Save->CanSaveNow(World,Reason));
     check(Reason.ToString().Contains(TEXT("cutscene")));
+    check(!Save->CanSaveNowInternal(World,Reason,true)); // never snapshot mid-cinematic
     Player->Stop();
    }
    check(Save->CanSaveNow(World,Reason));
@@ -279,7 +286,7 @@ struct FVTGTerminalSaveRegression
 
  static void MainMenuPage(APlayerController* PC)
  {
-  auto* MenuBP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/UI/MainMenu/WBP_MainMenu"));check(MenuBP);
+  auto* MenuBP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Widget/MainMenu/MainMenu/WBP_MainMenu"));check(MenuBP);
   UClass* MenuClass=MenuBP->GeneratedClass.Get();check(MenuClass);
   check(MenuClass->IsChildOf(UVTGMainMenu::StaticClass())); // reparented away from the C++ menu
   auto* Menu=CreateWidget<UUserWidget>(PC,MenuClass);check(Menu);
@@ -311,7 +318,7 @@ struct FVTGTerminalSaveRegression
   UE_LOG(LogTemp,Display,TEXT("MAIN MENU SAVE PAGE PASS: WBP_MainMenu still derives from UVTGMainMenu and keeps its \"Button\"; page opens load-only with SAVE hidden; the unavailable line matches the Mail empty state; CLOSE returns the menu."));
  }
 
- static void Run()
+ static void Run(bool SaveGateOnly=false)
  {
   if(!FSlateApplication::IsInitialized())FSlateApplication::InitializeAsStandaloneApplication(FModuleManager::LoadModuleChecked<ISlateRHIRendererModule>(TEXT("SlateRHIRenderer")).CreateSlateRHIRenderer());
   const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(true).CreateNavigation(false).CreateAISystem(false).ShouldSimulatePhysics(false);
@@ -326,6 +333,11 @@ struct FVTGTerminalSaveRegression
   auto* Local=NewObject<ULocalPlayer>(GEngine);GI->AddLocalPlayer(Local,FPlatformUserId::CreateFromInternalId(0));PC->SetPlayer(Local);
   if(!UGameplayStatics::GetPlayerController(World,0))World->AddController(PC);
   check(UGameplayStatics::GetPlayerPawn(World,0)==Pawn);
+  if(SaveGateOnly)
+  {
+   SaveGate(World,Pawn,Save);
+   World->DestroyWorld(false);GEngine->DestroyWorldContext(World);return;
+  }
   auto* Health=FindFProperty<FNumericProperty>(Pawn->GetClass(),TEXT("Health"));check(Health&&Health->IsInteger());
   Health->SetIntPropertyValue(Health->ContainerPtrToValuePtr<void>(Pawn),int64(37));
   auto* Snapshot=NewObject<UVTGSaveGame>();Snapshot->Meta.DisplayLabel=TEXT("Terminal Save");Snapshot->Meta.SlotIndex=1;
@@ -348,7 +360,34 @@ struct FVTGTerminalSaveRegression
     if(!FSlateApplication::IsInitialized())FSlateApplication::InitializeAsStandaloneApplication(FModuleManager::LoadModuleChecked<ISlateRHIRendererModule>(TEXT("SlateRHIRenderer")).CreateSlateRHIRenderer());
   auto* TerminalBP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher"));
   auto* Terminal=CreateWidget<UUserWidget>(PC,TerminalBP->GeneratedClass.Get());check(Terminal);
+  // A new action line must replace a visible story frame, rather than paint
+  // its text over the preceding presentation. Exercise the actual UI Blueprint.
+  auto* OverlayBP=LoadObject<UWidgetBlueprint>(nullptr,TEXT("/Game/Narrative/NarrativeUI/Widgets/BP_Narrative3Overlay"));check(OverlayBP);
+  auto* Overlay=CreateWidget<UUserWidget>(PC,OverlayBP->GeneratedClass.Get());check(Overlay);
+  UFunction* Start=nullptr;
+  for(TFieldIterator<UFunction> It(Overlay->GetClass());It;++It)if(It->GetName().Replace(TEXT(" "),TEXT(""))==TEXT("OnNPCDialogueLineStarted"))Start=*It;
+  check(Start);FStructOnScope LineParams(Start);
+  auto* PresentedNode=NewObject<UDialogueNode_NPC>(Overlay);
+  FindFProperty<FObjectPropertyBase>(Start,TEXT("Node"))->SetObjectPropertyValue_InContainer(LineParams.GetStructMemory(),PresentedNode);
+  FDialogueLine Presented;Presented.Text=FText::AsCultureInvariant(TEXT("...You seem to know your way around here."));
+  FSpeakerInfo Speaker;Speaker.SpeakerID=TEXT("IPHA");Speaker.SpeakerName=FText::AsCultureInvariant(TEXT("IPHA-Philip"));
+  FindFProperty<FStructProperty>(Start,TEXT("DialogueLine"))->CopyCompleteValue(FindFProperty<FStructProperty>(Start,TEXT("DialogueLine"))->ContainerPtrToValuePtr<void>(LineParams.GetStructMemory()),&Presented);
+  FindFProperty<FStructProperty>(Start,TEXT("Speaker"))->CopyCompleteValue(FindFProperty<FStructProperty>(Start,TEXT("Speaker"))->ContainerPtrToValuePtr<void>(LineParams.GetStructMemory()),&Speaker);
+  for(const TCHAR* Name:{TEXT("DialogueBox"),TEXT("DialogueBox_Side"),TEXT("ThoughtBox"),TEXT("MonologueBox"),TEXT("MailBox")})Overlay->GetWidgetFromName(Name)->SetVisibility(ESlateVisibility::Visible);
+  Overlay->ProcessEvent(Start,LineParams.GetStructMemory());
+  int VisibleFrames=0;for(const TCHAR* Name:{TEXT("DialogueBox"),TEXT("DialogueBox_Side"),TEXT("ThoughtBox"),TEXT("MonologueBox"),TEXT("MailBox")})VisibleFrames+=Overlay->GetWidgetFromName(Name)->IsVisible()?1:0;
+  check(VisibleFrames<=1);
+  UE_LOG(LogTemp,Display,TEXT("DIALOGUE PRESENTATION PASS: actual new line clears overlapping story/action/monologue frames"));
   const double OriginalTime=World->TimeSeconds,OriginalRealTime=World->RealTimeSeconds;
+  auto* MailClass=FindFProperty<FClassProperty>(Pawn->GetClass(),TEXT("Mail_CurrentDialogue"));check(MailClass);
+  auto* PreviousMail=MailClass->GetObjectPropertyValue_InContainer(Pawn);
+  MailClass->SetObjectPropertyValue_InContainer(Pawn,nullptr);check(!UVTGTerminalSaveLibrary::HasReadableMail(Pawn));
+  auto* Reading=FindFProperty<FBoolProperty>(Pawn->GetClass(),TEXT("IsReadingMail"));check(Reading);
+  const bool WasReading=Reading->GetPropertyValue_InContainer(Pawn),WasMoveIgnored=PC->IsMoveInputIgnored();
+  Pawn->ProcessEvent(Pawn->FindFunctionChecked(TEXT("ReadMailThroughHUD")),nullptr);
+  check(Reading->GetPropertyValue_InContainer(Pawn)==WasReading && PC->IsMoveInputIgnored()==WasMoveIgnored);
+  MailClass->SetObjectPropertyValue_InContainer(Pawn,UDialogue::StaticClass());check(UVTGTerminalSaveLibrary::HasReadableMail(Pawn));
+  MailClass->SetObjectPropertyValue_InContainer(Pawn,PreviousMail);
   World->TimeSeconds=1.499;check(!UVTGTerminalSaveLibrary::TryAcceptTerminalInput(Pawn));
   World->TimeSeconds=1.5;World->RealTimeSeconds=1.5;check(UVTGTerminalSaveLibrary::TryAcceptTerminalInput(Pawn));
   auto* SafeTerminal=Cast<UVTGTerminalWidget>(Terminal);
@@ -392,8 +431,18 @@ struct FVTGTerminalSaveRegression
   check(FMath::IsNearlyEqual(Layout.Offsets.Right,1152.f)&&FMath::IsNearlyEqual(Layout.Offsets.Left,-580.f));
   Page->SelectSlot(0);check(!Page->SaveButton->GetIsEnabled()&&!Page->LoadButton->GetIsEnabled());
   Page->SelectSlot(1);check(Page->SaveButton->GetIsEnabled()&&!Page->LoadButton->GetIsEnabled());
-  Page->Metas[1].bIsValid=true;Page->UpdateSelection();Page->SaveButton->OnClicked.Broadcast();check(Page->PendingAction==1);
+  Page->Metas.FindByPredicate([](const FVTGSlotMeta& M){return M.SlotIndex==1;})->bIsValid=true;Page->UpdateSelection();Page->SaveButton->OnClicked.Broadcast();check(Page->PendingAction==1);
   Page->CancelButton->OnClicked.Broadcast();check(Page->PendingAction==0);
+  const auto OriginalMetas=Page->Metas;
+  auto* EntryMeta=Page->Metas.FindByPredicate([](const FVTGSlotMeta& M){return M.SlotIndex==10;});
+  auto* CheckMeta=Page->Metas.FindByPredicate([](const FVTGSlotMeta& M){return M.SlotIndex==11;});
+  EntryMeta->bIsValid=CheckMeta->bIsValid=true;EntryMeta->SaveTimeUtc=FDateTime(2026,1,1);CheckMeta->SaveTimeUtc=FDateTime(2026,1,2);
+  Page->SortSlotMetas();check(Page->Metas[0].SlotIndex==11 && Page->Metas[1].SlotIndex==10 && Page->Metas[2].SlotIndex==1);
+  Page->Metas=OriginalMetas;
+  check(CastChecked<USizeBox>(Page->SlotList->GetChildAt(0))->GetHeightOverride()==96.f);
+  check(CastChecked<USizeBox>(Page->SlotList->GetChildAt(2))->GetHeightOverride()==80.f);
+  for(int32 AutoSlot:{10,11}){Page->SelectSlot(AutoSlot);check(!Page->SaveButton->GetIsEnabled());}
+  Page->SelectSlot(1);
   Page->LoadButton->OnClicked.Broadcast();check(Page->PendingAction==2);
   Terminal->SetVisibility(ESlateVisibility::Collapsed);check(Page->GetVisibility()==ESlateVisibility::Collapsed&&Page->PendingAction==0);
   Terminal->SetVisibility(ESlateVisibility::SelfHitTestInvisible);UVTGTerminalSaveLibrary::HandleTerminalSave(Terminal,254);
@@ -402,8 +451,11 @@ struct FVTGTerminalSaveRegression
   UE_LOG(LogTemp,Display,TEXT("TERMINAL PAGE PASS: selecting/reselecting only opens one page, explicit button is bound, only clicking changes save status."));
     FString PreviewFile;
   if(FParse::Value(FCommandLine::Get(),TEXT("PreviewFile="),PreviewFile)){
+   auto Slate=Page->TakeWidget();
+   for(auto& M:Page->Metas){M.bIsValid=true;M.LevelName=M.SlotIndex==10?TEXT("L3_CentralPoliceStation_FrontDoor_DownStream"):TEXT("BlackMarketEntrance");M.SaveTimeUtc=FDateTime(2026,11,25,18,22);}
+   Page->SelectedSlot=11;Page->BuildSlotRows();
    FWidgetRenderer Renderer(true);
-   auto Slate=Page->TakeWidget();auto* Target=Renderer.DrawWidget(Slate,FVector2D(1920,1080));check(Target);FlushRenderingCommands();
+   auto* Target=Renderer.DrawWidget(Slate,FVector2D(1920,1080));check(Target);FlushRenderingCommands();
    TArray<FColor> Pixels;check(Target->GameThread_GetRenderTargetResource()->ReadPixels(Pixels));
    TArray64<uint8> PNG;FImageUtils::PNGCompressImageArray(1920,1080,Pixels,PNG);check(FFileHelper::SaveArrayToFile(PNG,*PreviewFile));
    UE_LOG(LogTemp,Display,TEXT("TERMINAL PREVIEW saved: %s"),*PreviewFile);

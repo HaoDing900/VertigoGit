@@ -1,5 +1,18 @@
 # 存档系统 · 维护文档
 
+## 2026-11-25：Quest 与已播放选项默认不存档
+
+- Quest → Class Defaults → Quest Details / Save → **Save Quest Progress**：默认关闭。不保存该 Quest，读旧档时也不恢复它。读档不会清除本次场景刚创建的非持久 Quest。
+- `Cond_PlayedNode` 条件实例 → Save → **Save Played Node History**：默认关闭。关闭时只判断本次运行内是否选过；旧档记录不会隐藏选项。开启后，该 Node ID 的已播放记录可保存并恢复。新存档会过滤未开启的节点记录。
+- 这两个开关独立，不影响其他 Narrative Data Task 或 BPLM/角色/背包等存档。
+- Quest → Class Defaults → **Automatically Advance From Tasks**：默认关闭，按播报使用，设置哪个 State 就显示哪个 State 的目标。需要传统任务完成后自动切换的 Quest 再单独开启。
+- 播报内容取图里**连入所选 State** 的任务；原 UI 取 State 后面的任务，正是显示提前一步的来源。根节点没有进入分支时显示第一项任务。开启自动推进后仍显示当前待完成的后续任务。
+- 播报模式下，图中的 Success/Failure State 也只播报对应内容，不结束整个 Quest；开启自动推进才恢复原有成功/失败语义。
+- Ensure Quest State 默认精确进入并重新显示指定 State；相同 State 可再次播报，先前到过后续 State 也不再阻止明确选择。
+- 存档日期固定使用系统本地时间 `yyyy/MM/dd hh:mmAM/PM`，不参与本地化；左右一致，右侧日期字号 19→13，地点/阶段仍为 19。
+
+验证：`-run=VTGStandaloneDebug -Verify` 与 `-Test`；日志在 `Saved/StandaloneDebug-*.log`。测试只使用唯一命名的 QA 存档并在结束后删除，不改玩家存档。
+
 > 这是**用的时候查的文档**：怎么用、怎么开关、搭场景会不会被影响、以后改东西要注意什么。
 
 存档系统一共四份文档，各管一摊：
@@ -21,7 +34,8 @@
 |---|---|---|---|
 | 0 | 战前检查点（死亡重试靠它） | ✗ | ✓ |
 | 1–9 | 玩家手动存档 | ✓ | ✓ |
-| 10–11 | 故事自动存档，两槽轮换 | ✗ | ✓ |
+| 10 | 地图 / stage 入口自动存档 | ✗ | ✓ |
+| 11 | substage / 显式 bool 进度检查点 | ✗ | ✓ |
 
 **一个槽 = 三个文件**，都在 `Saved/SaveGames/`：
 
@@ -58,12 +72,19 @@ VTG_Narrative_<N>.sav   Narrative 的 quest + 已完成任务表
 
 ## 1.2 自动存档什么时候发生
 
-三层，互不干扰：
+2026-11-25 更新：入口自动档（10）和剧情检查点（11）是两个固定通道，不再互相轮换。同一通道只保留最新排队请求；不同通道可以同时等待安全时刻，互不取消。列表将两者置顶，按最后保存时间降序排列；自动档行高 96，手动档 80，差 20%。旧存档继续可读，下次对应触发会覆写相应自动槽。
+
+substage 用 BPLM 的 `StoryCheckpoint`。如果关卡恢复依赖 bool 而非 SubStage，先设置需要保存的进度 bool，再调用 `SaveFlagCheckpoint`，传一个稳定且明确的检查点名；该节点不改 SubStage。临时 bool 的每次变化不会自动触发写盘。
+
+Main Menu 拒绝所有存档写入；其他非游玩地图可在 DefaultGame.ini 的 `[/Script/Vertigo.VTGSaveCoordinator]` 下添加 `+StoryAutoSaveExcludedMaps=地图短名`。Loading 遮罩可见时也不写入，避免下一关 stage 提前设置后误存旧图。
+
+四类，互不覆盖手动槽：
 
 | 层 | 触发时机 | 写哪 |
 |---|---|---|
 | **战前检查点** | BPLM 在开打前主动调 `SaveEncounterCheckpoint` | 槽 0 |
-| **故事自动存档** | 进入一个新的 **beat** = 换地图 **或** 换 stage | 槽 10/11 轮换 |
+| **入口自动存档** | 换地图 **或** 换 stage | 槽 10 |
+| **故事检查点** | StoryCheckpoint / SaveFlagCheckpoint | 槽 11 |
 | **手动** | 玩家在终端点 Save | 槽 1–9 |
 
 **故事自动存档不会立刻写。** 它排一个轮询（每 0.5 秒），等到"现在可以存了"的那一刻才写，最多等 180 秒就放弃并打一条 Warning。因为进图往往直接接一段自动播的过场，任何固定延迟都会落在过场中间。
@@ -74,6 +95,8 @@ VTG_Narrative_<N>.sav   Narrative 的 quest + 已完成任务表
 
 ## 1.3 开关
 
+2026-11-24 排查补充：除了下面的开发运行开关，另修复了进图排队被取消的问题。目标图的 BPLM BeginPlay 先排队故事存档，PostLoadMap 随后运行；旧代码在后者调用 CancelPendingRestore，把目标图刚排的存档一并删掉。现在只在 PreLoadMap 清理离开世界的工作，回归覆盖 BeginPlay 排队后再调用 PostLoadMap 的顺序。
+
 控制台变量 `VTG.AutoSaveInDevRuns`，**默认 0（关）**。
 
 关的时候：**从编辑器起的任何运行都不写故事自动存档**。Play、Simulate、Standalone 都算。
@@ -82,9 +105,9 @@ VTG_Narrative_<N>.sav   Narrative 的 quest + 已完成任务表
 
 | 在哪设 | 影响谁 |
 |---|---|
-| 顶部菜单 `Vertigo > Save System > Autosave in editor runs` | 编辑器进程 → Play 和 Simulate |
+| 顶部菜单 `Vertigo > Save System > Autosave in editor runs` | 本机本项目保存偏好，PIE、Simulate 和编辑器 Standalone 共用 |
 | Output Log 底部的 Cmd 框敲 `VTG.AutoSaveInDevRuns 1` | 同上（和菜单勾选项是同一个东西） |
-| Standalone 窗口里按 `~` 敲同一条 | **只影响那个进程**（Standalone 是另起的进程，菜单管不到它） |
+| Standalone 窗口里按 `~` 敲同一条 | 仅覆盖该进程；未覆盖时读取菜单保存的本项目偏好 |
 | `Config/DefaultEngine.ini` 的 `[ConsoleVariables]` | 全部，但会进 git，而且失去"默认挡住"的保护 |
 
 **关着的时候这三样照常写**，在编辑器里也一样：
@@ -93,7 +116,7 @@ VTG_Narrative_<N>.sav   Narrative 的 quest + 已完成任务表
 - 槽 0 战前检查点 —— 死亡重试靠它，而打架恰恰要反复试
 - 读档 —— 只读，不碰盘
 
-**重启编辑器回到关。** 故意的：默认挡住才是安全的那一侧。
+**菜单选择会记住。** 未设置过时默认关；菜单显式设置后保存在 `Saved/Config/VertigoSaveTesting.ini` 的 `[Vertigo.SaveTesting] AutoSaveInDevRuns`。重启编辑器及编辑器 Standalone 都会读取，控制台仍可临时覆盖。Commandlet 回归不会读取或修改该偏好。打包版本不经过这个编辑器开关。
 
 **它没有状态。** 关掉做自己的事、再打开，**不是一次状态迁移，不需要任何重置**。被跳过的 beat 从来没被记成"已存"，所以仍然欠着，下次触发就正常写。唯一的注意点：**关着的时候不会追补**。打开开关不会把刚才那段补存进去；同一拍里打开要等下一拍，想立刻留档就从终端手动存。
 
@@ -165,7 +188,7 @@ G:\Epic\Unreal projects\VertigoGit\Saved\SaveGames\
 | 销毁记录要 opt-in，导致 8 个 BPLM 销毁的东西全部复活 | 去掉 `IVTGSaveable` 要求，`RF_WasLoaded` 的 actor 被销毁就记 |
 | New Game 继承上一周目的 `PersistentInts` | `BeginNewGame()`，主菜单地图加载时自动调 |
 | 自动存档存在进场过场里 | 轮询 `CanSaveNow` 等到安全时刻 |
-| 自动存档只有一个槽，坏一次就没了 | 两槽轮换 |
+| 入口自动档覆盖了剧情检查点，或反过来 | 2026-11-25 改为两条独立通道：10 入口，11 检查点 |
 | 一个槽多个文件但写入不原子 | manifest 最后写；前面任何一步失败就不动旧 manifest |
 | 终端在战斗中照样能开 | `CanSaveNow` 拒绝 + 页面显示 "Not available within conflict." |
 | 调动画时自动存档churn存档文件 | `VTG.AutoSaveInDevRuns`，见 1.3 |
@@ -293,6 +316,8 @@ stage 为 `None` 是合法的——一张没有 stage 的图照样值得存一�
 
 ### 让 BPLM 销毁一个 actor
 
+**临时退场请用 Hidden，不要用 Destroy 代替。** 当前销毁记录在“读档恢复目标地图”时应用；普通 OpenLevel 回访不会自动应用旧地图记录。所以 stage A 销毁后普通切回 stage B，和读取一份含该销毁记录的存档，不能当作同一路径。此次未改变销毁存档规则，避免使现有永久删除的物件、触发器复活。
+
 不用做任何事——销毁会被自动记录。但是：
 
 - 被销毁的那个 actor**别删掉重摆**，key 会变（watcher 会提示）
@@ -377,7 +402,7 @@ Plugins/Narrative/Source/Narrative/Private/NarrativeComponent.cpp
 | 回归 | 覆盖什么 | 期望 |
 |---|---|---|
 | `-TerminalSave -VerifyOnly` | 终端页面、门禁、销毁追踪、key watcher、转圈提示、主菜单入口 | 12 条 PASS |
-| `-StoryAutoSave` | beat 判定、轮换、拒绝条件、New Game 清理、dev run 开关 | 1 条 PASS |
+| `-StoryAutoSave` | 两条独立通道、最新请求替换、beat 判定、菜单排除、New Game、dev run 开关 | 1 条 PASS |
 | `-GameInstanceSnapshot` | GI 变量快照往返 | 1 条 PASS |
 | `-LevelProgress -VerifyOnly` | BPLM 进度形状 | 2 条 PASS |
 | `-SaveDevMenu` | 菜单勾选项和控制台变量不会对不上 | 1 条 PASS |

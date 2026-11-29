@@ -15,6 +15,22 @@ UQuestState::UQuestState()
 	//Description = LOCTEXT("QuestStateDescription", "Write an update to appear in the players quest journal here.");
 }
 
+EStateNodeType UQuestState::GetPresentationStateType() const
+{
+ const UQuest* Quest=GetOwningQuest();
+ return Quest && !Quest->bAutoAdvanceFromTasks?EStateNodeType::Regular:StateNodeType;
+}
+
+TArray<UQuestBranch*> UQuestState::GetPresentationBranches() const
+{
+ const UQuest* Quest=GetOwningQuest();
+ if(!Quest || Quest->bAutoAdvanceFromTasks)return Branches;
+ TArray<UQuestBranch*> Incoming;
+ for(auto* Branch:Quest->GetBranches())if(Branch && Branch->DestinationState==this)Incoming.Add(Branch);
+ // The root has no incoming branch; use its first objective for initial quest announcements.
+ return Incoming.IsEmpty()?Branches:Incoming;
+}
+
 void UQuestState::Activate()
 {
 	//Once the state activates, activate all the branches it has 

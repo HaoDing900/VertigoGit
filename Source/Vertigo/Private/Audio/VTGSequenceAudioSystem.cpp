@@ -12,6 +12,10 @@
 #include "MovieSceneTracksComponentTypes.h"
 #include "Sections/MovieSceneAudioSection.h"
 #include "Systems/FloatChannelEvaluatorSystem.h"
+#include "UI/VTGSequenceSkipSubsystem.h"
+#include "LevelSequencePlayer.h"
+#include "Engine/World.h"
+#include "Engine/GameInstance.h"
 
 namespace
 {
@@ -46,6 +50,10 @@ struct FApplySequenceAudioGain
         // Re-evaluate the authored value: constant channels may be cached by Sequencer.
         // Multiplying the previous result would compound the gain on every frame.
         Volume=Audio.Section->GetSoundVolume(Time)*Gain;
+        // Scope silence to this player (including its subsequences), never the asset or world mixer.
+        if(auto* LevelPlayer=Cast<ULevelSequencePlayer>(Player->AsUObject()))
+            if(auto* World=LevelPlayer->GetWorld())if(auto* GI=World->GetGameInstance())
+                if(auto* Skip=GI->GetSubsystem<UVTGSequenceSkipSubsystem>();Skip && Skip->IsFastForwardingPlayer(LevelPlayer))Volume=0.;
     }
 };
 auto GainTask()

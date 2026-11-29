@@ -1,5 +1,11 @@
 # 隧道 Loading 过渡系统（Tunnel Loading）
 
+## 2026-11-24：入口 Sequence 首帧
+
+Tunnel_NearBlackMarket 的 BPLM_Tunnel_NearMarket 现在在 PlayEntry **之前**设置 WithLoadingReveal 和 bEvaluateOpeningShotBeforeReveal。旧图在 PlayEntry 之后才设置 StartPolicy=Immediate，已经建立的等待策略不会因此重新配置。
+
+开启 bEvaluateOpeningShotBeforeReveal 时，入口组件会在 Loading 遮罩下 Jump 求值当前开场帧，使摄影机和角色姿态先建立，再在揭幕时播放。默认关闭，仅为需要此行为的入口显式开启；允许在 Jump 时触发的 Sequence Event Track 也会执行，制作时需留意。单纯延长 Fade 无法替代首帧求值。
+
 ## 2026-10-15：当前黑屏过渡时序
 
 此节覆盖下文旧版 0.4 / 0.5 / 0.6 秒的过渡说明。随机图片、新闻、本地化、Widget 布局和 MoviePlayer 接管方式继续沿用。

@@ -8,6 +8,9 @@
 #include "QuestGraphSchema.h"
 #include "Kismet2/KismetReinstanceUtilities.h"
 #include "QuestEditorSettings.h"
+#include "QuestGraph.h"
+#include "QuestGraphNode.h"
+#include "QuestGraphNode_PersistentTasks.h"
 
 #define LOCTEXT_NAMESPACE "QuestBlueprintCompiler"
 
@@ -138,6 +141,14 @@ void FQuestBlueprintCompilerContext::FinishCompilingClass(UClass* Class)
 		}
 
 		FixAbandonedQuestTemplate(QuestBP);
+		// Rebuild runtime links from the visible graph before duplicating the template.
+		// Pin rewiring callbacks alone miss pasted/loaded graphs and formerly stale references.
+		if(auto* Graph=Cast<UQuestGraph>(QuestBP->QuestGraph))
+			for(int32 Pass=0;Pass<2;++Pass)
+				for(UEdGraphNode* Node:Graph->Nodes)
+					if(auto* QuestNode=Cast<UQuestGraphNode>(Node))
+						if(QuestNode->IsA<UQuestGraphNode_PersistentTasks>()==(Pass==1))
+							if(auto* Output=QuestNode->GetOutputPin())Graph->PinRewired(QuestNode,Output);
 
 		if (BPGClass && QuestBP->QuestTemplate)
 		{

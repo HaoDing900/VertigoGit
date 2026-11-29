@@ -58,6 +58,8 @@ bool UVTGLevelEntrySequenceComponent::PlayEntryPlayer(UMovieSceneSequencePlayer*
     Player->OnFinished.AddUniqueDynamic(this,&UVTGLevelEntrySequenceComponent::OnSequenceFinished);
     Player->OnStop.AddUniqueDynamic(this,&UVTGLevelEntrySequenceComponent::OnSequenceStopped);
     if(auto* GI=GetWorld()->GetGameInstance())Loading=GI->GetSubsystem<UVTGMediaLoadingPageSystem>();
+    if(bEvaluateOpeningShotBeforeReveal)
+        Player->SetPlaybackPosition(FMovieSceneSequencePlaybackParams(Player->GetCurrentTime().Time,EUpdatePositionMethod::Jump));
     if(StartPolicy==EVTGEntryStartPolicy::Immediate || !Loading || !Loading->IsLoadingPageVisible()
         || (StartPolicy==EVTGEntryStartPolicy::WithLoadingReveal && Loading->HasWorldRevealStarted()))
     {StartNow();return true;}
@@ -77,6 +79,7 @@ void UVTGLevelEntrySequenceComponent::StartNow()
     if(!bRequested || bStarted || !IsValid(Player))return;
     UnbindLoading();bStarted=true;
     Player->Play();
+    UE_LOG(LogTemp,Display,TEXT("VTG entry sequence started: %s policy=%d warmOpeningShot=%d"),*GetPathNameSafe(Player->GetSequence()),int32(StartPolicy),bEvaluateOpeningShotBeforeReveal);
     OnStarted.Broadcast();
 }
 void UVTGLevelEntrySequenceComponent::OnReveal(){if(StartPolicy==EVTGEntryStartPolicy::WithLoadingReveal)StartNow();}

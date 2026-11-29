@@ -28,6 +28,15 @@
 #include "Sound/SoundBase.h"
 #include <EngineUtils.h>
 #include "HAL/IConsoleManager.h"
+#include "Engine/Texture2D.h"
+
+static TAutoConsoleVariable<int32> CVarNarrativePortraits512(
+    TEXT("Narrative.Portraits512"), -1,
+    TEXT("512px non-streaming dialogue portraits. -1: project setting, 0: original, 1: 512. Start a new dialogue after changing."));
+
+static TAutoConsoleVariable<int32> CVarNarrativePortraitResolution(
+    TEXT("Narrative.PortraitResolution"), -1,
+    TEXT("Dialogue portraits: -1 project/legacy setting, 0 original, 512 or 1024 non-streaming. Start a new dialogue after changing."));
 
 
 #if !UE_BUILD_SHIPPING
@@ -102,6 +111,10 @@ bool UDialogue::Initialize(class UNarrativeComponent* InitializingComp, const FD
 		if (UDialogueBlueprintGeneratedClass* BGClass = Cast<UDialogueBlueprintGeneratedClass>(GetClass()))
 		{
 			BGClass->InitializeDialogue(this);
+
+            // Resolve every expression up front, including alternatives and player response pictures.
+            // Only instance references change; never alter texture settings or blueprint templates.
+            PreparePortraitTextures();
 
 			//If a dialogue doesn't have any npc replies, or doesn't have a valid root dialogue something has gone wrong 
 			if (NPCReplies.Num() == 0 || !RootDialogue)
@@ -350,7 +363,78 @@ FSpeakerInfo UDialogue::GetSpeaker(const FName& SpeakerID)
 UTexture2D* UDialogue::GetActiveProfilePicture(const FSpeakerInfo& Speaker, const FDialogueLine& Line)
 {
 	//Use the per-line expression (image B) if one is set, otherwise fall back to the speaker's default picture (image A)
-	return IsValid(Line.ProfilePictureExpression) ? Line.ProfilePictureExpression : Speaker.ProfilePicture;
+	return ResolvePortraitTexture(IsValid(Line.ProfilePictureExpression) ? Line.ProfilePictureExpression : Speaker.ProfilePicture);
+}
+
+UTexture2D* UDialogue::ResolvePortraitTexture(UTexture2D* Texture)
+{
+    int32 Resolution = CVarNarrativePortraitResolution.GetValueOnGameThread();
+    if (Resolution < 0)
+    {
+        const int32 LegacyOverride = CVarNarrativePortraits512.GetValueOnGameThread();
+        const auto Setting = GetDefault<UNarrativeDialogueSettings>()->PortraitResolution;
+        Resolution = LegacyOverride >= 0 ? (LegacyOverride == 0 ? 0 : 512)
+            : Setting == ENarrativePortraitResolution::Pixels1024 ? 1024
+            : Setting == ENarrativePortraitResolution::Pixels512 ? 512 : 0;
+    }
+    if ((Resolution != 512 && Resolution != 1024) || !IsValid(Texture))
+    {
+        return Texture;
+    }
+    const FString SourceRoot(TEXT("/Game/"));
+    const FString SourcePath = Texture->GetPathName();
+    if (!SourcePath.StartsWith(SourceRoot) || SourcePath.StartsWith(TEXT("/Game/2DArt/DialoguePortraits512/")) || SourcePath.StartsWith(TEXT("/Game/2DArt/DialoguePortraits1024/")) || !Texture->GetName().StartsWith(TEXT("Avt_")))
+    {
+        return Texture;
+    }
+    const FString VariantPath = FString::Printf(TEXT("/Game/2DArt/DialoguePortraits%d/"), Resolution) + SourcePath.RightChop(SourceRoot.Len());
+    if (UTexture2D* Variant = LoadObject<UTexture2D>(nullptr, *VariantPath))
+    {
+        return Variant;
+    }
+    static TSet<FString> WarnedPaths;
+    if (!WarnedPaths.Contains(VariantPath))
+    {
+        WarnedPaths.Add(VariantPath);
+        UE_LOG(LogNarrative, Warning, TEXT("Missing %d portrait for %s; using original. Run VTGPortraits -Generate -Resolution=%d."), Resolution, *SourcePath, Resolution);
+    }
+    return Texture;
+}
+
+void UDialogue::PreparePortraitTextures()
+{
+    if (IsRunningDedicatedServer())
+    {
+        return;
+    }
+    auto PrepareLine = [](FDialogueLine& Line)
+    {
+        Line.ProfilePictureExpression = ResolvePortraitTexture(Line.ProfilePictureExpression);
+        Line.ResponsePicture = ResolvePortraitTexture(Line.ResponsePicture);
+    };
+    PlayerSpeakerInfo.ProfilePicture = ResolvePortraitTexture(PlayerSpeakerInfo.ProfilePicture);
+    for (FPlayerSpeakerInfo& Speaker : PartySpeakerInfo)
+    {
+        Speaker.ProfilePicture = ResolvePortraitTexture(Speaker.ProfilePicture);
+    }
+    for (FSpeakerInfo& Speaker : Speakers)
+    {
+        Speaker.ProfilePicture = ResolvePortraitTexture(Speaker.ProfilePicture);
+    }
+    auto PrepareNode = [&PrepareLine](UDialogueNode* Node)
+    {
+        if (Node)
+        {
+            PrepareLine(Node->Line);
+            for (FDialogueLine& Line : Node->AlternativeLines)
+            {
+                PrepareLine(Line);
+            }
+        }
+    };
+    PrepareNode(RootDialogue);
+    for (UDialogueNode_NPC* Node : NPCReplies) PrepareNode(Node);
+    for (UDialogueNode_Player* Node : PlayerReplies) PrepareNode(Node);
 }
 
 ESlateVisibility UDialogue::GetActiveProfilePictureVisibility(const FSpeakerInfo& Speaker, const FDialogueLine& Line)
@@ -366,12 +450,12 @@ UTexture2D* UDialogue::GetActiveResponsePicture(const TArray<UDialogueNode_Playe
 	{
 		if (Reply && IsValid(Reply->Line.ResponsePicture))
 		{
-			return Reply->Line.ResponsePicture;
+			return ResolvePortraitTexture(Reply->Line.ResponsePicture);
 		}
 	}
 
 	//No option set one - fall back to the UI's default image.
-	return DefaultPicture;
+	return ResolvePortraitTexture(DefaultPicture);
 }
 
 bool UDialogue::SkipCurrentLine()

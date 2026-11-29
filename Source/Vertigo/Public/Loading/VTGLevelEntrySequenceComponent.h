@@ -33,7 +33,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Entry Sequence")
     bool bPlayOnBeginPlay=true;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Entry Sequence")
-    bool bSkipOnSaveResume=true;
+    bool bSkipOnSaveResume=false;
+    /** Jump-evaluate the opening pose/camera under loading; jump-enabled event tracks also run. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Entry Sequence")
+    bool bEvaluateOpeningShotBeforeReveal=false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Entry Sequence")
     FMovieSceneSequencePlaybackSettings PlaybackSettings;
     UPROPERTY(BlueprintAssignable, Category="Entry Sequence") FVTGEntryStarted OnStarted;

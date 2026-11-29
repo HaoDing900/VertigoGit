@@ -79,6 +79,13 @@ void UVTGMailReadingComponent::NotifyNoteMailDialogueStarted(AActor* Reader)
 {
     auto* Mail = Find(Reader);
     if (!Mail || !Mail->bProtectNoteCameraCleanup) return;
+    if(Mail->ContinuationOwner.IsValid())
+    {
+        Mail->Holds.Remove(Mail->ContinuationOwner);
+        Mail->ContinuationOwner.Reset();
+        Mail->PendingCleanup=NAME_None; // The resumed dialogue owns the eventual final close.
+        Mail->GetWorld()->GetTimerManager().ClearTimer(Mail->ContinuationFallback);
+    }
     // The old deferred cleanup already cleared this flag before the next dialogue
     // started. Its replacement must own On Finish Reading Mail, or cancelling the
     // old camera tail would leave no cleanup when the new mail dialogue ends.
@@ -175,6 +182,7 @@ UVTGMailReadingComponent* UVTGMailReadingComponent::GetOrCreate(AActor* Reader)
 void UVTGMailReadingComponent::SetHold(UObject* Source, bool bHold)
 {
     if (!Source) return;
+    if(!bHold && ContinuationOwner.Get()==Source)return; // Note close is a handoff, not the end of reading.
     if (bHold) Holds.Add(Source);
     else Holds.Remove(Source);
     ResumeIfReady();
@@ -202,7 +210,29 @@ void UVTGMailReadingComponent::NoteClosed(UObject* Note)
     if (ActiveNote.Get() != Note) return;
     ActiveNote.Reset();
     Holds.Empty();
+    if(ContinuationOwner.IsValid()){Holds.Add(ContinuationOwner);ArmContinuationFallback();}
     ResumeIfReady();
+}
+
+void UVTGMailReadingComponent::ExpectStoryNoteMailContinuation(AActor* Reader,UObject* Source)
+{
+    auto* Mail=GetOrCreate(Reader);if(!Mail || !IsValid(Source))return;
+    Mail->ContinuationOwner=Source;Mail->Holds.Add(Source);
+    Mail->bProtectNoteCameraCleanup=true;Mail->ArmContinuationFallback();
+}
+void UVTGMailReadingComponent::CancelStoryNoteMailContinuation(AActor* Reader)
+{
+    auto* Mail=Find(Reader);if(!Mail)return;
+    Mail->GetWorld()->GetTimerManager().ClearTimer(Mail->ContinuationFallback);
+    Mail->Holds.Remove(Mail->ContinuationOwner);Mail->ContinuationOwner.Reset();Mail->ResumeIfReady();
+}
+void UVTGMailReadingComponent::ArmContinuationFallback()
+{
+    if(!GetWorld())return;
+    GetWorld()->GetTimerManager().SetTimer(ContinuationFallback,FTimerDelegate::CreateWeakLambda(this,[this]()
+    {
+        if(!ActiveNote.IsValid())CancelStoryNoteMailContinuation(GetOwner());
+    }),2.f,false);
 }
 
 void UVTGMailReadingComponent::ResumeIfReady()
@@ -218,6 +248,8 @@ void UVTGMailReadingComponent::ResumeIfReady()
 
 void UVTGMailReadingComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    if(GetWorld())GetWorld()->GetTimerManager().ClearTimer(ContinuationFallback);
+    ContinuationOwner.Reset();
     if (auto* World = GetWorld())
         for (auto& Handle : CameraStepTimers) World->GetTimerManager().ClearTimer(Handle);
     CameraStepTimers.Empty();

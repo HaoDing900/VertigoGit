@@ -1,4 +1,6 @@
 #include "UI/VTGDialoguePagination.h"
+#include "UI/VTGDialogueLanguageFonts.h"
+#include "Components/TextBlock.h"
 #include "VTGDialoguePlaybackTest.h"
 #include "Misc/AutomationTest.h"
 #include "Engine/World.h"
@@ -13,6 +15,36 @@
 #include "UI/VTGSubtitleTrack.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGDialogueLanguageFontsTest,"Vertigo.Dialogue.LanguageFonts",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FVTGDialogueLanguageFontsTest::RunTest(const FString&)
+{
+    auto* Label=NewObject<URichTextBlock>();
+    auto* Table=NewObject<UDataTable>();Table->RowStruct=FRichTextStyleRow::StaticStruct();
+    FRichTextStyleRow Default;Default.TextStyle.SetFont(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"),28));
+    Table->AddRow(TEXT("Default"),Default);
+    auto Named=Default;Named.TextStyle.Font.Size=32;Table->AddRow(TEXT("em"),Named);
+    Label->SetTextStyleSet(Table);Label->TakeWidget();
+    auto* Plain=NewObject<UTextBlock>();auto Font=Plain->GetFont();Font.Size=24;Plain->SetFont(Font);
+    FVTGDialogueLanguageFonts Fonts;
+    Fonts.Update(Label,false);Fonts.Update(Plain,false);
+    Fonts.Update(Label,true);Fonts.Update(Plain,true);
+    TestEqual(TEXT("English dialogue body is two points smaller"),Label->GetCurrentDefaultTextStyle().Font.Size,26.f);
+    TestEqual(TEXT("English named style is two points smaller"),Label->GetTextStyleSet()->FindRow<FRichTextStyleRow>(TEXT("em"),TEXT("Test"))->TextStyle.Font.Size,30.f);
+    TestEqual(TEXT("Speaker/option plain text is two points smaller"),Plain->GetFont().Size,22.f);
+    Fonts.Update(Label,true);Fonts.Update(Plain,true);
+    TestEqual(TEXT("Repeated ticks never subtract twice"),Plain->GetFont().Size,22.f);
+    TestEqual(TEXT("Chinese shared style asset is unchanged"),Table->FindRow<FRichTextStyleRow>(TEXT("em"),TEXT("Test"))->TextStyle.Font.Size,32.f);
+    FVTGDialogueTextFit Fit;const FString Short=TEXT("Short line");
+    Fit.Update(Label,FVector2D(800,200),true,&Short);
+    TestEqual(TEXT("Side fitting uses the English base size"),Label->GetCurrentDefaultTextStyle().Font.Size,26.f);
+    Fit.Restore();Fonts.Update(Label,false);Fonts.Update(Plain,false);
+    TestEqual(TEXT("Switching to Chinese restores authored body size"),Label->GetCurrentDefaultTextStyle().Font.Size,28.f);
+    TestEqual(TEXT("Switching to Chinese restores speaker/options"),Plain->GetFont().Size,24.f);
+    TestTrue(TEXT("Chinese restores shared style table"),Label->GetTextStyleSet()==Table);
+    Fonts.Update(Label,true);Fonts.Restore();
+    TestEqual(TEXT("Cleanup restores original size"),Label->GetCurrentDefaultTextStyle().Font.Size,28.f);
+    return true;
+}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVTGPaginationSplitTest,"Vertigo.Dialogue.Pagination.Split",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FVTGPaginationSplitTest::RunTest(const FString&)
 {
