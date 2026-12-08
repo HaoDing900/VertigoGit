@@ -111,7 +111,7 @@ VertigoEditor Win64 Development 编译 0 错误。只读检查 `-run=VTGSewerBos
 
 `AM_EggProducer_GotHit` 的 `RateScale` 从 1.0 提到 1.6，实际时长 1.125s → 0.703s。原因是玩家最快的连段间隔约 0.70s，1.125s 的受击动画会在连打时不断打断自己。
 
-不会出现「Boss 被打到动不了」：`BPC_Boss_Behavior::PlayHitReact` 开头先判 `PlayingAbility`，技能期间只有 `InterruptedBy` 里列出的 HitType 才能打断（CDO 是 `NewEnumerator2`，玩家的伤害走的是默认 HitType）。所以受击动画只在 Boss 技能间隙播。
+不会出现「Boss 被打到动不了」：`BPC_Boss_Behavior::PlayHitReact` 开头先判 `PlayingAbility`，技能期间只有 `InterruptedBy` 里列出的 HitType 才能打断。所以受击动画只在 Boss 技能间隙播。**下水道 Boss 的 `InterruptedBy` 是空的**（技能霸体）；蛋现在由 `DT_EnemyTypes` 的 `Egg` 行决定（起始值「只有收尾技」，蓝图里的 `InterruptedBy` 会被覆盖，见 [Combat/EnemyInterrupt.zh-CN.md](Combat/EnemyInterrupt.zh-CN.md)） —— 实际值和 HitType 从哪来，见 [Combat/Balance.generated.md](Combat/Balance.generated.md) 第 2、5 节。
 
 ### Headbutt 放回能力表
 

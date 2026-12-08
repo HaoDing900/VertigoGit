@@ -91,7 +91,7 @@ Toolkit 自带的 `WB_BossHealth` 只在它的 Demo 玩家里创建，`BP_Player
 
 ## 蛋的头顶血条
 
-和人类敌人同一个 `WBP_EnemyHealthBar`（屏幕空间，150×12）：满血时隐藏，第一次被打出现，跟着掉血，死后 0.6 秒隐藏。
+和人类敌人同一个 `WBP_EnemyHealthBar`（屏幕空间，150×12）：满血时隐藏，第一次被打出现，跟着掉血，死后 0.6 秒隐藏。和人类敌人一样，一段时间没被打、没被锁定也会淡出（旋钮在 `EnemyIdentity` 组件，见 `CombatLevelNote.md`「加一个敌人」第 7 条）。
 
 - 挂载：`BP_SeaMonster_Egg` 上的 `HealthBar` 组件 = C++ `UVTGEnemyHealthBarComponent`（`Source/Vertigo/.../UI/VTGEnemyHealthBarComponent.*`），Widget Class 填 `WBP_EnemyHealthBar`。
 - 血量从同一 Actor 上带 `Health` / `MaxHealth` 的组件读（Toolkit 的 `BPC_Boss_Behavior`），变化时调用控件的 `UpdateHealthUI(CurrentHealth, MaxHealth)`，蛋蓝图里不用加节点。

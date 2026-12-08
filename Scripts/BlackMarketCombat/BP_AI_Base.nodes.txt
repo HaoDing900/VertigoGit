@@ -1,0 +1,1769 @@
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_1 E1336CC34D8D78F6839B8F9F5A6FC334,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 0DB37A57441011AE2188E69F99D7EDC9,)
+  PinName="CanAssassnate?" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_FunctionResult_1" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?.K2Node_FunctionResult_1'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 DBB894B8441446F52248B7B699E24907,)
+  PinName="CanAssassnate?" DefaultValue="true" DefaultValue="false"
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?.K2Node_IfThenElse_1'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 A1657F254342761C88E9008F9CEBE2E2,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_2 E263E2C341C7095461F0B3BFE77D86FC,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_1 5EAFB6914C0E3C2971C203843BEC654F,)
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 5EAFB6914C0E3C2971C203843BEC654F,)
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?.K2Node_VariableGet_2'"
+VariableReference=(MemberName="CanBeAssassinated",MemberGuid=C185BCC04CC4DA969B611AAF0712614E,bSelfContext=True)
+  PinName="CanBeAssassinated" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_1 C40F45F6404850D3C718D3AD828DAEC3,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 AF28E6CA47EF39AE077F7680F03FB61E,)
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_CallFunction_1'"
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_0 F6A5C99F4FABEB1B770A8F9BBF8321AC,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="IsActiveStage")
+  PinName="self" DefaultObject="/Script/Vertigo.Default__VTGLevelStatics"
+  PinName="WorldContextObject"
+  PinName="StageToCheck" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 5E42601A4A254E18E2CE1F8DF98C4BB8,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_0 578177B24D6AF3E2BCC598AA75212FC7,)
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_1 AF28E6CA47EF39AE077F7680F03FB61E,)
+Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_DynamicCast_0'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 021190B946DC14A0D081E1AECEBA4E8C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_0 CD2FF6024A9AF414951FE8A80F155C35,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_0 7C211DF84FC9C4F18E9470A61EBC0FCF,)
+  PinName="AsBP VTG Game Instance" Direction="EGPD_Output"
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_DynamicCast_1" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_DynamicCast_1'"
+  PinName="execute"
+  PinName="then" Direction="EGPD_Output"
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_3 7C211DF84FC9C4F18E9470A61EBC0FCF,)
+  PinName="AsBP VTG Game Instance" Direction="EGPD_Output" LinkedTo=(K2Node_VariableGet_0 C26DC66A449BD12C047D129A9F417570,)
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberName="DestroyIfNotOnStage")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_1 DCC45B144E92FBE0ED6589BCB9D20422,)
+Begin Object Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_IfThenElse_0'"
+  PinName="execute" LinkedTo=(K2Node_DynamicCast_0 8E5484614937DA898A87C085F86DFC15,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_CallFunction_2 C8E537A342C4306C56999A836D0FDDF2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_1 3E406C0D4EF01914BBDEA8B3893C2A9D,)
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_IfThenElse_1'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 9DEA0AE349BBEEEDDA4E3487212E5CBB,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_3 11E75256439AC5170BD9F8B35DAE83E2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 B125CAB54DE5790FBE1AE3BF73C9D778,)
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  PinName="A" LinkedTo=(K2Node_VariableGet_0 673E5901423367474922DE887B0319F2,)
+  PinName="B" LinkedTo=(K2Node_VariableGet_1 5E42601A4A254E18E2CE1F8DF98C4BB8,)
+  PinName="ReturnValue" Direction="EGPD_Output"
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_VariableGet_0'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/GameInstance/BP_VTG_GameInstance.BP_VTG_GameInstance_C'",MemberName="CurrentStage_0",MemberGuid=E1FF36254B5D2CCB59D2449518DDBECF)
+  PinName="CurrentStage_0" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None"
+  PinName="self" LinkedTo=(K2Node_DynamicCast_1 FBA829464C39FC4365E15F9BB67A5C54,)
+  PinName="CurrentStage" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_PromotableOperator_0 5246B9A04B0738960AAE2D8FC662283F,)
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_VariableGet_1'"
+VariableReference=(MemberName="ActieStage",MemberGuid=9996D849402ADFC8D9D9D389904E4196,bSelfContext=True)
+NodeComment="Fill the Stage current in"
+  PinName="ActieStage" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_PromotableOperator_0 EE07F87D41CEF00581AF54A7B05DA85B,K2Node_CallFunction_2 56B452E842D8AC3E80632CB3DC4B086D,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage.K2Node_VariableGet_3'"
+VariableReference=(MemberName="Universal Exists?",MemberGuid=BFF24F68445BCBC0B55ECC936D645C3C,bSelfContext=True)
+  PinName="Universal Exists?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_1 B140722B4937EBA220E090B7B55718AB,)
+  PinName="self"
+Begin Object Name="K2Node_CallArrayFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallArrayFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_Add")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_45 557E910B4153AB918D1AD086F95AE975,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetArrayLibrary"
+  PinName="TargetArray" LinkedTo=(K2Node_VariableGet_34 D205AA8F41C294677925438392DA0554,)
+  PinName="NewItem" LinkedTo=(K2Node_VariableGet_35 E4ADDFED4920AD759C0982BE2C223F32,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_CallDelegate_0" ExportPath="/Script/BlueprintGraph.K2Node_CallDelegate'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallDelegate_0'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_4 F646290941A627B10D15419EBE8ABE75,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_1 F84DFF4240FB4AD7A42C10B820D18D6E,)
+  PinName="self"
+Begin Object Name="K2Node_CallDelegate_1" ExportPath="/Script/BlueprintGraph.K2Node_CallDelegate'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallDelegate_1'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_3 F646290941A627B10D15419EBE8ABE75,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_2 6156644B405A5CCBD834998D9E4E75B5,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_10" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_10'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.ActorComponent'",MemberName="Deactivate")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_24 3CC592284D6E110EFE80A692ED099C5B,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_3 6D37C5A14A82BAB3F77552BF310EF6BA,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_0 95B2D95B44881D35C368E98FDB4099D1,)
+Begin Object Name="K2Node_CallFunction_11" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_11'"
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  PinName="self"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_28 D9E4313E4EE7B73902EB77BB72568480,)
+Begin Object Name="K2Node_CallFunction_12" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_12'"
+FunctionReference=(MemberName="PlayAnimMontage",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_Event_3 045B24964A77578160A577A0B2B3F4CF,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="AnimMontage" LinkedTo=(K2Node_Event_3 56AA9AE7461AA42ADA84589889382214,)
+  PinName="InPlayRate" DefaultValue="1.000000" DefaultValue="1.000000"
+  PinName="StartSectionName" DefaultValue="None" DefaultValue="None"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_13" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_13'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeRotator")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="Roll" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="Pitch" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="Yaw" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_28 8CC9F25046FBD2A2022E4EB224D0AAEC,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_20 156BFF3940C1645387C59B8B6091D20C,)
+Begin Object Name="K2Node_CallFunction_14" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_14'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="DeadRagdoll",MemberGuid=72400FF541D8011081118D82AEF674D8)
+  PinName="execute" LinkedTo=(K2Node_PlayMontage_1 04BBD7454122ECE33E1665A70DB0565A,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_24 473817AA4335D147DC751F865360FC23,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_3 E8D2B7D54BCF6548A21A75BFE008EE36,)
+  PinName="HitFrom" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="HitBoneName" DefaultValue="None" DefaultValue="None"
+  PinName="Damage Impulse" DefaultValue="1000.000000" DefaultValue="0.0"
+  PinName="Direction" DefaultValue="NewEnumerator0" DefaultValue="NewEnumerator0"
+Begin Object Name="K2Node_CallFunction_15" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_15'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="Hitted",MemberGuid=18AD718E41B759779F01339801ECE606)
+  PinName="execute" LinkedTo=(K2Node_PlayMontage_0 FF39043F48B07E2DAA8DA48417E0EBA1,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_51 163AD627405BE516E26D9FBD836BA126,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_30 09D0FCF1427EC801EA2CC68B8EC3E36C,)
+  PinName="HitDirection" DefaultValue="NewEnumerator0" DefaultValue="NewEnumerator0" LinkedTo=(K2Node_Knot_0 588DF62C455F7E07EFF014A1D383E711,)
+  PinName="Duration" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_17" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_17'"
+FunctionReference=(MemberName="LaunchCharacter",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_Knot_4 DFF8A7D44E5228D85B5D71859DE13744,K2Node_Knot_1 3ABB82F74F688969AC31F4A3820A5F84,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="LaunchVelocity" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="LaunchVelocity_X" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_46 F2B3C6ED4112D2DAB15691A9747051EE,)
+  PinName="LaunchVelocity_Y" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_46 E183C32C4AB8D0F751C8798FA4FA5006,)
+  PinName="LaunchVelocity_Z" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="bXYOverride" DefaultValue="false" DefaultValue="false"
+  PinName="bZOverride" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_18" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_18'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerCharacter")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_1 2C05D7444A4879FD84B34EA9CFC84561,)
+Begin Object Name="K2Node_CallFunction_19" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_19'"
+FunctionReference=(MemberName="Unlocked",MemberGuid=0E3D706B45376C0B97E47590507BF50F,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_35 43A1943249E9A877222602B5B599B236,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.MeshComponent'",MemberName="SetOverlayMaterial")
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_0 7142985D447F731371B36C8B9CC43C1B,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_MacroInstance_0 636C134F43B91940AEE013B80CFF9A57,)
+  PinName="NewOverlayMaterial"
+Begin Object Name="K2Node_CallFunction_20" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_20'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="RInterpTo")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="Current" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_30 59092DED449877ACEDFC8DB3657E0044,)
+  PinName="Target" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_13 9B29635D4ADB5BDD6891A0853DDB7DA8,)
+  PinName="DeltaTime" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_22 A99461754C451B336D15BEB026C05F65,)
+  PinName="InterpSpeed" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CustomEvent_2 E6AC2CAB408CC72111E0DA922322EA54,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_29 0AE042E345B3FEB6A846BEB97612F1BC,)
+Begin Object Name="K2Node_CallFunction_21" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_21'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.ActorComponent'",MemberName="Deactivate")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_8 3CC592284D6E110EFE80A692ED099C5B,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_VariableGet_13 95B2D95B44881D35C368E98FDB4099D1,)
+Begin Object Name="K2Node_CallFunction_22" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_22'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetWorldDeltaSeconds")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_20 1A4C9F0F45B328E5F50D5A840FF33991,)
+Begin Object Name="K2Node_CallFunction_23" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_23'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_4 0BB41CB345550D14D0D459852D57C2BD,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_VariableGet_6 D5A4459C4763C9DD10BAB8818C4BDFA5,)
+  PinName="bNewVisibility" DefaultValue="false" DefaultValue="false"
+  PinName="bPropagateToChildren" DefaultValue="true" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_24" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_24'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.ActorComponent'",MemberName="Deactivate")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_14 6DBA0BD743B12EFF69B1D49E8DEBA552,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_10 C87E01DB42F05DF042BAB69DE9FABD7C,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_3 E8D2B7D54BCF6548A21A75BFE008EE36,)
+Begin Object Name="K2Node_CallFunction_247" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_247'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_VariableSet_77 1B772DFB48A9E6506C705A9BEF041A22,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_49 209F41B542D223A8E21B0FB6EDE529B5,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="0.2" DefaultValue="0.2" LinkedTo=(K2Node_CustomEvent_6 1415AF1D4692A3349C68D9A46BA614FF,)
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_25" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_25'"
+FunctionReference=(MemberName="K2_SetActorRotation",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_14 D09EA91B4A5B7F32C6659D9143A442AA,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="NewRotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CustomEvent_14 FDD82E6441DF796473DAB7A736A4E6AF,)
+  PinName="bTeleportPhysics" DefaultValue="false" DefaultValue="false"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_26" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_26'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="DeadRagdoll",MemberGuid=72400FF541D8011081118D82AEF674D8)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_31 E67A5B994A5E17E98B65F1B240208580,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_8 473817AA4335D147DC751F865360FC23,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_4 E8D2B7D54BCF6548A21A75BFE008EE36,)
+  PinName="HitFrom" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_Event_0 154BDA5C4924AD2F9BBDC99FD49E77B5,)
+  PinName="HitBoneName" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_Event_0 464F757F453C43B674F2869ACB3175AB,)
+  PinName="Damage Impulse" DefaultValue="1.000000" DefaultValue="0.0"
+  PinName="Direction" DefaultValue="NewEnumerator0" DefaultValue="NewEnumerator0" LinkedTo=(K2Node_CallFunction_41 0670115E4227A058A7CCBBACCCAB1D74,)
+Begin Object Name="K2Node_CallFunction_268" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_268'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_VariableGet_147 E8F406C5436D32E676203FB50771223B,)
+Begin Object Name="K2Node_CallFunction_27" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_27'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_3 0B7508BD476DCC7284577CAB9284E2C3,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_Message_0 D275A6DF485ECEE01239C5AB2286B658,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="0.2" DefaultValue="0.2"
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_270" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_270'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PlayerCameraManager'",MemberName="StartCameraShake")
+NodeComment="GettingHitCauseCamShake"
+  PinName="execute" LinkedTo=(K2Node_VariableSet_4 1B772DFB48A9E6506C705A9BEF041A22,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_63 B8CC30104B69789D75AB8A8A8244B9D8,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_147 7F6FB86640161988DCC616B4C646E3EA,)
+  PinName="ShakeClass" DefaultObject="/Game/OtherMaterials/Vefects/Stylized_Galaxy_Shader/Demo/Shared/Cam/Sudden_Cam_Shake.Sudden_Cam_Shake_C"
+  PinName="Scale" DefaultValue="0.040000" DefaultValue="1.000000"
+  PinName="PlaySpace" DefaultValue="CameraLocal" DefaultValue="CameraLocal"
+  PinName="UserPlaySpaceRot" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_28" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_28'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FindLookAtRotation")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="Start" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_11 8C6BB40042E29AA4E03389AC20179C07,)
+  PinName="Target" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_54 8C6BB40042E29AA4E03389AC20179C07,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="ReturnValue_Roll" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="ReturnValue_Pitch" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="ReturnValue_Yaw" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_13 8E16210B417174684428A0ACB5132CFD,)
+Begin Object Name="K2Node_CallFunction_29" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_29'"
+FunctionReference=(MemberName="Server_RotateTo",MemberGuid=980B909A42F94A96596C7E867E10BF24,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_1 9DB14C3E4C41CD868C89038168E997F0,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_20 4666D9E047D68AE606A39196769851E3,)
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerCharacter")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_3 A3BAB6344B42C48D58287F93A25D7C5F,)
+Begin Object Name="K2Node_CallFunction_30" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_30'"
+FunctionReference=(MemberName="K2_GetActorRotation",bSelfContext=True)
+  PinName="self"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_20 03E27F70438C1AE05D4AE9A0DC743634,)
+Begin Object Name="K2Node_CallFunction_31" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_31'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_2 A3E033F240E9A800105242ABDE12613A,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_26 50F610204E1F774E828D26B6A7E1637D,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="1.000000" DefaultValue="0.2"
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_32" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_32'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetRenderCustomDepth")
+  PinName="execute" LinkedTo=(K2Node_ExecutionSequence_0 8CAD48BC475DB8E51C4E8F9F10ECF33C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_40 E6FE3AD747B39E59CE4DF583C30AF55A,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_9 74CC66E842637551AA7241BEC14B22A5,)
+  PinName="bValue" DefaultValue="true" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_33" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_33'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="Hitted",MemberGuid=18AD718E41B759779F01339801ECE606)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_3 663F3DDF4DBAA8C9CBB4CC9443DF898F,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_52 163AD627405BE516E26D9FBD836BA126,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_4 E8D2B7D54BCF6548A21A75BFE008EE36,)
+  PinName="HitDirection" DefaultValue="NewEnumerator0" DefaultValue="NewEnumerator0" LinkedTo=(K2Node_CallFunction_41 0670115E4227A058A7CCBBACCCAB1D74,)
+  PinName="Duration" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_34" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_34'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Niagara.NiagaraFunctionLibrary'",MemberName="SpawnSystemAtLocation")
+  PinName="execute"
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" DefaultObject="/Script/Niagara.Default__NiagaraFunctionLibrary"
+  PinName="WorldContextObject"
+  PinName="SystemTemplate"
+  PinName="Location" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Scale" DefaultValue="1.000000,1.000000,1.000000" DefaultValue="1.000000,1.000000,1.000000"
+  PinName="bAutoDestroy" DefaultValue="true" DefaultValue="true"
+  PinName="bAutoActivate" DefaultValue="true" DefaultValue="true"
+  PinName="PoolingMethod" DefaultValue="None" DefaultValue="None"
+  PinName="bPreCullCheck" DefaultValue="true" DefaultValue="true"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_35" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_35'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_ExecutionSequence_0 18B72AA14D2F2C97DFA2D3AB4080BEF9,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_19 FCB9F9944EBC08C9FA938CA60E4072AD,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="0.2" DefaultValue="0.2" LinkedTo=(K2Node_VariableGet_18 98F7093C4E1B40A376D97198698D02C7,)
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_36" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_36'"
+FunctionReference=(MemberName="HitStop+CamShake",MemberGuid=D841DF4C42F0607CF8433CA018B32D89,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_6 F646290941A627B10D15419EBE8ABE75,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_60 D31F39E943B4D6F2D154A1AAE222886B,)
+  PinName="self"
+  PinName="Duration" DefaultValue="0.150000" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_37" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_37'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.WidgetComponent'",MemberName="GetUserWidgetObject")
+  PinName="self" LinkedTo=(K2Node_VariableGet_20 4AA59168491770A3403D3BA6CEA40C60,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 3C7BC8254DDEF87E0A513C83E1B0001F,)
+Begin Object Name="K2Node_CallFunction_38" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_38'"
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  PinName="self" LinkedTo=(K2Node_Self_0 2ED326584E55415F7A63189BBB170F17,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_PromotableOperator_4 ED5F864A4C7C8425C94D48814A949482,)
+Begin Object Name="K2Node_CallFunction_39" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_39'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetRenderCustomDepth")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_40 EAB8B8DC42FB7E0DCCBF83AC29F7F6FF,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_VariableGet_19 74CC66E842637551AA7241BEC14B22A5,)
+  PinName="bValue" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_4'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/AIModule.AISense_Hearing'",MemberName="ReportNoiseEvent")
+  PinName="execute" LinkedTo=(K2Node_DynamicCast_3 CDE60B64423C489F1A84C988ED58313C,K2Node_DynamicCast_1 D87EE912451E9DA2E350648CDA87D291,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_50 844A411042A24045A929E9AA69CCFB35,)
+  PinName="self" DefaultObject="/Script/AIModule.Default__AISense_Hearing"
+  PinName="WorldContextObject"
+  PinName="NoiseLocation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_6 789E53F2474EB5A6F7A72081A00C9151,)
+  PinName="Loudness" DefaultValue="1.000000" DefaultValue="1.000000"
+  PinName="Instigator" DefaultValue="None"
+  PinName="MaxRange" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="Tag" DefaultValue="None" DefaultValue="None"
+Begin Object Name="K2Node_CallFunction_40" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_40'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_32 80181D474F40B1DDC3E75590444847B1,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_39 9B73AC344A2BFADA6705B1BB6B4E8F32,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="1.500000" DefaultValue="0.2"
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_41" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_41'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Library/BP_FunctionLibrary.BP_FunctionLibrary_C'",MemberName="GetHitDirection",MemberGuid=3CFB65AF484EE1577F84E2B5C5BF3A54)
+  PinName="self" DefaultObject="/Game/AI/AIBehaviorSystem/Blueprint/Library/BP_FunctionLibrary.Default__BP_FunctionLibrary_C"
+  PinName="HitFromDirection" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_Event_0 154BDA5C4924AD2F9BBDC99FD49E77B5,)
+  PinName="AttackedActor" LinkedTo=(K2Node_Self_1 2ED326584E55415F7A63189BBB170F17,)
+  PinName="__WorldContext"
+  PinName="Direction" Direction="EGPD_Output" DefaultValue="NewEnumerator0" LinkedTo=(K2Node_CallFunction_33 678AA51F4196DC14C56C3390804F3047,K2Node_CallFunction_26 1F78F4B14888EF9F1AE103966DA68455,K2Node_Knot_0 CA6CEE1246F483BEB987FEB4E9E45859,)
+Begin Object Name="K2Node_CallFunction_42" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_42'"
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  PinName="self" LinkedTo=(K2Node_Knot_3 551CD83F4388A32ACC9741AED45A819B,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_PromotableOperator_4 7B26578D4A461EC45287ADA30986AF76,)
+Begin Object Name="K2Node_CallFunction_43" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_43'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Normal")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="A" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_PromotableOperator_4 78FEF9DB49383F3465C3EA84F4795805,)
+  PinName="Tolerance" DefaultValue="0.000100" DefaultValue="0.000100"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_PromotableOperator_7 C36E4E79499428DF0AB108B5614BC704,)
+Begin Object Name="K2Node_CallFunction_44" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_44'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="SpawnSoundAtLocation")
+  PinName="execute"
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="Sound"
+  PinName="Location" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="VolumeMultiplier" DefaultValue="1.000000" DefaultValue="1.000000"
+  PinName="PitchMultiplier" DefaultValue="1.000000" DefaultValue="1.000000"
+  PinName="StartTime" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="AttenuationSettings" DefaultValue="None"
+  PinName="ConcurrencySettings" DefaultValue="None"
+  PinName="bAutoDestroy" DefaultValue="true" DefaultValue="true"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_45" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_45'"
+FunctionReference=(MemberParent="/Script/UMG.WidgetBlueprintGeneratedClass'/Game/Widget/EnemyHealthBar/WBP_EnemyHealthBar.WBP_EnemyHealthBar_C'",MemberName="UpdateHealthUI",MemberGuid=297BEF0E44064E7178D1988D31D31132)
+  PinName="execute" LinkedTo=(K2Node_VariableSet_2 6924292A447E43804D891C962FFDE9EC,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallArrayFunction_0 D99B01C848C82C7DFA3F92A2C206D46C,)
+  PinName="self" LinkedTo=(K2Node_DynamicCast_0 221191084B78C7DDCFA4A897B8981D25,K2Node_VariableSet_2 862DB0104111123F7B7A33BF350FEF0F,)
+  PinName="CurrentHealth" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_VariableGet_22 9E90E9B8401B0838F33217976620296B,)
+  PinName="MaxHealth" DefaultValue="100.000000" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_46" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_46'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="InVec" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_PromotableOperator_7 641AAF01477DE18E28AA5B92E7E190DA,)
+  PinName="X" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_17 B80BFE294E2A6D499FC1D7BD68F4F8DB,)
+  PinName="Y" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_17 79679186418FE06F46EB0C9A70AFF2B4,)
+  PinName="Z" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_47" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_47'"
+FunctionReference=(MemberParent="/Script/UMG.WidgetBlueprintGeneratedClass'/Game/Widget/EnemyHealthBar/WBP_EnemyHealthBar.WBP_EnemyHealthBar_C'",MemberName="UpdateHealthUI",MemberGuid=297BEF0E44064E7178D1988D31D31132)
+  PinName="execute" LinkedTo=(K2Node_VariableSet_0 46705558440978F39BBB9B920A705DC4,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_4 DAA7873A48EFAF5BB6D2A692CD239FDF,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_21 4C0302AB421C9BE8AA253CA4F4CAF5EC,)
+  PinName="CurrentHealth" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_Knot_10 BCC3B99341EA741144117284B1AC3896,)
+  PinName="MaxHealth" DefaultValue="100.000000" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_48" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_48'"
+FunctionReference=(MemberParent="/Script/UMG.WidgetBlueprintGeneratedClass'/Game/Widget/EnemyHealthBar/WBP_EnemyHealthBar.WBP_EnemyHealthBar_C'",MemberName="UpdateHealthUI",MemberGuid=297BEF0E44064E7178D1988D31D31132)
+  PinName="execute" LinkedTo=(K2Node_VariableSet_3 46705558440978F39BBB9B920A705DC4,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_3 DAA7873A48EFAF5BB6D2A692CD239FDF,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_23 4C0302AB421C9BE8AA253CA4F4CAF5EC,)
+  PinName="CurrentHealth" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_Knot_8 FA6FA92A4FD44988F68605AE9FF39BAA,)
+  PinName="MaxHealth" DefaultValue="100.000000" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_49" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_49'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_0 343A5025437AC95CD73B9B83D84A8048,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_VariableGet_24 0B13EA114434414978BAB88FD6596FCF,)
+  PinName="bNewVisibility" DefaultValue="true" DefaultValue="false"
+  PinName="bPropagateToChildren" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_5" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_5'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="GetTargetActor",MemberGuid=30E377B6449CFA5336BB5595CFB7A57D)
+  PinName="self" LinkedTo=(K2Node_VariableGet_10 4C52ABC4419CB78529E8658F0516A36E,)
+  PinName="Target" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_1 28D19520431A41A0F1A431B94C5508D5,K2Node_CallFunction_54 6156274D428763043ADEA28B35EF49E6,)
+Begin Object Name="K2Node_CallFunction_50" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_50'"
+FunctionReference=(MemberName="ShowHealthBar",MemberGuid=3B042C0F44EF46AAB67066A605E1D21C,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_4 8C9E5FFC43D147D45CFBADB654CBB11E,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_51" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_51'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Niagara.NiagaraFunctionLibrary'",MemberName="SpawnSystemAttached")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_15 758614D74F13CD60AA9316AD78555A63,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_6 DAA7873A48EFAF5BB6D2A692CD239FDF,)
+  PinName="self" DefaultObject="/Script/Niagara.Default__NiagaraFunctionLibrary"
+  PinName="SystemTemplate" DefaultObject="/Game/Resource/VFX/BloodPack/Burst/Niagara/NS_BloodBurst_Low.NS_BloodBurst_Low"
+  PinName="AttachToComponent" LinkedTo=(K2Node_VariableGet_27 93EB96A343B8181BC870B3ADB288BC03,)
+  PinName="AttachPointName" DefaultValue="None" DefaultValue="None"
+  PinName="Location" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="LocationType" DefaultValue="KeepRelativeOffset"
+  PinName="bAutoDestroy" DefaultValue="false" DefaultValue="false"
+  PinName="bAutoActivate" DefaultValue="true" DefaultValue="true"
+  PinName="PoolingMethod" DefaultValue="None" DefaultValue="None"
+  PinName="bPreCullCheck" DefaultValue="true" DefaultValue="true"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_52" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_52'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Niagara.NiagaraFunctionLibrary'",MemberName="SpawnSystemAttached")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_33 758614D74F13CD60AA9316AD78555A63,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_1 6D1A089B44F55E37602931A81C2633DE,)
+  PinName="self" DefaultObject="/Script/Niagara.Default__NiagaraFunctionLibrary"
+  PinName="SystemTemplate" DefaultObject="/Game/Resource/VFX/BloodPack/Burst/Niagara/NS_BloodBurst_High.NS_BloodBurst_High"
+  PinName="AttachToComponent" LinkedTo=(K2Node_VariableGet_26 BCE48A094986CCD462A96696B4E5E091,)
+  PinName="AttachPointName" DefaultValue="None" DefaultValue="None"
+  PinName="Location" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="LocationType" DefaultValue="KeepRelativeOffset"
+  PinName="bAutoDestroy" DefaultValue="false" DefaultValue="false"
+  PinName="bAutoActivate" DefaultValue="true" DefaultValue="true"
+  PinName="PoolingMethod" DefaultValue="None" DefaultValue="None"
+  PinName="bPreCullCheck" DefaultValue="true" DefaultValue="true"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_54" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_54'"
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  PinName="self" LinkedTo=(K2Node_CallFunction_5 ACC406C34D19540F8B0FA6A9263D0AD6,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_28 8273C9EE453801661CAAE3A4A93500FE,)
+Begin Object Name="K2Node_CallFunction_55" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_55'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  PinName="execute" LinkedTo=(K2Node_Event_5 69C9A2C84CCA1667AC7519949661E01C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_ExecutionSequence_0 C84D4EE14F05081DE32AE38B16615C75,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_5 D5A4459C4763C9DD10BAB8818C4BDFA5,)
+  PinName="bNewVisibility" DefaultValue="true" DefaultValue="false"
+  PinName="bPropagateToChildren" DefaultValue="true" DefaultValue="false"
+Begin Object Name="K2Node_CallFunction_56" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_56'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_4 3D3076B64C3029144D142AADBA5BF629,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_0 E18D4FD1494F8C79944863BA8014EC3F,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="0.070000" DefaultValue="0.2"
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_58" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_58'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_CollisionComponent.BP_CollisionComponent_C'",MemberName="Server_Spawn Hit VFX and Sound",MemberGuid=22C13FE844DBC631B1CC28B32C367652)
+NodeComment="Default_Niagara"
+  PinName="execute"
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_VariableGet_8 BD3F2FB448EB15DD0AC7D2B7A6EDCE4C,)
+  PinName="HitResult"
+  PinName="EmitterTemplate"
+  PinName="Sound" LinkedTo=(K2Node_VariableGet_28 11889ADA40095ECD6B33689F84EA3DFF,)
+  PinName="VFX Scale" DefaultValue="1.000000,1.000000,1.000000" DefaultValue="1.000000,1.000000,1.000000" LinkedTo=(K2Node_VariableGet_29 1911D4A24CB2A885A89412A7450D71B8,)
+  PinName="Niagara" LinkedTo=(K2Node_VariableGet_11 0AAA5AA34487B0CF2396F4922297C8E4,)
+Begin Object Name="K2Node_CallFunction_59" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_59'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.MeshComponent'",MemberName="SetOverlayMaterial")
+  PinName="execute" LinkedTo=(K2Node_MacroInstance_4 7142985D447F731371B36C8B9CC43C1B,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_MacroInstance_4 636C134F43B91940AEE013B80CFF9A57,)
+  PinName="NewOverlayMaterial" DefaultObject="/Game/Characters/VTGCharacterShader/MM_VTGChara_Hit_Unlit1.MM_VTGChara_Hit_Unlit1"
+Begin Object Name="K2Node_CallFunction_6" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_6'"
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  PinName="self"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_4 DC7DD9274CA9A5AF74F417AD1AA592E2,)
+Begin Object Name="K2Node_CallFunction_60" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_60'"
+FunctionReference=(MemberName="StartHitFlash",MemberGuid=73FE28A94593A1E234A68E8665168358,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_36 D062A08F476A7F6646488798648E2D54,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_4 E0E2FA0D4B6DC15600E0DF96EF6FCF6E,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_63" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_63'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_270 7B7B87384AF2151763440DB90F387C05,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_5 209F41B542D223A8E21B0FB6EDE529B5,)
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="WorldContextObject"
+  PinName="Duration" DefaultValue="0.2" DefaultValue="0.2"
+  PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)" DefaultValue="LatentInfo"
+Begin Object Name="K2Node_CallFunction_64" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_64'"
+FunctionReference=(MemberName="HitStop",MemberGuid=BBB1AAA94077D441F7A441961DE16EF6,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_5 663F3DDF4DBAA8C9CBB4CC9443DF898F,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_PlayMontage_0 A07B701C467AA29587F2E48986002A2D,)
+  PinName="self"
+  PinName="Duration" DefaultValue="0.300000" DefaultValue="0.0"
+Begin Object Name="K2Node_CallFunction_7" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_7'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_2 A2DE653C46D43AB72C74D88FC6CFFCB3,)
+Begin Object Name="K2Node_CallFunction_8" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_8'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.ActorComponent'",MemberName="Deactivate")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_26 6DBA0BD743B12EFF69B1D49E8DEBA552,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_21 C87E01DB42F05DF042BAB69DE9FABD7C,)
+  PinName="self" LinkedTo=(K2Node_VariableGet_4 E8D2B7D54BCF6548A21A75BFE008EE36,)
+Begin Object Name="K2Node_CallFunction_9" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_9'"
+FunctionReference=(MemberName="Multicast_RotateTo",MemberGuid=45D0D7704B17DF9CA3888B91FB528FCB,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_20 D09EA91B4A5B7F32C6659D9143A442AA,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="Rotation" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CustomEvent_20 FDD82E6441DF796473DAB7A736A4E6AF,)
+Begin Object Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_ComponentBoundEvent_0'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="OnLoseTarget__DelegateSignature",MemberGuid=48CF6E2548A6AE8569832DB08790E6B0)
+CustomFunctionName="BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_0_OnLoseTarget__DelegateSignature"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_13 7F97157F41A73BB0F970BFBAE643C29C,)
+Begin Object Name="K2Node_ComponentBoundEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_ComponentBoundEvent_1'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="OnFoundTarget__DelegateSignature",MemberGuid=E19A97AC43B197A69216E99D70F0C2A8)
+CustomFunctionName="BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_1_OnFoundTarget__DelegateSignature"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_6 7F97157F41A73BB0F970BFBAE643C29C,)
+Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_0'"
+CustomFunctionName="ShowHealthBar"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_49 2FC3EB6B43A2291905E6C28AE1F12B61,)
+Begin Object Name="K2Node_CustomEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_1'"
+CustomFunctionName="StartHitFlash"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_4 E18D4FD1494F8C79944863BA8014EC3F,)
+Begin Object Name="K2Node_CustomEvent_14" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_14'"
+CustomFunctionName="Multicast_RotateTo"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_25 D6C1FF434C93C8EABFEA1B879F90D363,)
+  PinName="Rotation" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_25 B91F12B543626DA492C2FB8F07BC2952,)
+Begin Object Name="K2Node_CustomEvent_2" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_2'"
+CustomFunctionName="StartRotateToPlayer"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_Timeline_0 0DD20B8E46D720190BB19697E3D7E681,)
+  PinName="InterpSpeed" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_20 922B40054CB44980358C129897757125,)
+Begin Object Name="K2Node_CustomEvent_20" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_20'"
+CustomFunctionName="Server_RotateTo"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_9 9972A72E4D18A8ED5B7590A42FC9E7C8,)
+  PinName="Rotation" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_9 B8D45E1A460EF4C4D71FE296C36F7A2A,)
+Begin Object Name="K2Node_CustomEvent_3" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_3'"
+CustomFunctionName="StopRotateToPlayer"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_Timeline_0 BDC63BED4831F1E86AC2E483FBAC111B,)
+Begin Object Name="K2Node_CustomEvent_4" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_4'"
+CustomFunctionName="Unlocked"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_23 655105FD491FBF106E97A4869C4015D8,)
+Begin Object Name="K2Node_CustomEvent_5" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_5'"
+CustomFunctionName="HitStop+CamShake"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_4 209F41B542D223A8E21B0FB6EDE529B5,)
+  PinName="Duration" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_4 F29C7F25439A59CB3F3D45A47EFD63FD,)
+Begin Object Name="K2Node_CustomEvent_6" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CustomEvent_6'"
+CustomFunctionName="HitStop"
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_77 209F41B542D223A8E21B0FB6EDE529B5,)
+  PinName="Duration" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_247 BC93B11548066501DBED33810CDFF54D,)
+Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_DynamicCast_0'"
+  PinName="execute" LinkedTo=(K2Node_Event_6 6257A9BD4F79C622DC914495B391DE05,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_2 8C0052BE488A6DF42C9B9C866AC1E97F,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_37 3DBAE56F4986D88DE7958496BBE5AD60,)
+  PinName="AsWBP Enemy Health Bar" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_45 4B34ECEC4CA70C7B0965369845219FBB,K2Node_VariableSet_2 F525633741685BDFD9C21686B4CAA217,)
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_DynamicCast_1" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_DynamicCast_1'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 6D3FD30249143B04C35333B263316F1D,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_4 F649DF0D48FDC1219AFB77A9FC8D2EC7,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_18 DFB1B1444CF4CA3B688E908DC77EAE31,)
+  PinName="AsBP Player May" Direction="EGPD_Output"
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_DynamicCast_2" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_DynamicCast_2'"
+  PinName="execute" LinkedTo=(K2Node_VariableSet_6 6F1469E344C2528B0F3700BE0B79A920,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_1 E9D80D684077579A07CC00AAF7355E27,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_7 0DFABC7B48994CBA6F2C27A0F71EC7E0,)
+  PinName="AsPC Game VTG" Direction="EGPD_Output" LinkedTo=(K2Node_VariableGet_2 3D5E59BF431463B91F3A7A9833F0AF0A,)
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_DynamicCast_3" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_DynamicCast_3'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 79D1D3E3479F70C0B8669FAFB5476FF7,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_4 F649DF0D48FDC1219AFB77A9FC8D2EC7,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_3 DFB1B1444CF4CA3B688E908DC77EAE31,)
+  PinName="AsBP Player Sa" Direction="EGPD_Output"
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_0'"
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceivePointDamage")
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_0 9B7EBF9E45F325CC5A607482841CE853,)
+  PinName="Damage" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_0 F91A5A3742E5FB3296240BA438DEE17F,)
+  PinName="DamageType" Direction="EGPD_Output"
+  PinName="HitLocation" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="HitNormal" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="HitComponent" Direction="EGPD_Output"
+  PinName="BoneName" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_26 1BB6CE4848276447EDD39391368A1243,)
+  PinName="ShotFromDirection" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_41 518FCCD0409669D3257E38A51B5C642B,K2Node_CallFunction_26 10B9F5C34AD22F73728609A2629410D3,)
+  PinName="InstigatedBy" Direction="EGPD_Output"
+  PinName="DamageCauser" Direction="EGPD_Output"
+  PinName="HitInfo" Direction="EGPD_Output"
+Begin Object Name="K2Node_Event_1" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_1'"
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveAnyDamage")
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_7 1C03C4214148E9D18BF6D39E9E33E1FB,)
+  PinName="Damage" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_2 F91A5A3742E5FB3296240BA438DEE17F,)
+  PinName="DamageType" Direction="EGPD_Output"
+  PinName="InstigatedBy" Direction="EGPD_Output"
+  PinName="DamageCauser" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_9 EA0FE98645FC9AEBF49B1AA1EB405711,)
+Begin Object Name="K2Node_Event_2" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_2'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="SetIsInDialogue",MemberGuid=77046FB84FF05C0988CCBFA5FC8964C5)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_14 72C513AC46EDD09E8C826B87BBB6BDC9,)
+  PinName="IsInDialogue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_VariableSet_14 61880BD2483B7BF4FA3B209A72DBA903,)
+Begin Object Name="K2Node_Event_3" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_3'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="DialogueAnim",MemberGuid=FF71861E425E5CDC4667E2AC24C0724E)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_12 797BFF5841EECD2001BC96BF8C661FFD,)
+  PinName="FaceAnim" Direction="EGPD_Output"
+  PinName="AnimMontage" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_12 F26C1BDC4A4183E6035D409B036D04F8,)
+Begin Object Name="K2Node_Event_4" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_4'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="LockDoor",MemberGuid=E7B47DF74D03D6DDAC27F1A3266C6B3B)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_Event_5" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_5'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="Locked",MemberGuid=03F20C5B4F717CC6399580BB6BCF5107)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_55 655105FD491FBF106E97A4869C4015D8,)
+Begin Object Name="K2Node_Event_6" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_6'"
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 4BB1BD49497958CD1BCD488D4D94A801,)
+Begin Object Name="K2Node_Event_7" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_7'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="Peek",MemberGuid=5F090343431E5D1CCA7CD09D9271963C)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_Event_8" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Event_8'"
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="Interact",MemberGuid=EB31C8AB40CA74C686219A9934FC06C3)
+  PinName="OutputDelegate" Direction="EGPD_Output"
+  PinName="then" Direction="EGPD_Output"
+  PinName="Actor" Direction="EGPD_Output"
+Begin Object Name="K2Node_ExecutionSequence_0" ExportPath="/Script/BlueprintGraph.K2Node_ExecutionSequence'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_ExecutionSequence_0'"
+  PinName="execute" LinkedTo=(K2Node_CallFunction_55 C33DFD394B5B1B3F7F5A61820565CD13,)
+  PinName="then_0" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_35 7FF525E841682E974495D39AE99BC94D,)
+  PinName="then_1" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_32 9B73AC344A2BFADA6705B1BB6B4E8F32,)
+Begin Object Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_0'"
+  PinName="execute" LinkedTo=(K2Node_Event_0 5A13D5344B09AC6F102903924AD342B8,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_14 27C1002D42045ACEC5CA41BA3171FA77,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_3 DE3FDEC24FB5316D21FC109C4425D855,)
+  PinName="else" Direction="EGPD_Output"
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_1'"
+  PinName="execute" LinkedTo=(K2Node_DynamicCast_2 8215AFCA4CE97858D796178C6BB1F2CD,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_2 D0B06A5D4F81C51BF015549B1CA0AABC,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_3 DC3DA99244D28B539CAA6082728CA27A,)
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_1 95BF7C1142CA9E51AB68A18D57A1F087,)
+Begin Object Name="K2Node_IfThenElse_2" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_2'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_7 11E77FAC4EE3FFA5A80616954E3BD9C1,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_15 27C1002D42045ACEC5CA41BA3171FA77,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_6 17DAE01940DF5448BF1DA5B621177040,)
+Begin Object Name="K2Node_IfThenElse_3" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_3'"
+  PinName="execute" LinkedTo=(K2Node_CallFunction_48 360B10D84887441DF33D0EB27F2E9AF4,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_PromotableOperator_1 A8424F5D46F0F8A19AD63B8532745F1C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallDelegate_1 CD30A1514724E55F2958DBAA3D90AEBA,)
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_33 88796DBB48445813F72852BEF2A05437,)
+Begin Object Name="K2Node_IfThenElse_4" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_4'"
+  PinName="execute" LinkedTo=(K2Node_CallFunction_47 360B10D84887441DF33D0EB27F2E9AF4,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_PromotableOperator_3 A8424F5D46F0F8A19AD63B8532745F1C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallDelegate_0 CD30A1514724E55F2958DBAA3D90AEBA,)
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_2 380FEFD6456A66CB740266A34D3382CA,)
+Begin Object Name="K2Node_IfThenElse_5" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_5'"
+  PinName="execute" LinkedTo=(K2Node_Knot_2 F68D367E44D1DD2BF7DFD08D99487953,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_17 939B9ADB489F221D50FE7ABC3B5CD677,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_64 315FFD114E104DC68D1026B7ACCEE51C,)
+Begin Object Name="K2Node_IfThenElse_6" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_6'"
+  PinName="execute" LinkedTo=(K2Node_CallFunction_51 C680DF7C4E8A346714F564A0A5831631,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_16 8F07020A42711BEB688D7CBCAE918323,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_36 DE045DCF4A6F9B25AF66CEB161209B86,)
+  PinName="else" Direction="EGPD_Output"
+Begin Object Name="K2Node_IfThenElse_7" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_IfThenElse_7'"
+  PinName="execute" LinkedTo=(K2Node_Event_1 CA123EAA4F5FEAC8CE79EEA5BF239FF5,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_38 4B3C3D0F47D666A6472077AF92EDC445,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_2 9B7EBF9E45F325CC5A607482841CE853,)
+Begin Object Name="K2Node_Knot_0" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_0'"
+  PinName="InputPin" LinkedTo=(K2Node_CallFunction_41 0670115E4227A058A7CCBBACCCAB1D74,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_15 678AA51F4196DC14C56C3390804F3047,)
+Begin Object Name="K2Node_Knot_1" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_1'"
+  PinName="InputPin" LinkedTo=(K2Node_CallFunction_52 C680DF7C4E8A346714F564A0A5831631,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_17 444E60DB4040F58E1565559C7816AC46,)
+Begin Object Name="K2Node_Knot_10" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_10'"
+  PinName="InputPin" LinkedTo=(K2Node_VariableSet_0 501DE65C44DBF6F285FEE8A02526DE08,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_47 2E47DFC449F5B8815EFE81A25194BD81,)
+Begin Object Name="K2Node_Knot_2" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_2'"
+  PinName="InputPin" LinkedTo=(K2Node_IfThenElse_4 663F3DDF4DBAA8C9CBB4CC9443DF898F,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_5 DAA7873A48EFAF5BB6D2A692CD239FDF,)
+Begin Object Name="K2Node_Knot_3" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_3'"
+  PinName="InputPin" LinkedTo=(K2Node_Knot_9 887DB78A4777CEB5EA17DC9FA04B1D3F,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_42 191840DA4D977CED77704C9DBDAD1470,)
+Begin Object Name="K2Node_Knot_4" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_4'"
+  PinName="InputPin" LinkedTo=(K2Node_CallFunction_60 D280840845C420A234BDA0947FB23C09,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_17 444E60DB4040F58E1565559C7816AC46,)
+Begin Object Name="K2Node_Knot_5" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_5'"
+  PinName="InputPin" LinkedTo=(K2Node_VariableSet_3 501DE65C44DBF6F285FEE8A02526DE08,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_PromotableOperator_1 3154B2F1477CFED8873C60A681763361,)
+Begin Object Name="K2Node_Knot_6" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_6'"
+  PinName="InputPin" LinkedTo=(K2Node_IfThenElse_2 AD11D0DC41E6D27B0205B2BA8952E5C8,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_0 DE3FDEC24FB5316D21FC109C4425D855,)
+Begin Object Name="K2Node_Knot_7" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_7'"
+  PinName="InputPin" LinkedTo=(K2Node_VariableSet_0 501DE65C44DBF6F285FEE8A02526DE08,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_PromotableOperator_3 3154B2F1477CFED8873C60A681763361,)
+Begin Object Name="K2Node_Knot_8" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_8'"
+  PinName="InputPin" LinkedTo=(K2Node_VariableSet_3 501DE65C44DBF6F285FEE8A02526DE08,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_48 2E47DFC449F5B8815EFE81A25194BD81,)
+Begin Object Name="K2Node_Knot_9" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Knot_9'"
+  PinName="InputPin" LinkedTo=(K2Node_Event_1 77EDA06E45F4B6DC2EBCB39030287FAE,)
+  PinName="OutputPin" Direction="EGPD_Output" LinkedTo=(K2Node_Knot_3 D60BB9BF4D358FF7882180ADB625440E,)
+Begin Object Name="K2Node_MacroInstance_0" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_MacroInstance_0'"
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:ForEachLoop'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=99DBFD5540A796041F72A5A9DA655026)
+  PinName="Exec" LinkedTo=(K2Node_CallFunction_56 D11E85E84AB69B9DA0DC38A7A8E9C0F9,)
+  PinName="Array" LinkedTo=(K2Node_VariableGet_33 4DE71ED4405D40D3AA2B58B19A795177,)
+  PinName="LoopBody" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_2 9CC5F4D74E3923A18FD4BA8B24E3E025,)
+  PinName="Array Element" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_2 38320FB848B70260B6863B94DE49C1D3,)
+  PinName="Array Index" Direction="EGPD_Output"
+  PinName="Completed" Direction="EGPD_Output"
+Begin Object Name="K2Node_MacroInstance_1" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_MacroInstance_1'"
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  PinName="exec" LinkedTo=(K2Node_Timeline_0 FD96D6694E714908D70D1B8B4CC99B77,)
+  PinName="InputObject" LinkedTo=(K2Node_CallFunction_5 ACC406C34D19540F8B0FA6A9263D0AD6,)
+  PinName="Is Valid" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_29 AED751DB4E54EC74011946857F81FC84,)
+  PinName="Is Not Valid" Direction="EGPD_Output"
+Begin Object Name="K2Node_MacroInstance_2" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_MacroInstance_2'"
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:DoOnce'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=1281F54248A2ECB5B8B2C5B24AE6FDF4)
+  PinName="execute" LinkedTo=(K2Node_CallDelegate_1 A760A21E42E7ACE2332F5EB71A556497,)
+  PinName="Reset"
+  PinName="Start Closed"
+  PinName="Completed" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_31 7F6BBC7440EEDB7694A308A7136BF4F6,)
+Begin Object Name="K2Node_MacroInstance_3" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_MacroInstance_3'"
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:DoOnce'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=1281F54248A2ECB5B8B2C5B24AE6FDF4)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_10 BFA478074AD57ADDFE04E68D6F963B4D,)
+  PinName="Reset"
+  PinName="Start Closed"
+  PinName="Completed" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_27 D714DA164ED727ECB7EEDF9654777278,)
+Begin Object Name="K2Node_MacroInstance_4" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_MacroInstance_4'"
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:ForEachLoop'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=99DBFD5540A796041F72A5A9DA655026)
+  PinName="Exec" LinkedTo=(K2Node_CustomEvent_1 650D6036473E3994E566669CD63C2E5A,)
+  PinName="Array" LinkedTo=(K2Node_VariableGet_31 30D604334D383898E993B29D5C18A682,)
+  PinName="LoopBody" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_59 9CC5F4D74E3923A18FD4BA8B24E3E025,)
+  PinName="Array Element" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_59 38320FB848B70260B6863B94DE49C1D3,)
+  PinName="Array Index" Direction="EGPD_Output"
+  PinName="Completed" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_56 E696EDC64BC53B4F4F1C85B93E1FAABE,)
+Begin Object Name="K2Node_Message_0" ExportPath="/Script/BlueprintGraph.K2Node_Message'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Message_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BPI_OnEnmDeath.BPI_OnEnmDeath_C'",MemberName="Dead?(For Cutsence)",MemberGuid=C0FDAED743BCB0D7328B67BC267E4FAF)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_27 BB702DFD464CB2BEE101C8B13918A0A8,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self" LinkedTo=(K2Node_Self_2 A5A210684F8F1A3CC42FEEAD1911F8DD,)
+Begin Object Name="K2Node_PlayMontage_0" ExportPath="/Script/AnimGraph.K2Node_PlayMontage'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PlayMontage_0'"
+  PinName="execute" LinkedTo=(K2Node_CallFunction_64 589DE3FD4437117A727D53A674ABDDE9,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_15 88796DBB48445813F72852BEF2A05437,)
+  PinName="OnCompleted" Direction="EGPD_Output"
+  PinName="OnBlendOut" Direction="EGPD_Output"
+  PinName="OnInterrupted" Direction="EGPD_Output"
+  PinName="OnNotifyBegin" Direction="EGPD_Output"
+  PinName="OnNotifyEnd" Direction="EGPD_Output"
+  PinName="NotifyName" Direction="EGPD_Output"
+  PinName="InSkeletalMeshComponent" LinkedTo=(K2Node_VariableGet_12 DBF0D59547330C847412F68160EBC6F6,)
+  PinName="MontageToPlay" LinkedTo=(K2Node_VariableGet_7 50743D064B68E573D9554699ADDC5C0F,)
+  PinName="PlayRate" DefaultValue="1.000000" DefaultValue="1.000000"
+  PinName="StartingPosition" DefaultValue="0.100000" DefaultValue="0.000000"
+  PinName="StartingSection" DefaultValue="None" DefaultValue="None"
+Begin Object Name="K2Node_PlayMontage_1" ExportPath="/Script/AnimGraph.K2Node_PlayMontage'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PlayMontage_1'"
+NodeComment="Death Animation(Don\'t use in component)"
+  PinName="execute" LinkedTo=(K2Node_VariableSet_1 75E683DA4354D9FF91DF6F8DFE455AD2,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_14 50F610204E1F774E828D26B6A7E1637D,)
+  PinName="OnCompleted" Direction="EGPD_Output"
+  PinName="OnBlendOut" Direction="EGPD_Output"
+  PinName="OnInterrupted" Direction="EGPD_Output"
+  PinName="OnNotifyBegin" Direction="EGPD_Output"
+  PinName="OnNotifyEnd" Direction="EGPD_Output"
+  PinName="NotifyName" Direction="EGPD_Output"
+  PinName="InSkeletalMeshComponent" LinkedTo=(K2Node_VariableGet_12 DBF0D59547330C847412F68160EBC6F6,)
+  PinName="MontageToPlay" DefaultObject="/Game/AI/AIBehaviorSystem/Demo/Animation/am_cut_Ready_Fight_01_Knockdown_A1_Montage.am_cut_Ready_Fight_01_Knockdown_A1_Montage"
+  PinName="PlayRate" DefaultValue="1.500000" DefaultValue="1.000000"
+  PinName="StartingPosition" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="StartingSection" DefaultValue="None" DefaultValue="None"
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+  PinName="A" LinkedTo=(K2Node_VariableGet_1 8DE3C96244F273D12B4BD39789CBD0EF,)
+  PinName="B" LinkedTo=(K2Node_Event_0 F0071E294EFAF31FA170A0B24CDB52E1,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_3 E7A9660F4FDF7415B64EDA841B4595D6,)
+Begin Object Name="K2Node_PromotableOperator_1" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="LessEqual_DoubleDouble")
+  PinName="A" LinkedTo=(K2Node_Knot_5 E66F939546D148259DBA57811B21789A,)
+  PinName="B"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_3 345FCBA8488E88211053DCB02462A36A,)
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_PromotableOperator_2" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_DoubleDouble")
+  PinName="A" LinkedTo=(K2Node_VariableGet_32 8DE3C96244F273D12B4BD39789CBD0EF,)
+  PinName="B" LinkedTo=(K2Node_Event_1 05F256E642E85691729FC8A7CCDB2AC9,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_VariableSet_0 E7A9660F4FDF7415B64EDA841B4595D6,)
+Begin Object Name="K2Node_PromotableOperator_3" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="LessEqual_DoubleDouble")
+  PinName="A" LinkedTo=(K2Node_Knot_7 AFDF47F2445986C290034F8E162C3CE0,)
+  PinName="B"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_4 345FCBA8488E88211053DCB02462A36A,)
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_PromotableOperator_4" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_4'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_VectorVector")
+  PinName="A" LinkedTo=(K2Node_CallFunction_38 17BFDC484E9CE08255C288A905EF0CDA,)
+  PinName="B" LinkedTo=(K2Node_CallFunction_42 801BA0874E9A3279FE09639F6F334C6F,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_43 B48795BF4F17D336FDE79CABA45FD37A,)
+Begin Object Name="K2Node_PromotableOperator_7" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_PromotableOperator_7'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_VectorVector")
+NodeComment="LaunchStrength"
+  PinName="A" LinkedTo=(K2Node_CallFunction_43 0EC76E9B4A8989E060823FBD15E7A616,)
+  PinName="B" DefaultValue="100.000000"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_46 1C78604D4874CAA87E56A695EDF97F97,)
+Begin Object Name="K2Node_Self_0" ExportPath="/Script/BlueprintGraph.K2Node_Self'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Self_0'"
+  PinName="self" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_38 CB1F84B44CD96DB49E8B0F9413D67853,)
+Begin Object Name="K2Node_Self_1" ExportPath="/Script/BlueprintGraph.K2Node_Self'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Self_1'"
+  PinName="self" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_41 0A1346D8449AA0A2918C7795DC205FBB,)
+Begin Object Name="K2Node_Self_2" ExportPath="/Script/BlueprintGraph.K2Node_Self'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Self_2'"
+  PinName="self" Direction="EGPD_Output" LinkedTo=(K2Node_Message_0 806E120449684A049D762A9F30CE9281,)
+Begin Object Name="K2Node_Timeline_0" ExportPath="/Script/BlueprintGraph.K2Node_Timeline'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_Timeline_0'"
+  PinName="Play"
+  PinName="PlayFromStart" LinkedTo=(K2Node_CustomEvent_2 1D75B31F4013EBF684475AACF3065FE1,)
+  PinName="Stop" LinkedTo=(K2Node_CustomEvent_3 4829A18A4018922C9C7795AAC22D462B,)
+  PinName="Reverse"
+  PinName="ReverseFromEnd"
+  PinName="Update" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_1 4001FE1645C382752FBD548A6B4A3D95,)
+  PinName="Finished" Direction="EGPD_Output"
+  PinName="SetNewTime"
+  PinName="NewTime" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="Direction" Direction="EGPD_Output"
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_0'"
+VariableReference=(MemberName="MeleeCollisionComponent",bSelfContext=True)
+  PinName="MeleeCollisionComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_10 676867854A8707A3E83608B8574A3C6E,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_1'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="CurrentHealth" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_0 87C330DE483939504740D3976D5E1001,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_10" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_10'"
+VariableReference=(MemberName="AIBehaviorsComponent",bSelfContext=True)
+  PinName="AIBehaviorsComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_5 27DB93424EAE6543A2A353BF5F3EBD70,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_11" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_11'"
+VariableReference=(MemberName="UniHitVFX_Niagara",MemberGuid=878762B740A10F73BBCB738848F87B5F,bSelfContext=True)
+  PinName="UniHitVFX_Niagara" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_58 992C49C84DF7A888C6AC1AA936D849A6,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_12" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_12'"
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  PinName="Mesh" Direction="EGPD_Output" LinkedTo=(K2Node_PlayMontage_0 2C5865D44B69FDF067EDC4AE0AA4EE2F,K2Node_PlayMontage_1 510BB0AE48ED92B03C3653B894E8574A,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_13" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_13'"
+VariableReference=(MemberName="MeleeCollisionComponent",bSelfContext=True)
+  PinName="MeleeCollisionComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_21 676867854A8707A3E83608B8574A3C6E,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_14" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_14'"
+VariableReference=(MemberName="UsePointDamage?",MemberGuid=725EF8DC4CD959CF9A6321BDB4B4DD9C,bSelfContext=True)
+  PinName="UsePointDamage?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_0 C16D2AFE47346BEA71DB34B47DD95838,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_147" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_147'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",MemberName="PlayerCameraManager")
+  PinName="PlayerCameraManager" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_270 97EFDE1B412A2EA6A79E64BF081DFA8F,)
+  PinName="self" LinkedTo=(K2Node_CallFunction_268 C562180840E0E01E1BA7BDA6583F6E6B,)
+Begin Object Name="K2Node_VariableGet_15" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_15'"
+VariableReference=(MemberName="UsePointDamage?",MemberGuid=725EF8DC4CD959CF9A6321BDB4B4DD9C,bSelfContext=True)
+  PinName="UsePointDamage?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_2 C16D2AFE47346BEA71DB34B47DD95838,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_16" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_16'"
+VariableReference=(MemberName="UniversalHitAnim?",MemberGuid=DCEAB8234D975661FD075E90D8D095EA,bSelfContext=True)
+  PinName="UniversalHitAnim?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_6 345FCBA8488E88211053DCB02462A36A,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_17" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_17'"
+VariableReference=(MemberName="Dead?",MemberGuid=909C182A4B877E3F4CDFC1A7426265F3,bSelfContext=True)
+  PinName="Dead?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_5 345FCBA8488E88211053DCB02462A36A,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_18" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_18'"
+VariableReference=(MemberName="ScanMarkFade",MemberGuid=B3F158D6466730E5D39C05B90DEBDE9E,bSelfContext=True)
+  PinName="ScanMarkFade" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_35 47F4D09B4C9D41D83FC6D7807857E75B,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_19" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_19'"
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  PinName="Mesh" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_39 D155ACC3434A8347DD950EB4774DD701,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_2'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/PC_Game_VTG.PC_Game_VTG_C'",MemberName="SaLevel?",MemberGuid=D4F8CAB741A7568427519A9299C09443)
+  PinName="SaLevel?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_1 EDBD7BA54909580B83614D95312CB534,)
+  PinName="self" LinkedTo=(K2Node_DynamicCast_2 75B6AEE4438C361FBAB55380A6DC7399,)
+Begin Object Name="K2Node_VariableGet_20" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_20'"
+VariableReference=(MemberName="HealthBar",bSelfContext=True)
+  PinName="HealthBar" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_37 CAC3D992453DCC9EA435B2B99D5F17CD,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_21" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_21'"
+VariableReference=(MemberName="As WBP Enemy Health Bar",MemberGuid=943887FF40C8017EE35FFCA96EC0FB6E,bSelfContext=True)
+  PinName="As WBP Enemy Health Bar" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_47 9A8CA52F4291542C4450BC8B4520DCFB,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_22" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_22'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="CurrentHealth" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_45 6E93032140D376C5A545CC81DDA32D65,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_23" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_23'"
+VariableReference=(MemberName="As WBP Enemy Health Bar",MemberGuid=943887FF40C8017EE35FFCA96EC0FB6E,bSelfContext=True)
+  PinName="As WBP Enemy Health Bar" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_48 9A8CA52F4291542C4450BC8B4520DCFB,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_24" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_24'"
+VariableReference=(MemberName="HealthBar",bSelfContext=True)
+  PinName="HealthBar" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_49 10C9FE4F483912E691B4559F6D239AA3,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_26" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_26'"
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  PinName="Mesh" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_52 59CE876142D7DFB76ACC5FB0E8677DEE,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_27" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_27'"
+VariableReference=(MemberName="Arrow1",bSelfContext=True)
+  PinName="Arrow1" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_51 59CE876142D7DFB76ACC5FB0E8677DEE,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_28" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_28'"
+VariableReference=(MemberName="Uni Hit Sound",MemberGuid=3E4E0E244D7653903D060AA3597C6848,bSelfContext=True)
+  PinName="Uni Hit Sound" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_58 ADE3D6EE45D700F63FE2D2B83832C9D7,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_29" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_29'"
+VariableReference=(MemberName="Uni Hit VFX Scale",MemberGuid=1B60456D44690D8A1B0086A94B311A4A,bSelfContext=True)
+  PinName="Uni Hit VFX Scale" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_CallFunction_58 0F435A1543E4A3E6F4C728A4BBA47843,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_3'"
+VariableReference=(MemberName="AIBehaviorsComponent",bSelfContext=True)
+  PinName="AIBehaviorsComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_14 26CD19AB4FE52FEE00D0C7A9DFD04573,K2Node_CallFunction_24 328D140145E53DD5E5C67985239047EC,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_30" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_30'"
+VariableReference=(MemberName="AIBehaviorsComponent",bSelfContext=True)
+  PinName="AIBehaviorsComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_15 65C824D74F2B511705DD1CB3B4727F2F,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_31" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_31'"
+VariableReference=(MemberName="MeshToFlash",MemberGuid=DC4B953044E2DA0D2FC96987A6768350,bSelfContext=True)
+  PinName="MeshToFlash" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_4 5E2CCA9B4BAF425886A7A5BDEA93375D,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_32" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_32'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="CurrentHealth" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_2 87C330DE483939504740D3976D5E1001,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_33" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_33'"
+VariableReference=(MemberName="MeshToFlash",MemberGuid=DC4B953044E2DA0D2FC96987A6768350,bSelfContext=True)
+  PinName="MeshToFlash" Direction="EGPD_Output" LinkedTo=(K2Node_MacroInstance_0 5E2CCA9B4BAF425886A7A5BDEA93375D,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_34" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_34'"
+VariableReference=(MemberName="MeshToFlash",MemberGuid=DC4B953044E2DA0D2FC96987A6768350,bSelfContext=True)
+  PinName="MeshToFlash" Direction="EGPD_Output" LinkedTo=(K2Node_CallArrayFunction_0 B594ABD64CDD2E7B07778088BFD84FCE,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_35" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_35'"
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  PinName="Mesh" Direction="EGPD_Output" LinkedTo=(K2Node_CallArrayFunction_0 814809F6412C30E4E98A04B442B4B13A,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_38" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_38'"
+VariableReference=(MemberName="Dead?",MemberGuid=909C182A4B877E3F4CDFC1A7426265F3,bSelfContext=True)
+  PinName="Dead?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_7 14F051B74450032D31ED4EB238ED1737,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_4" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_4'"
+VariableReference=(MemberName="AIBehaviorsComponent",bSelfContext=True)
+  PinName="AIBehaviorsComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_26 26CD19AB4FE52FEE00D0C7A9DFD04573,K2Node_CallFunction_33 65C824D74F2B511705DD1CB3B4727F2F,K2Node_CallFunction_8 328D140145E53DD5E5C67985239047EC,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_5" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_5'"
+VariableReference=(MemberName="Widget_ScanMark",bSelfContext=True)
+  PinName="Widget_ScanMark" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_55 C49B9D8D41B707265E4522AC65D3289E,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_6" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_6'"
+VariableReference=(MemberName="Widget_ScanMark",bSelfContext=True)
+  PinName="Widget_ScanMark" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_23 C49B9D8D41B707265E4522AC65D3289E,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_7" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_7'"
+VariableReference=(MemberName="Uni Hit Montage to Play",MemberGuid=36D291CA4961D06D3E1CBC9DF3C74E54,bSelfContext=True)
+  PinName="Uni Hit Montage to Play" Direction="EGPD_Output" LinkedTo=(K2Node_PlayMontage_0 4F1A00544826B59C887A6D9F6D4600E9,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_8" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_8'"
+VariableReference=(MemberName="MeleeCollisionComponent",bSelfContext=True)
+  PinName="MeleeCollisionComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_58 43104D31499173DE30B8669F306F7566,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_9" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableGet_9'"
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  PinName="Mesh" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_32 D155ACC3434A8347DD950EB4774DD701,)
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_0'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_Knot_6 C3C039AC4A4E5D08AD70119F8F77E277,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_47 B058794947C80C3DFD542884BE6B6300,)
+  PinName="CurrentHealth" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_2 E1E01CD3450D9DEC01E779B6A01D2B4F,)
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_Knot_7 A74547AE4232491EB9072787E6E74C7C,K2Node_Knot_10 73FAC5B749C6D693B73682A088AE24AF,)
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_1'"
+VariableReference=(MemberName="Dead?",MemberGuid=909C182A4B877E3F4CDFC1A7426265F3,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallDelegate_0 A760A21E42E7ACE2332F5EB71A556497,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_PlayMontage_1 40CADEE9414F7AC7696C0E8C2CA67733,)
+  PinName="Dead?" DefaultValue="true" DefaultValue="false"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_13" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_13'"
+VariableReference=(MemberName="CanBeAssassinated",MemberGuid=C185BCC04CC4DA969B611AAF0712614E,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_ComponentBoundEvent_0 AE59D3D949F56313A44532851CE30D73,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="CanBeAssassinated" DefaultValue="true" DefaultValue="false"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_14" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_14'"
+VariableReference=(MemberName="Is in Dialogue",MemberGuid=D32C8CFE4150FC2839C6759FCC6523F3,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_Event_2 43FC21264357C756D950F29ADB003618,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="Is in Dialogue" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_Event_2 B63767AC407F571DFBDA06B70E1C60E8,)
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_2'"
+VariableReference=(MemberName="As WBP Enemy Health Bar",MemberGuid=943887FF40C8017EE35FFCA96EC0FB6E,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_DynamicCast_0 274940D44A21BE87693FF59D7B32F94E,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_45 D6FDB9844B12EAF260D1E5AB4F142757,)
+  PinName="As WBP Enemy Health Bar" LinkedTo=(K2Node_DynamicCast_0 221191084B78C7DDCFA4A897B8981D25,)
+  PinName="Output_Get" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_45 4B34ECEC4CA70C7B0965369845219FBB,)
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_3'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_0 AA77B1C44DCDB9050111D998AFAB65AE,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_48 B058794947C80C3DFD542884BE6B6300,)
+  PinName="CurrentHealth" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_0 E1E01CD3450D9DEC01E779B6A01D2B4F,)
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_Knot_5 9F481AA648A6BCCB9504688A7B8D015F,K2Node_Knot_8 2484C0184BA0C4F5C87E15BF6CA9D099,)
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_4" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_4'"
+VariableReference=(MemberName="CustomTimeDilation",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_5 AEB759D848146F56761D238CC12607E1,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_270 20AB4C0F4905A9329794E5AD564B8D66,)
+  PinName="CustomTimeDilation" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CustomEvent_5 AF0884E34D3C00795B91288685E2BF9B,)
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_49" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_49'"
+VariableReference=(MemberName="CustomTimeDilation",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_247 4905DBE74B132197E96AF682C71617C0,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="CustomTimeDilation" DefaultValue="1.000000" DefaultValue="0.0"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_5" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_5'"
+VariableReference=(MemberName="CustomTimeDilation",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CallFunction_63 4905DBE74B132197E96AF682C71617C0,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="CustomTimeDilation" DefaultValue="1.000000" DefaultValue="0.0"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_6" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_6'"
+VariableReference=(MemberName="CanBeAssassinated",MemberGuid=C185BCC04CC4DA969B611AAF0712614E,bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_ComponentBoundEvent_1 D0443CC346161C8CDCC72AA0DEFC5D62,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_2 BB7E75FF4316858B347D7B894B17AC8C,)
+  PinName="CanBeAssassinated" DefaultValue="false" DefaultValue="false"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false"
+  PinName="self"
+Begin Object Name="K2Node_VariableSet_77" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_VariableSet_77'"
+VariableReference=(MemberName="CustomTimeDilation",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_CustomEvent_6 E38F7F59495C6F8648DAE088A97A1307,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_247 B8CC30104B69789D75AB8A8A8244B9D8,)
+  PinName="CustomTimeDilation" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="Output_Get" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0"
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakRotator")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="InRot" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+  PinName="Roll" Direction="EGPD_Output"
+  PinName="Pitch" Direction="EGPD_Output"
+  PinName="Yaw" Direction="EGPD_Output"
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EventGraph.K2Node_CallFunction_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="X"
+  PinName="Y"
+  PinName="Z"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="GetIsInDialogue",MemberGuid=A91782A943BCF0CF57CAA9A8CF57574F)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 FF0570C6448CDCDAEB4954ACED2A2F8C,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="GetIsInDialogue",MemberGuid=A91782A943BCF0CF57CAA9A8CF57574F)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 BD8F5D1047D94F96C59198ACCE4365B5,)
+  PinName="IsInDialogue" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_VariableGet_2 E0D662404FDCF05C6580C28B73360028,)
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue.K2Node_VariableGet_2'"
+VariableReference=(MemberName="Is in Dialogue",MemberGuid=D32C8CFE4150FC2839C6759FCC6523F3,bSelfContext=True)
+  PinName="Is in Dialogue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_FunctionResult_0 F74F659B403B263198458E8AB09BD484,)
+  PinName="self"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="IsAlive?",MemberGuid=90999B6F446CEB0975EE0E85F44769A9)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 7A479B8B490CE9833CC7938BF74B8CA9,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="IsAlive?",MemberGuid=90999B6F446CEB0975EE0E85F44769A9)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 5C9807E549764E46C98ED8A505381575,)
+  PinName="Alive?" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_PromotableOperator_0 B589F6E949AE5C8932BA56B1FF9D77B6,)
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  PinName="A" LinkedTo=(K2Node_VariableGet_0 D816492D4EADD9F3974C498BBD9B0597,)
+  PinName="B"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 E3936EB14A44D8FECB6EF7914A53895A,)
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?.K2Node_VariableGet_0'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="CurrentHealth" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_PromotableOperator_0 386936384AAEBF549A9F73AB01617269,)
+  PinName="self"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:On EnemyDeath.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberName="On EnemyDeath")
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="RowName",MemberGuid=B518E8A240D513732ECD6ABD38A08F34)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 26CF0ABF456C88D6D992D18BABFDB002,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="RowName",MemberGuid=B518E8A240D513732ECD6ABD38A08F34)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 143B49AB49920F1E24580AA0B31C7438,)
+  PinName="RowName" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_3 D7C1492546BCFC3E8B415A967BD8A727,)
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName.K2Node_VariableGet_3'"
+VariableReference=(MemberName="Row Name",MemberGuid=A7B644E44B1818482570BF987EE077A7,bSelfContext=True)
+  PinName="Row Name" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_FunctionResult_0 F768907744415E476A12E28882110F28,)
+  PinName="self"
+Begin Object Name="K2Node_FunctionEntry_19" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:UserConstructionScript.K2Node_FunctionEntry_19'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 C5F1012F42A1DD309E5B5A9714DD92F5,)
+  PinName="Duration" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 4CCE56784713E28EF656188189B3A440,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 96A6F28D4AEFE78F0A1113848D4AB26E,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 AEFA32174D534F91F3ACAB91D6977A1E,)
+  PinName="K2Node_CustomEvent_Duration" LinkedTo=(K2Node_FunctionEntry_0 C3664F9349D923A7A92B4C8B8A0EEE58,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 F0EBF6B1438EFC8CDF8AB097F7292920,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StartHitFlash.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 5026F7D84F9B7ADBF7E9CC90C13D1DDC,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StartHitFlash.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 1D1C19074E708038B3338688765D0383,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ShowHealthBar.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 20D8AAB0450D700A09984FB63D867158,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ShowHealthBar.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 61F9BD65485C49CC190DCFB9DD9E58D4,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceiveBeginPlay.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 D50D329448E4F80C81C7FBBEFF40B77D,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceiveBeginPlay.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 29DA9C2845B1C28438CE9E92B8E256C4,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop+CamShake.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 EFC011A544E463C8D8804CB523C80DDB,)
+  PinName="Duration" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 C38CF9BF4E5D13913E1D019AC8E1202A,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop+CamShake.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6D95D13443B49361416A3D90D21E3325,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 968FA0994AA800E554DD0187FFF750BB,)
+  PinName="K2Node_CustomEvent_Duration_1" LinkedTo=(K2Node_FunctionEntry_0 AAFEFD314C9696F95275AC9478EEB475,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:HitStop+CamShake.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 92795B6145A269EC1049C08F80857400,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Interact.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="Interact",MemberGuid=EB31C8AB40CA74C686219A9934FC06C3)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 51E1FF754F648B050216EDAF020BC584,)
+  PinName="Actor" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 F26BBF464B815AC07770E080751CC9CC,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Interact.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 9AF912454D199638705A92B9B609AD9C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 C9D49C724229C78F676EA0B7B5B5657E,)
+  PinName="K2Node_Event_Actor" LinkedTo=(K2Node_FunctionEntry_0 AC19BE7746EF8621A9A531894E7E8919,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Interact.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 78D82B124A9FC3EA200531B4AAF41866,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Peek.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="Peek",MemberGuid=5F090343431E5D1CCA7CD09D9271963C)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 131D960E4235BA0CB3712A8A17BD2DE4,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Peek.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6954E9C946F59525606DF78BB6175E04,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:LockDoor.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="LockDoor",MemberGuid=E7B47DF74D03D6DDAC27F1A3266C6B3B)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 6787B5514CB69B20FE586BA8B70B4240,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:LockDoor.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 44AF6BF24497F19E30D3DF8DFC89D8CE,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Unlocked.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 0D8B809B4CD6AF0FA9409DBF15D1E074,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Unlocked.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 07025E1B4B0690372B39C9B8C52D28A3,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DialogueAnim.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="DialogueAnim",MemberGuid=FF71861E425E5CDC4667E2AC24C0724E)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 4F1E8163413BB6049504E5ADADA1DD0C,)
+  PinName="FaceAnim" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B3DAC06A45F8D3CBA1264698BC262199,)
+  PinName="AnimMontage" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 A1F2016446FDEE6D16265A86F751DE3B,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DialogueAnim.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 8B72CF8849DC81F3992C05882573229D,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 60BB8C5A40B4CAE91A363CA8A8F63306,)
+  PinName="K2Node_Event_FaceAnim" LinkedTo=(K2Node_FunctionEntry_0 ED254A1A42AA267EBBA1DF9F880E9ADC,)
+  PinName="K2Node_Event_AnimMontage" LinkedTo=(K2Node_FunctionEntry_0 FEB9BF6D4217ED2D32769CB8F9703CB3,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DialogueAnim.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 ED2547234B18004C4DA34E9531ED3BE2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SetIsInDialogue.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="SetIsInDialogue",MemberGuid=77046FB84FF05C0988CCBFA5FC8964C5)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 4CEAB0F24DC75460728BD29AFA1DAA60,)
+  PinName="IsInDialogue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 ADF63FC249ABB6035A86DBBAC34D16FB,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SetIsInDialogue.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 E8C300CF499C427EED04429931FE4E2A,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 E1C0F72F4FA4477B7180A88754157EB2,)
+  PinName="K2Node_Event_IsInDialogue" LinkedTo=(K2Node_FunctionEntry_0 3018A4254FF4E35E83DEA5B477CF4DF6,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SetIsInDialogue.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 12BF2DA54BE17F38D55538BCFFC43D9E,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Locked.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="Locked",MemberGuid=03F20C5B4F717CC6399580BB6BCF5107)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 D05E145D4DE6C089293AF2995D438C6E,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Locked.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 465DF9EE48B093C19AC0D3A30764F054,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceiveAnyDamage.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveAnyDamage")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 BFA3D4284E572204318A9A98E7892968,)
+  PinName="Damage" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 41BAEF214560D31380031885F9ED2124,)
+  PinName="DamageType" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B2633EC8465C22B8AD8AA5B9A93D1A84,)
+  PinName="InstigatedBy" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 19278A984A67AACEDEEE3DB05996D806,)
+  PinName="DamageCauser" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 FA35FDE94FFFF247C4D0579229F22AA0,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceiveAnyDamage.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 127452914909CA37DF59DDA3D3361D1D,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 4DA2C4BD4139C80FF335109FEBD1F80F,)
+  PinName="K2Node_Event_Damage" LinkedTo=(K2Node_FunctionEntry_0 74D6FE3B44F79F8636958C96082DBECB,)
+  PinName="K2Node_Event_DamageType" LinkedTo=(K2Node_FunctionEntry_0 15FF787C4BB0092EBB243DA3BD622EEF,)
+  PinName="K2Node_Event_InstigatedBy" LinkedTo=(K2Node_FunctionEntry_0 50018E7D49A2F1B664152D854A8C0677,)
+  PinName="K2Node_Event_DamageCauser" LinkedTo=(K2Node_FunctionEntry_0 2DF315574E3261D0E22988BC9504E7A4,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceiveAnyDamage.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 568CCDAE46BB102CFF22D19FCC55B667,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_1_OnFoundTarget__DelegateSignature.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="OnFoundTarget__DelegateSignature",MemberGuid=E19A97AC43B197A69216E99D70F0C2A8)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 2F863F52443CD5FF7BAE1E8D9948F6D3,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_1_OnFoundTarget__DelegateSignature.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 DEC88EA44767ED678F7AF0AAAFF3D99E,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_0_OnLoseTarget__DelegateSignature.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Component/BP_AIBehaviorsComponent.BP_AIBehaviorsComponent_C'",MemberName="OnLoseTarget__DelegateSignature",MemberGuid=48CF6E2548A6AE8569832DB08790E6B0)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 2BC2E9A24B59B0AB91DBB39E59A86550,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:BndEvt__BP_AI_Base_AIBehaviorsComponent_K2Node_ComponentBoundEvent_0_OnLoseTarget__DelegateSignature.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 8379AA7449E697F7E3D4B89CA4D615B4,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceivePointDamage.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceivePointDamage")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 A14D9B5443832CB842A878B7F4EBEDEB,)
+  PinName="Damage" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 46888C2E4C6E327B96C9E3AD979C939B,)
+  PinName="DamageType" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 07BE1F1742B08E6D4EDD749D1752F1B8,)
+  PinName="HitLocation" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 7EB80FA149FAFDEF160A1A9E798C7098,)
+  PinName="HitNormal" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 304A0ED94DE968B9C5E57AAD884FC981,)
+  PinName="HitComponent" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 474EF13540A701CE69F8D391889172E0,)
+  PinName="BoneName" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 1801472C409FD3B23CD8D4B60D6432C7,)
+  PinName="ShotFromDirection" Direction="EGPD_Output" DefaultValue="0, 0, 0" DefaultValue="0, 0, 0" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 08977CCF4081906D768390BEE63C1CBA,)
+  PinName="InstigatedBy" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 639FC73543FBD436EBB8B28774718429,)
+  PinName="DamageCauser" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 0CDFF3EA45782B41B2B770BE5B47D812,)
+  PinName="HitInfo" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 C3BBF13D41618390198D3990ACC9C821,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceivePointDamage.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 84EB41FB424EC3D56A3200BCBCD61856,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 889C42C84E5029E32A09F98D75C43B0C,)
+  PinName="K2Node_Event_Damage_1" LinkedTo=(K2Node_FunctionEntry_0 1D9696844888BFF8BA27ACB7C7C05F56,)
+  PinName="K2Node_Event_DamageType_1" LinkedTo=(K2Node_FunctionEntry_0 65EB39BF4FC1110022A1AD98A97AA73E,)
+  PinName="K2Node_Event_HitLocation" LinkedTo=(K2Node_FunctionEntry_0 44A7C19D428B5FFF9490B6AAF81C9DC1,)
+  PinName="K2Node_Event_HitNormal" LinkedTo=(K2Node_FunctionEntry_0 9D0EC70747395084B1035EB3877DA569,)
+  PinName="K2Node_Event_HitComponent" LinkedTo=(K2Node_FunctionEntry_0 6FCCB5F2477470D753BBD8A8A84AC73D,)
+  PinName="K2Node_Event_BoneName" LinkedTo=(K2Node_FunctionEntry_0 E5002FF042719EF7C38CFC8D87FD3CC5,)
+  PinName="K2Node_Event_ShotFromDirection" LinkedTo=(K2Node_FunctionEntry_0 1050F5F545C8E128437BA2B462FC4FA2,)
+  PinName="K2Node_Event_InstigatedBy_1" LinkedTo=(K2Node_FunctionEntry_0 C911796247FEB5E98E55098D94CC712A,)
+  PinName="K2Node_Event_DamageCauser_1" LinkedTo=(K2Node_FunctionEntry_0 81123B2141887C1C6F5583880B512C7D,)
+  PinName="K2Node_Event_HitInfo" LinkedTo=(K2Node_FunctionEntry_0 97473C4B49BB791E1EE360BD78807E3F,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:ReceivePointDamage.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 77165E6A467566509213768D5F689935,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StopRotateToPlayer.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 2768451743A8B2D567135295961C1102,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StopRotateToPlayer.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6D4F42324A3A0F7038651BAD7DFEF33A,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StartRotateToPlayer.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 8589CFE44C290FA0B500F3A536415FC0,)
+  PinName="InterpSpeed" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 D61E1B9141B51431AA9CF798708A5FC0,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StartRotateToPlayer.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 D1D6A7D54FB4E69C23DA4197A54323F2,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 1681CD614E84C93B7FC3B2981A5CDFB5,)
+  PinName="K2Node_CustomEvent_InterpSpeed" LinkedTo=(K2Node_FunctionEntry_0 864BBF1D4B731BD593A98399865F0514,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:StartRotateToPlayer.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 1BDBFB7F4335210BFE552BAF107AF04C,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Multicast_RotateTo.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 0858A35048973EA0CAB9FDAC0CB9B625,)
+  PinName="Rotation" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 550B474E41263AA79D6726984FC7F6AD,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Multicast_RotateTo.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 9E8091504B72D46F5AD02C9609C30089,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 32C8379D46F7A83642688E8DEE7EAB5C,)
+  PinName="K2Node_CustomEvent_Rotation" LinkedTo=(K2Node_FunctionEntry_0 A9FF200D4AD2A0343F46878592EDDBE6,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Multicast_RotateTo.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 5CA943FD4DBDEA5F51CA4296D51FBBFC,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Server_RotateTo.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 0B09807A4F216D949D42A9BD0A43D5A6,)
+  PinName="Rotation" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 30C454DE4719E5D1714105B6714A61C0,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Server_RotateTo.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 E5687EB344BC3556FFC3EA8226C59AE2,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 4441B2514CC7DAE2488DB9869D093F96,)
+  PinName="K2Node_CustomEvent_Rotation_1" LinkedTo=(K2Node_FunctionEntry_0 4268CAC8449D89F100235C9C989FEFCE,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Server_RotateTo.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 D5B6839D4C1F5385EB921E8C79212B0A,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Assassinate.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="Assassinate",MemberGuid=249A07824698205171A1968D88436094)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 A3CB32B24726499B4ED1CFA2A92BA9A3,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Assassinate.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6DAF10EF4199AF74A0D560BF55C53EE4,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SelectedOption.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="SelectedOption",MemberGuid=9D8399BC4030A15A5CEFD783A12BBE71)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 365D334C4100B0E51CD5A68DE101A07D,)
+  PinName="Option" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 CC2D659B43C17C54598A22879590ADD4,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SelectedOption.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 646ABE7E4BE9E3C83DCC9AAD5973D8C3,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 983C74B24774590916198F84775A8EB4,)
+  PinName="K2Node_Event_Option" LinkedTo=(K2Node_FunctionEntry_0 DE21D77E443C004BB1115E9F732C2240,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SelectedOption.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 F2412A73401F2ED37045D78CCD65E52C,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:TurnOffLight.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Actors/LightToSwitch/CQBLevel1Light/BPI_SwitchInteract.BPI_SwitchInteract_C'",MemberName="TurnOffLight",MemberGuid=7EDA86054F031B6E033747852E33B237)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 ADA3CD1147F6F9CED91036B2E9E5FDB6,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:TurnOffLight.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 C794CEB54E3EEF01CADCD598D0F73A66,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:TurnOnLight.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Actors/LightToSwitch/CQBLevel1Light/BPI_SwitchInteract.BPI_SwitchInteract_C'",MemberName="TurnOnLight",MemberGuid=E0FD64334984C2F894D82EBF054922D7)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 71B6CFD240094A5980C0C39AFFE1E4BE,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:TurnOnLight.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 BB49187E4AD9FD967B03F3B3A9F3D0DC,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SwitchInteract.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Actors/LightToSwitch/CQBLevel1Light/BPI_SwitchInteract.BPI_SwitchInteract_C'",MemberName="SwitchInteract",MemberGuid=0419FDAD415555ED087014AEEAEED42F)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 503B1EC440C7C0E2F4AF0EB77AF17DEB,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:SwitchInteract.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6121FC8946ED4E019D2707A7691105A1,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EnmAI_Day.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BPI_NightModeForSdlOfKalr.BPI_NightModeForSdlOfKalr_C'",MemberName="EnmAI_Day",MemberGuid=EF1274A94EAC2AD8AA68EEB6938FD2E0)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 220E3C63497196072C7F5CBC48DA1CB7,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EnmAI_Day.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 E0A88488445120DD206529A632933875,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EnmAI_Night.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BPI_NightModeForSdlOfKalr.BPI_NightModeForSdlOfKalr_C'",MemberName="EnmAI_Night",MemberGuid=3EE7686C43021C6978CB6BAEBDF0C514)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 DE3AA23C43E8B0868D6E18A0DF6894A5,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:EnmAI_Night.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 C339AAF74EB49A450C812DADDF7505B5,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Dead?(For Cutsence).K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BPI_OnEnmDeath.BPI_OnEnmDeath_C'",MemberName="Dead?(For Cutsence)",MemberGuid=C0FDAED743BCB0D7328B67BC267E4FAF)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 76CCD978483D81751963B1BB2ED116EB,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Dead?(For Cutsence).K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 8569B52A4B4F637DB41CF6A8C1563C09,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 820488F246679BACDC99339BD3899103,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 3ACFF4C54B2FFE655B8645B3B536781A,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 DB8781F44C6F931C8B99DF85DF64FF7D,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 FCF0ACCC4DE25BF62FD92C81F65DAF60,)
+  PinName="K2Node_CustomEvent_NotifyName" LinkedTo=(K2Node_FunctionEntry_0 BE779E18436056C9D7CACE8EE942019F,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 10E9A1DC4017AAD1DDC985B4511C2B8A,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 58F7DFD74CF0501EDF0836A9379D3BBD,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 DA319B6540825BCB82325DAFD95C9D5A,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 21F8FD72457A31F8E7CDE398B956C0AD,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 08E845DD4058C3853E0B70A01CE76C94,)
+  PinName="K2Node_CustomEvent_NotifyName_1" LinkedTo=(K2Node_FunctionEntry_0 51C6D0BA4BBE9398FEFBBA8BB59C8CAD,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 5A7D94C74E21D5E53D97ACA87D500038,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 053B7F7346F34B442F9476A5B50B08D4,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 40193DE74ED503EA313B028150B8AA7D,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6BC1B63843D4E68DA094F9BCB32E089F,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 5E597D7D484479B44FE31E89A9DF3CA5,)
+  PinName="K2Node_CustomEvent_NotifyName_2" LinkedTo=(K2Node_FunctionEntry_0 4FA6455741091CBDA21A7C8F3D579AF4,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 ACDAC1EC433C3B6EB11BDD9872D1D9A2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B29B858E4A5D54E2066E6C8161DE0224,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 1321AF3B4A54337310F06BBA18CC8AD1,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 89B0FFB84A4F0FF495C39A835A54A0D3,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 48A6CB534AFEA7AD5F7F91A86A7FD505,)
+  PinName="K2Node_CustomEvent_NotifyName_3" LinkedTo=(K2Node_FunctionEntry_0 5567B3EE4DB36A2E2384F5AEABF0503F,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 6D75C856460202833542CABAA3F0EF9A,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 A00C167540081D40FA2D9C96C883F389,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 E2B85BD842071F87F3BA0DA4CE46D810,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 140BE14943A1DEB59543B3B17FDA9E6B,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 CA75A2E74BB73794B233AABBE8A566C6,)
+  PinName="K2Node_CustomEvent_NotifyName_4" LinkedTo=(K2Node_FunctionEntry_0 11E86B8B468224C8DF121B925BF406B9,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_FCC34F254BF237AD66EC1C94FD8EDB4C.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 51EAFC2143DE97D59A9822900E8EBD78,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 6D37AF5241580541DA7973B93D3C0D94,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 93C9B92544BE40391E99B0B60EF2E608,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 D8B7EA2247D0A5481C4A3494C939D7DE,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 A353BB104566C8EE85DBCEA4154BBB89,)
+  PinName="K2Node_CustomEvent_NotifyName_5" LinkedTo=(K2Node_FunctionEntry_0 82DE18B14332DDAED5D721A6A34F4F16,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnCompleted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B258986B4067DBD37AEA83B28D793DA6,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 DF734BE644AECC81E0F2C1AD606BA1AF,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 368704BC45EA9C6822E26096E8B6814D,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 44743D79402CEA852C9CCDA16E5F3EDF,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 F3B999074054DE8604FBD7AE72705698,)
+  PinName="K2Node_CustomEvent_NotifyName_6" LinkedTo=(K2Node_FunctionEntry_0 4CFB8B2B475A4EF3B6DC69A4F6225748,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnBlendOut_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 576225F24023A3F6DF371D97905BD1C0,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 DDA018844DF4F273712E5C930BC87ED0,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 433DC2144ECAC83C0D1AEFB5288F4D7F,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 9F11F6734812F1842C9B8DBAD6E4B85D,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 CCA3623448CE917512381DAD117DBCA2,)
+  PinName="K2Node_CustomEvent_NotifyName_7" LinkedTo=(K2Node_FunctionEntry_0 695D105F4C594B1D3510B2955C966009,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnInterrupted_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 C729D0CA465096E096D329A1C64F3B7E,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 D6FEF7054D9849B918702E858ECFB342,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 EC71D3434055E6F7CE19279262378D1D,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 F828E3644B33AEAD615652A94455C627,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 8295571B4FE650893C5AFE8D8E9C8C93,)
+  PinName="K2Node_CustomEvent_NotifyName_8" LinkedTo=(K2Node_FunctionEntry_0 65641A83481F8894E889819FBC9D7B1A,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyBegin_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 A356AEA34EC06BA4A2BC4F9E76694B98,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_FunctionEntry_0'"
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B2C967334366153DF271E59EB354A740,)
+  PinName="NotifyName" Direction="EGPD_Output" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 CBB5033F4DDA5EED2125548021946D33,)
+Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_SetVariableOnPersistentFrame_0'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 FCF0042143DF99AEE09D7CB1883CC358,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 BB9339464E08F3544F0E13B5CBD8021C,)
+  PinName="K2Node_CustomEvent_NotifyName_9" LinkedTo=(K2Node_FunctionEntry_0 D164C0C94049680310ADA48EDA4FB405,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:OnNotifyEnd_7E6B12DF41E77FD15BE620A7B080A72D.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 F45904C348ABF24DCF133D9089E625F4,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Timeline_Rotation__UpdateFunc.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.TimelineComponent'",MemberName="Timeline_Rotation__UpdateFunc")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 7A0534A741AEE7712A5DF88B8B619E1C,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Timeline_Rotation__UpdateFunc.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 8825CBC543180D3916144A99D12F3940,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Timeline_Rotation__FinishedFunc.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.TimelineComponent'",MemberName="Timeline_Rotation__FinishedFunc")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 60833609434FB8837AC157B0EBE961F2,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:Timeline_Rotation__FinishedFunc.K2Node_CallFunction_0'"
+FunctionReference=(MemberName="ExecuteUbergraph_BP_AI_Base",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 C7113E424587AD516BF9FFA5BF6B6024,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+  PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+Begin Object Name="K2Node_FunctionEntry_19" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:UserConstructionScript_MERGED.K2Node_FunctionEntry_19'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberName="DestroyIfNotOnStage")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_1 DCC45B144E92FBE0ED6589BCB9D20422,)
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_DynamicCast_1" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_DynamicCast_1'"
+  PinName="execute"
+  PinName="then" Direction="EGPD_Output"
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object"
+  PinName="AsBP VTG Game Instance" Direction="EGPD_Output"
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_VariableGet_0'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/GameInstance/BP_VTG_GameInstance.BP_VTG_GameInstance_C'",MemberName="CurrentStage_0",MemberGuid=E1FF36254B5D2CCB59D2449518DDBECF)
+  PinName="CurrentStage_0" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None"
+  PinName="self"
+  PinName="CurrentStage" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None"
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_VariableGet_1'"
+VariableReference=(MemberName="ActieStage",MemberGuid=9996D849402ADFC8D9D9D389904E4196,bSelfContext=True)
+NodeComment="Fill the Stage current in"
+  PinName="ActieStage" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_2 56B452E842D8AC3E80632CB3DC4B086D,)
+  PinName="self"
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  PinName="A"
+  PinName="B"
+  PinName="ReturnValue" Direction="EGPD_Output"
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_IfThenElse_0'"
+  PinName="execute" LinkedTo=(K2Node_DynamicCast_0 8E5484614937DA898A87C085F86DFC15,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_CallFunction_2 C8E537A342C4306C56999A836D0FDDF2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_1 3E406C0D4EF01914BBDEA8B3893C2A9D,)
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_CallFunction_1'"
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_0 F6A5C99F4FABEB1B770A8F9BBF8321AC,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="self"
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_IfThenElse_1'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 9DEA0AE349BBEEEDDA4E3487212E5CBB,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_3 11E75256439AC5170BD9F8B35DAE83E2,)
+  PinName="then" Direction="EGPD_Output"
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 B125CAB54DE5790FBE1AE3BF73C9D778,)
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_VariableGet_3'"
+VariableReference=(MemberName="Universal Exists?",MemberGuid=BFF24F68445BCBC0B55ECC936D645C3C,bSelfContext=True)
+  PinName="Universal Exists?" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_1 B140722B4937EBA220E090B7B55718AB,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="IsActiveStage")
+  PinName="self" DefaultObject="/Script/Vertigo.Default__VTGLevelStatics"
+  PinName="WorldContextObject"
+  PinName="StageToCheck" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 5E42601A4A254E18E2CE1F8DF98C4BB8,)
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_0 578177B24D6AF3E2BCC598AA75212FC7,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  PinName="self" DefaultObject="/Script/Engine.Default__GameplayStatics"
+  PinName="WorldContextObject"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_DynamicCast_0 AF28E6CA47EF39AE077F7680F03FB61E,)
+Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:DestroyIfNotOnStage_MERGED.K2Node_DynamicCast_0'"
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 021190B946DC14A0D081E1AECEBA4E8C,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_0 CD2FF6024A9AF414951FE8A80F155C35,)
+  PinName="CastFailed" Direction="EGPD_Output"
+  PinName="Object" LinkedTo=(K2Node_CallFunction_0 7C211DF84FC9C4F18E9470A61EBC0FCF,)
+  PinName="AsBP VTG Game Instance" Direction="EGPD_Output"
+  PinName="bSuccess" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:On EnemyDeath_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberName="On EnemyDeath")
+  PinName="then" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="IsAlive?",MemberGuid=90999B6F446CEB0975EE0E85F44769A9)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 7A479B8B490CE9833CC7938BF74B8CA9,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/Interface/I_IsAlive.I_IsAlive_C'",MemberName="IsAlive?",MemberGuid=90999B6F446CEB0975EE0E85F44769A9)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 5C9807E549764E46C98ED8A505381575,)
+  PinName="Alive?" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_CallFunction_0 AC93D9B74D4FC0057FDF3D964E7F9441,)
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?_MERGED.K2Node_VariableGet_0'"
+VariableReference=(MemberName="CurrentHealth",MemberGuid=9431FC434DDE20578D95A4B2641932E3,bSelfContext=True)
+  PinName="CurrentHealth" Direction="EGPD_Output" DefaultValue="0.0" DefaultValue="0.0" LinkedTo=(K2Node_CallFunction_0 A7D43BB948674818367B5092B8E85BD5,)
+  PinName="self"
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?_MERGED.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  PinName="A"
+  PinName="B"
+  PinName="ReturnValue" Direction="EGPD_Output"
+  PinName="ErrorTolerance"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:IsAlive?_MERGED.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="A" DefaultValue="0.0" LinkedTo=(K2Node_VariableGet_0 D816492D4EADD9F3974C498BBD9B0597,)
+  PinName="B" DefaultValue="0.0"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" LinkedTo=(K2Node_FunctionResult_0 E3936EB14A44D8FECB6EF7914A53895A,)
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_IfThenElse_1 E1336CC34D8D78F6839B8F9F5A6FC334,)
+Begin Object Name="K2Node_FunctionResult_1" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?_MERGED.K2Node_FunctionResult_1'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 DBB894B8441446F52248B7B699E24907,)
+  PinName="CanAssassnate?" DefaultValue="true" DefaultValue="false"
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Interface/BPI_Interact_Pyro.BPI_Interact_Pyro_C'",MemberName="CanBeAssassinated?",MemberGuid=04E21FFD4B73512A6FFED5B6B5EE5A39)
+  PinName="execute" LinkedTo=(K2Node_IfThenElse_1 0DB37A57441011AE2188E69F99D7EDC9,)
+  PinName="CanAssassnate?" DefaultValue="false" DefaultValue="false"
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?_MERGED.K2Node_VariableGet_2'"
+VariableReference=(MemberName="CanBeAssassinated",MemberGuid=C185BCC04CC4DA969B611AAF0712614E,bSelfContext=True)
+  PinName="CanBeAssassinated" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_IfThenElse_1 C40F45F6404850D3C718D3AD828DAEC3,)
+  PinName="self"
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:CanBeAssassinated?_MERGED.K2Node_IfThenElse_1'"
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 A1657F254342761C88E9008F9CEBE2E2,)
+  PinName="Condition" DefaultValue="true" DefaultValue="true" LinkedTo=(K2Node_VariableGet_2 E263E2C341C7095461F0B3BFE77D86FC,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_1 5EAFB6914C0E3C2971C203843BEC654F,)
+  PinName="else" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 5EAFB6914C0E3C2971C203843BEC654F,)
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="GetIsInDialogue",MemberGuid=A91782A943BCF0CF57CAA9A8CF57574F)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 FF0570C6448CDCDAEB4954ACED2A2F8C,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="GetIsInDialogue",MemberGuid=A91782A943BCF0CF57CAA9A8CF57574F)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 BD8F5D1047D94F96C59198ACCE4365B5,)
+  PinName="IsInDialogue" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_VariableGet_2 E0D662404FDCF05C6580C28B73360028,)
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:GetIsInDialogue_MERGED.K2Node_VariableGet_2'"
+VariableReference=(MemberName="Is in Dialogue",MemberGuid=D32C8CFE4150FC2839C6759FCC6523F3,bSelfContext=True)
+  PinName="Is in Dialogue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_FunctionResult_0 F74F659B403B263198458E8AB09BD484,)
+  PinName="self"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="RowName",MemberGuid=B518E8A240D513732ECD6ABD38A08F34)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 26CF0ABF456C88D6D992D18BABFDB002,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Resource/DialogueSystem/Blueprint/Interface/BP_I_Dialogue.BP_I_Dialogue_C'",MemberName="RowName",MemberGuid=B518E8A240D513732ECD6ABD38A08F34)
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 143B49AB49920F1E24580AA0B31C7438,)
+  PinName="RowName" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_3 D7C1492546BCFC3E8B415A967BD8A727,)
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.BP_AI_Base:RowName_MERGED.K2Node_VariableGet_3'"
+VariableReference=(MemberName="Row Name",MemberGuid=A7B644E44B1818482570BF987EE077A7,bSelfContext=True)
+  PinName="Row Name" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_FunctionResult_0 F768907744415E476A12E28882110F28,)
+  PinName="self"

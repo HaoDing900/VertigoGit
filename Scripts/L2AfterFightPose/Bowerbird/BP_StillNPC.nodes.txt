@@ -1,0 +1,3215 @@
+
+GRAPH  MoveTowardTarget
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="AddMovementInput",bSelfContext=True)
+  execute IN default= links=K2Node_MacroInstance_0 CE40B6EB4C064011684CD48356A6C25A,
+  then OUT default= links=K2Node_CallFunction_12 9D8EAC27450092F2970E2895404627DA,
+  self IN default= links=
+  WorldDirection IN default=0, 0, 0 links=K2Node_CallFunction_5 55A263BF45003B6BF42582A89DD0C0F5,
+  ScaleValue IN default=1.000000 links=
+  bForce IN default=false links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self IN default= links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_PromotableOperator_1 C324A7EF4E5D259D4EE8819D2441A250,K2Node_CallFunction_6 DF41852A47B8F00FBDA2308314A2CC2E,
+
+NODE K2Node_CallFunction_10
+FunctionReference=(MemberName="K2_GetActorRotation",bSelfContext=True)
+  self IN default= links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_9 845D579D484820335B6B06AEEE103426,
+
+NODE K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetWorldDeltaSeconds")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ReturnValue OUT default=0.0 links=K2Node_CallFunction_9 ADCD64FA4F49FB1D6204599D62998D80,
+
+NODE K2Node_CallFunction_12
+FunctionReference=(MemberName="K2_SetActorRotation",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 863761AE4234A06FC9108195E96ADF5B,
+  then OUT default= links=
+  self IN default= links=
+  NewRotation IN default=0, 0, 0 links=K2Node_CallFunction_9 A7674A654B599FEDE41D80A7659E859B,
+  bTeleportPhysics IN default=false links=
+  ReturnValue OUT default=false links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self IN default= links=K2Node_FunctionEntry_0 F2C6CC0348A2BE5656F34FA0A6CA79DB,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_PromotableOperator_1 524742F44031092AC17ABCAC708E541F,K2Node_CallFunction_6 60FAF441467D181E5288E193226C286A,
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+  self IN default= links=
+  InVec IN default=0, 0, 0 links=K2Node_PromotableOperator_1 762B0C1B4C8D1081303005BCDE95EA65,
+  X OUT default=0.0 links=K2Node_CallFunction_4 DDCEE1D84A6011850264DD9C91906001,
+  Y OUT default=0.0 links=K2Node_CallFunction_4 D9EDB2AC4129053B6BB8728B9BDCB1CF,
+  Z OUT default=0.0 links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+  self IN default= links=
+  X IN default=0.0 links=K2Node_CallFunction_3 AC6D07AA481F7B74C108839FA0C7A2E9,
+  Y IN default=0.0 links=K2Node_CallFunction_3 F5EFEAAF449C7BF3D65954B5F31A66B8,
+  Z IN default=0.0 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_5 81690B204968FA60704B3DA170F0E88F,
+
+NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Normal")
+  self IN default= links=
+  A IN default=0, 0, 0 links=K2Node_CallFunction_4 6295F66E49EEB84B2F03DBBEAB1AB657,
+  Tolerance IN default=0.000100 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_0 06CB292A4535EB18877AD48FE6E80A37,
+
+NODE K2Node_CallFunction_6
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FindLookAtRotation")
+  self IN default= links=
+  Start IN default=0, 0, 0 links=K2Node_CallFunction_1 132B44614E7E35630BB19CA071480C36,
+  Target IN default=0, 0, 0 links=K2Node_CallFunction_2 132B44614E7E35630BB19CA071480C36,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_7 F1D31FD245FC388FD298A596839DFC24,
+
+NODE K2Node_CallFunction_7
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakRotator")
+  self IN default= links=
+  InRot IN default=0, 0, 0 links=K2Node_CallFunction_6 9B8C518B4682136C16E156A185EF8ACF,
+  Roll OUT default=0.0 links=
+  Pitch OUT default=0.0 links=
+  Yaw OUT default=0.0 links=K2Node_PromotableOperator_2 2EB3590645CE0E91DAD1D494D07C75D6,
+
+NODE K2Node_CallFunction_8
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeRotator")
+  self IN default= links=
+  Roll IN default=0.0 links=
+  Pitch IN default=0.0 links=
+  Yaw IN default=0.0 links=K2Node_PromotableOperator_2 D0DB4EE64C6A4B14679218A7D74EF3B9,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_9 EB0CDC6D4BE0FF90C525008D681D8408,
+
+NODE K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="RInterpTo")
+NodeComment="InterpSpeed=TurnAroundSpeed"
+  self IN default= links=
+  Current IN default=0, 0, 0 links=K2Node_CallFunction_10 841974D94F15A805E4E3479A0BDD76E0,
+  Target IN default=0, 0, 0 links=K2Node_CallFunction_8 88CCC7D64BBFC975E1B5339E037E8A93,
+  DeltaTime IN default=0.0 links=K2Node_CallFunction_11 B857ABFE4C0F2C7AE6ACB0ACCFBF02DA,
+  InterpSpeed IN default=5.000000 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_12 BA260BDF4A0500FA55E1B6AA0C0DCF54,
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName=" MoveTowardTarget")
+  then OUT default= links=K2Node_MacroInstance_0 5FD7E5DA42B6180EC0CFA4A9E6065036,
+  MoveTarget OUT default= links=K2Node_CallFunction_2 89DB97764195C65ECBC2F890C59277D0,K2Node_MacroInstance_0 E10FF69745D2EDBC946BC5A0C7DA4892,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=K2Node_FunctionEntry_0 567A414046619B22F3AFA0ACD4066D0A,
+  InputObject IN default= links=K2Node_FunctionEntry_0 F2C6CC0348A2BE5656F34FA0A6CA79DB,
+  Is Valid OUT default= links=K2Node_CallFunction_0 4486178B473254D960C7FEB845DCFAD9,
+  Is Not Valid OUT default= links=
+
+NODE K2Node_PromotableOperator_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_VectorVector")
+  A IN default= links=K2Node_CallFunction_2 132B44614E7E35630BB19CA071480C36,
+  B IN default= links=K2Node_CallFunction_1 132B44614E7E35630BB19CA071480C36,
+  ReturnValue OUT default= links=K2Node_CallFunction_3 42AEB3464FABDF886F81768109E5CE0F,
+
+NODE K2Node_PromotableOperator_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+  A IN default= links=K2Node_CallFunction_7 3EA06A8141839858201FCB9364DA15FA,
+  B IN default= links=K2Node_VariableGet_0 66FFB38A4741ADD40E4952A0BA708737,
+  ReturnValue OUT default= links=K2Node_CallFunction_8 DEE4E7C841C211EEFD21A2BD6810B8D3,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="FacingYawOffsetForFollow",MemberGuid=C1981AF247EA173D04FC8E9816A0505D,bSelfContext=True)
+  FacingYawOffsetForFollow OUT default=0.0 links=K2Node_PromotableOperator_2 248908A541750CB081524E9D334663ED,
+  self IN default= links=
+
+GRAPH CharacterOutline
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkinnedMeshComponent'",MemberName="SetLeaderPoseComponent")
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  NewLeaderBoneComponent IN default= links=
+  bForceUpdate IN default=false links=
+  bInFollowerShouldTickPose IN default=false links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkinnedMeshComponent'",MemberName="SetLeaderPoseComponent")
+  execute IN default= links=K2Node_FunctionEntry_0 59EF34AD400E0765B0E817A52DB03794,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 F70E3671478B4EFA3617C48E621B93A9,
+  NewLeaderBoneComponent IN default= links=K2Node_VariableGet_0 65F914B84ADB213730E115B91E546042,
+  bForceUpdate IN default=true links=
+  bInFollowerShouldTickPose IN default=false links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="CharacterOutline")
+  then OUT default= links=K2Node_CallFunction_2 03B4675A404BE589F8B7FBB6B6B3F03B,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_2 A8BC3A5448183F04072A89B7ABB84B16,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="Outline",bSelfContext=True)
+  Outline OUT default= links=K2Node_CallFunction_2 9DAB94344F8BD8B7E757FC8F5646F150,
+  self IN default= links=
+
+GRAPH DestroyIfNotOnStage
+
+NODE EdGraphNode_Comment_1
+NodeComment="Legacy"
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 F6A5C99F4FABEB1B770A8F9BBF8321AC,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="IsActiveStage")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  StageToCheck IN default=None links=K2Node_VariableGet_4 C6367D7C42204702A5E2C69A2392DB9F,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_0 578177B24D6AF3E2BCC598AA75212FC7,
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ReturnValue OUT default= links=K2Node_DynamicCast_1 AF28E6CA47EF39AE077F7680F03FB61E,
+
+NODE K2Node_DynamicCast_1
+  execute IN default= links=
+  then OUT default= links=K2Node_IfThenElse_3 CD2FF6024A9AF414951FE8A80F155C35,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_3 7C211DF84FC9C4F18E9470A61EBC0FCF,
+  AsBP VTG Game Instance OUT default= links=K2Node_VariableGet_3 C26DC66A449BD12C047D129A9F417570,
+  bSuccess OUT default= links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="DestroyIfNotOnStage")
+  then OUT default= links=K2Node_IfThenElse_0 CD2FF6024A9AF414951FE8A80F155C35,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 9DEA0AE349BBEEEDDA4E3487212E5CBB,
+  Condition IN default=true links=K2Node_CallFunction_2 C8E537A342C4306C56999A836D0FDDF2,
+  then OUT default= links=
+  else OUT default= links=K2Node_CallFunction_1 3E406C0D4EF01914BBDEA8B3893C2A9D,
+
+NODE K2Node_IfThenElse_3
+  execute IN default= links=K2Node_DynamicCast_1 8E5484614937DA898A87C085F86DFC15,
+  Condition IN default=true links=K2Node_PromotableOperator_0 CD75D4D84F3EE2F5E607588F8C3948E1,
+  then OUT default= links=
+  else OUT default= links=
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  A IN default= links=K2Node_VariableGet_3 673E5901423367474922DE887B0319F2,
+  B IN default= links=K2Node_VariableGet_1 4A5222F9433D40032ADCFE83F283395C,
+  ReturnValue OUT default= links=K2Node_IfThenElse_3 578177B24D6AF3E2BCC598AA75212FC7,
+  ErrorTolerance IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="ActiveStage",MemberGuid=0363BFFD4A61B8B15C619E9689D5A144,bSelfContext=True)
+  ActiveStage OUT default=None links=K2Node_PromotableOperator_0 EE07F87D41CEF00581AF54A7B05DA85B,
+  self IN default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+  CurrentStage OUT default=None links=K2Node_PromotableOperator_0 5246B9A04B0738960AAE2D8FC662283F,
+  self IN default= links=K2Node_DynamicCast_1 FBA829464C39FC4365E15F9BB67A5C54,
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="ActiveStage",MemberGuid=0363BFFD4A61B8B15C619E9689D5A144,bSelfContext=True)
+  ActiveStage OUT default=None links=K2Node_CallFunction_2 56B452E842D8AC3E80632CB3DC4B086D,
+  self IN default= links=
+
+GRAPH Detect If in Cutscene
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_0 4DA20FC649CE85A8DB40A0A2F85BE5AE,
+  ReturnValue OUT default= links=K2Node_Message_0 F262337C464ADA48D14C1D9B0B61E442,
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="Gameplay_TurnOnCapsuleCollision",MemberGuid=456D2F304ABA96B5546E91A2D9F6BE3F,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 C6CC0D63460B744A63BD3F96735B03BB,
+  then OUT default= links=K2Node_CallFunction_3 953CF55D403D87F2E677559053716816,
+  self IN default= links=
+
+NODE K2Node_CallFunction_29
+FunctionReference=(MemberName="Cine_TurnoffCapsuleCollision",MemberGuid=378F89724E119B3BA90586BE1A8796F0,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 4A1591BF4A3FCC20D76F8293B7A821A9,
+  then OUT default= links=K2Node_Message_0 0B5D1E594C758F15BD0BF1A2E7AF99F8,
+  self IN default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_CallFunction_1 A40B555441625AA07E12C1B05F684677,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_2 923C14574AF37F7B742E63A3B6AB1301,
+  NewMovementMode IN default=MOVE_Walking links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_Message_0 F69256B841B42079752A40A838BCD30E,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_3 923C14574AF37F7B742E63A3B6AB1301,
+  NewMovementMode IN default=MOVE_None links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Detect If in Cutscene")
+  then OUT default= links=K2Node_IfThenElse_0 5553EF8E49F10400A4C2F79B45130D50,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 5B6B67EF4D09F19CB76C3C9EF1E9A44B,
+  Condition IN default=true links=K2Node_VariableGet_1 D52C1A9E43B5F907FD8139893EB50E10,
+  then OUT default= links=K2Node_CallFunction_29 33DE4AD04AFA1B135CA3A597ED7D1F9B,
+  else OUT default= links=K2Node_CallFunction_1 50A3158D41378F8747A24C9C1CF1E7F4,
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  execute IN default= links=K2Node_CallFunction_29 C28FAD864409D1EBE5BA079C5E45425B,
+  then OUT default= links=K2Node_CallFunction_4 953CF55D403D87F2E677559053716816,
+  self IN default= links=K2Node_CallFunction_0 645A4A6540CC681150EE7B8739362199,
+  IsCutscene IN default=false links=K2Node_VariableGet_1 D52C1A9E43B5F907FD8139893EB50E10,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 CFC769534C341D49830AAA8BDEBB8E7D,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_Message_0 1A0FB93544EE0018B9638BB3CC86B097,K2Node_IfThenElse_0 FA0B4E1549413DA6409240839A044C55,
+  self IN default= links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_3 60F67A8F4D64228EFBEB38A299D2123E,
+  self IN default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_4 60F67A8F4D64228EFBEB38A299D2123E,
+  self IN default= links=
+
+GRAPH EventGraph
+
+NODE EdGraphNode_Comment_0
+NodeComment="Collision"
+
+NODE EdGraphNode_Comment_1
+NodeComment="Unused"
+
+NODE EdGraphNode_Comment_2
+NodeComment="Look At"
+
+NODE EdGraphNode_Comment_3
+NodeComment="Interact"
+
+NODE EdGraphNode_Comment_36
+NodeComment="BPLM Related At Last"
+
+NODE EdGraphNode_Comment_4
+NodeComment="Follow"
+
+NODE EdGraphNode_Comment_6
+NodeComment="Initialize"
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="CharacterOutline",MemberGuid=ADBA8E8349B0EBBCFE60B6B80EB50F97,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_27 4D04BAF24FE2D0977C14168CAA66C563,
+  then OUT default= links=K2Node_CallFunction_11 9AF735494CD4E45A6A995CA7E7E208FE,
+  self IN default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="SetInteractionEnabled",MemberGuid=AF60AC174DB370DCECAEDEA20F2E7704)
+  execute IN default= links=K2Node_CallFunction_3 2B622C894E800E01297AF7AC774D2888,
+  then OUT default= links=K2Node_VariableSet_4 F4E5E2784C19DCCAE4DD21A87C1F28CE,
+  self IN default= links=K2Node_VariableGet_1 9AED168649718353C13D7987AE2F4570,
+  IsInteractionEnabled IN default=false links=
+
+NODE K2Node_CallFunction_10
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowWidget",MemberGuid=55FADF3D4A6A47A480EBE98843EEA563)
+  execute IN default= links=K2Node_CallFunction_19 7756F1B7480FED8BCF216498DFF6696B,
+  then OUT default= links=K2Node_CallFunction_9 31D02C19478703DEA4C727A92A2286D5,
+  self IN default= links=K2Node_VariableGet_7 9AED168649718353C13D7987AE2F4570,
+  bNewVisibility IN default=true links=
+
+NODE K2Node_CallFunction_11
+FunctionReference=(MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 4FF2D59C4E7B8A739FD1A3A64E05E189,
+  then OUT default= links=K2Node_CallFunction_12 CA47A0384E2382DFFFBC489838022C47,
+  self IN default= links=
+
+NODE K2Node_CallFunction_12
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN default= links=K2Node_CallFunction_11 97E76FAC4A0A046DDD072E88DF1A2261,
+  then OUT default= links=K2Node_CallFunction_14 961DC87547C4568818563A8FB3A41844,
+  self IN default= links=
+  WorldContextObject IN default= links=
+  Duration IN default=0.400000 links=
+  LatentInfo IN default=(Linkage=-1,UUID=-1,ExecutionFunction=\ links=
+
+NODE K2Node_CallFunction_13
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_22 C01652634392DA2143FAFBA0B2188F45,
+  ReturnValue OUT default= links=K2Node_Message_1 4D09B74740F61982F50F51B01A523FDA,
+
+NODE K2Node_CallFunction_14
+FunctionReference=(MemberName="Detect if to interact when start?",MemberGuid=B2CC945D47D6AB60F7D2D196B04ED2F5,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_12 8369BECC405CA6728637FE90E8BACFDB,
+  then OUT default= links=K2Node_CallFunction_29 58AD2EAE46864D0CB728139ED8C584AC,
+  self IN default= links=
+
+NODE K2Node_CallFunction_15
+FunctionReference=(MemberName="GetDistanceTo",bSelfContext=True)
+  self IN default= links=
+  OtherActor IN default= links=K2Node_VariableGet_17 FEB586844B843BE8427BF8BBC6AA1959,
+  ReturnValue OUT default=0.0 links=K2Node_PromotableOperator_0 E24EA7EA46D9EC7339D1099ECD39F786,
+
+NODE K2Node_CallFunction_16
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+NodeComment="Sa?"
+  execute IN default= links=K2Node_IfThenElse_0 CBBDEC3949F644468E2981AA55F3B073,
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ActorClass IN default= links=
+  ReturnValue OUT default= links=K2Node_VariableGet_10 219AEC85446B2B7E4CD969B3F7129E8F,
+
+NODE K2Node_CallFunction_17
+FunctionReference=(MemberName=" MoveTowardTarget",MemberGuid=C1D1181746A9EACE3703C281EA4F6C72,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_7 73B32BFD405BCD145D0975AC4F32FDA2,
+  then OUT default= links=
+  self IN default= links=
+  MoveTarget IN default= links=K2Node_VariableGet_15 C2BB10F44895D07ACE1331845FDBD8AE,
+
+NODE K2Node_CallFunction_18
+FunctionReference=(MemberName="GetDistanceTo",bSelfContext=True)
+  self IN default= links=
+  OtherActor IN default= links=K2Node_VariableGet_12 245E78184E94ECEA804130B8C6C74E72,
+  ReturnValue OUT default=0.0 links=K2Node_PromotableOperator_1 E24EA7EA46D9EC7339D1099ECD39F786,
+
+NODE K2Node_CallFunction_19
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=
+  then OUT default= links=K2Node_CallFunction_10 11250A8B442B9F936BD69BAB7963F861,
+  self IN default= links=K2Node_VariableGet_24 629C76844989ACD6A0C07E95FB0D60BD,
+  NewType IN default=QueryOnly links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+NodeComment="To be edited for blueprint Switch"
+  execute IN default= links=K2Node_IfThenElse_0 6F153AA4417C3E0B4F1EF9B03E95FC7B,
+  then OUT default= links=K2Node_CallFunction_28 CAEAC0EB44919FD448D19BA5A94687CC,
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ActorClass IN default= links=
+  ReturnValue OUT default= links=K2Node_VariableGet_6 80BBFCE146990DFA830142A1F0871579,
+
+NODE K2Node_CallFunction_20
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_7 EB02DA334ADF8D8DC309499020BAE0CE,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_21 676916AA49A7D11813FC08AECD9D0E7F,
+  NewType IN default=QueryAndPhysics links=
+
+NODE K2Node_CallFunction_21
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_6 F942A20F480E48A57CC9CC9BBF813F4A,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_21 676916AA49A7D11813FC08AECD9D0E7F,
+  NewType IN default=NoCollision links=
+
+NODE K2Node_CallFunction_23
+FunctionReference=(MemberName="TurnOffInteract",MemberGuid=1010C9774C3DEEBB6CE7C6BCF6188B52,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_2 4330085244E3F0969F5BA7A7561BBE25,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_24
+FunctionReference=(MemberName="TurnOnInteract",MemberGuid=6E73616743E027E187A0DDB1A8B51B20,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_2 CFBCB26E46A94554C50BD7B0719E1059,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_25
+FunctionReference=(MemberName="Go to Location",MemberGuid=8121C920453A8D45D6163A9E1ADEBD78,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_5 73B32BFD405BCD145D0975AC4F32FDA2,
+  then OUT default= links=
+  self IN default= links=
+  GoToLocationTarget IN default= links=K2Node_VariableGet_18 D700D87D41C57406ECAAEA96D9294F60,
+
+NODE K2Node_CallFunction_26
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_4 AEF832E34BC7CC1F9AE5B2BBACB45EBE,
+  then OUT default= links=K2Node_CallFunction_3 11250A8B442B9F936BD69BAB7963F861,
+  self IN default= links=K2Node_VariableGet_25 629C76844989ACD6A0C07E95FB0D60BD,
+  NewType IN default=NoCollision links=
+
+NODE K2Node_CallFunction_27
+FunctionReference=(MemberName="Detect If in Cutscene",MemberGuid=8484118D46A16A52405A9FBBB35E319E,bSelfContext=True)
+  execute IN default= links=K2Node_Event_0 450D22434BD769767BAC75A575AA1D90,
+  then OUT default= links=K2Node_CallFunction_0 4CB162EE48E18BFF8C86A790EE432255,
+  self IN default= links=
+
+NODE K2Node_CallFunction_28
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+NodeComment="Split Param into 2 variables"
+  execute IN default= links=K2Node_CallFunction_2 6BE521BD4E6962B26455FBA5E639359D,
+  then OUT default= links=
+  self IN default= links=
+  Dialogue IN default= links=
+  PlayParams IN default=(StartFromID=\ links=
+  PlayParams_StartFromID IN default=None links=
+  PlayParams_Priority IN default=-1 links=
+  ReturnValue OUT default=false links=
+
+NODE K2Node_CallFunction_29
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN default= links=K2Node_CallFunction_14 8D56624F4C32E33A5DE80B8F17941CF6,
+  then OUT default= links=K2Node_CallFunction_7 B4FE8519424BDA265DB959A02FE10C5B,
+  self IN default= links=
+  WorldContextObject IN default= links=
+  Duration IN default=0.2 links=
+  LatentInfo IN default=(Linkage=-1,UUID=-1,ExecutionFunction=\ links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowWidget",MemberGuid=55FADF3D4A6A47A480EBE98843EEA563)
+NodeComment="DefaultTurnoffToPreventGlitch"
+  execute IN default= links=K2Node_CallFunction_26 7756F1B7480FED8BCF216498DFF6696B,
+  then OUT default= links=K2Node_CallFunction_1 31D02C19478703DEA4C727A92A2286D5,
+  self IN default= links=K2Node_VariableGet_1 9AED168649718353C13D7987AE2F4570,
+  bNewVisibility IN default=false links=
+
+NODE K2Node_CallFunction_30
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_23 C01652634392DA2143FAFBA0B2188F45,
+  ReturnValue OUT default= links=K2Node_Message_2 4D09B74740F61982F50F51B01A523FDA,
+
+NODE K2Node_CallFunction_31
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+NodeComment="Split Param into 2 variables"
+  execute IN default= links=K2Node_Message_0 2CFB7D374612AFF06E5AF1BF3AA21367,
+  then OUT default= links=
+  self IN default= links=K2Node_Message_0 F6204EAB4CDC7DF2207B7692463511FF,
+  Dialogue IN default= links=K2Node_VariableGet_3 8A8E94164D68560066B53CAB1DA39EE8,
+  PlayParams IN default=(StartFromID=\ links=
+  PlayParams_StartFromID IN default=None links=K2Node_VariableGet_0 FED1712D4F3AC9D93B5A8C851E3CADA5,
+  PlayParams_Priority IN default=-1 links=
+  ReturnValue OUT default=false links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="K2_SetTimerDelegate")
+NodeComment="AC Interact"
+  execute IN default= links=K2Node_IfThenElse_6 E7DAB42D47ABD5CB12CAB290CD49F944,
+  then OUT default= links=
+  self IN default= links=
+  Delegate IN default= links=K2Node_CustomEvent_0 E4F4A5844013850F4F888688F192FB6C,
+  Time IN default=0.700000 links=
+  bLooping IN default=true links=
+  InitialStartDelay IN default=0.000000 links=
+  InitialStartDelayVariance IN default=0.000000 links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  PlayerIndex IN default=0 links=
+  ReturnValue OUT default= links=K2Node_DynamicCast_0 35B957A54E4BF03E53B5B2B27803F203,
+
+NODE K2Node_CallFunction_6
+FunctionReference=(MemberName="Set AC Interact",MemberGuid=D219F05A496885D76C9EBF99C7B21B91,bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_1 96DACFD640C6372EB98C219ACA8CD083,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_7
+FunctionReference=(MemberName="DestroyIfNotOnStage",MemberGuid=CE6F78A74598DCD8F2CE689D780FD263,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_29 E12ED5BC46449E257840C58427A9F859,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_8
+FunctionReference=(MemberName="Set AC Interact",MemberGuid=D219F05A496885D76C9EBF99C7B21B91,bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_5 96DACFD640C6372EB98C219ACA8CD083,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="SetInteractionEnabled",MemberGuid=AF60AC174DB370DCECAEDEA20F2E7704)
+  execute IN default= links=K2Node_CallFunction_10 2B622C894E800E01297AF7AC774D2888,
+  then OUT default= links=K2Node_VariableSet_6 F4E5E2784C19DCCAE4DD21A87C1F28CE,
+  self IN default= links=K2Node_VariableGet_7 9AED168649718353C13D7987AE2F4570,
+  IsInteractionEnabled IN default=true links=
+
+NODE K2Node_ComponentBoundEvent_0
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="OnInteract_Server__DelegateSignature",MemberGuid=C1D0D7E5442740D94401568332C17F81)
+CustomFunctionName="BndEvt__BP_StillNPC_AC_ActorInteractionComponent_K2Node_ComponentBoundEvent_0_OnInteract_Server__DelegateSignature"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_3 EC388EBE44AAAD8657AAA3B6ACAFDBCD,
+  InventoryComponent OUT default= links=
+  InteractionComponent OUT default= links=
+
+NODE K2Node_CustomEvent_0
+CustomFunctionName="Set AC Interact"
+  OutputDelegate OUT default= links=K2Node_CallFunction_4 CE583CF54E399F53E8489DB8B54012BA,
+  then OUT default= links=K2Node_IfThenElse_1 D8C5FF444E05C2F8178D44B3AECD30D8,
+
+NODE K2Node_CustomEvent_1
+CustomFunctionName="DisableInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_CustomEvent_2
+CustomFunctionName="EnableInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_CustomEvent_3
+CustomFunctionName="TurnOnInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_CustomEvent_4
+CustomFunctionName="TurnOffInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_26 53DABAD54CB3AADC34EA17962ED0C42A,
+
+NODE K2Node_CustomEvent_5
+CustomFunctionName="Detect if to interact when start?"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_6 82697550434F1F8859C6AABD46324408,
+
+NODE K2Node_CustomEvent_6
+CustomFunctionName="Cine_TurnoffCapsuleCollision"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_21 CB21B8C24426C330E9BE87995A51CF95,
+
+NODE K2Node_CustomEvent_7
+CustomFunctionName="Gameplay_TurnOnCapsuleCollision"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_20 CB21B8C24426C330E9BE87995A51CF95,
+
+NODE K2Node_CustomEvent_8
+CustomFunctionName="LookAt"
+NodeComment="no need to tick because its on ABP that auto refresh "
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_Message_2 7361B72B45D9378A7E89BD86B51DB078,
+  LookAtTarget OUT default= links=K2Node_Message_2 2DFF61164B44B0CE9E8E11A7B156F6CB,
+
+NODE K2Node_CustomEvent_9
+CustomFunctionName="StopLook"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_Message_1 7361B72B45D9378A7E89BD86B51DB078,
+
+NODE K2Node_DynamicCast_0
+  execute IN default= links=K2Node_IfThenElse_3 7BD389554F2FCF85CE73728422165F8A,
+  then OUT default= links=K2Node_Message_0 ACDD81AB4D346FF98FF3D6A054F2401D,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_5 13D1EA5E48D0F6B346E80E8445599390,
+  AsPC Game VTG OUT default= links=K2Node_Message_0 7D8B4EC242C7D001B8BCE0A0965DE6A2,
+  bSuccess OUT default= links=
+
+NODE K2Node_Event_0
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_27 8BACB62141B434D966EAD8B23682D096,
+
+NODE K2Node_Event_1
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick")
+NodeComment="Default turned off in Class Default. Would be opened by Follow Function"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_Knot_0 429A40804402808FDF81D1AE1D9F16B2,
+  DeltaSeconds OUT default=0.0 links=
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=
+  Condition IN default=true links=K2Node_VariableGet_9 23BCBF724FFC96CBDF0BDC9E2CF410C0,
+  then OUT default= links=K2Node_CallFunction_16 267134334D7B636A9C1BF7A720CFFA07,
+  else OUT default= links=K2Node_CallFunction_2 267134334D7B636A9C1BF7A720CFFA07,
+
+NODE K2Node_IfThenElse_1
+  execute IN default= links=K2Node_CustomEvent_0 A8471D9F4E6F48961DBE90A1E2B49D03,
+  Condition IN default=true links=K2Node_VariableGet_4 F65AC23242A0674A933A858EC41B509E,
+  then OUT default= links=
+  else OUT default= links=K2Node_IfThenElse_2 D8C5FF444E05C2F8178D44B3AECD30D8,
+
+NODE K2Node_IfThenElse_2
+  execute IN default= links=K2Node_IfThenElse_1 4330085244E3F0969F5BA7A7561BBE25,
+  Condition IN default=true links=K2Node_VariableGet_5 CC9DCB1C4ED9E9C2B931948791A8F496,
+  then OUT default= links=K2Node_CallFunction_24 5C97FCA24C5798B7FE6160816B5573A1,
+  else OUT default= links=K2Node_CallFunction_23 BBF57925471C84D1D302E9ABA287946B,
+
+NODE K2Node_IfThenElse_3
+  execute IN default= links=K2Node_ComponentBoundEvent_0 6CB9AF4F4641609F13144BB527CAD9D0,
+  Condition IN default=true links=K2Node_VariableGet_11 6BC60ED743704FED72F984A4AC71306C,
+  then OUT default= links=K2Node_DynamicCast_0 05E5F8F8440D84345BC990B1A8469CD9,
+  else OUT default= links=
+
+NODE K2Node_IfThenElse_4
+  execute IN default= links=K2Node_Knot_0 490FBDD24DCF9E9A30BDDBAD5116D90D,
+  Condition IN default=true links=K2Node_VariableGet_8 B0AE94834A912475B77EFB8550302A5C,
+  then OUT default= links=
+  else OUT default= links=K2Node_MacroInstance_0 5D01E16147286080DBC4A98064EFFBB2,
+
+NODE K2Node_IfThenElse_5
+  execute IN default= links=K2Node_MacroInstance_0 074498254206D4ED107188B7FC23608B,
+  Condition IN default=true links=K2Node_PromotableOperator_0 8AF6169D4FC191AF25BD4694B7A61B5B,
+  then OUT default= links=K2Node_CallFunction_25 67A6CE2A42A08523F6CADAB4EB990D1A,
+  else OUT default= links=K2Node_VariableSet_0 61F8D65C44EEE7ACF63ED8A911FC7097,
+
+NODE K2Node_IfThenElse_6
+  execute IN default= links=K2Node_CustomEvent_5 7D923A05466CA5B0EDCF6CBD46066CF5,
+  Condition IN default=true links=K2Node_VariableGet_20 0F4ECA8F4F00BBF41E0CF6A005B595D1,
+  then OUT default= links=
+  else OUT default= links=K2Node_CallFunction_4 BAECB237473D4CCB2AF69D956A6F8247,
+
+NODE K2Node_IfThenElse_7
+  execute IN default= links=K2Node_MacroInstance_1 074498254206D4ED107188B7FC23608B,
+  Condition IN default=true links=K2Node_PromotableOperator_1 8AF6169D4FC191AF25BD4694B7A61B5B,
+  then OUT default= links=K2Node_CallFunction_17 4F8B9F1A489DDDABC9944DA259165730,
+  else OUT default= links=
+
+NODE K2Node_Knot_0
+  InputPin IN default= links=K2Node_Event_1 7380BBF04B402A99D533DCB4CE7519AA,
+  OutputPin OUT default= links=K2Node_IfThenElse_4 A4BE48EA4813A92FB8CB67BE02565305,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+NodeComment="Location Priority > Follow Character"
+  exec IN default= links=K2Node_IfThenElse_4 829AF76240EECFFA01D347BCEE424F11,
+  InputObject IN default= links=K2Node_VariableGet_16 68E038974E577C47E391C9BDAC873D8A,
+  Is Valid OUT default= links=K2Node_IfThenElse_5 7DD0483C440EF309892B668040A464CB,
+  Is Not Valid OUT default= links=K2Node_MacroInstance_1 5D01E16147286080DBC4A98064EFFBB2,
+
+NODE K2Node_MacroInstance_1
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=K2Node_MacroInstance_0 B1DBF89F473359C7DDDDEBBE8F6A7D4B,
+  InputObject IN default= links=K2Node_VariableGet_13 0E4062514CA889BDB4EF1E9BA089ED30,
+  Is Valid OUT default= links=K2Node_IfThenElse_7 7DD0483C440EF309892B668040A464CB,
+  Is Not Valid OUT default= links=
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BI_SharedComponentAccess.BI_SharedComponentAccess_C'",MemberName="Get Shared Component Narrative",MemberGuid=F6C5708B494D0706B2CDF49240E5C20A)
+  execute IN default= links=K2Node_DynamicCast_0 4C4E178D416ACE9053DB62B22B35B46A,
+  then OUT default= links=K2Node_CallFunction_31 CAEAC0EB44919FD448D19BA5A94687CC,
+  self IN default= links=K2Node_DynamicCast_0 034875CC4BBE5B4994D6F2A58427B756,
+  NarrativeShared OUT default= links=K2Node_CallFunction_31 3424E37C4A411F7A5F7F9AAE28C7D964,
+
+NODE K2Node_Message_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=K2Node_CustomEvent_9 23A3F4774EDFA694260236BB3E3D381A,
+  then OUT default= links=
+  self IN default= links=K2Node_CallFunction_13 C8D8B2CB47572CAD68A2E79ACBAF20A3,
+  LookTarget IN default= links=
+
+NODE K2Node_Message_2
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=K2Node_CustomEvent_8 E92E3E104E7174C455635DA9F8252E36,
+  then OUT default= links=
+  self IN default= links=K2Node_CallFunction_30 C8D8B2CB47572CAD68A2E79ACBAF20A3,
+  LookTarget IN default= links=K2Node_CustomEvent_8 83D6D8B04FE85A0762F6A2B16B9DD64D,
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  A IN default= links=K2Node_CallFunction_15 71D46D5D4680A689B2F6CA83D9DE18E9,
+  B IN default= links=K2Node_VariableGet_19 79BA5FF4456B3E8D3005D1A690026B21,
+  ReturnValue OUT default= links=K2Node_IfThenElse_5 A07989B64B2AA327735FBD918F30FE43,
+  ErrorTolerance IN default= links=
+
+NODE K2Node_PromotableOperator_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  A IN default= links=K2Node_CallFunction_18 71D46D5D4680A689B2F6CA83D9DE18E9,
+  B IN default= links=K2Node_VariableGet_14 E5F8F70A44E7F02AF8729BABAEE1047D,
+  ReturnValue OUT default= links=K2Node_IfThenElse_7 A07989B64B2AA327735FBD918F30FE43,
+  ErrorTolerance IN default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Play Params Start from ID",MemberGuid=94A9AA264160057A64F4E190645924A3,bSelfContext=True)
+  Play Params Start from ID OUT default=None links=K2Node_CallFunction_31 8C215B114348AC21D88778AE8037F25C,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=K2Node_CallFunction_1 4AB7CD4F471A0631EAD351872FD44B7C,K2Node_CallFunction_3 E560E8F841226E3B4D5BF0A44C3F5F65,
+  self IN default= links=
+
+NODE K2Node_VariableGet_10
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+  Narrative OUT default= links=
+  self IN default= links=K2Node_CallFunction_16 FD668F4F49F98D62B2D4C980C2510A22,
+
+NODE K2Node_VariableGet_11
+VariableReference=(MemberName="DialogueUponInteract?",MemberGuid=90FA1E31451E557F2963279A10CCD4FE,bSelfContext=True)
+  DialogueUponInteract? OUT default=false links=K2Node_IfThenElse_3 119AF14747A352B6F61F9DB8F70120D0,
+  self IN default= links=
+
+NODE K2Node_VariableGet_12
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_CallFunction_18 4A2FC4F440D378AC33B9A4887C6EEF00,
+  self IN default= links=
+
+NODE K2Node_VariableGet_13
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_MacroInstance_1 8C932E47425522E087FF038B080A020B,
+  self IN default= links=
+
+NODE K2Node_VariableGet_14
+VariableReference=(MemberName="FollowDistance",MemberGuid=8F98E6ED4344C4E138C8E79CAAC04F69,bSelfContext=True)
+  FollowDistance OUT default=0.0 links=K2Node_PromotableOperator_1 AA4D4CFB4FED4147FD5035AD953C3673,
+  self IN default= links=
+
+NODE K2Node_VariableGet_15
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_CallFunction_17 934C65144DA550229113E28E56D2A7A0,
+  self IN default= links=
+
+NODE K2Node_VariableGet_16
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_MacroInstance_0 8C932E47425522E087FF038B080A020B,
+  self IN default= links=
+
+NODE K2Node_VariableGet_17
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_15 4A2FC4F440D378AC33B9A4887C6EEF00,
+  self IN default= links=
+
+NODE K2Node_VariableGet_18
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_25 5063C2554E1473EE051570895B122971,
+  self IN default= links=
+
+NODE K2Node_VariableGet_19
+VariableReference=(MemberName="ArriveDistance",MemberGuid=27EC9D6343D954041AB19D9343B8ACB6,bSelfContext=True)
+  ArriveDistance OUT default=0.0 links=K2Node_PromotableOperator_0 AA4D4CFB4FED4147FD5035AD953C3673,
+  self IN default= links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+NodeComment="(For Interaction Element Icon.)Don\'t change the scale or collision of the cube"
+  Cube(CollideWithISX) OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_20
+VariableReference=(MemberName="TurnoffInteraction4ever(For the Level)",MemberGuid=DF968A3A44DC1289D8D14FB2B02E6A95,bSelfContext=True)
+  TurnoffInteraction4ever(For the Level) OUT default=false links=K2Node_IfThenElse_6 5136DAE546D28475CDAC36B976D51C46,
+  self IN default= links=
+
+NODE K2Node_VariableGet_21
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_21 4E548C52445A7B219606E481AD8B7DF4,K2Node_CallFunction_20 4E548C52445A7B219606E481AD8B7DF4,
+  self IN default= links=
+
+NODE K2Node_VariableGet_22
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_13 2F0738564CE46CBA3385E7B56CB7582F,
+  self IN default= links=
+
+NODE K2Node_VariableGet_23
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_30 2F0738564CE46CBA3385E7B56CB7582F,
+  self IN default= links=
+
+NODE K2Node_VariableGet_24
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+  Cube(CollideWithISX) OUT default= links=K2Node_CallFunction_19 13989A6744D0414204ED83AE0C68C7F9,
+  self IN default= links=
+
+NODE K2Node_VariableGet_25
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+  Cube(CollideWithISX) OUT default= links=K2Node_CallFunction_26 13989A6744D0414204ED83AE0C68C7F9,
+  self IN default= links=
+
+NODE K2Node_VariableGet_26
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=K2Node_VariableSet_5 1E520C3F4F8BACA69F812099B97CB411,K2Node_VariableSet_1 1E520C3F4F8BACA69F812099B97CB411,K2Node_VariableSet_6 1E520C3F4F8BACA69F812099B97CB411,K2Node_VariableSet_4 1E520C3F4F8BACA69F812099B97CB411,
+  self IN default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberName="Dialogue",MemberGuid=C7D8073A4EE84D7DF6CCAF9E5E3C0A29,bSelfContext=True)
+  Dialogue OUT default= links=K2Node_CallFunction_31 FCF6ED164525E1EA5C1CA5873A440CB5,
+  self IN default= links=
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_IfThenElse_1 6CD70052496613DD186510BDE0CB9E99,
+  self IN default= links=
+
+NODE K2Node_VariableGet_5
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  CanInteract? OUT default=false links=K2Node_IfThenElse_2 6CD70052496613DD186510BDE0CB9E99,
+  self IN default= links=
+
+NODE K2Node_VariableGet_6
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BackUp/BP_Player_May.BP_Player_May_C'",MemberName="Narrative")
+  Narrative OUT default= links=
+  self IN default= links=K2Node_CallFunction_2 FD668F4F49F98D62B2D4C980C2510A22,
+
+NODE K2Node_VariableGet_7
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=K2Node_CallFunction_9 4AB7CD4F471A0631EAD351872FD44B7C,K2Node_CallFunction_10 E560E8F841226E3B4D5BF0A44C3F5F65,
+  self IN default= links=
+
+NODE K2Node_VariableGet_8
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_IfThenElse_4 07572CB743E0A95706CBE999A79E719A,
+  self IN default= links=
+
+NODE K2Node_VariableGet_9
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/PC_Game_VTG.PC_Game_VTG_C'",MemberName="SaLevel?",MemberGuid=D4F8CAB741A7568427519A9299C09443)
+  SaLevel? OUT default=false links=K2Node_IfThenElse_0 7CB06EFA49BD15F671BAC8B351D9E0D8,
+  self IN default= links=
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_5 9593757842A1E7A61D31ADB94AF34231,
+  then OUT default= links=
+  GoToLocationTarget IN default= links=
+  Output_Get OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=K2Node_VariableSet_2 AF5B6C3D40A4C382BDB8138B1FC159A1,
+  then OUT default= links=K2Node_CallFunction_6 4BBD0DC046E57A490AFCAAB2B6693B18,
+  ShowInteractionIcon IN default=false links=
+  Output_Get OUT default=false links=
+  self IN default= links=K2Node_VariableGet_26 7E66EFEE4B7D7AC8486C1A97B3C67121,
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=K2Node_VariableSet_1 F4E5E2784C19DCCAE4DD21A87C1F28CE,
+  CanInteract? IN default=false links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_3
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=K2Node_VariableSet_5 F4E5E2784C19DCCAE4DD21A87C1F28CE,
+  CanInteract? IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_4
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=K2Node_CallFunction_1 42BE12024547AAC8BF9F80BC30BFFCAC,
+  then OUT default= links=
+  ShowInteractionIcon IN default=false links=
+  Output_Get OUT default=false links=
+  self IN default= links=K2Node_VariableGet_26 7E66EFEE4B7D7AC8486C1A97B3C67121,
+
+NODE K2Node_VariableSet_5
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=K2Node_VariableSet_3 AF5B6C3D40A4C382BDB8138B1FC159A1,
+  then OUT default= links=K2Node_CallFunction_8 4BBD0DC046E57A490AFCAAB2B6693B18,
+  ShowInteractionIcon IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=K2Node_VariableGet_26 7E66EFEE4B7D7AC8486C1A97B3C67121,
+
+NODE K2Node_VariableSet_6
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=K2Node_CallFunction_9 42BE12024547AAC8BF9F80BC30BFFCAC,
+  then OUT default= links=
+  ShowInteractionIcon IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=K2Node_VariableGet_26 7E66EFEE4B7D7AC8486C1A97B3C67121,
+
+NODE K2Node_MakeStruct_0
+  DialoguePlayParams OUT default= links=
+  StartFromID IN default= links=
+  Priority IN default= links=
+
+NODE K2Node_MakeStruct_1
+  DialoguePlayParams OUT default= links=
+  StartFromID IN default= links=
+  Priority IN default= links=
+
+GRAPH GetMovementFacingRotation
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGMovementFacing'",MemberName="MovementFacingRotation")
+NodeComment="Shared with Follow. Input is visual WORLD heading; output is Capsule RELATIVE rotation. Mesh transform is unchanged."
+  self IN default= links=
+  Character IN default= links=K2Node_Self_0 A64B44AB49538D8686204291831EB882,
+  DesiredWorldRotation IN default=0, 0, 0 links=K2Node_FunctionEntry_0 D676AFB44BBCBB6641FCF79D0A063955,
+  FacingYawOffset IN default=0.0 links=K2Node_VariableGet_0 8914CF4D4E2ECDF31B391CB7EFF9C80F,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_FunctionResult_0 388CD7E749C3C058C38B7CA9DB09B47B,
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="GetMovementFacingRotation")
+  then OUT default= links=K2Node_FunctionResult_0 3E97557F40F8BF569CD1BCBA899F8BAB,
+  DesiredWorldRotation OUT default= links=K2Node_CallFunction_0 6A0B97AC4DED5015484A339193FE5F5D,
+
+NODE K2Node_FunctionResult_0
+FunctionReference=(MemberName="GetMovementFacingRotation",MemberGuid=87E9E3AE4A9E012F2DC2A0A41443CB13,bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 8358C16A445278F8611F8FB6021507B5,
+  TargetRelativeRotation IN default=0, 0, 0 links=K2Node_CallFunction_0 D61BB96642E3AFBB4C7C7E8E91F2614E,
+
+NODE K2Node_Self_0
+  self OUT default= links=K2Node_CallFunction_0 12679D654BAB1ADA8E685989251BCD4D,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="FacingYawOffsetForFollow",MemberGuid=C1981AF247EA173D04FC8E9816A0505D,bSelfContext=True)
+  FacingYawOffsetForFollow OUT default=0.0 links=K2Node_CallFunction_0 135CA10C4CC7D160AFA2D186B1DBF0AE,
+  self IN default= links=
+
+GRAPH Go to Location
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+  execute IN default= links=K2Node_MacroInstance_0 30E47042447E66941E3463AB8CD9848D,
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  InString IN default=Location Target Invalid links=
+  bPrintToScreen IN default=true links=
+  bPrintToLog IN default=true links=
+  TextColor IN default=(R=0.000000,G=0.660000,B=1.000000,A=1.000000) links=
+  Duration IN default=2.000000 links=
+  Key IN default=None links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+NodeComment="Enable Event Tick"
+  execute IN default= links=K2Node_VariableSet_2 34A4628B46298421D19B288338F50D9B,
+  then OUT default= links=K2Node_CallFunction_4 5B8FAACC4635BD6EFB2D7FBA4E8ECBDE,
+  self IN default= links=
+  bEnabled IN default=true links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberName=" MoveTowardTarget",MemberGuid=C1D1181746A9EACE3703C281EA4F6C72,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_1 2E7F24894F04DE9F5937A69CE7A11813,
+  then OUT default= links=
+  self IN default= links=
+  MoveTarget IN default= links=K2Node_VariableSet_0 629A8529456B1401D0872B948C8B3DB5,
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Go to Location")
+  then OUT default= links=K2Node_MacroInstance_0 E1FBAD45410FE8C67208DB92543B3FB9,
+  GoToLocationTarget OUT default= links=K2Node_MacroInstance_0 B55A1B924B61D3AF2E26AD8FC0C7B529,K2Node_VariableSet_0 88DCA44541560E8B46948AB56CAC7A7F,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=K2Node_FunctionEntry_0 D94AAFD945A9F9DD2120DBA49EF1E456,
+  InputObject IN default= links=K2Node_FunctionEntry_0 2EC3C0F14767FBB54A21AF845FA6F907,
+  Is Valid OUT default= links=K2Node_VariableSet_0 E09D00B243061C7D76DF438D7DD57D4C,
+  Is Not Valid OUT default= links=K2Node_CallFunction_0 7C2F36CE4654A751BB4D3AB22D2761CB,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_VariableSet_2 D76AE87440394C99EB04DBBE84EE13DD,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_2 4E55B9E045BC7E75C537978B9A5A1FC5,
+  self IN default= links=
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  execute IN default= links=K2Node_MacroInstance_0 A0756F6141BEA2EBF149E7BBC6E2E40D,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  GoToLocationTarget IN default= links=K2Node_FunctionEntry_0 2EC3C0F14767FBB54A21AF845FA6F907,
+  Output_Get OUT default= links=K2Node_CallFunction_4 8A2118F24490B85C3DA80A97F6F1D324,
+  self IN default= links=
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="MaxWalkSpeed")
+  execute IN default= links=K2Node_VariableSet_0 168672084108496536669AA75CADB281,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  MaxWalkSpeed IN default=0.0 links=K2Node_VariableGet_1 22067CAB41263CE41292C68980251669,
+  Output_Get OUT default=0.0 links=
+  self IN default= links=K2Node_VariableGet_0 050C76C446AE1B8E5671ECA2CCBCA0B0,
+
+GRAPH Set Idle Anim For ABP
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_VariableGet_2 A4454D1E4AA641DA4FA74D9A81FB59D3,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_0 9D8C8F1C4548C2D79E4E7DB69CB86418,
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_0 BA3C672441BFD4CD7A1DA1ADD7B3D925,
+  ReturnValue OUT default= links=K2Node_Message_0 23D5B64F423410A1A7638BBA65758BF2,K2Node_MacroInstance_0 76BE86CD4149E540094DD7A9A75F4B6F,
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+  execute IN default= links=K2Node_MacroInstance_0 A45F26EB41C2A579B47408AA89E692EF,
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  InString IN default=AnimInstance is NONE links=
+  bPrintToScreen IN default=true links=
+  bPrintToLog IN default=true links=
+  TextColor IN default=(R=0.000000,G=0.660000,B=1.000000,A=1.000000) links=
+  Duration IN default=2.000000 links=
+  Key IN default=None links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Set Idle Anim For ABP")
+  then OUT default= links=K2Node_MacroInstance_0 ED1AF7F64056B2F2E0121184BDE4F556,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_MacroInstance_0 BDC52A454E7050182D2200B5DCAA8A82,
+  Condition IN default=true links=K2Node_CallFunction_0 FF383C4D4C400A2B55195A80B7AF7A05,
+  then OUT default= links=K2Node_Message_0 6A0EFB0C4A71509B53791C90CC25E657,
+  else OUT default= links=
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=K2Node_FunctionEntry_0 1DDD2C2D48E419E63BFBC78CD0F3028D,
+  InputObject IN default= links=K2Node_CallFunction_2 148F393041C9409570723E85C945117E,
+  Is Valid OUT default= links=K2Node_IfThenElse_0 A15FEDF44E418D7BE480E4AE1A32A883,
+  Is Not Valid OUT default= links=K2Node_CallFunction_3 4633898A4E6B63A73680CB86B531C91B,
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute IN default= links=K2Node_IfThenElse_0 1098D712496C9A8573F7E1AE99056C28,
+  then OUT default= links=
+  self IN default= links=K2Node_CallFunction_2 148F393041C9409570723E85C945117E,
+  NewIdle IN default= links=K2Node_VariableGet_2 A4454D1E4AA641DA4FA74D9A81FB59D3,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_2 4F0FB08944919A2324943D9976508DE6,
+  self IN default= links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A,bSelfContext=True)
+  IdleAnim OUT default= links=K2Node_Message_0 B01EA24944335758CE8794983374ADE0,K2Node_CallFunction_0 FB2B76854C3C0773C6A135B1E6178001,
+  self IN default= links=
+
+GRAPH Start Following Player(Connect Pawn)
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerPawn")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  PlayerIndex IN default=0 links=
+  ReturnValue OUT default= links=K2Node_VariableSet_0 D7FD68184267E59A3E94F6AE25925380,
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+NodeComment="Enable Event Tick"
+  execute IN default= links=K2Node_VariableSet_2 34A4628B46298421D19B288338F50D9B,
+  then OUT default= links=
+  self IN default= links=
+  bEnabled IN default=true links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Start Following Player(Connect Pawn)")
+  then OUT default= links=K2Node_IfThenElse_0 04B3FCED4A7DC9EDEF8D929E6D9DF7CB,
+  NewTargetCharacter OUT default= links=K2Node_MacroInstance_0 B55A1B924B61D3AF2E26AD8FC0C7B529,K2Node_VariableSet_1 D7FD68184267E59A3E94F6AE25925380,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 034ED85D498B177EC1B89689AC1826F7,
+  Condition IN default=true links=K2Node_VariableGet_2 D3CFAA594D3D458F71586D801E31351E,
+  then OUT default= links=K2Node_VariableSet_3 33148EA047A916133EFF63A2F4A96743,
+  else OUT default= links=K2Node_VariableSet_4 33148EA047A916133EFF63A2F4A96743,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=K2Node_VariableSet_4 B660E6944777A99440E2DC8BD0E75E5F,K2Node_VariableSet_3 B660E6944777A99440E2DC8BD0E75E5F,
+  InputObject IN default= links=K2Node_FunctionEntry_0 BABC94D24799F053F2EDD49DE416B014,
+  Is Valid OUT default= links=K2Node_VariableSet_1 888B046D437DCB0B87BDECB592B235B8,
+  Is Not Valid OUT default= links=K2Node_VariableSet_0 888B046D437DCB0B87BDECB592B235B8,
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+  A IN default= links=K2Node_VariableGet_4 4612CB9649AE671700FA82B431D6E4D7,
+  B IN default=2.000000 links=
+  ReturnValue OUT default= links=K2Node_VariableSet_3 D34E9A554CAFFBA382DE1AB4D06C96D8,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_VariableSet_2 D76AE87440394C99EB04DBBE84EE13DD,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_2 4E55B9E045BC7E75C537978B9A5A1FC5,
+  self IN default= links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="MoveSpeedFast?",MemberGuid=0518BE8045BEC537C58260A73DF311E0,bSelfContext=True)
+  MoveSpeedFast? OUT default=false links=K2Node_IfThenElse_0 B5B9C0EC44808FDD1223098546D3D202,
+  self IN default= links=
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_PromotableOperator_0 3D54A85A488B91E2A584818BF4F85416,
+  self IN default= links=
+
+NODE K2Node_VariableGet_5
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_4 D34E9A554CAFFBA382DE1AB4D06C96D8,
+  self IN default= links=
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_MacroInstance_0 30E47042447E66941E3463AB8CD9848D,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  FollowCharacterTarget IN default= links=K2Node_CallFunction_0 C1AAA32240B5CBCF38A6299F5BCC2B7D,
+  Output_Get OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_MacroInstance_0 A0756F6141BEA2EBF149E7BBC6E2E40D,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  FollowCharacterTarget IN default= links=K2Node_FunctionEntry_0 BABC94D24799F053F2EDD49DE416B014,
+  Output_Get OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="MaxWalkSpeed")
+  execute IN default= links=K2Node_VariableSet_1 5F62C9B6410279044A95C3A879AF378D,K2Node_VariableSet_0 5F62C9B6410279044A95C3A879AF378D,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  MaxWalkSpeed IN default=0.0 links=K2Node_VariableGet_1 22067CAB41263CE41292C68980251669,
+  Output_Get OUT default=0.0 links=
+  self IN default= links=K2Node_VariableGet_0 050C76C446AE1B8E5671ECA2CCBCA0B0,
+
+NODE K2Node_VariableSet_3
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 B8A56E8045103F049570EFB13F807789,
+  then OUT default= links=K2Node_MacroInstance_0 E1FBAD45410FE8C67208DB92543B3FB9,
+  MoveSpeed IN default=0.0 links=K2Node_PromotableOperator_0 DAEAB1D7481DA3FE30DDA6A1B8EA8766,
+  Output_Get OUT default=0.0 links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_4
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 06ACB32B42A5ABD447DDD5B16543E628,
+  then OUT default= links=K2Node_MacroInstance_0 E1FBAD45410FE8C67208DB92543B3FB9,
+  MoveSpeed IN default=0.0 links=K2Node_VariableGet_5 4612CB9649AE671700FA82B431D6E4D7,
+  Output_Get OUT default=0.0 links=
+  self IN default= links=
+
+GRAPH StopMoving
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_1 88C4A08B4594A9A6C5FE15ACE4F4D88A,
+  then OUT default= links=
+  self IN default= links=
+  bEnabled IN default=false links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="StopMoving")
+  then OUT default= links=K2Node_VariableSet_0 C6C8E9974A201DD47E82388A0EA92914,
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+NodeComment="leave those empty"
+  execute IN default= links=K2Node_FunctionEntry_0 618054984676299A30B919A339FA5C8F,
+  then OUT default= links=K2Node_VariableSet_1 7661CEE4453610850122D58057F5D309,
+  GoToLocationTarget IN default= links=
+  Output_Get OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_0 33FCA63F4484E156A841CEBE5A73C76F,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  FollowCharacterTarget IN default= links=
+  Output_Get OUT default= links=
+  self IN default= links=
+
+GRAPH TurnBackOnCollision
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_FunctionEntry_0 C808F8B44B80A275BFC7878D4F42EBEC,
+  then OUT default= links=K2Node_CallFunction_2 7A00AEFE47E3AFFDC52F53815AA751A0,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+  NewMovementMode IN default=MOVE_Walking links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="SetActorEnableCollision",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 33F081E14E6EFF06CA554C9990914284,
+  then OUT default= links=K2Node_CallFunction_3 06281FB148A615DFBDC79A811EF9358A,
+  self IN default= links=
+  bNewActorEnableCollision IN default=true links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CallFunction_2 C61109DC48F9469A291C5FB602F6E873,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 2FCDEBE5403C610853660FB33EA9A8BD,
+  NewType IN default=QueryOnly links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnBackOnCollision")
+  then OUT default= links=K2Node_CallFunction_0 BFE7068D4602B21273E7879319F95D4F,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_0 3C444706441F541E41C8CA8888E52A64,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_3 BE010A954687E9475FAAF6AB25962A66,
+  self IN default= links=
+
+GRAPH TurnMeshInvisible
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  execute IN default= links=K2Node_FunctionEntry_0 1A8E6AA64FE2450347641F8F3BA94AA6,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_0 3E338D784BF10BE0D4E2378A3C327CD8,
+  bNewVisibility IN default=false links=
+  bPropagateToChildren IN default=true links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnMeshInvisible")
+  then OUT default= links=K2Node_CallFunction_0 508C8B0141A1E6797E47229F00FA7184,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 83A7D9C549205A8983EBE2A96BCD2F9E,
+  self IN default= links=
+
+GRAPH TurnMeshVisible
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  execute IN default= links=K2Node_FunctionEntry_0 824BDE9E429754E95010DDB205DA773F,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_0 3E338D784BF10BE0D4E2378A3C327CD8,
+  bNewVisibility IN default=true links=
+  bPropagateToChildren IN default=true links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnMeshVisible")
+  then OUT default= links=K2Node_CallFunction_0 508C8B0141A1E6797E47229F00FA7184,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 83A7D9C549205A8983EBE2A96BCD2F9E,
+  self IN default= links=
+
+GRAPH TurnOffCollisionForAllAnimMode
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_FunctionEntry_0 48A91812455017C786A877B15C97CC68,
+  then OUT default= links=K2Node_CallFunction_1 720262B345700CD8BC02D09D77DC9786,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+  NewMovementMode IN default=MOVE_None links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.MovementComponent'",MemberName="StopMovementImmediately")
+  execute IN default= links=K2Node_CallFunction_0 33F081E14E6EFF06CA554C9990914284,
+  then OUT default= links=K2Node_CallFunction_2 7A00AEFE47E3AFFDC52F53815AA751A0,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="SetActorEnableCollision",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_1 BC30DA2E41E5F05C64AA16B5046AC671,
+  then OUT default= links=K2Node_CallFunction_3 06281FB148A615DFBDC79A811EF9358A,
+  self IN default= links=
+  bNewActorEnableCollision IN default=false links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CallFunction_2 C61109DC48F9469A291C5FB602F6E873,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 2FCDEBE5403C610853660FB33EA9A8BD,
+  NewType IN default=NoCollision links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnOffCollisionForAllAnimMode")
+  then OUT default= links=K2Node_CallFunction_0 BFE7068D4602B21273E7879319F95D4F,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_0 3C444706441F541E41C8CA8888E52A64,K2Node_CallFunction_1 929DC0C9452C1F6F334CF5852486FFCF,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_3 BE010A954687E9475FAAF6AB25962A66,
+  self IN default= links=
+
+GRAPH UserConstructionScript
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then OUT default= links=
+
+GRAPH SceneThumbnailInfo_0
+
+GRAPH ExecuteUbergraph_BP_StillNPC
+
+NODE K2Node_Event_0
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_27 8BACB62141B434D966EAD8B23682D096,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="CharacterOutline",MemberGuid=ADBA8E8349B0EBBCFE60B6B80EB50F97,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_27 4D04BAF24FE2D0977C14168CAA66C563,
+  then OUT default= links=K2Node_CallFunction_11 9AF735494CD4E45A6A995CA7E7E208FE,
+  self IN default= links=
+
+NODE K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="SetInteractionEnabled",MemberGuid=AF60AC174DB370DCECAEDEA20F2E7704)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  IsInteractionEnabled IN default=true links=
+
+NODE K2Node_VariableGet_7
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+NodeComment="(For Interaction Element Icon.)Don\'t change the scale or collision of the cube"
+  Cube(CollideWithISX) OUT default= links=
+  self IN default= links=
+
+NODE K2Node_ComponentBoundEvent_0
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="OnInteract_Server__DelegateSignature",MemberGuid=C1D0D7E5442740D94401568332C17F81)
+CustomFunctionName="BndEvt__BP_StillNPC_AC_ActorInteractionComponent_K2Node_ComponentBoundEvent_0_OnInteract_Server__DelegateSignature"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_3 EC388EBE44AAAD8657AAA3B6ACAFDBCD,
+  InventoryComponent OUT default= links=
+  InteractionComponent OUT default= links=
+
+NODE K2Node_CallFunction_28
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+NodeComment="Split Param into 2 variables"
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  Dialogue IN default= links=
+  PlayParams IN default=(StartFromID=\ links=
+  PlayParams_StartFromID IN default=None links=
+  PlayParams_Priority IN default=-1 links=
+  ReturnValue OUT default=false links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+NodeComment="To be edited for blueprint Switch"
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ActorClass IN default= links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_VariableGet_6
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BackUp/BP_Player_May.BP_Player_May_C'",MemberName="Narrative")
+  Narrative OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_16
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+NodeComment="Sa?"
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ActorClass IN default= links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=
+  Condition IN default=true links=
+  then OUT default= links=
+  else OUT default= links=
+
+NODE K2Node_CallFunction_10
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowWidget",MemberGuid=55FADF3D4A6A47A480EBE98843EEA563)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  bNewVisibility IN default=true links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="K2_SetTimerDelegate")
+NodeComment="AC Interact"
+  execute IN default= links=K2Node_IfThenElse_6 E7DAB42D47ABD5CB12CAB290CD49F944,
+  then OUT default= links=
+  self IN default= links=
+  Delegate IN default= links=K2Node_CreateDelegate_0 5949D9B441B4FFAB90C3E69882D61DA1,
+  Time IN default=0.700000 links=
+  bLooping IN default=true links=
+  InitialStartDelay IN default=0.000000 links=
+  InitialStartDelayVariance IN default=0.000000 links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_CustomEvent_0
+CustomFunctionName="Set AC Interact"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_1 D8C5FF444E05C2F8178D44B3AECD30D8,
+
+NODE K2Node_CallFunction_31
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+NodeComment="Split Param into 2 variables"
+  execute IN default= links=K2Node_AssignmentStatement_0 454A714F45FB84882CA2AA93C6A07B93,K2Node_CallFunction_36 B873695345A0F403A3B7279480AD286E,
+  then OUT default= links=
+  self IN default= links=K2Node_CallFunction_36 A99602AC4DFFBC85670A2EB455A44BE5,
+  Dialogue IN default= links=K2Node_VariableGet_3 8A8E94164D68560066B53CAB1DA39EE8,
+  PlayParams IN default=() links=K2Node_MakeStruct_0 A52E50DD4667709910B529B59E70BAAE,
+  ReturnValue OUT default=false links=
+
+NODE K2Node_DynamicCast_0
+  execute IN default= links=K2Node_IfThenElse_3 7BD389554F2FCF85CE73728422165F8A,
+  then OUT default= links=K2Node_DynamicCast_3 CAB87F764D33B82371E1B5935308958A,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_5 13D1EA5E48D0F6B346E80E8445599390,
+  AsPC Game VTG OUT default= links=K2Node_DynamicCast_3 4A2230134CE68200606E3790F324FED9,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  PlayerIndex IN default=0 links=
+  ReturnValue OUT default= links=K2Node_DynamicCast_0 35B957A54E4BF03E53B5B2B27803F203,
+
+NODE K2Node_VariableGet_9
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/PC_Game_VTG.PC_Game_VTG_C'",MemberName="SaLevel?",MemberGuid=D4F8CAB741A7568427519A9299C09443)
+  SaLevel? OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_10
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+  Narrative OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Play Params Start from ID",MemberGuid=94A9AA264160057A64F4E190645924A3,bSelfContext=True)
+  Play Params Start from ID OUT default=None links=K2Node_MakeStruct_0 DA345CB040CED532842D458562BE13D2,
+  self IN default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberName="Dialogue",MemberGuid=C7D8073A4EE84D7DF6CCAF9E5E3C0A29,bSelfContext=True)
+  Dialogue OUT default= links=K2Node_CallFunction_31 FCF6ED164525E1EA5C1CA5873A440CB5,
+  self IN default= links=
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BI_SharedComponentAccess.BI_SharedComponentAccess_C'",MemberName="Get Shared Component Narrative",MemberGuid=F6C5708B494D0706B2CDF49240E5C20A)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  NarrativeShared OUT default= links=
+
+NODE EdGraphNode_Comment_1
+NodeComment="Unused"
+
+NODE K2Node_CallFunction_27
+FunctionReference=(MemberName="Detect If in Cutscene",MemberGuid=8484118D46A16A52405A9FBBB35E319E,bSelfContext=True)
+  execute IN default= links=K2Node_Event_0 450D22434BD769767BAC75A575AA1D90,
+  then OUT default= links=K2Node_CallFunction_0 4CB162EE48E18BFF8C86A790EE432255,
+  self IN default= links=
+
+NODE K2Node_CallFunction_7
+FunctionReference=(MemberName="DestroyIfNotOnStage",MemberGuid=CE6F78A74598DCD8F2CE689D780FD263,bSelfContext=True)
+  execute IN default= links=K2Node_ExecutionSequence_0 A0B1AF0F4AF20B46109C7CACFC4AA083,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_IfThenElse_1 6CD70052496613DD186510BDE0CB9E99,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_1
+  execute IN default= links=K2Node_CustomEvent_0 A8471D9F4E6F48961DBE90A1E2B49D03,
+  Condition IN default=true links=K2Node_VariableGet_4 F65AC23242A0674A933A858EC41B509E,
+  then OUT default= links=
+  else OUT default= links=K2Node_IfThenElse_2 D8C5FF444E05C2F8178D44B3AECD30D8,
+
+NODE K2Node_IfThenElse_2
+  execute IN default= links=K2Node_IfThenElse_1 4330085244E3F0969F5BA7A7561BBE25,
+  Condition IN default=true links=K2Node_VariableGet_5 CC9DCB1C4ED9E9C2B931948791A8F496,
+  then OUT default= links=K2Node_CallFunction_24 5C97FCA24C5798B7FE6160816B5573A1,
+  else OUT default= links=K2Node_CallFunction_23 BBF57925471C84D1D302E9ABA287946B,
+
+NODE K2Node_VariableGet_5
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  CanInteract? OUT default=false links=K2Node_IfThenElse_2 6CD70052496613DD186510BDE0CB9E99,
+  self IN default= links=
+
+NODE K2Node_CallFunction_11
+FunctionReference=(MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 4FF2D59C4E7B8A739FD1A3A64E05E189,
+  then OUT default= links=K2Node_CallFunction_12 CA47A0384E2382DFFFBC489838022C47,
+  self IN default= links=
+
+NODE K2Node_CallFunction_12
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN default= links=K2Node_CallFunction_11 97E76FAC4A0A046DDD072E88DF1A2261,
+  then OUT default= links=K2Node_ExecutionSequence_1 616DD7C243455512FF2FA2B8C0F117FB,
+  self IN default= links=
+  WorldContextObject IN default= links=
+  Duration IN default=0.400000 links=
+  LatentInfo IN default=(Linkage=-1,UUID=-1,ExecutionFunction=\ links=
+
+NODE K2Node_IfThenElse_7
+  execute IN default= links=K2Node_IfThenElse_8 E110830C49C6E60151DC0E97F35EE14F,
+  Condition IN default=true links=K2Node_CallFunction_35 0E7FC068464200EB47FA24AEA7FD4642,
+  then OUT default= links=K2Node_CallFunction_17 4F8B9F1A489DDDABC9944DA259165730,
+  else OUT default= links=
+
+NODE K2Node_CallFunction_18
+FunctionReference=(MemberName="GetDistanceTo",bSelfContext=True)
+  self IN default= links=
+  OtherActor IN default= links=K2Node_VariableGet_12 245E78184E94ECEA804130B8C6C74E72,
+  ReturnValue OUT default=0.0 links=K2Node_CallFunction_35 0949189940E70F84303B59B1205F6B26,
+
+NODE K2Node_VariableGet_12
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_CallFunction_18 4A2FC4F440D378AC33B9A4887C6EEF00,
+  self IN default= links=
+
+NODE K2Node_PromotableOperator_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  A IN default= links=
+  B IN default= links=
+  ReturnValue OUT default= links=
+  ErrorTolerance IN default= links=
+
+NODE K2Node_CallFunction_17
+FunctionReference=(MemberName=" MoveTowardTarget",MemberGuid=C1D1181746A9EACE3703C281EA4F6C72,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_7 73B32BFD405BCD145D0975AC4F32FDA2,
+  then OUT default= links=
+  self IN default= links=
+  MoveTarget IN default= links=K2Node_VariableGet_15 C2BB10F44895D07ACE1331845FDBD8AE,
+
+NODE K2Node_VariableGet_13
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_CallFunction_22 86E8920640B6905863DD438BC9786B25,
+  self IN default= links=
+
+NODE K2Node_MacroInstance_1
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_Event_1
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick")
+NodeComment="Default turned off in Class Default. Would be opened by Follow Function"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_4 A4BE48EA4813A92FB8CB67BE02565305,
+  DeltaSeconds OUT default=0.0 links=
+
+NODE K2Node_VariableGet_14
+VariableReference=(MemberName="FollowDistance",MemberGuid=8F98E6ED4344C4E138C8E79CAAC04F69,bSelfContext=True)
+  FollowDistance OUT default=0.0 links=K2Node_CallFunction_35 70CE90784A3CF2C393FD89AEBFC171B9,
+  self IN default= links=
+
+NODE K2Node_VariableGet_15
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  FollowCharacterTarget OUT default= links=K2Node_CallFunction_17 934C65144DA550229113E28E56D2A7A0,
+  self IN default= links=
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+NodeComment="Location Priority > Follow Character"
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_VariableGet_16
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,
+  self IN default= links=
+
+NODE K2Node_CallFunction_15
+FunctionReference=(MemberName="GetDistanceTo",bSelfContext=True)
+  self IN default= links=
+  OtherActor IN default= links=K2Node_VariableGet_17 FEB586844B843BE8427BF8BBC6AA1959,
+  ReturnValue OUT default=0.0 links=K2Node_CallFunction_34 976C8890460036C3CCC49E8FC9C3C488,
+
+NODE K2Node_VariableGet_17
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_15 4A2FC4F440D378AC33B9A4887C6EEF00,
+  self IN default= links=
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  A IN default= links=
+  B IN default= links=
+  ReturnValue OUT default= links=
+  ErrorTolerance IN default= links=
+
+NODE K2Node_IfThenElse_4
+  execute IN default= links=K2Node_Event_1 7380BBF04B402A99D533DCB4CE7519AA,
+  Condition IN default=true links=K2Node_VariableGet_8 B0AE94834A912475B77EFB8550302A5C,
+  then OUT default= links=
+  else OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+
+NODE K2Node_VariableGet_8
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_IfThenElse_4 07572CB743E0A95706CBE999A79E719A,
+  self IN default= links=
+
+NODE K2Node_VariableGet_19
+VariableReference=(MemberName="ArriveDistance",MemberGuid=27EC9D6343D954041AB19D9343B8ACB6,bSelfContext=True)
+  ArriveDistance OUT default=0.0 links=K2Node_CallFunction_34 933F9BE542085F8CED82C8BA3773DAAD,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_5
+  execute IN default= links=K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,
+  Condition IN default=true links=K2Node_CallFunction_34 CE366932463B7D4BDD5B77979CF539C2,
+  then OUT default= links=K2Node_CallFunction_25 67A6CE2A42A08523F6CADAB4EB990D1A,
+  else OUT default= links=K2Node_VariableSet_0 61F8D65C44EEE7ACF63ED8A911FC7097,
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_5 9593757842A1E7A61D31ADB94AF34231,
+  then OUT default= links=
+  GoToLocationTarget IN default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_25
+FunctionReference=(MemberName="Go to Location",MemberGuid=8121C920453A8D45D6163A9E1ADEBD78,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_5 73B32BFD405BCD145D0975AC4F32FDA2,
+  then OUT default= links=
+  self IN default= links=
+  GoToLocationTarget IN default= links=K2Node_VariableGet_18 D700D87D41C57406ECAAEA96D9294F60,
+
+NODE K2Node_VariableGet_11
+VariableReference=(MemberName="DialogueUponInteract?",MemberGuid=90FA1E31451E557F2963279A10CCD4FE,bSelfContext=True)
+  DialogueUponInteract? OUT default=false links=K2Node_IfThenElse_3 119AF14747A352B6F61F9DB8F70120D0,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_3
+  execute IN default= links=K2Node_ComponentBoundEvent_0 6CB9AF4F4641609F13144BB527CAD9D0,
+  Condition IN default=true links=K2Node_VariableGet_11 6BC60ED743704FED72F984A4AC71306C,
+  then OUT default= links=K2Node_DynamicCast_0 05E5F8F8440D84345BC990B1A8469CD9,
+  else OUT default= links=
+
+NODE K2Node_VariableGet_18
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_25 5063C2554E1473EE051570895B122971,
+  self IN default= links=
+
+NODE K2Node_VariableGet_20
+VariableReference=(MemberName="TurnoffInteraction4ever(For the Level)",MemberGuid=DF968A3A44DC1289D8D14FB2B02E6A95,bSelfContext=True)
+  TurnoffInteraction4ever(For the Level) OUT default=false links=K2Node_IfThenElse_6 5136DAE546D28475CDAC36B976D51C46,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_6
+  execute IN default= links=K2Node_CustomEvent_5 7D923A05466CA5B0EDCF6CBD46066CF5,
+  Condition IN default=true links=K2Node_VariableGet_20 0F4ECA8F4F00BBF41E0CF6A005B595D1,
+  then OUT default= links=
+  else OUT default= links=K2Node_CallFunction_4 BAECB237473D4CCB2AF69D956A6F8247,
+
+NODE K2Node_CustomEvent_5
+CustomFunctionName="Detect if to interact when start?"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_IfThenElse_6 82697550434F1F8859C6AABD46324408,
+
+NODE K2Node_CallFunction_14
+FunctionReference=(MemberName="Detect if to interact when start?",MemberGuid=B2CC945D47D6AB60F7D2D196B04ED2F5,bSelfContext=True)
+  execute IN default= links=K2Node_ExecutionSequence_1 EC2AD1614F2706BFB9126CBDBBAF7C5B,
+  then OUT default= links=K2Node_CallFunction_29 58AD2EAE46864D0CB728139ED8C584AC,
+  self IN default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="SetInteractionEnabled",MemberGuid=AF60AC174DB370DCECAEDEA20F2E7704)
+  execute IN default= links=K2Node_CallFunction_3 2B622C894E800E01297AF7AC774D2888,
+  then OUT default= links=K2Node_VariableSet_4 F4E5E2784C19DCCAE4DD21A87C1F28CE,
+  self IN default= links=K2Node_VariableGet_1 9AED168649718353C13D7987AE2F4570,
+  IsInteractionEnabled IN default=false links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=K2Node_CallFunction_1 4AB7CD4F471A0631EAD351872FD44B7C,K2Node_CallFunction_3 E560E8F841226E3B4D5BF0A44C3F5F65,
+  self IN default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowWidget",MemberGuid=55FADF3D4A6A47A480EBE98843EEA563)
+NodeComment="DefaultTurnoffToPreventGlitch"
+  execute IN default= links=K2Node_CallFunction_26 7756F1B7480FED8BCF216498DFF6696B,
+  then OUT default= links=K2Node_CallFunction_1 31D02C19478703DEA4C727A92A2286D5,
+  self IN default= links=K2Node_VariableGet_1 9AED168649718353C13D7987AE2F4570,
+  bNewVisibility IN default=false links=
+
+NODE EdGraphNode_Comment_3
+NodeComment="Interact"
+
+NODE EdGraphNode_Comment_4
+NodeComment="Follow"
+
+NODE EdGraphNode_Comment_6
+NodeComment="Initialize"
+
+NODE K2Node_CustomEvent_4
+CustomFunctionName="TurnOffInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_26 53DABAD54CB3AADC34EA17962ED0C42A,
+
+NODE K2Node_CallFunction_23
+FunctionReference=(MemberName="TurnOffInteract",MemberGuid=1010C9774C3DEEBB6CE7C6BCF6188B52,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_2 4330085244E3F0969F5BA7A7561BBE25,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CustomEvent_3
+CustomFunctionName="TurnOnInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_CallFunction_24
+FunctionReference=(MemberName="TurnOnInteract",MemberGuid=6E73616743E027E187A0DDB1A8B51B20,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_2 CFBCB26E46A94554C50BD7B0719E1059,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_26
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_4 AEF832E34BC7CC1F9AE5B2BBACB45EBE,
+  then OUT default= links=K2Node_CallFunction_3 11250A8B442B9F936BD69BAB7963F861,
+  self IN default= links=K2Node_VariableGet_25 629C76844989ACD6A0C07E95FB0D60BD,
+  NewType IN default=NoCollision links=
+
+NODE K2Node_VariableGet_25
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+  Cube(CollideWithISX) OUT default= links=K2Node_CallFunction_26 13989A6744D0414204ED83AE0C68C7F9,
+  self IN default= links=
+
+NODE K2Node_VariableGet_24
+VariableReference=(MemberName="Cube(CollideWithISX)",bSelfContext=True)
+  Cube(CollideWithISX) OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_19
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  NewType IN default=QueryOnly links=
+
+NODE K2Node_CustomEvent_2
+CustomFunctionName="EnableInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_VariableSet_3
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=
+  CanInteract? IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_8
+FunctionReference=(MemberName="Set AC Interact",MemberGuid=D219F05A496885D76C9EBF99C7B21B91,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CustomEvent_1
+CustomFunctionName="DisableInteract"
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=
+  CanInteract? IN default=false links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_6
+FunctionReference=(MemberName="Set AC Interact",MemberGuid=D219F05A496885D76C9EBF99C7B21B91,bSelfContext=True)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_CustomEvent_6
+CustomFunctionName="Cine_TurnoffCapsuleCollision"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_21 CB21B8C24426C330E9BE87995A51CF95,
+
+NODE K2Node_VariableGet_21
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_21 4E548C52445A7B219606E481AD8B7DF4,K2Node_CallFunction_20 4E548C52445A7B219606E481AD8B7DF4,
+  self IN default= links=
+
+NODE K2Node_CallFunction_21
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_6 F942A20F480E48A57CC9CC9BBF813F4A,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_21 676916AA49A7D11813FC08AECD9D0E7F,
+  NewType IN default=NoCollision links=
+
+NODE K2Node_CustomEvent_7
+CustomFunctionName="Gameplay_TurnOnCapsuleCollision"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_CallFunction_20 CB21B8C24426C330E9BE87995A51CF95,
+
+NODE K2Node_CallFunction_20
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CustomEvent_7 EB02DA334ADF8D8DC309499020BAE0CE,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_21 676916AA49A7D11813FC08AECD9D0E7F,
+  NewType IN default=QueryAndPhysics links=
+
+NODE EdGraphNode_Comment_36
+NodeComment="BPLM Related At Last"
+
+NODE K2Node_CallFunction_29
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN default= links=K2Node_CallFunction_14 8D56624F4C32E33A5DE80B8F17941CF6,
+  then OUT default= links=K2Node_ExecutionSequence_0 40E1D7B54EB40E58873428B826E9F80F,
+  self IN default= links=
+  WorldContextObject IN default= links=
+  Duration IN default=0.2 links=
+  LatentInfo IN default=(Linkage=-1,UUID=-1,ExecutionFunction=\ links=
+
+NODE EdGraphNode_Comment_0
+NodeComment="Collision"
+
+NODE K2Node_CustomEvent_8
+CustomFunctionName="LookAt"
+NodeComment="no need to tick because its on ABP that auto refresh "
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_DynamicCast_2 670C05984823D99CBB9D98836C64FBB9,
+  LookAtTarget OUT default= links=K2Node_CallFunction_33 827441724783C72BFDDBCE9DBCE6BCFB,
+
+NODE K2Node_VariableGet_23
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_30 2F0738564CE46CBA3385E7B56CB7582F,
+  self IN default= links=
+
+NODE K2Node_CallFunction_30
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_23 C01652634392DA2143FAFBA0B2188F45,
+  ReturnValue OUT default= links=K2Node_DynamicCast_2 ED90A53348494F6CCD2828B66078C7C7,
+
+NODE K2Node_Message_2
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  LookTarget IN default= links=
+
+NODE K2Node_CustomEvent_9
+CustomFunctionName="StopLook"
+  OutputDelegate OUT default= links=
+  then OUT default= links=K2Node_DynamicCast_1 A2F7B625400FC08C24E9E7ABBEC68592,
+
+NODE K2Node_VariableGet_22
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_13 2F0738564CE46CBA3385E7B56CB7582F,
+  self IN default= links=
+
+NODE K2Node_CallFunction_13
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_22 C01652634392DA2143FAFBA0B2188F45,
+  ReturnValue OUT default= links=K2Node_DynamicCast_1 3DE4CB7847E534CB7360F3B3A8E84EB1,
+
+NODE K2Node_Message_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  LookTarget IN default= links=
+
+NODE EdGraphNode_Comment_2
+NodeComment="Look At"
+
+NODE K2Node_VariableGet_26
+VariableReference=(MemberName="AC_ActorInteractionComponent",bSelfContext=True)
+  AC_ActorInteractionComponent OUT default= links=K2Node_VariableSet_4 1E520C3F4F8BACA69F812099B97CB411,
+  self IN default= links=
+
+NODE K2Node_VariableSet_5
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=
+  then OUT default= links=
+  ShowInteractionIcon IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=
+  then OUT default= links=
+  ShowInteractionIcon IN default=false links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_6
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=
+  then OUT default= links=
+  ShowInteractionIcon IN default=true links=
+  Output_Get OUT default=false links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_4
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="ShowInteractionIcon",MemberGuid=90DBB38648611DBBBCB036AE963BBF31)
+  execute IN default= links=K2Node_CallFunction_1 42BE12024547AAC8BF9F80BC30BFFCAC,
+  then OUT default= links=
+  ShowInteractionIcon IN default=false links=
+  self IN default= links=K2Node_VariableGet_26 7E66EFEE4B7D7AC8486C1A97B3C67121,
+
+NODE K2Node_Knot_0
+  InputPin IN default= links=
+  OutputPin OUT default= links=
+
+NODE K2Node_Event_2
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+  LookTarget OUT default= links=
+
+NODE K2Node_Event_3
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+  IsCutscene OUT default=false links=
+
+NODE K2Node_Event_4
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  OutputDelegate OUT default= links=
+  then OUT default= links=
+  NewIdle OUT default= links=
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then OUT default= links=
+  EntryPoint OUT default=0 links=
+
+NODE K2Node_Tunnel_90
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_91
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_15
+  execute IN default= links=K2Node_IfThenElse_4 829AF76240EECFFA01D347BCEE424F11,
+  Condition IN default=false links=K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_IfThenElse_5 7DD0483C440EF309892B668040A464CB,
+  else OUT default= links=K2Node_IfThenElse_8 C75E30554A114B2672E3E681B0C2AA93,
+
+NODE K2Node_CallFunction_4347
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_VariableGet_16 68E038974E577C47E391C9BDAC873D8A,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_Tunnel_1
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_0
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_8
+  execute IN default= links=K2Node_IfThenElse_15 756B61EC4AA1FF69C66F5D9CF813CC71,
+  Condition IN default=false links=K2Node_CallFunction_22 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_IfThenElse_7 7DD0483C440EF309892B668040A464CB,
+  else OUT default= links=
+
+NODE K2Node_CallFunction_22
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_VariableGet_13 0E4062514CA889BDB4EF1E9BA089ED30,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_8 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_DynamicCast_1
+  execute IN default= links=K2Node_CustomEvent_9 23A3F4774EDFA694260236BB3E3D381A,
+  then OUT default= links=K2Node_CallFunction_32 B3C4343E4546C5A714E0FFAA76CA0D1A,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_13 C8D8B2CB47572CAD68A2E79ACBAF20A3,
+  AsBPI Cine Anm Interface OUT default= links=K2Node_CallFunction_32 B03048334CAEC913BE939A94EABD2820,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_32
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=K2Node_DynamicCast_1 0CA4F0194C219E3EFC080C9B99D1CA93,
+  then OUT default= links=
+  self IN default= links=K2Node_DynamicCast_1 6EAE360149F137A30FB13FB4A4C72E9B,
+  LookTarget IN default= links=
+
+NODE K2Node_DynamicCast_2
+  execute IN default= links=K2Node_CustomEvent_8 E92E3E104E7174C455635DA9F8252E36,
+  then OUT default= links=K2Node_CallFunction_33 638EFE914875DAE9C20C1CA4D034440A,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_30 C8D8B2CB47572CAD68A2E79ACBAF20A3,
+  AsBPI Cine Anm Interface OUT default= links=K2Node_CallFunction_33 75DB62EE486503AF66E0CCA85492F5CE,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_33
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  execute IN default= links=K2Node_DynamicCast_2 98114C67445666F610B8FB83B0190AE8,
+  then OUT default= links=
+  self IN default= links=K2Node_DynamicCast_2 1DFCD87A4E9CF9E1E78D4DAA546949B7,
+  LookTarget IN default= links=K2Node_CustomEvent_8 83D6D8B04FE85A0762F6A2B16B9DD64D,
+
+NODE K2Node_Self_0
+  self OUT default= links=K2Node_CreateDelegate_0 420436AE4755AC5073725CADA6E4E474,
+
+NODE K2Node_CreateDelegate_0
+  self IN default= links=K2Node_Self_0 B5ABB49D41F0588449C323B309D17192,
+  OutputDelegate OUT default= links=K2Node_CallFunction_4 CE583CF54E399F53E8489DB8B54012BA,
+
+NODE K2Node_MakeStruct_0
+  DialoguePlayParams OUT default= links=K2Node_CallFunction_31 93FA15934C531A8FC2FAEE9BD38764B5,
+  StartFromID IN default=None links=K2Node_VariableGet_0 FED1712D4F3AC9D93B5A8C851E3CADA5,
+  Priority IN default=-1 links=
+
+NODE K2Node_CallFunction_34
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  self IN default= links=
+  A IN default=0.0 links=K2Node_CallFunction_15 71D46D5D4680A689B2F6CA83D9DE18E9,
+  B IN default=0.0 links=K2Node_VariableGet_19 79BA5FF4456B3E8D3005D1A690026B21,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_5 A07989B64B2AA327735FBD918F30FE43,
+
+NODE K2Node_CallFunction_35
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Greater_DoubleDouble")
+  self IN default= links=
+  A IN default=0.0 links=K2Node_CallFunction_18 71D46D5D4680A689B2F6CA83D9DE18E9,
+  B IN default=0.0 links=K2Node_VariableGet_14 E5F8F70A44E7F02AF8729BABAEE1047D,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_7 A07989B64B2AA327735FBD918F30FE43,
+
+NODE K2Node_DynamicCast_3
+  execute IN default= links=K2Node_DynamicCast_0 4C4E178D416ACE9053DB62B22B35B46A,
+  then OUT default= links=K2Node_CallFunction_36 5C68CECD41DC00E792B7EEB36108BB53,
+  CastFailed OUT default= links=K2Node_AssignmentStatement_0 A0237DA24D9348167AC8AC9C9B7CB64E,
+  Object IN default= links=K2Node_DynamicCast_0 034875CC4BBE5B4994D6F2A58427B756,
+  AsBI Shared Component Access OUT default= links=K2Node_CallFunction_36 48F76372430EA2CEC8341F9D20D221A8,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_36
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BI_SharedComponentAccess.BI_SharedComponentAccess_C'",MemberName="Get Shared Component Narrative",MemberGuid=F6C5708B494D0706B2CDF49240E5C20A)
+  execute IN default= links=K2Node_DynamicCast_3 DDE4CA394D99F79912F9039003E59334,
+  then OUT default= links=K2Node_CallFunction_31 CAEAC0EB44919FD448D19BA5A94687CC,
+  self IN default= links=K2Node_DynamicCast_3 1109E0AC42142015E4B198A22A555F18,
+  NarrativeShared OUT default= links=K2Node_CallFunction_31 3424E37C4A411F7A5F7F9AAE28C7D964,K2Node_AssignmentStatement_0 9F79A1544664CD299CD4DC84D4764D9A,
+
+NODE K2Node_AssignmentStatement_0
+  execute IN default= links=K2Node_DynamicCast_3 3E9A42E045FB716F61F2DF99B021E356,
+  then OUT default= links=K2Node_CallFunction_31 CAEAC0EB44919FD448D19BA5A94687CC,
+  Variable IN default= links=K2Node_CallFunction_36 A99602AC4DFFBC85670A2EB455A44BE5,
+  Value IN default= links=
+
+NODE K2Node_ExecutionSequence_0
+  execute IN default= links=K2Node_CallFunction_29 E12ED5BC46449E257840C58427A9F859,
+  then_0 OUT default= links=K2Node_CallFunction_7 B4FE8519424BDA265DB959A02FE10C5B,
+  then_1 OUT default= links=
+
+NODE K2Node_ExecutionSequence_1
+  execute IN default= links=K2Node_CallFunction_12 8369BECC405CA6728637FE90E8BACFDB,
+  then_0 OUT default= links=K2Node_CallFunction_14 961DC87547C4568818563A8FB3A41844,
+  then_1 OUT default= links=
+
+GRAPH BndEvt__BP_StillNPC_AC_ActorInteractionComponent_K2Node_ComponentBoundEvent_0_OnInteract_Server__DelegateSignature
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'",MemberName="OnInteract_Server__DelegateSignature",MemberGuid=C1D0D7E5442740D94401568332C17F81)
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 5BD21D3D426D7D9A4F5E4590F7B71372,
+  InventoryComponent OUT default= links=K2Node_SetVariableOnPersistentFrame_0 550DAC454EAB714C3280339E1BD4DB05,
+  InteractionComponent OUT default= links=K2Node_SetVariableOnPersistentFrame_0 7F7E97E04A6364F0486A45B28F06DFD7,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 5797FFD046F3E5C3B6E59FB1876723EF,
+  then OUT default= links=K2Node_CallFunction_0 234D670946FB8D36893477A4FB149572,
+  K2Node_ComponentBoundEvent_InventoryComponent IN default= links=K2Node_FunctionEntry_0 7D310DE345772DBCE16DD380D7232DF4,
+  K2Node_ComponentBoundEvent_InteractionComponent IN default= links=K2Node_FunctionEntry_0 EF3D1E654C8864E0728931A07176F832,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 367B2D3C42A6B790B7E66E86B820B9FA,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH StopLook
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 55690ED442873033F45513B4DA8B49D4,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 0638A064414232143C9B719E2E6186AB,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH LookAt
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 DC30A3F84C5AF9E5872D67973C95B6FD,
+  LookAtTarget OUT default= links=K2Node_SetVariableOnPersistentFrame_0 640414D545148C9076D9099B20D6A4B8,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 4E3724254E0547FBDA25B3A40CBF3C04,
+  then OUT default= links=K2Node_CallFunction_0 3A545862495031C1960BB99A0DFADFE4,
+  K2Node_CustomEvent_LookAtTarget IN default= links=K2Node_FunctionEntry_0 9BF6B8FB4C149199E96120BEFB161CD2,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 61F481D94B4B11B57E8354AB4E6D00CD,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH ReceiveBeginPlay
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  then OUT default= links=K2Node_CallFunction_0 877F4F7043CF1336F668EE9833B1F175,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 749833DF49D96817632D4393A521D8C5,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH Gameplay_TurnOnCapsuleCollision
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 8D1ECB4643C8EA6232C6579712C25654,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 98F2B8CD40ABAAE12BDA3B90EC78D8CB,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH Cine_TurnoffCapsuleCollision
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 0140002F4604EE27804F5292321E67C9,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 44C6FC3344B9A164B54AABB82E006390,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH DisableInteract
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 F6EE1FCD4F9A5B35BC1722B11A94FF34,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 389F0C324178FDDE68A157AECA6EE28D,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH EnableInteract
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 AF9BFFB64CDA10F5FAF41F8E2CAAB933,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 2F820007461F2613E160FA86FDFF4343,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH SetBaseIdle
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 4874BE70444BDD0328EBD88ECA1C73B4,
+  NewIdle OUT default= links=K2Node_SetVariableOnPersistentFrame_0 0F76C2DD477D28F318E0A0ABD91C7464,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 606714F8453AF1798608A5A92FE8107C,
+  then OUT default= links=K2Node_CallFunction_0 88AAF9744421FAC6767C3E84ED64F8B4,
+  K2Node_Event_NewIdle IN default= links=K2Node_FunctionEntry_0 D88364DA45FBE3056C4C8780ED9CD472,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 AD881D7E4E2AABDA788AF39C83645932,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH TurnOnInteract
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 6F7D6E184C724A004297D0913FD54BEC,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 829DD4054CC3986D638829B7C15187FF,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH TurnOffInteract
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 4BC0B2434F9FD40FD8A1D7B901AF94BE,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 8F435E5F44DF1484BD96A2ABB6124721,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH Set AC Interact
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 8C4A14904D3FE42DE55AC0B6EFCD2748,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 876499A649E850DC2BEB43AFCE095110,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH Detect if to interact when start?
+
+NODE K2Node_FunctionEntry_0
+  then OUT default= links=K2Node_CallFunction_0 6CFB4BB5499D18181B37EAA54AF16973,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 AF77531C421AD69A88A007845A15545D,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH SetIsCutscene
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 EC21961C441421C026F38795A4F40A73,
+  IsCutscene OUT default=false links=K2Node_SetVariableOnPersistentFrame_0 CBB8AAB541F05BAD8F4CC0B2BB75B3CD,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 823DDEF14D6D716CF7636099757CE995,
+  then OUT default= links=K2Node_CallFunction_0 DDD698DC45790AF49D4C3CBDBC63268F,
+  K2Node_Event_IsCutscene IN default= links=K2Node_FunctionEntry_0 ABF42FC644467A79A4FE95B43F0C9C54,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 387088CD40540D124DFF3A8982922BFD,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH ReceiveTick
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick")
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 978ADBBC4F986B0368539CAF0D61D2CE,
+  DeltaSeconds OUT default=0.0 links=K2Node_SetVariableOnPersistentFrame_0 106660784B157EEAFA063C86E60EE856,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 C07F54D14E7A24DE57A38CB4AE2C82AC,
+  then OUT default= links=K2Node_CallFunction_0 8DA89FC74BBD605E124D1589BA605E46,
+  K2Node_Event_DeltaSeconds IN default= links=K2Node_FunctionEntry_0 923FD1C34763C58E6F22FA8251AF1232,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 277DC6B947AAFAC3B996E89A07A89635,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH SetHeadLookTarget
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  then OUT default= links=K2Node_SetVariableOnPersistentFrame_0 4F1F0A7349FCFC4615F8768D6832C4BF,
+  LookTarget OUT default= links=K2Node_SetVariableOnPersistentFrame_0 61065BA040FF072B5D53B38A1D933B33,
+
+NODE K2Node_SetVariableOnPersistentFrame_0
+  execute IN default= links=K2Node_FunctionEntry_0 2134D21647450694559672A4CA8ECB99,
+  then OUT default= links=K2Node_CallFunction_0 C6589D18425A178892E5F39ECCD7D67E,
+  K2Node_Event_LookTarget IN default= links=K2Node_FunctionEntry_0 AD5F2BD14D66E9FDEE4E769C41814133,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BP_StillNPC",bSelfContext=True)
+  execute IN default= links=K2Node_SetVariableOnPersistentFrame_0 2C5930E3453368AF8A72469A87B5452B,
+  then OUT default= links=
+  self IN default= links=
+  EntryPoint IN default=0 links=
+
+GRAPH UserConstructionScript_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then OUT default= links=
+
+GRAPH CharacterOutline_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="CharacterOutline")
+  then OUT default= links=K2Node_CallFunction_2 03B4675A404BE589F8B7FBB6B6B3F03B,
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkinnedMeshComponent'",MemberName="SetLeaderPoseComponent")
+  execute IN default= links=K2Node_FunctionEntry_0 59EF34AD400E0765B0E817A52DB03794,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 F70E3671478B4EFA3617C48E621B93A9,
+  NewLeaderBoneComponent IN default= links=K2Node_VariableGet_0 65F914B84ADB213730E115B91E546042,
+  bForceUpdate IN default=true links=
+  bInFollowerShouldTickPose IN default=false links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="Outline",bSelfContext=True)
+  Outline OUT default= links=K2Node_CallFunction_2 9DAB94344F8BD8B7E757FC8F5646F150,
+  self IN default= links=
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkinnedMeshComponent'",MemberName="SetLeaderPoseComponent")
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  NewLeaderBoneComponent IN default= links=
+  bForceUpdate IN default=false links=
+  bInFollowerShouldTickPose IN default=false links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_2 A8BC3A5448183F04072A89B7ABB84B16,
+  self IN default= links=
+
+GRAPH DestroyIfNotOnStage_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="DestroyIfNotOnStage")
+  then OUT default= links=K2Node_IfThenElse_0 CD2FF6024A9AF414951FE8A80F155C35,
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_DynamicCast_1
+  execute IN default= links=
+  then OUT default= links=
+  CastFailed OUT default= links=
+  Object IN default= links=
+  AsBP VTG Game Instance OUT default= links=
+  bSuccess OUT default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+  CurrentStage OUT default=None links=
+  self IN default= links=
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  A IN default= links=
+  B IN default= links=
+  ReturnValue OUT default= links=
+  ErrorTolerance IN default= links=
+
+NODE K2Node_IfThenElse_3
+  execute IN default= links=
+  Condition IN default=true links=
+  then OUT default= links=
+  else OUT default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 F6A5C99F4FABEB1B770A8F9BBF8321AC,
+  then OUT default= links=
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="ActiveStage",MemberGuid=0363BFFD4A61B8B15C619E9689D5A144,bSelfContext=True)
+  ActiveStage OUT default=None links=
+  self IN default= links=
+
+NODE EdGraphNode_Comment_1
+NodeComment="Legacy"
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="IsActiveStage")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  StageToCheck IN default=None links=K2Node_VariableGet_4 C6367D7C42204702A5E2C69A2392DB9F,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_0 578177B24D6AF3E2BCC598AA75212FC7,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 9DEA0AE349BBEEEDDA4E3487212E5CBB,
+  Condition IN default=true links=K2Node_CallFunction_2 C8E537A342C4306C56999A836D0FDDF2,
+  then OUT default= links=
+  else OUT default= links=K2Node_CallFunction_1 3E406C0D4EF01914BBDEA8B3893C2A9D,
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="ActiveStage",MemberGuid=0363BFFD4A61B8B15C619E9689D5A144,bSelfContext=True)
+  ActiveStage OUT default=None links=K2Node_CallFunction_2 56B452E842D8AC3E80632CB3DC4B086D,
+  self IN default= links=
+
+GRAPH Detect If in Cutscene_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Detect If in Cutscene")
+  then OUT default= links=K2Node_IfThenElse_0 5553EF8E49F10400A4C2F79B45130D50,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 CFC769534C341D49830AAA8BDEBB8E7D,
+  self IN default= links=
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_0 4DA20FC649CE85A8DB40A0A2F85BE5AE,
+  ReturnValue OUT default= links=K2Node_DynamicCast_0 973B93AA48DBE102FCC28EB72FE9F4E2,
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  IsCutscene IN default=false links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="IsCutscene?(NeedsManualDetect)",MemberGuid=FF31045443D1126540AD93B9A9FA6BFF,bSelfContext=True)
+  IsCutscene?(NeedsManualDetect) OUT default=false links=K2Node_IfThenElse_0 FA0B4E1549413DA6409240839A044C55,K2Node_CallFunction_2 0EF6C48C48862A584C794B8257FE80FE,
+  self IN default= links=
+
+NODE K2Node_CallFunction_29
+FunctionReference=(MemberName="Cine_TurnoffCapsuleCollision",MemberGuid=378F89724E119B3BA90586BE1A8796F0,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 4A1591BF4A3FCC20D76F8293B7A821A9,
+  then OUT default= links=K2Node_DynamicCast_0 3E337C5B42BAF629770B64990B8E1DC6,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 5B6B67EF4D09F19CB76C3C9EF1E9A44B,
+  Condition IN default=true links=K2Node_VariableGet_1 D52C1A9E43B5F907FD8139893EB50E10,
+  then OUT default= links=K2Node_CallFunction_29 33DE4AD04AFA1B135CA3A597ED7D1F9B,
+  else OUT default= links=K2Node_CallFunction_1 50A3158D41378F8747A24C9C1CF1E7F4,
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="Gameplay_TurnOnCapsuleCollision",MemberGuid=456D2F304ABA96B5546E91A2D9F6BE3F,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 C6CC0D63460B744A63BD3F96735B03BB,
+  then OUT default= links=K2Node_CallFunction_3 953CF55D403D87F2E677559053716816,
+  self IN default= links=
+
+NODE K2Node_VariableGet_3
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_4 60F67A8F4D64228EFBEB38A299D2123E,
+  self IN default= links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_DynamicCast_0 91C466014A07182A06D35D8C06916C4A,K2Node_CallFunction_2 E854B479495EC3D61BCD4AB01C340BCF,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_3 923C14574AF37F7B742E63A3B6AB1301,
+  NewMovementMode IN default=MOVE_None links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_3 60F67A8F4D64228EFBEB38A299D2123E,
+  self IN default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_CallFunction_1 A40B555441625AA07E12C1B05F684677,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_2 923C14574AF37F7B742E63A3B6AB1301,
+  NewMovementMode IN default=MOVE_Walking links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_DynamicCast_0
+  execute IN default= links=K2Node_CallFunction_29 C28FAD864409D1EBE5BA079C5E45425B,
+  then OUT default= links=K2Node_CallFunction_2 B94559484EED42F8D27FE6917DDE5866,
+  CastFailed OUT default= links=K2Node_CallFunction_4 953CF55D403D87F2E677559053716816,
+  Object IN default= links=K2Node_CallFunction_0 645A4A6540CC681150EE7B8739362199,
+  AsBPI Cine Anm Interface OUT default= links=K2Node_CallFunction_2 4883126D4437810F8A6668B0719D2C33,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  execute IN default= links=K2Node_DynamicCast_0 376E4C724C9B3842751A78AC0C126249,
+  then OUT default= links=K2Node_CallFunction_4 953CF55D403D87F2E677559053716816,
+  self IN default= links=K2Node_DynamicCast_0 6E5616A343B696757B15FC94090BD9F8,
+  IsCutscene IN default=false links=K2Node_VariableGet_1 D52C1A9E43B5F907FD8139893EB50E10,
+
+GRAPH Set Idle Anim For ABP_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Set Idle Anim For ABP")
+  then OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A,bSelfContext=True)
+  IdleAnim OUT default= links=K2Node_CallFunction_0 FB2B76854C3C0773C6A135B1E6178001,K2Node_CallFunction_1 A68319AB4736D05B9AA94B9AB778C4B1,
+  self IN default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_2 4F0FB08944919A2324943D9976508DE6,
+  self IN default= links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN default= links=K2Node_VariableGet_0 BA3C672441BFD4CD7A1DA1ADD7B3D925,
+  ReturnValue OUT default= links=K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,K2Node_DynamicCast_0 DD8B4844467CB776B67587A1755EEA4F,
+
+NODE K2Node_Message_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute IN default= links=
+  then OUT default= links=
+  self IN default= links=
+  NewIdle IN default= links=
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+  execute IN default= links=K2Node_IfThenElse_15 756B61EC4AA1FF69C66F5D9CF813CC71,
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  InString IN default=AnimInstance is NONE links=
+  bPrintToScreen IN default=true links=
+  bPrintToLog IN default=true links=
+  TextColor IN default=(R=0.000000,G=0.660000,B=1.000000,A=1.000000) links=
+  Duration IN default=2.000000 links=
+  Key IN default=None links=
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_VariableGet_2 A4454D1E4AA641DA4FA74D9A81FB59D3,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_0 9D8C8F1C4548C2D79E4E7DB69CB86418,
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,
+  Condition IN default=true links=K2Node_CallFunction_0 FF383C4D4C400A2B55195A80B7AF7A05,
+  then OUT default= links=K2Node_DynamicCast_0 74B3DE354CE01F6C6A124FBE5AF55BDB,
+  else OUT default= links=
+
+NODE K2Node_Tunnel_90
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_91
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_15
+  execute IN default= links=K2Node_FunctionEntry_0 1DDD2C2D48E419E63BFBC78CD0F3028D,
+  Condition IN default=false links=K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_IfThenElse_0 A15FEDF44E418D7BE480E4AE1A32A883,
+  else OUT default= links=K2Node_CallFunction_3 4633898A4E6B63A73680CB86B531C91B,
+
+NODE K2Node_CallFunction_4347
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_CallFunction_2 148F393041C9409570723E85C945117E,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_DynamicCast_0
+  execute IN default= links=K2Node_IfThenElse_0 1098D712496C9A8573F7E1AE99056C28,
+  then OUT default= links=K2Node_CallFunction_1 E3432507406C13F60DC774A4C1FD401A,
+  CastFailed OUT default= links=
+  Object IN default= links=K2Node_CallFunction_2 148F393041C9409570723E85C945117E,
+  AsBPI Cine Anm Interface OUT default= links=K2Node_CallFunction_1 5B64415D48280EBCABA723872C620220,
+  bSuccess OUT default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute IN default= links=K2Node_DynamicCast_0 4893D3864CF454926F9A02B78446C48C,
+  then OUT default= links=
+  self IN default= links=K2Node_DynamicCast_0 2388733647F937EAD2220484920EF2CF,
+  NewIdle IN default= links=K2Node_VariableGet_2 A4454D1E4AA641DA4FA74D9A81FB59D3,
+
+GRAPH TurnMeshInvisible_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnMeshInvisible")
+  then OUT default= links=K2Node_CallFunction_0 508C8B0141A1E6797E47229F00FA7184,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  execute IN default= links=K2Node_FunctionEntry_0 1A8E6AA64FE2450347641F8F3BA94AA6,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_0 3E338D784BF10BE0D4E2378A3C327CD8,
+  bNewVisibility IN default=false links=
+  bPropagateToChildren IN default=true links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 83A7D9C549205A8983EBE2A96BCD2F9E,
+  self IN default= links=
+
+GRAPH TurnMeshVisible_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnMeshVisible")
+  then OUT default= links=K2Node_CallFunction_0 508C8B0141A1E6797E47229F00FA7184,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetVisibility")
+  execute IN default= links=K2Node_FunctionEntry_0 824BDE9E429754E95010DDB205DA773F,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_0 3E338D784BF10BE0D4E2378A3C327CD8,
+  bNewVisibility IN default=true links=
+  bPropagateToChildren IN default=true links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Mesh",bSelfContext=True)
+  Mesh OUT default= links=K2Node_CallFunction_0 83A7D9C549205A8983EBE2A96BCD2F9E,
+  self IN default= links=
+
+GRAPH Start Following Player(Connect Pawn)_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Start Following Player(Connect Pawn)")
+  then OUT default= links=K2Node_IfThenElse_0 04B3FCED4A7DC9EDEF8D929E6D9DF7CB,
+  NewTargetCharacter OUT default= links=K2Node_VariableSet_1 D7FD68184267E59A3E94F6AE25925380,K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerPawn")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  PlayerIndex IN default=0 links=
+  ReturnValue OUT default= links=K2Node_VariableSet_0 D7FD68184267E59A3E94F6AE25925380,
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  FollowCharacterTarget IN default= links=K2Node_FunctionEntry_0 BABC94D24799F053F2EDD49DE416B014,
+  self IN default= links=
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_15 756B61EC4AA1FF69C66F5D9CF813CC71,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  FollowCharacterTarget IN default= links=K2Node_CallFunction_0 C1AAA32240B5CBCF38A6299F5BCC2B7D,
+  self IN default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_VariableSet_2 D76AE87440394C99EB04DBBE84EE13DD,
+  self IN default= links=
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="MaxWalkSpeed")
+  execute IN default= links=K2Node_VariableSet_1 5F62C9B6410279044A95C3A879AF378D,K2Node_VariableSet_0 5F62C9B6410279044A95C3A879AF378D,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  MaxWalkSpeed IN default=0.0 links=K2Node_VariableGet_1 22067CAB41263CE41292C68980251669,
+  self IN default= links=K2Node_VariableGet_0 050C76C446AE1B8E5671ECA2CCBCA0B0,
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_2 4E55B9E045BC7E75C537978B9A5A1FC5,
+  self IN default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+NodeComment="Enable Event Tick"
+  execute IN default= links=K2Node_VariableSet_2 34A4628B46298421D19B288338F50D9B,
+  then OUT default= links=
+  self IN default= links=
+  bEnabled IN default=true links=
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="MoveSpeedFast?",MemberGuid=0518BE8045BEC537C58260A73DF311E0,bSelfContext=True)
+  MoveSpeedFast? OUT default=false links=K2Node_IfThenElse_0 B5B9C0EC44808FDD1223098546D3D202,
+  self IN default= links=
+
+NODE K2Node_VariableSet_4
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 06ACB32B42A5ABD447DDD5B16543E628,
+  then OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+  MoveSpeed IN default=0.0 links=K2Node_VariableGet_5 4612CB9649AE671700FA82B431D6E4D7,
+  self IN default= links=
+
+NODE K2Node_IfThenElse_0
+  execute IN default= links=K2Node_FunctionEntry_0 034ED85D498B177EC1B89689AC1826F7,
+  Condition IN default=true links=K2Node_VariableGet_2 D3CFAA594D3D458F71586D801E31351E,
+  then OUT default= links=K2Node_VariableSet_3 33148EA047A916133EFF63A2F4A96743,
+  else OUT default= links=K2Node_VariableSet_4 33148EA047A916133EFF63A2F4A96743,
+
+NODE K2Node_VariableGet_5
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_4 D34E9A554CAFFBA382DE1AB4D06C96D8,
+  self IN default= links=
+
+NODE K2Node_VariableSet_3
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_0 B8A56E8045103F049570EFB13F807789,
+  then OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+  MoveSpeed IN default=0.0 links=K2Node_CallFunction_2 240F0EE04D63806B1654DE931F69E9C3,
+  self IN default= links=
+
+NODE K2Node_VariableGet_4
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_CallFunction_2 2CF6D609462762C8AD382383A1BB0F9B,
+  self IN default= links=
+
+NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+  A IN default= links=
+  B IN default=2.000000 links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_Tunnel_90
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_91
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_15
+  execute IN default= links=K2Node_VariableSet_4 B660E6944777A99440E2DC8BD0E75E5F,K2Node_VariableSet_3 B660E6944777A99440E2DC8BD0E75E5F,
+  Condition IN default=false links=K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_VariableSet_1 888B046D437DCB0B87BDECB592B235B8,
+  else OUT default= links=K2Node_VariableSet_0 888B046D437DCB0B87BDECB592B235B8,
+
+NODE K2Node_CallFunction_4347
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_FunctionEntry_0 BABC94D24799F053F2EDD49DE416B014,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Multiply_DoubleDouble")
+  self IN default= links=
+  A IN default=0.0 links=K2Node_VariableGet_4 4612CB9649AE671700FA82B431D6E4D7,
+  B IN default=2.000000 links=
+  ReturnValue OUT default=0.0 links=K2Node_VariableSet_3 D34E9A554CAFFBA382DE1AB4D06C96D8,
+
+GRAPH  MoveTowardTarget_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName=" MoveTowardTarget")
+  then OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+  MoveTarget OUT default= links=K2Node_CallFunction_2 89DB97764195C65ECBC2F890C59277D0,K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="AddMovementInput",bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,
+  then OUT default= links=K2Node_CallFunction_12 9D8EAC27450092F2970E2895404627DA,
+  self IN default= links=
+  WorldDirection IN default=0, 0, 0 links=K2Node_CallFunction_5 55A263BF45003B6BF42582A89DD0C0F5,
+  ScaleValue IN default=1.000000 links=
+  bForce IN default=false links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self IN default= links=K2Node_FunctionEntry_0 F2C6CC0348A2BE5656F34FA0A6CA79DB,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_6 60FAF441467D181E5288E193226C286A,K2Node_CallFunction_13 DD31CD424EB8DDD1E5AFB7BB3121A341,
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self IN default= links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_6 DF41852A47B8F00FBDA2308314A2CC2E,K2Node_CallFunction_13 971BA08E4820A2DB0FE7029CB32C713F,
+
+NODE K2Node_PromotableOperator_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_VectorVector")
+  A IN default= links=
+  B IN default= links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakVector")
+  self IN default= links=
+  InVec IN default=0, 0, 0 links=K2Node_CallFunction_13 17F69D9D48239F0156A248908A2EE372,
+  X OUT default=0.0 links=K2Node_CallFunction_4 DDCEE1D84A6011850264DD9C91906001,
+  Y OUT default=0.0 links=K2Node_CallFunction_4 D9EDB2AC4129053B6BB8728B9BDCB1CF,
+  Z OUT default=0.0 links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeVector")
+  self IN default= links=
+  X IN default=0.0 links=K2Node_CallFunction_3 AC6D07AA481F7B74C108839FA0C7A2E9,
+  Y IN default=0.0 links=K2Node_CallFunction_3 F5EFEAAF449C7BF3D65954B5F31A66B8,
+  Z IN default=0.0 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_5 81690B204968FA60704B3DA170F0E88F,
+
+NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Normal")
+  self IN default= links=
+  A IN default=0, 0, 0 links=K2Node_CallFunction_4 6295F66E49EEB84B2F03DBBEAB1AB657,
+  Tolerance IN default=0.000100 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_0 06CB292A4535EB18877AD48FE6E80A37,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_CallFunction_6
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="FindLookAtRotation")
+  self IN default= links=
+  Start IN default=0, 0, 0 links=K2Node_CallFunction_1 132B44614E7E35630BB19CA071480C36,
+  Target IN default=0, 0, 0 links=K2Node_CallFunction_2 132B44614E7E35630BB19CA071480C36,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_7 F1D31FD245FC388FD298A596839DFC24,
+
+NODE K2Node_CallFunction_7
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="BreakRotator")
+  self IN default= links=
+  InRot IN default=0, 0, 0 links=K2Node_CallFunction_6 9B8C518B4682136C16E156A185EF8ACF,
+  Roll OUT default=0.0 links=
+  Pitch OUT default=0.0 links=
+  Yaw OUT default=0.0 links=K2Node_CallFunction_14 D4D153194AE5EDA9ED20B687A182DA1E,
+
+NODE K2Node_PromotableOperator_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+  A IN default= links=
+  B IN default= links=
+  ReturnValue OUT default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="FacingYawOffsetForFollow",MemberGuid=C1981AF247EA173D04FC8E9816A0505D,bSelfContext=True)
+  FacingYawOffsetForFollow OUT default=0.0 links=K2Node_CallFunction_14 C7AA9412456DA3F5A8F270A462FC3862,
+  self IN default= links=
+
+NODE K2Node_CallFunction_8
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeRotator")
+  self IN default= links=
+  Roll IN default=0.0 links=
+  Pitch IN default=0.0 links=
+  Yaw IN default=0.0 links=K2Node_CallFunction_14 8814EF5D4FEBBCD15DEED9BF042470E9,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_9 EB0CDC6D4BE0FF90C525008D681D8408,
+
+NODE K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="RInterpTo")
+NodeComment="InterpSpeed=TurnAroundSpeed"
+  self IN default= links=
+  Current IN default=0, 0, 0 links=K2Node_CallFunction_10 841974D94F15A805E4E3479A0BDD76E0,
+  Target IN default=0, 0, 0 links=K2Node_CallFunction_8 88CCC7D64BBFC975E1B5339E037E8A93,
+  DeltaTime IN default=0.0 links=K2Node_CallFunction_11 B857ABFE4C0F2C7AE6ACB0ACCFBF02DA,
+  InterpSpeed IN default=5.000000 links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_12 BA260BDF4A0500FA55E1B6AA0C0DCF54,
+
+NODE K2Node_CallFunction_10
+FunctionReference=(MemberName="K2_GetActorRotation",bSelfContext=True)
+  self IN default= links=
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_9 845D579D484820335B6B06AEEE103426,
+
+NODE K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetWorldDeltaSeconds")
+  self IN default= links=
+  WorldContextObject IN default= links=
+  ReturnValue OUT default=0.0 links=K2Node_CallFunction_9 ADCD64FA4F49FB1D6204599D62998D80,
+
+NODE K2Node_CallFunction_12
+FunctionReference=(MemberName="K2_SetActorRotation",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 863761AE4234A06FC9108195E96ADF5B,
+  then OUT default= links=
+  self IN default= links=
+  NewRotation IN default=0, 0, 0 links=K2Node_CallFunction_9 A7674A654B599FEDE41D80A7659E859B,
+  bTeleportPhysics IN default=false links=
+  ReturnValue OUT default=false links=
+
+NODE K2Node_Tunnel_90
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_91
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_15
+  execute IN default= links=K2Node_FunctionEntry_0 567A414046619B22F3AFA0ACD4066D0A,
+  Condition IN default=false links=K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_CallFunction_0 4486178B473254D960C7FEB845DCFAD9,
+  else OUT default= links=
+
+NODE K2Node_CallFunction_4347
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_FunctionEntry_0 F2C6CC0348A2BE5656F34FA0A6CA79DB,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_CallFunction_13
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Subtract_VectorVector")
+  self IN default= links=
+  A IN default=0, 0, 0 links=K2Node_CallFunction_2 132B44614E7E35630BB19CA071480C36,
+  B IN default=0, 0, 0 links=K2Node_CallFunction_1 132B44614E7E35630BB19CA071480C36,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_CallFunction_3 42AEB3464FABDF886F81768109E5CE0F,
+
+NODE K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_DoubleDouble")
+  self IN default= links=
+  A IN default=0.0 links=K2Node_CallFunction_7 3EA06A8141839858201FCB9364DA15FA,
+  B IN default=1.000000 links=K2Node_VariableGet_0 66FFB38A4741ADD40E4952A0BA708737,
+  ReturnValue OUT default=0.0 links=K2Node_CallFunction_8 DEE4E7C841C211EEFD21A2BD6810B8D3,
+
+GRAPH Go to Location_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="Go to Location")
+  then OUT default= links=K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,
+  GoToLocationTarget OUT default= links=K2Node_VariableSet_0 88DCA44541560E8B46948AB56CAC7A7F,K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,
+
+NODE K2Node_MacroInstance_0
+MacroGraphReference=(MacroGraph="/Script/Engine.EdGraph'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros:IsValid'",GraphBlueprint="/Script/Engine.Blueprint'/Engine/EditorBlueprintResources/StandardMacros.StandardMacros'",GraphGuid=64422BCD430703FF5CAEA8B79A32AA65)
+  exec IN default= links=
+  InputObject IN default= links=
+  Is Valid OUT default= links=
+  Is Not Valid OUT default= links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_VariableSet_2 D76AE87440394C99EB04DBBE84EE13DD,
+  self IN default= links=
+
+NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="MaxWalkSpeed")
+  execute IN default= links=K2Node_VariableSet_0 168672084108496536669AA75CADB281,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  MaxWalkSpeed IN default=0.0 links=K2Node_VariableGet_1 22067CAB41263CE41292C68980251669,
+  self IN default= links=K2Node_VariableGet_0 050C76C446AE1B8E5671ECA2CCBCA0B0,
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="MoveSpeed",MemberGuid=0C1D5A6A43765B9E283F108DB03960A7,bSelfContext=True)
+  MoveSpeed OUT default=0.0 links=K2Node_VariableSet_2 4E55B9E045BC7E75C537978B9A5A1FC5,
+  self IN default= links=
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  execute IN default= links=K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,
+  then OUT default= links=K2Node_VariableSet_2 D543870B4A07A7DF1EE9D1ADB19161B2,
+  GoToLocationTarget IN default= links=K2Node_FunctionEntry_0 2EC3C0F14767FBB54A21AF845FA6F907,
+  self IN default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+NodeComment="Enable Event Tick"
+  execute IN default= links=K2Node_VariableSet_2 34A4628B46298421D19B288338F50D9B,
+  then OUT default= links=K2Node_CallFunction_4 5B8FAACC4635BD6EFB2D7FBA4E8ECBDE,
+  self IN default= links=
+  bEnabled IN default=true links=
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+  execute IN default= links=K2Node_IfThenElse_15 756B61EC4AA1FF69C66F5D9CF813CC71,
+  then OUT default= links=
+  self IN default= links=
+  WorldContextObject IN default= links=
+  InString IN default=Location Target Invalid links=
+  bPrintToScreen IN default=true links=
+  bPrintToLog IN default=true links=
+  TextColor IN default=(R=0.000000,G=0.660000,B=1.000000,A=1.000000) links=
+  Duration IN default=2.000000 links=
+  Key IN default=None links=
+
+NODE K2Node_CallFunction_4
+FunctionReference=(MemberName=" MoveTowardTarget",MemberGuid=C1D1181746A9EACE3703C281EA4F6C72,bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_1 2E7F24894F04DE9F5937A69CE7A11813,
+  then OUT default= links=
+  self IN default= links=
+  MoveTarget IN default= links=K2Node_VariableGet_2 A3EDE8A648F7BCFA3D830B8AE51B1A2D,
+
+NODE K2Node_Tunnel_90
+  exec OUT default= links=
+  InputObject OUT default= links=
+
+NODE K2Node_Tunnel_91
+  Is Valid IN default= links=
+  Is Not Valid IN default= links=
+
+NODE K2Node_IfThenElse_15
+  execute IN default= links=K2Node_FunctionEntry_0 D94AAFD945A9F9DD2120DBA49EF1E456,
+  Condition IN default=false links=K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,
+  then OUT default= links=K2Node_VariableSet_0 E09D00B243061C7D76DF438D7DD57D4C,
+  else OUT default= links=K2Node_CallFunction_0 7C2F36CE4654A751BB4D3AB22D2761CB,
+
+NODE K2Node_CallFunction_4347
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="IsValid")
+  self IN default= links=
+  Object IN default= links=K2Node_FunctionEntry_0 2EC3C0F14767FBB54A21AF845FA6F907,
+  ReturnValue OUT default=false links=K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+
+NODE K2Node_VariableGet_2
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+  GoToLocationTarget OUT default= links=K2Node_CallFunction_4 8A2118F24490B85C3DA80A97F6F1D324,
+  self IN default= links=
+
+GRAPH StopMoving_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="StopMoving")
+  then OUT default= links=K2Node_VariableSet_0 C6C8E9974A201DD47E82388A0EA92914,
+
+NODE K2Node_VariableSet_0
+VariableReference=(MemberName="GoToLocationTarget",MemberGuid=5B2B8156470AC371A40306882C3D54F0,bSelfContext=True)
+NodeComment="leave those empty"
+  execute IN default= links=K2Node_FunctionEntry_0 618054984676299A30B919A339FA5C8F,
+  then OUT default= links=K2Node_VariableSet_1 7661CEE4453610850122D58057F5D309,
+  GoToLocationTarget IN default= links=
+  self IN default= links=
+
+NODE K2Node_VariableSet_1
+VariableReference=(MemberName="FollowCharacterTarget",MemberGuid=822677C149E0251AA7C5CDAF08B83072,bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_0 33FCA63F4484E156A841CEBE5A73C76F,
+  then OUT default= links=K2Node_CallFunction_1 062636D94239E0BE6A1864BA9116312E,
+  FollowCharacterTarget IN default= links=
+  self IN default= links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+  execute IN default= links=K2Node_VariableSet_1 88C4A08B4594A9A6C5FE15ACE4F4D88A,
+  then OUT default= links=
+  self IN default= links=
+  bEnabled IN default=false links=
+
+GRAPH TurnOffCollisionForAllAnimMode_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnOffCollisionForAllAnimMode")
+  then OUT default= links=K2Node_CallFunction_0 BFE7068D4602B21273E7879319F95D4F,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_0 3C444706441F541E41C8CA8888E52A64,K2Node_CallFunction_1 929DC0C9452C1F6F334CF5852486FFCF,
+  self IN default= links=
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_FunctionEntry_0 48A91812455017C786A877B15C97CC68,
+  then OUT default= links=K2Node_CallFunction_1 720262B345700CD8BC02D09D77DC9786,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+  NewMovementMode IN default=MOVE_None links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.MovementComponent'",MemberName="StopMovementImmediately")
+  execute IN default= links=K2Node_CallFunction_0 33F081E14E6EFF06CA554C9990914284,
+  then OUT default= links=K2Node_CallFunction_2 7A00AEFE47E3AFFDC52F53815AA751A0,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="SetActorEnableCollision",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_1 BC30DA2E41E5F05C64AA16B5046AC671,
+  then OUT default= links=K2Node_CallFunction_3 06281FB148A615DFBDC79A811EF9358A,
+  self IN default= links=
+  bNewActorEnableCollision IN default=false links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_3 BE010A954687E9475FAAF6AB25962A66,
+  self IN default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CallFunction_2 C61109DC48F9469A291C5FB602F6E873,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 2FCDEBE5403C610853660FB33EA9A8BD,
+  NewType IN default=NoCollision links=
+
+GRAPH TurnBackOnCollision_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="TurnBackOnCollision")
+  then OUT default= links=K2Node_CallFunction_0 BFE7068D4602B21273E7879319F95D4F,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute IN default= links=K2Node_FunctionEntry_0 C808F8B44B80A275BFC7878D4F42EBEC,
+  then OUT default= links=K2Node_CallFunction_2 7A00AEFE47E3AFFDC52F53815AA751A0,
+  self IN default= links=K2Node_VariableGet_0 E15A25994D83134152BD56A448AD9BCA,
+  NewMovementMode IN default=MOVE_Walking links=
+  NewCustomMode IN default=0 links=
+
+NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="SetActorEnableCollision",bSelfContext=True)
+  execute IN default= links=K2Node_CallFunction_0 33F081E14E6EFF06CA554C9990914284,
+  then OUT default= links=K2Node_CallFunction_3 06281FB148A615DFBDC79A811EF9358A,
+  self IN default= links=
+  bNewActorEnableCollision IN default=true links=
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="CharacterMovement",bSelfContext=True)
+  CharacterMovement OUT default= links=K2Node_CallFunction_0 3C444706441F541E41C8CA8888E52A64,
+  self IN default= links=
+
+NODE K2Node_VariableGet_1
+VariableReference=(MemberName="CapsuleComponent",bSelfContext=True)
+  CapsuleComponent OUT default= links=K2Node_CallFunction_3 BE010A954687E9475FAAF6AB25962A66,
+  self IN default= links=
+
+NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetCollisionEnabled")
+  execute IN default= links=K2Node_CallFunction_2 C61109DC48F9469A291C5FB602F6E873,
+  then OUT default= links=
+  self IN default= links=K2Node_VariableGet_1 2FCDEBE5403C610853660FB33EA9A8BD,
+  NewType IN default=QueryOnly links=
+
+GRAPH GetMovementFacingRotation_MERGED
+
+NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="GetMovementFacingRotation")
+  then OUT default= links=K2Node_FunctionResult_0 3E97557F40F8BF569CD1BCBA899F8BAB,
+  DesiredWorldRotation OUT default= links=K2Node_CallFunction_0 6A0B97AC4DED5015484A339193FE5F5D,
+
+NODE K2Node_FunctionResult_0
+FunctionReference=(MemberName="GetMovementFacingRotation",MemberGuid=87E9E3AE4A9E012F2DC2A0A41443CB13,bSelfContext=True)
+  execute IN default= links=K2Node_FunctionEntry_0 8358C16A445278F8611F8FB6021507B5,
+  TargetRelativeRotation IN default=0, 0, 0 links=K2Node_CallFunction_0 D61BB96642E3AFBB4C7C7E8E91F2614E,
+
+NODE K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGMovementFacing'",MemberName="MovementFacingRotation")
+NodeComment="Shared with Follow. Input is visual WORLD heading; output is Capsule RELATIVE rotation. Mesh transform is unchanged."
+  self IN default= links=
+  Character IN default= links=K2Node_Self_0 A64B44AB49538D8686204291831EB882,
+  DesiredWorldRotation IN default=0, 0, 0 links=K2Node_FunctionEntry_0 D676AFB44BBCBB6641FCF79D0A063955,
+  FacingYawOffset IN default=0.0 links=K2Node_VariableGet_0 8914CF4D4E2ECDF31B391CB7EFF9C80F,
+  ReturnValue OUT default=0, 0, 0 links=K2Node_FunctionResult_0 388CD7E749C3C058C38B7CA9DB09B47B,
+
+NODE K2Node_Self_0
+  self OUT default= links=K2Node_CallFunction_0 12679D654BAB1ADA8E685989251BCD4D,
+
+NODE K2Node_VariableGet_0
+VariableReference=(MemberName="FacingYawOffsetForFollow",MemberGuid=C1981AF247EA173D04FC8E9816A0505D,bSelfContext=True)
+  FacingYawOffsetForFollow OUT default=0.0 links=K2Node_CallFunction_0 135CA10C4CC7D160AFA2D186B1DBF0AE,
+  self IN default= links=

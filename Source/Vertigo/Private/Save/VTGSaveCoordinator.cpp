@@ -19,7 +19,7 @@
 #include "LevelSequencePlayer.h"
 #include "NarrativeUIInputComponent.h"
 #include "UI/VTGTerminalWidget.h"
-#include "Combat/VTGCombatComponent.h"
+#include "Combat/VTGCombatStatics.h"
 #include "Combat/VTGSewerEncounterComponent.h"
 #include "UI/VTGSaveIndicator.h"
 #include "Camera/PlayerCameraManager.h"
@@ -436,16 +436,15 @@ void UVTGSaveCoordinator::GatherWorldState(UWorld* World, UVTGSaveGame* SaveObj)
 
 	SaveObj->DestroyedActors = DestroyedActorIds.Array();
 
-	// Dead is not destroyed. UVTGCombatComponent::HandleDeath only sets CombatState and lets Blueprint
-	// ragdoll the body, so a killed enemy is still a live actor in the world and a plain reload stood it
-	// back up unhurt. Record a dead body as removed instead: the fact worth keeping is "this one is
+	// Dead is not destroyed. Both AI systems leave the body in the world (a "Dead?" flag, or toolkit
+	// Health at 0) and let Blueprint ragdoll it, so a plain reload stood a killed enemy back up unhurt. Record a dead body as removed instead: the fact worth keeping is "this one is
 	// dead", and the body itself is not worth a per-enemy save record.
 	for (TActorIterator<AActor> It(World); It; ++It)
 	{
 		AActor* Actor = *It;
 		if (!Actor || !Actor->HasAnyFlags(RF_WasLoaded) || !ShouldTrackDestruction(Actor)) continue;
-		const UVTGCombatComponent* Combat = Actor->FindComponentByClass<UVTGCombatComponent>();
-		if (Combat && Combat->GetCombatState() == EVTGCombatState::Dead)
+		// Pawns only: the player is never tracked, and scenery that happens to carry a Health number is not a body.
+		if (Actor->IsA<APawn>() && !UVTGCombatStatics::IsAlive(Actor))
 		{
 			SaveObj->DestroyedActors.AddUnique(ResolveSaveId(Actor));
 		}

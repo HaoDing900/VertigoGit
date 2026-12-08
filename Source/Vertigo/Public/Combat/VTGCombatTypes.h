@@ -4,144 +4,147 @@
 #include "VTGCombatTypes.generated.h"
 
 /**
- * How the victim should react to a hit. This replaces the enemy's single "Uni Hit Montage" - the
- * attack data asset picks the tier, the victim's combat component picks the montage for that tier,
- * so light jabs and finishers no longer look identical.
+ * The four permissions a move hands out, each authored as its own bar on the montage's timeline
+ * (UVTGActionWindowNotify). The montage is the single source of truth: whether a window is open is
+ * read off the timeline at the current play position, never accumulated from notify callbacks.
+ *
+ * Buffer is not like the other three. The cancels answer "may the next action START now"; Buffer
+ * answers "may a press be REMEMBERED now". A remembered press does nothing by itself - it waits for
+ * the cancel window it needs (Attack or Dodge) and fires on the first frame that window is open.
+ *
+ * Usual order on one move: Buffer opens first, Attack and Dodge once the hit has been paid for,
+ * Move last, in the recovery tail.
  */
 UENUM(BlueprintType)
-enum class EVTGHitReact : uint8
+enum class EVTGActionWindow : uint8
 {
-	/** No reaction at all - chip damage, poison ticks, etc. Victim keeps doing whatever it was doing. */
-	None		UMETA(DisplayName = "None"),
-	/** Small flinch. Combo filler. */
-	Light		UMETA(DisplayName = "Light"),
-	/** Big flinch + pushback. Combo enders. */
-	Heavy		UMETA(DisplayName = "Heavy"),
-	/** Long stun, opens the victim for a Heat Action / grab. */
-	Stagger		UMETA(DisplayName = "Stagger"),
-	/** Sends the victim airborne (juggle). */
-	Launch		UMETA(DisplayName = "Launch"),
-	/** Puts the victim on the floor - eligible for stomp / ground pickup. */
-	Knockdown	UMETA(DisplayName = "Knockdown"),
-	/** The hit was blocked. Small guard flinch, reduced damage. Set by the victim, not the attacker. */
-	Guard		UMETA(DisplayName = "Guard")
+    /** A press inside this bar is kept (one slot, newest wins) until the window it needs opens. */
+    Buffer UMETA(DisplayName = "Buffer (预输入)"),
+    /** The next attack - the next node of the combo tree - may take over. */
+    Attack UMETA(DisplayName = "Attack Cancel (攻击接管)"),
+    /** A dodge may take over. */
+    Dodge UMETA(DisplayName = "Dodge Cancel (闪避接管)"),
+    /** Movement input ends the move and hands the character back to locomotion. */
+    Move UMETA(DisplayName = "Move Cancel (恢复移动)"),
+    Count UMETA(Hidden)
 };
 
 /**
- * The ONE state variable that replaces DuringPunch? / CanAttack? / CanPunch? / IsAiming / IsDead? /
- * IsInCineCutscene_LockInput / Crowd Control State. Everything asks UVTGCombatComponent::CanDoAction
- * instead of chaining Branch nodes, so "died mid-punch" and "punched during a cutscene" stop being possible.
+ * Which button an attack belongs to. The combo tree is keyed on this, so a new button is a new value.
+ * Written as one letter in a chain string ("LRC"): L, R, C.
  */
 UENUM(BlueprintType)
-enum class EVTGCombatState : uint8
+enum class EVTGAttackInput : uint8
 {
-	/** Free. Can do anything. */
-	Idle		UMETA(DisplayName = "Idle"),
-	/** Attack montage is playing. Only combo-window input and (optionally) dodge-cancel get through. */
-	Attacking	UMETA(DisplayName = "Attacking"),
-	/** Taking a hit reaction. No input. */
-	HitStun		UMETA(DisplayName = "HitStun"),
-	/** Holding guard. */
-	Blocking	UMETA(DisplayName = "Blocking"),
-	/** I-frames / dodge roll. */
-	Dodging		UMETA(DisplayName = "Dodging"),
-	/** Holding an enemy (or being the one doing a Heat Action). */
-	Grabbing	UMETA(DisplayName = "Grabbing"),
-	/** Being held by someone else. */
-	Grabbed		UMETA(DisplayName = "Grabbed"),
-	/** On the floor. Getting up, or eligible to be stomped. */
-	Downed		UMETA(DisplayName = "Downed"),
-	/** Dead. Absorbing state - nothing leaves it. */
-	Dead		UMETA(DisplayName = "Dead"),
-	/** Cutscene / dialogue / sequencer owns this actor. Absorbing until explicitly cleared. */
-	Cinematic	UMETA(DisplayName = "Cinematic")
+    Left UMETA(DisplayName = "Left (LMB)"),
+    Right UMETA(DisplayName = "Right (RMB)"),
+    /**
+     * Letting go of a held LMB once it is fully charged (the tree's Charge settings). The press itself
+     * was already a Left attack; this is the second, separate thing a held button asks for.
+     */
+    Charge UMETA(DisplayName = "Charge (release a full LMB hold)"),
 };
 
-/**
- * Every verb the player or an AI can try to start. Input entry points (IA_Fire, IA_Punch, IA_Dodge...)
- * call CanDoAction(...) once with one of these instead of testing a pile of bools.
- */
+/** Every action the combat component can be asked for. Also what the one-slot input buffer holds. */
 UENUM(BlueprintType)
 enum class EVTGCombatAction : uint8
 {
-	Attack		UMETA(DisplayName = "Attack"),
-	HeavyAttack	UMETA(DisplayName = "Heavy Attack"),
-	Block		UMETA(DisplayName = "Block"),
-	Dodge		UMETA(DisplayName = "Dodge"),
-	Grab		UMETA(DisplayName = "Grab"),
-	HeatAction	UMETA(DisplayName = "Heat Action"),
-	Fire		UMETA(DisplayName = "Fire"),
-	Aim			UMETA(DisplayName = "Aim"),
-	Move		UMETA(DisplayName = "Move"),
-	Jump		UMETA(DisplayName = "Jump"),
-	Interact	UMETA(DisplayName = "Interact")
+    None,
+    AttackLeft,
+    AttackRight,
+    Dodge,
+    /** A full charge let go: the tree's Charge move for where the chain is. Asked for by the component itself. */
+    AttackCharge,
 };
 
 /**
- * The single currency of the combat system. Player fists, enemy fists, thrown bikes, bullets,
- * hazards - all of them build one of these and hand it to IVTGDamageable::ReceiveCombatHit.
- *
- * The point: the ATTACKER owns the whole description of the hit (how much it hurts, how the victim
- * reacts, how far it throws them, how long BOTH sides freeze). That's why hitstop finally matches on
- * both actors - one number, applied to both, from one place.
+ * Where a held LMB is. Timing is counted hold time (see the tree's Charge settings); the attack it
+ * leads to is a separate request, made when a Ready hold is let go.
  */
-USTRUCT(BlueprintType)
-struct VERTIGO_API FVTGHitEvent
+UENUM(BlueprintType)
+enum class EVTGChargePhase : uint8
 {
-	GENERATED_BODY()
-
-	/** Raw damage before the victim's own modifiers (block, armour, difficulty scaling). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	float Damage = 10.f;
-
-	/** Which reaction tier the victim should play. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	EVTGHitReact ReactType = EVTGHitReact::Light;
-
-	/**
-	 * Knockback / launch impulse, in cm/s, fed to LaunchCharacter.
-	 * By default it's expressed in the ATTACKER's space (X = away from attacker, Z = up), so one
-	 * attack asset works no matter which way the fight is facing.
-	 */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	FVector Launch = FVector::ZeroVector;
-
-	/** True: Launch is attacker-relative (normal case). False: Launch is already world space. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	bool bLaunchIsAttackerRelative = true;
-
-	/** Seconds of freeze applied to BOTH actors on impact. 0 = no hitstop. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	float HitStop = 0.08f;
-
-	/** How long the victim is locked in HitStun after the reaction starts. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	float HitStunDuration = 0.35f;
-
-	/** False for unblockable moves (Heat Actions, boss specials). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	bool bBlockable = true;
-
-	/** Who threw the punch. Used for facing, team checks, and "who killed me" reporting. */
-	UPROPERTY(BlueprintReadWrite, Category = "Combat")
-	TObjectPtr<AActor> Instigator = nullptr;
-
-	/**
-	 * Id of the attack that produced this hit (usually UVTGAttackDataAsset::AttackId).
-	 * Use this instead of the old string compares like `EqualEqual_StrStr "SMG1_May"`.
-	 */
-	UPROPERTY(BlueprintReadWrite, Category = "Combat")
-	FName AttackId = NAME_None;
-
-	/** World-space impact point - where the VFX/SFX go. Filled in by the trace. */
-	UPROPERTY(BlueprintReadWrite, Category = "Combat")
-	FVector HitLocation = FVector::ZeroVector;
-
-	/** Impact normal, for orienting the impact VFX. */
-	UPROPERTY(BlueprintReadWrite, Category = "Combat")
-	FVector HitNormal = FVector::ZeroVector;
-
-	/** Bone that was hit, when the trace found one. */
-	UPROPERTY(BlueprintReadWrite, Category = "Combat")
-	FName HitBone = NAME_None;
+    /** Not held, or held where it cannot count (dodging, hit, a right attack on a weapon that forbids it). */
+    None,
+    /** Held, under HoldThreshold: still just a press. */
+    Holding,
+    /** A charge: building towards FullChargeTime. Letting go now does nothing more. */
+    Charging,
+    /** Fully charged. Letting go asks for the Charge move. */
+    Ready,
 };
+
+/** What happened to one request. Useful in Blueprint for feedback (a "no" sound on Rejected, say). */
+UENUM(BlueprintType)
+enum class EVTGActionResult : uint8
+{
+    /** Not allowed at all right now: dead, locked by a cutscene, out of combat, nothing to play. */
+    Rejected,
+    /** It is playing. */
+    Started,
+    /** Kept in the buffer; it will start when its cancel window opens. */
+    Buffered,
+    /** Too early: no window that could take it was open, so the press was ignored. */
+    Dropped,
+};
+
+/** Why an action stopped owning the character. */
+UENUM(BlueprintType)
+enum class EVTGActionEnd : uint8
+{
+    /** Played out. */
+    Finished,
+    /** Handed over on purpose: chained into the next move, cancelled into a dodge or into movement. */
+    Cancelled,
+    /** Taken away from outside: a hit reaction, death, a cutscene, Interrupt(). Clears the buffer. */
+    Interrupted,
+};
+
+namespace VTGCombat
+{
+inline bool IsAttack(EVTGCombatAction Action)
+{
+    return Action == EVTGCombatAction::AttackLeft || Action == EVTGCombatAction::AttackRight ||
+           Action == EVTGCombatAction::AttackCharge;
+}
+inline EVTGAttackInput InputOf(EVTGCombatAction Action)
+{
+    return Action == EVTGCombatAction::AttackRight    ? EVTGAttackInput::Right
+           : Action == EVTGCombatAction::AttackCharge ? EVTGAttackInput::Charge
+                                                      : EVTGAttackInput::Left;
+}
+inline EVTGCombatAction ActionOf(EVTGAttackInput Input)
+{
+    return Input == EVTGAttackInput::Right    ? EVTGCombatAction::AttackRight
+           : Input == EVTGAttackInput::Charge ? EVTGCombatAction::AttackCharge
+                                              : EVTGCombatAction::AttackLeft;
+}
+/** The letter a press is written as in a chain string: "LRC". */
+inline TCHAR LetterOf(EVTGAttackInput Input)
+{
+    return Input == EVTGAttackInput::Right ? TEXT('R') : Input == EVTGAttackInput::Charge ? TEXT('C') : TEXT('L');
+}
+/** The other way round; false for anything that is not L, R or C (either case). */
+inline bool InputOfLetter(TCHAR Letter, EVTGAttackInput& Out)
+{
+    switch (FChar::ToUpper(Letter))
+    {
+    case TEXT('L'):
+        Out = EVTGAttackInput::Left;
+        return true;
+    case TEXT('R'):
+        Out = EVTGAttackInput::Right;
+        return true;
+    case TEXT('C'):
+        Out = EVTGAttackInput::Charge;
+        return true;
+    default:
+        return false;
+    }
+}
+/** The cancel window an action needs in order to take over a move that is still playing. */
+inline EVTGActionWindow WindowFor(EVTGCombatAction Action)
+{
+    return Action == EVTGCombatAction::Dodge ? EVTGActionWindow::Dodge : EVTGActionWindow::Attack;
+}
+} // namespace VTGCombat

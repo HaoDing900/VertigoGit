@@ -1,0 +1,79 @@
+[
+  {
+    "name": "BP_1CameraLockAutoTrigger_C_2",
+    "label": "BP_1CameraLockAutoTrigger_L3SwitchGate",
+    "class": "/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C",
+    "location": "<Struct 'Vector' (0x000001B14BC4ABA0) {x: 725.372071, y: 15665.896027, z: -470.461068}>",
+    "components": [
+      {
+        "name": "SceneComponent",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B16070BC40) {x: 725.372071, y: 15665.896027, z: -470.461068}>"
+      },
+      {
+        "name": "CameraComponent",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B16073CF60) {x: 725.372071, y: 15665.896027, z: -470.461068}>"
+      },
+      {
+        "name": "icon",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B16073C830) {x: 725.664714, y: 15665.117463, z: -431.587641}>"
+      }
+    ]
+  },
+  {
+    "name": "BPLM_SewerUnderApt_C_1",
+    "label": "BPLM_SewerUnderApt",
+    "class": "/Game/LevelNSequence/In_Level/SewerUnderApt/BPLM_SewerUnderApt.BPLM_SewerUnderApt_C",
+    "location": "<Struct 'Vector' (0x000001B16073CF10) {x: 302.773313, y: 6679.393553, z: -24.243417}>",
+    "L3_SwitchColi": "<Object '/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_0ISXInteractiveCollision_C_1' (0x000004F8BB9A0C00) Class 'BP_0ISXInteractiveCollision_C'>",
+    "override_stage_for_testing": "False",
+    "test_stage": "None",
+    "components": [
+      {
+        "name": "DefaultSceneRoot",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B160732060) {x: 302.773313, y: 6679.393553, z: -24.243417}>"
+      },
+      {
+        "name": "BillboardComponent_1",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B1607321F0) {x: 302.773313, y: 6679.393553, z: -24.243417}>"
+      },
+      {
+        "name": "Billboard",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B160732240) {x: 302.773313, y: 6679.393553, z: 6.894945}>"
+      }
+    ]
+  },
+  {
+    "name": "BP_0ISXInteractiveCollision_C_1",
+    "label": "BP_0ISXInteractiveCollision_L3Switch",
+    "class": "/Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C",
+    "location": "<Struct 'Vector' (0x000001B160732290) {x: 620.597949, y: 16201.361817, z: -136.747789}>",
+    "components": [
+      {
+        "name": "DefaultSceneRoot",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B160732330) {x: 620.597949, y: 16201.361817, z: -136.747789}>"
+      },
+      {
+        "name": "BillboardComponent_1",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B1607323D0) {x: 620.597949, y: 16201.361817, z: -136.747789}>"
+      },
+      {
+        "name": "Cube(Don't Change)",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B160732470) {x: 620.597949, y: 16201.361817, z: -136.747789}>"
+      },
+      {
+        "name": "CollisionBox(ChangeSizeHere)",
+        "mobility": "<ComponentMobility.MOVABLE: 2>",
+        "location": "<Struct 'Vector' (0x000001B160732510) {x: 620.597949, y: 16100.368777, z: -117.299924}>"
+      }
+    ]
+  }
+]

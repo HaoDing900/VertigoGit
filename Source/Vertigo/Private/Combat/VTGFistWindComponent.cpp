@@ -43,9 +43,12 @@ void UVTGFistWindComponent::BeginPlay()
 bool UVTGFistWindComponent::WantsWind() const
 {
     auto* Character=Cast<ACharacter>(GetOwner());
+    // The montage decides. PunchMontages already names every swing this wind belongs to, so asking
+    // what is in her hands as well only takes the wind away from a kick thrown holding a weapon -
+    // the same kick, the same animation, silently different.
     if(!Character || !WindSystem || !FistWind::Alive(Character) || !FistWind::Flag(Character,TEXT("InCombat")) ||
        !FistWind::Flag(Character,TEXT("IsAttacking")) || FistWind::Flag(Character,TEXT("HasWeaponInHand")) ||
-       FistWind::Number(Character,TEXT("CurrentMeleeWeapon"))!=0 || FistWind::Flag(Character,TEXT("HidePlayerNCam")) ||
+       FistWind::Flag(Character,TEXT("HidePlayerNCam")) ||
        FistWind::Flag(Character,TEXT("IsInCineCutscene_LockInput(NotWorkForMont)"))) return false;
     if(auto* Weapon=Character->FindComponentByClass<UWeaponBase_ISX>()) if(IsValid(Weapon->GetEquippedItem()))return false;
     auto* Anim=Character->GetMesh()->GetAnimInstance();
@@ -56,42 +59,6 @@ bool UVTGFistWindComponent::WantsWind() const
         if(Event.NotifyStateClass && Event.NotifyStateClass->GetClass()->GetName().Contains(TEXT("Notify_Damage")))
             if(Position>=FMath::Max(0.f,Event.GetTime()-.08f) && Position<=Event.GetTime()+Event.GetDuration()+.08f)return true;
     return false;
-}
-UStaticMeshComponent* UVTGFistWindComponent::FindHammerMesh() const
-{
-    if(!GetOwner() || !HammerMesh)return nullptr;
-    TInlineComponentArray<UStaticMeshComponent*> Meshes(GetOwner());
-    for(auto* Mesh:Meshes)if(Mesh && Mesh->GetFName()==TEXT("MeleeWeapon") && Mesh->GetStaticMesh()==HammerMesh && Mesh->IsVisible() && !Mesh->bHiddenInGame)return Mesh;
-    return nullptr;
-}
-bool UVTGFistWindComponent::WantsHammerWind() const
-{
-    auto* Character=Cast<ACharacter>(GetOwner());
-    if(!Character || !HammerWindSystem || !FistWind::Alive(Character) || !FistWind::Flag(Character,TEXT("InCombat")) ||
-       !FistWind::Flag(Character,TEXT("IsAttacking")) || FistWind::Number(Character,TEXT("CurrentMeleeWeapon"))!=1 ||
-       FistWind::Flag(Character,TEXT("HidePlayerNCam")) || FistWind::Flag(Character,TEXT("IsInCineCutscene_LockInput(NotWorkForMont)")) || !FindHammerMesh())return false;
-    auto* Anim=Character->GetMesh()->GetAnimInstance();auto* Montage=Anim?Anim->GetCurrentActiveMontage():nullptr;
-    if(!Montage || !HammerMontages.Contains(Montage) || !Anim->Montage_IsPlaying(Montage))return false;
-    const float Position=Anim->Montage_GetPosition(Montage);
-    // Match the actual hit windows, with a small visual lead/tail. Long recovery poses stay clean.
-    for(const auto& Event:Montage->Notifies)
-        if(Event.NotifyStateClass && Event.NotifyStateClass->GetClass()->GetName().Contains(TEXT("Notify_Damage")))
-            if(Position>=FMath::Max(0.f,Event.GetTime()-.08f) && Position<=Event.GetTime()+Event.GetDuration()+.05f)return true;
-    return false;
-}
-void UVTGFistWindComponent::SetHammerWindActive(bool Active)
-{
-    if(!Active)
-    {
-        if(IsValid(HammerWind)){HammerWind->DeactivateImmediate();HammerWind->SetComponentTickEnabled(false);HammerWind->DestroyComponent();}
-        HammerWind=nullptr;return;
-    }
-    if(IsValid(HammerWind) || !HammerWindSystem || GetWorld()->GetNetMode()==NM_DedicatedServer)return;
-    auto* Mesh=FindHammerMesh();if(!Mesh)return;
-    auto* Wind=NewObject<UNiagaraComponent>(GetOwner());Wind->SetAutoActivate(false);Wind->SetAutoDestroy(false);
-    Wind->SetupAttachment(Mesh);Wind->SetRelativeLocation(HammerWindOffset);Wind->SetRelativeRotation(HammerWindRotation);
-    Wind->SetAbsolute(false,false,true);Wind->SetWorldScale3D(FVector(HammerWindScale));
-    Wind->SetAsset(HammerWindSystem);Wind->RegisterComponent();Wind->SetCastShadow(false);Wind->Activate(true);HammerWind=Wind;
 }
 void UVTGFistWindComponent::SetWindActive(bool Active)
 {
@@ -149,10 +116,18 @@ void UVTGFistWindComponent::TickComponent(float Dt,ELevelTick TickType,FActorCom
     Super::TickComponent(Dt,TickType,TickFunction);
     UpdateCombatState(FistWind::Flag(GetOwner(),TEXT("InCombat")));
     SetWindActive(WantsWind());
-    SetHammerWindActive(WantsHammerWind());
 }
+/**
+ * Out-of-combat recovery. It heals exactly MaxHealth_Normal - Health, which is why it needs no
+ * clamp of its own: healing the gap can close the gap but cannot cross it.
+ *
+ * Health must never exceed MaxHealth_Normal - see the rule written out over
+ * UVTGPlayerPresentationComponent::HealForPerfectDodge. If this ever heals a fixed amount instead
+ * of the missing amount, it stops being safe by construction and needs that clamp.
+ */
 void UVTGFistWindComponent::RecoverHealth()
 {
+
     auto* Owner=GetOwner();
     if(!Owner || FistWind::Flag(Owner,TEXT("InCombat")) || !FistWind::Alive(Owner))return;
     const double Missing=FistWind::Number(Owner,TEXT("MaxHealth_Normal"))-FistWind::Number(Owner,TEXT("Health"));
@@ -174,7 +149,6 @@ void UVTGFistWindComponent::EndPlay(EEndPlayReason::Type Reason)
 {
     if(GetWorld())GetWorld()->GetTimerManager().ClearTimer(RecoveryTimer);
     SetWindActive(false);
-    SetHammerWindActive(false);
     Super::EndPlay(Reason);
 }
 

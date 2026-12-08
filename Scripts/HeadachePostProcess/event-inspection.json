@@ -1,0 +1,29 @@
+{
+  "/Game/Narrative/Events/CharacterStatus/PP_Sa_Headache": {
+    "class": "/Game/Narrative/Events/CharacterStatus/PP_Sa_Headache.PP_Sa_Headache_C",
+    "BlendWeightIntensity": "1.0"
+  },
+  "/Game/Narrative/Events/CharacterStatus/NE_PP_SaHeadache": {
+    "class": "/Game/Narrative/Events/CharacterStatus/NE_PP_SaHeadache.NE_PP_SaHeadache_C",
+    "EventRuntime": "<EventRuntime.START: 0>",
+    "bRefireOnLoad": "True"
+  },
+  "/Game/VTG/Blueprints/BP_HeadachePostProcess": {
+    "class": "/Game/VTG/Blueprints/BP_HeadachePostProcess.BP_HeadachePostProcess_C",
+    "HeadacheIntensity": "1.0"
+  },
+  "sound": {
+    "duration": "23.253999710083008",
+    "num_channels": "2",
+    "sample_rate": "6000",
+    "volume": "1.0",
+    "pitch": "1.0",
+    "sound_class_object": "None",
+    "asset_import_data": "<Object '/Game/SFX/Character/SFX_SaHeadache1.SFX_SaHeadache1:AssetImportData' (0x00000853334930C0) Class 'AssetImportData'>"
+  },
+  "wav_exported": true,
+  "pp_referencers": [
+    "/Game/ThirdPerson/Maps/BaseLevel",
+    "/Game/Narrative/Events/CharacterStatus/NE_PP_SaHeadache"
+  ]
+}

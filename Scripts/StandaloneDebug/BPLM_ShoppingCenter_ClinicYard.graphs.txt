@@ -1,0 +1,555 @@
+UserConstructionScript / K2Node_FunctionEntry_0 Construction Script
+  OUT then =  None -> K2Node_CallParentFunction_0.execute, 
+UserConstructionScript / K2Node_CallParentFunction_0 Parent: Construction Script
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_Event_3 Event On Stage Begin
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_VariableSet_4.execute, 
+  OUT Stage = None None -> K2Node_VariableSet_4.Stage, 
+EventGraph / K2Node_SwitchName_0 Switch on Name
+  OUT Default =  None -> K2Node_CallFunction_8.execute, 
+  IN execute =  None -> K2Node_CallFunction_10.then, 
+  IN Selection = None None -> K2Node_VariableGet_0.Stage, 
+  IN NotEqual_NameName =  /Script/Engine.Default__KismetMathLibrary -> 
+  OUT L5_ClinicYard =  None -> K2Node_CallFunction_5.execute, 
+EventGraph / K2Node_CustomEvent_1 InitializeL5_ClinicYard
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_12.execute, 
+EventGraph / K2Node_CallFunction_5 Initialize L5 Clinic Yard
+  IN execute =  None -> K2Node_SwitchName_0.L5_ClinicYard, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_1 Get Narrative
+  OUT Narrative =  None -> K2Node_CallFunction_2.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_2 Begin Dialogue
+  IN execute =  None -> K2Node_CallFunction_30.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.Narrative, 
+  IN Dialogue =  /Game/Narrative/Dialogues/Levels/L5Clinic/L5ClinicYard_Still.L5ClinicYard_Still_C -> 
+  IN PlayParams = (StartFromID="",Priority=-1) None -> 
+  IN PlayParams_StartFromID = L5ClinicYard_Still_DialogueNode_NPC_38 None -> 
+  IN PlayParams_Priority = -1 None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CustomEvent_3 L5_PlayTakeKnifeSeq
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+EventGraph / K2Node_CallFunction_0 Create Level Sequence Player
+  IN execute =  None -> K2Node_CustomEvent_3.then, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  /Script/LevelSequence.Default__LevelSequencePlayer -> 
+  IN WorldContextObject =  None -> 
+  IN LevelSequence =  None -> K2Node_VariableGet_4.LS_L5_TakeAwayKnife, 
+  IN Settings =  None -> 
+  OUT OutActor =  None -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_1.self, K2Node_CallFunction_3.self, K2Node_AssignDelegate_1.self, 
+EventGraph / K2Node_CallFunction_1 Play
+  IN execute =  None -> K2Node_CallFunction_3.then, 
+  OUT then =  None -> K2Node_AssignDelegate_1.execute, 
+  IN self =  None -> K2Node_CallFunction_0.ReturnValue, 
+EventGraph / K2Node_CallFunction_3 Set Play Rate
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN self =  None -> K2Node_CallFunction_0.ReturnValue, 
+  IN PlayRate = 0.0 None -> K2Node_VariableGet_2.Test_SeqPlayRate, 
+EventGraph / K2Node_VariableGet_2 Get Test_SeqPlayRate
+  OUT Test_SeqPlayRate = 0.0 None -> K2Node_CallFunction_3.PlayRate, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_4 Get LS_L5_TakeAwayKnife
+  OUT LS_L5_TakeAwayKnife =  None -> K2Node_CallFunction_0.LevelSequence, 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_4 L5_GoToClinic
+  OUT OutputDelegate =  None -> K2Node_AssignDelegate_1.Delegate, 
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+EventGraph / K2Node_AssignDelegate_1 Assign On Finished
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_0.ReturnValue, 
+  IN Delegate =  None -> K2Node_CustomEvent_4.OutputDelegate, 
+EventGraph / K2Node_CallFunction_9 Open Level with Stage
+  IN execute =  None -> K2Node_CallFunction_13.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGLevelStatics -> 
+  IN WorldContextObject =  None -> 
+  IN LevelName = Clinic None -> 
+  IN Stage = L5ClinicFirstVisit None -> 
+  IN bAbsolute = true None -> 
+  IN Options =  None -> 
+EventGraph / K2Node_VariableGet_5 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_12.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_12 Do Not Show Player for Cine Stage
+  IN execute =  None -> K2Node_CustomEvent_1.then, 
+  OUT then =  None -> K2Node_CallFunction_36.execute, 
+  IN self =  None -> K2Node_VariableGet_5.Player Pawn, 
+EventGraph / K2Node_CallFunction_13 Screen Transition Short
+  IN execute =  None -> K2Node_VariableSet_3.then, 
+  OUT then =  None -> K2Node_CallFunction_9.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_1 Set WBP_Transition Type
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> K2Node_VariableSet_3.execute, 
+  IN WBP_Transition Type = NewEnumerator1 None -> 
+  OUT Output_Get = NewEnumerator0 None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_2 Set WBP_Transition Type for Kill
+  IN execute =  None -> K2Node_CustomEvent_4.then, 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+  IN WBP_Transition Type for Kill = NewEnumerator1 None -> 
+  OUT Output_Get = NewEnumerator0 None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_3 Set Transition Material
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> K2Node_CallFunction_13.execute, 
+  IN Transition Material =  /Game/2DArt/ScreenTransition/Full_covered/MaskedTransition_m_4fullcovered.MaskedTransition_m_4fullcovered -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_5 NPR
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_3.execute, 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_3 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CustomEvent_5.then, 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_2.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = ColorContrastDf0 None -> 
+  IN ParameterValue = 0.050000 None -> 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_2 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_3.then, 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_0.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = ShadowIntensity(-1Dark+1Light)Df2 None -> 
+  IN ParameterValue = 2.300000 None -> 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_0 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_2.then, 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_1.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = NPRBrightnessOverall(Viswindow230 None -> 
+  IN ParameterValue = 65.000000 None -> 
+EventGraph / K2Node_CallFunction_10 NPR
+  IN execute =  None -> K2Node_CustomEvent_0.then, 
+  OUT then =  None -> K2Node_SwitchName_0.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_6 L5_Stair_SetCharacterBaseIdle
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_VariableSet_5.execute, 
+EventGraph / K2Node_VariableGet_15 Get MayCine
+  OUT MayCine =  None -> K2Node_VariableSet_5.self, K2Node_CallFunction_33.self, K2Node_CallFunction_35.self, K2Node_VariableGet_16.self, K2Node_CallFunction_4.Character, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_5 Set IdleAnim
+  IN execute =  None -> K2Node_CustomEvent_6.then, 
+  OUT then =  None -> K2Node_CallFunction_33.execute, 
+  IN IdleAnim =  /Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/ANM/ANM_LS_L5_MaySitLookingUp.ANM_LS_L5_MaySitLookingUp -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_VariableGet_15.MayCine, 
+EventGraph / K2Node_Knot_0 Reroute Node
+  IN InputPin =  None -> 
+  OUT OutputPin =  None -> 
+EventGraph / EdGraphNode_Comment_1 Comment
+EventGraph / K2Node_CallFunction_33 Set Idle Anim for ABP
+  IN execute =  None -> K2Node_VariableSet_5.then, 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  IN self =  None -> K2Node_VariableGet_15.MayCine, 
+EventGraph / K2Node_VariableGet_17 Get Player Cinematic
+  OUT Player Cinematic =  None -> K2Node_CallFunction_38.self, K2Node_CallFunction_41.self, K2Node_VariableGet_18.self, K2Node_VariableSet_6.self, K2Node_CallFunction_6.Character, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_38 Set Idle Anim for ABP
+  IN execute =  None -> K2Node_VariableSet_6.then, 
+  OUT then =  None -> K2Node_CallFunction_6.execute, 
+  IN self =  None -> K2Node_VariableGet_17.Player Cinematic, 
+EventGraph / K2Node_CallFunction_20 L5 Stair Set Character Base Idle
+  IN execute =  None -> K2Node_CustomEvent_8.then, 
+  OUT then =  None -> K2Node_CallFunction_28.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_7 L5_Stair_SetCharacterPosition_
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_35.execute, 
+EventGraph / K2Node_CallFunction_35 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CustomEvent_7.then, 
+  OUT then =  None -> K2Node_CallFunction_41.execute, 
+  IN self =  None -> K2Node_VariableGet_15.MayCine, 
+  IN NewLocation = 143.030064,1244.438517,261.967727 None -> 
+  IN NewRotation = 0, 0, 0 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_41 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_35.then, 
+  OUT then =  None -> K2Node_CallFunction_31.execute, 
+  IN self =  None -> K2Node_VariableGet_17.Player Cinematic, 
+  IN NewLocation = 81.387677,1350.535195,244.479074 None -> 
+  IN NewRotation = 0.000000,210.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_39 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_18.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_3.self, 
+EventGraph / K2Node_VariableGet_18 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_39.self, 
+  IN self =  None -> K2Node_VariableGet_17.Player Cinematic, 
+EventGraph / K2Node_Message_3 Set Is Cutscene
+  IN execute =  None -> K2Node_Message_2.then, 
+  OUT then =  None -> K2Node_VariableSet_6.execute, 
+  IN self =  None -> K2Node_CallFunction_39.ReturnValue, 
+  IN IsCutscene = false None -> 
+EventGraph / K2Node_VariableSet_6 Set IdleAnim
+  IN execute =  None -> K2Node_Message_3.then, 
+  OUT then =  None -> K2Node_CallFunction_38.execute, 
+  IN IdleAnim =  /Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/ANM/ANM_L5_Sa_OnStairsLookingCool.ANM_L5_Sa_OnStairsLookingCool -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_VariableGet_17.Player Cinematic, 
+EventGraph / K2Node_CallFunction_28 L5 Stair Set Character Position 
+  IN execute =  None -> K2Node_CallFunction_20.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_34 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_16.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_2.self, 
+EventGraph / K2Node_VariableGet_16 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_34.self, 
+  IN self =  None -> K2Node_VariableGet_15.MayCine, 
+EventGraph / K2Node_Message_2 Set Is Cutscene
+  IN execute =  None -> K2Node_CallFunction_4.then, 
+  OUT then =  None -> K2Node_Message_3.execute, 
+  IN self =  None -> K2Node_CallFunction_34.ReturnValue, 
+  IN IsCutscene = false None -> 
+EventGraph / K2Node_CallFunction_30 Delay
+  IN execute =  None -> K2Node_IfThenElse_0.then, K2Node_CustomEvent_2.then, 
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.2 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_1 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_0.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = ColorSaturationDf1 None -> 
+  IN ParameterValue = 1.050000 None -> 
+EventGraph / K2Node_CustomEvent_8 L5_Stairs_PositionNIdle
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_20.execute, 
+EventGraph / K2Node_CustomEvent_9 L5_SetMidConvIdle
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_22.execute, 
+EventGraph / K2Node_VariableGet_13 Get Player Cinematic
+  OUT Player Cinematic =  None -> K2Node_CallFunction_32.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_32 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_Message_1.then, 
+  OUT then =  None -> K2Node_CallFunction_21.execute, 
+  IN self =  None -> K2Node_VariableGet_13.Player Cinematic, 
+  IN NewLocation = 503.089325,2162.393311,248.397003 None -> 
+  IN NewRotation = 0.000000,170.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_VariableGet_14 Get Drone
+  OUT Drone =  None -> K2Node_CallFunction_21.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_21 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_32.then, 
+  OUT then =  None -> K2Node_CallFunction_40.execute, 
+  IN self =  None -> K2Node_VariableGet_14.Drone, 
+  IN NewLocation = 497.638331,2511.840209,249.268723 None -> 
+  IN NewRotation = 0.000000,192.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_VariableGet_6 Get MayCine
+  OUT MayCine =  None -> K2Node_VariableSet_0.self, K2Node_CallFunction_17.self, K2Node_VariableGet_10.self, K2Node_CallFunction_22.self, K2Node_CallFunction_7.Character, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_0 Set IdleAnim
+  IN execute =  None -> K2Node_CallFunction_22.then, 
+  OUT then =  None -> K2Node_CallFunction_17.execute, 
+  IN IdleAnim =  /Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/ANM/ANM_LS_L5_MayPlayingKnife.ANM_LS_L5_MayPlayingKnife -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_VariableGet_6.MayCine, 
+EventGraph / K2Node_CallFunction_17 Set Idle Anim for ABP
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> K2Node_CallFunction_7.execute, 
+  IN self =  None -> K2Node_VariableGet_6.MayCine, 
+EventGraph / K2Node_CallFunction_29 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_10.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_1.self, 
+EventGraph / K2Node_VariableGet_10 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_29.self, 
+  IN self =  None -> K2Node_VariableGet_6.MayCine, 
+EventGraph / K2Node_Message_1 Set Is Cutscene
+  IN execute =  None -> K2Node_CallFunction_7.then, 
+  OUT then =  None -> K2Node_CallFunction_32.execute, 
+  IN self =  None -> K2Node_CallFunction_29.ReturnValue, 
+  IN IsCutscene = false None -> 
+EventGraph / K2Node_CallFunction_22 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CustomEvent_9.then, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  IN self =  None -> K2Node_VariableGet_6.MayCine, 
+  IN NewLocation = 143.030064,1244.438517,261.967727 None -> 
+  IN NewRotation = 0, 0, 0 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_36 L5 Set Mid Conv Idle
+  IN execute =  None -> K2Node_CallFunction_12.then, 
+  OUT then =  None -> K2Node_IfThenElse_0.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_40 Cine Sa Default Stand Idle
+  IN execute =  None -> K2Node_CallFunction_21.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_31 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_41.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_19.Drone, 
+  IN NewLocation = -9.079935,1636.891929,247.116550 None -> 
+  IN NewRotation = 0.000000,192.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_VariableGet_19 Get Drone
+  OUT Drone =  None -> K2Node_CallFunction_31.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_4 Refresh Narrative Pose
+  IN execute =  None -> K2Node_CallFunction_33.then, 
+  OUT then =  None -> K2Node_Message_2.execute, 
+  IN self =  /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  IN Character =  None -> K2Node_VariableGet_15.MayCine, 
+EventGraph / K2Node_CallFunction_6 Refresh Narrative Pose
+  IN execute =  None -> K2Node_CallFunction_38.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  IN Character =  None -> K2Node_VariableGet_17.Player Cinematic, 
+EventGraph / K2Node_CallFunction_7 Refresh Narrative Pose
+  IN execute =  None -> K2Node_CallFunction_17.then, 
+  OUT then =  None -> K2Node_Message_1.execute, 
+  IN self =  /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  IN Character =  None -> K2Node_VariableGet_6.MayCine, 
+EventGraph / K2Node_VariableSet_4 Set Stage
+  IN execute =  None -> K2Node_Event_3.then, 
+  OUT then =  None -> 
+  IN Stage = None None -> K2Node_Event_3.Stage, 
+  OUT Output_Get = None None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_0 HardInitiate
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_10.execute, 
+EventGraph / K2Node_VariableGet_0 Get Stage
+  OUT Stage = None None -> K2Node_SwitchName_0.Selection, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_8 Print String
+  IN execute =  None -> K2Node_SwitchName_0.Default, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN InString = BPLM_ShoppingCenter_ClinicYard: hard initiate ran with an unhandled stage - the level was not set up None -> 
+  IN bPrintToScreen = true None -> 
+  IN bPrintToLog = true None -> 
+  IN TextColor = (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None -> 
+  IN Duration = 8.000000 None -> 
+  IN Key = None None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / EdGraphNode_Comment_2 Comment
+EventGraph / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_CallFunction_36.then, 
+  IN Condition = true None -> K2Node_CallFunction_11.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_30.execute, 
+  OUT else =  None -> K2Node_CallFunction_14.execute, 
+EventGraph / K2Node_CallFunction_11 Did Enter from Load
+  IN self =  None -> 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_0.Condition, 
+EventGraph / K2Node_VariableGet_3 Get YardIntroGate
+  OUT YardIntroGate =  None -> K2Node_CallFunction_14.self, K2Node_CallFunction_15.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_14 Create Entry Player
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
+  OUT then =  None -> K2Node_AssignDelegate_0.execute, 
+  IN self =  None -> K2Node_VariableGet_3.YardIntroGate, 
+  OUT ReturnValue =  None -> K2Node_AssignDelegate_0.self, K2Node_CallFunction_15.InPlayer, 
+EventGraph / K2Node_AssignDelegate_0 Assign On Finished
+  IN execute =  None -> K2Node_CallFunction_14.then, 
+  OUT then =  None -> K2Node_CallFunction_15.execute, 
+  IN self =  None -> K2Node_CallFunction_14.ReturnValue, 
+  IN Delegate =  None -> K2Node_CustomEvent_2.OutputDelegate, 
+EventGraph / K2Node_CustomEvent_2 VTG_YardIntroFinished
+  OUT OutputDelegate =  None -> K2Node_AssignDelegate_0.Delegate, 
+  OUT then =  None -> K2Node_CallFunction_30.execute, 
+EventGraph / K2Node_CallFunction_15 Play Entry Player
+  IN execute =  None -> K2Node_AssignDelegate_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_3.YardIntroGate, 
+  IN InPlayer =  None -> K2Node_CallFunction_14.ReturnValue, 
+  OUT ReturnValue = false None -> 
+UberGraphFrame = ()
+YardIntroGate = None
+LS_L5ClinicYard_IntroSeq = /Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay.LS_L5ClinicYard_IntroMay'
+Test_SeqPlayRate = 1.000000
+LS_L5_TakeAwayKnife = /Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5_TakeKnifeAndGo.LS_L5_TakeKnifeAndGo'
+MayCine = None
+Drone = None
+Stage = None
+UberGraphFrame = ()
+VTGLevelEntrySequence = None
+Billboard = None
+DefaultSceneRoot = None
+GeneralLevelPhase = NewEnumerator0
+Player Controller = None
+Player Pawn = None
+Player Cinematic = None
+Transition Material = /Script/Engine.Material'/Game/2DArt/ScreenTransition/Full_covered/MaskedTransition_m_4fullcovered.MaskedTransition_m_4fullcovered'
+GameInstance = None
+ActiveCameraPoint = None
+PreviousViewTarget = None
+bCameraLocked = False
+bHasCameraLockUsedInputLock = False
+TempFoundCameraPoint = None
+bTempFoundCameraPoint = False
+bCameraLockSearchActive = False
+FadeWBP_Time Before Kill = 2.000000
+WBP_Transition Type = NewEnumerator0
+WBP_Transition Type for Kill = NewEnumerator0
+Narrative = None
+bBusy = False
+CurrentPriority = 0
+TriggerPriorities = ()
+PendingTrigger = None
+bForceStopped = False
+CurrentSequencePlayer = None
+NoteComp = None
+PendingNoteAsset = None
+PendingNoteID = None
+AudioManagerRef = None
+bKeepMailReadingDuringStoryNote = True
+bOverrideStageForTesting = False
+TestStage = None
+HardInitiateEvent = HardInitiate
+ExcludedProgressVariables = ()
+LevelManagerSaveId = None
+SubStage = None
+bManualSaveBlocked = False
+PrimaryActorTick = (TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary = False
+bOnlyRelevantToOwner = False
+bAlwaysRelevant = False
+bReplicateMovement = False
+bCallPreReplication = True
+bCallPreReplicationForReplay = True
+bHidden = False
+bTearOff = False
+bForceNetAddressable = False
+bIsInEditingLevelInstance = False
+bIsMainWorldOnly = False
+bExchangedRoles = False
+bNetLoadOnClient = True
+bNetUseOwnerRelevancy = False
+bRelevantForNetworkReplays = True
+bRelevantForLevelBounds = True
+bReplayRewindable = False
+bAllowTickBeforeBeginPlay = False
+bAutoDestroyWhenFinished = False
+bCanBeDamaged = True
+bBlockInput = False
+bCollideWhenPlacing = False
+bFindCameraComponentWhenViewTarget = True
+bGenerateOverlapEventsDuringLevelStreaming = False
+bIgnoresOriginShifting = False
+bEnableAutoLODGeneration = True
+bIsEditorOnlyActor = False
+bActorSeamlessTraveled = False
+bReplicates = False
+bCanBeInCluster = False
+bAllowReceiveTickEventOnDedicatedServer = True
+bReplicateUsingRegisteredSubObjectList = False
+bActorEnableCollision = True
+bActorIsBeingDestroyed = False
+bAsyncPhysicsTickEnabled = False
+UpdateOverlapsMethodDuringLevelStreaming = UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming = OnlyUpdateMovable
+InitialLifeSpan = 0.000000
+CustomTimeDilation = 1.000000
+RemoteRole = ROLE_None
+RayTracingGroupId = -1
+GridPlacement = None
+RuntimeGrid = None
+AttachmentReplication = (AttachParent=None,LocationOffset=(X=0.000000,Y=0.000000,Z=0.000000),RelativeScale3D=(X=0.000000,Y=0.000000,Z=0.000000),RotationOffset=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),AttachSocket="",AttachComponent=None)
+ReplicatedMovement = (LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner = None
+NetDriverName = GameNetDriver
+Role = ROLE_Authority
+NetDormancy = DORM_Awake
+SpawnCollisionHandlingMethod = AlwaysSpawn
+AutoReceiveInput = Disabled
+InputPriority = 0
+InputComponent = None
+NetCullDistanceSquared = 225000000.000000
+NetTag = 0
+NetUpdateFrequency = 100.000000
+MinNetUpdateFrequency = 2.000000
+NetPriority = 1.000000
+PhysicsReplicationMode = Default
+Instigator = None
+Children = 
+RootComponent = None
+PivotOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer = None
+Layers = 
+ParentComponentActor = None
+ParentComponent = None
+ActorGuid = 00000000000000000000000000000000
+ActorInstanceGuid = 00000000000000000000000000000000
+ContentBundleGuid = 00000000000000000000000000000000
+DataLayers = 
+DataLayerAssets = 
+GroupActor = None
+SpriteScale = 1.000000
+HiddenEditorViews = 0
+ActorLabel = 
+FolderPath = None
+FolderGuid = 00000000000000000000000000000000
+bHiddenEd = False
+bIsEditorPreviewActor = False
+bHiddenEdLayer = False
+bHiddenEdLevel = False
+bLockLocation = False
+bActorLabelEditable = True
+bEditable = True
+bListedInSceneOutliner = True
+bOptimizeBPComponentData = False
+bCanPlayFromHere = False
+bIsSpatiallyLoaded = True
+bHiddenEdTemporary = False
+bForceExternalActorLevelReferenceForPIE = False
+Tags = 
+OnTakeAnyDamage = ()
+OnTakePointDamage = ()
+OnTakeRadialDamage = ()
+OnActorBeginOverlap = ()
+OnActorEndOverlap = ()
+OnBeginCursorOver = ()
+OnEndCursorOver = ()
+OnClicked = ()
+OnReleased = ()
+OnInputTouchBegin = ()
+OnInputTouchEnd = ()
+OnInputTouchEnter = ()
+OnInputTouchLeave = ()
+OnActorHit = ()
+OnDestroyed = ()
+OnEndPlay = ()
+InstanceComponents = 
+BlueprintCreatedComponents = 

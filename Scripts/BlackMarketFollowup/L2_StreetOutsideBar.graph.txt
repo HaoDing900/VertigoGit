@@ -1,0 +1,356 @@
+OBJECT /Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.Default__L2_StreetOutsideBar_C
+ColorTintNPR=(R=0.136199,G=0.151042,B=0.143124,A=1.000000)
+Sa=None
+CurrentStage=Stage_BarStreet_L2=False
+bInputEnabled=True
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=True
+bReplicateMovement=False
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=True
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=False
+bBlockInput=False
+bCollideWhenPlacing=False
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=False
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=True
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AlwaysSpawn
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=1.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=None
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=False
+bEditable=False
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH EventGraph
+K2Node_Event_2 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_Knot_9.InputPin
+K2Node_CallFunction_2 | Get Actor Of Class | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_0.execute
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  None
+  ReturnValue OUT  None -> K2Node_VariableSet_0.self -> K2Node_VariableSet_7.self
+K2Node_VariableSet_0 | Set Dialogue | 
+  execute IN  None -> K2Node_CallFunction_2.then
+  then OUT  None -> K2Node_VariableSet_7.execute
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/Level0-1_May_CQB/Test.Test_C
+  Output_Get OUT  None
+  self IN  None -> K2Node_CallFunction_2.ReturnValue
+K2Node_VariableSet_7 | Set Play Params Start from ID | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None
+  Play Params Start from ID IN L0-1_Bolt_NonAction_AutoTrig_DialogueNode_NPC_40 None
+  Output_Get OUT None None
+  self IN  None -> K2Node_CallFunction_2.ReturnValue
+K2Node_CallFunction_5 | Get Player Character | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_2.Object
+K2Node_DynamicCast_2 | Cast To BP_Player_Sa | 
+  execute IN  None -> K2Node_Knot_2.OutputPin
+  then OUT  None
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_5.ReturnValue
+  AsBP Player Sa OUT  None -> K2Node_VariableSet_8.Sa -> K2Node_Knot_3.InputPin -> K2Node_CallFunction_6.self -> K2Node_Knot_5.InputPin
+  bSuccess OUT  None
+K2Node_DynamicCast_1 | Cast To PC_Game_VTG | 
+  execute IN  None -> K2Node_Knot_1.OutputPin
+  then OUT  None -> K2Node_VariableSet_3.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_1.ReturnValue
+  AsPC Game VTG OUT  None -> K2Node_VariableSet_2.self -> K2Node_VariableSet_3.self -> K2Node_VariableSet_6.self -> K2Node_CallFunction_3.self -> K2Node_CallFunction_4.self -> K2Node_Knot_6.InputPin
+  bSuccess OUT  None
+K2Node_CallFunction_1 | Get Player Controller | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_1.Object
+K2Node_VariableSet_2 | Set (unused)AllFixedCamLevel? | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_VariableSet_6.execute
+  (unused)AllFixedCamLevel? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+K2Node_VariableSet_3 | Set FixedCamLevel? | 
+  execute IN  None -> K2Node_DynamicCast_1.then
+  then OUT  None -> K2Node_VariableSet_2.execute
+  FixedCamLevel? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+K2Node_VariableSet_6 | Set SaLevel? | 
+  execute IN  None -> K2Node_VariableSet_2.then
+  then OUT  None
+  SaLevel? IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+EdGraphNode_Comment_3 | Character | Character
+EdGraphNode_Comment_1 | Controller | Controller
+EdGraphNode_Comment_2 | NPC Default Dialogue | NPC Default Dialogue
+K2Node_CreateWidget_0 | Create WBP Time HUD Widget | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_1.execute
+  Class IN  /Game/Blueprints/Widget/TimeTransition/WBP_TimeHUD.WBP_TimeHUD_C
+  ReturnValue OUT  None -> K2Node_CallFunction_12.self -> K2Node_VariableSet_1.self
+  OwningPlayer IN  None
+K2Node_CallFunction_12 | Add to Viewport Target is User Widget | 
+  execute IN  None -> K2Node_CallFunction_25.then
+  then OUT  None
+  self IN  None -> K2Node_CreateWidget_0.ReturnValue
+  ZOrder IN 1 None
+K2Node_VariableSet_1 | Set PastToPresent? | 2085-2090?
+  execute IN  None -> K2Node_CreateWidget_0.then
+  then OUT  None -> K2Node_CallFunction_25.execute
+  PastToPresent? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_CreateWidget_0.ReturnValue
+K2Node_CallFunction_25 | Delay | necassary for widget variable to be read
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None -> K2Node_CallFunction_12.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+EdGraphNode_Comment_0 | 2090-2085 | 2090-2085
+K2Node_CallFunction_3 | (Unused) Third Person Mode Target is PC Game VTG | 
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+K2Node_CallFunction_4 | (Unused) Fix Cam Mode Target is PC Game VTG | 
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+EdGraphNode_Comment_4 | L2 BarFight Events | L2 BarFight Events
+K2Node_VariableSet_8 | Set Sa | 
+  execute IN  None
+  then OUT  None -> K2Node_CallFunction_29.execute
+  Sa IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+  Output_Get OUT  None -> K2Node_CallFunction_22.self
+  self IN  None
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_9.OutputPin
+  OutputPin OUT  None -> K2Node_DynamicCast_1.execute
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None
+  OutputPin OUT  None -> K2Node_DynamicCast_2.execute
+K2Node_Knot_3 | Reroute Node | 
+  InputPin IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+  OutputPin OUT  None
+K2Node_Knot_4 | Reroute Node | 
+  InputPin IN  None
+  OutputPin OUT  None
+K2Node_Literal_3 | BPLS_L2StreetBarFight | 
+  BPLM_L2StreetBarFight1 OUT  None -> K2Node_VariableSet_12.self
+K2Node_VariableSet_12 | Set Player Controller | 
+  execute IN  None
+  then OUT  None
+  Player Controller IN  None -> K2Node_Knot_6.OutputPin
+  Output_Get OUT  None
+  self IN  None -> K2Node_Literal_3.BPLM_L2StreetBarFight1
+EdGraphNode_Comment_7 | LevelSequenceBP | LevelSequenceBP
+K2Node_CallFunction_6 | BP Action Level Target is BP Player Sa | 
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+K2Node_VariableSet_17 | Set CanPunch? | 
+  execute IN  None
+  then OUT  None -> K2Node_CallFunction_7.execute
+  CanPunch? IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_Knot_5.OutputPin
+K2Node_CreateWidget_1 | Create WBP Screen Transition Widget | 
+  execute IN  None
+  then OUT  None -> K2Node_CallFunction_142.execute
+  Class IN  /Game/2DArt/ScreenTransition/WBP_ScreenTransition.WBP_ScreenTransition_C
+  ReturnValue OUT  None -> K2Node_CallFunction_142.self
+  OwningPlayer IN  None
+  TransitionTypeForCover IN NewEnumerator0 None
+  TransitionTypeForKill IN NewEnumerator0 None
+K2Node_CallFunction_142 | Add to Viewport Target is User Widget | 
+  execute IN  None -> K2Node_CreateWidget_1.then
+  then OUT  None
+  self IN  None -> K2Node_CreateWidget_1.ReturnValue
+  ZOrder IN 1 None
+K2Node_CallFunction_22 | Set Actor Transform Target is Actor | Set Initial Player location
+  execute IN  None -> K2Node_IfThenElse_4.then
+  then OUT  None
+  self IN  None -> K2Node_VariableSet_8.Output_Get
+  NewTransform IN  None
+  NewTransform_Location IN -343.792029,2804.489105,249.269810 None
+  NewTransform_Rotation IN 0.000000,-432.000000,0.000000 None
+  NewTransform_Scale IN 1.000000,1.000000,1.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CallFunction_24 | Get Game Instance | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ReturnValue OUT  None -> K2Node_DynamicCast_0.Object
+K2Node_DynamicCast_0 | Cast To BP_VTG_GameInstance | 
+  Object IN  None -> K2Node_CallFunction_24.ReturnValue
+  AsBP VTG Game Instance OUT  None -> K2Node_VariableGet_8.self
+  bSuccess OUT  None
+K2Node_VariableGet_8 | Get CurrentStage | 
+  CurrentStage OUT None None -> K2Node_SwitchName_0.Selection -> K2Node_PromotableOperator_1.A
+  self IN  None -> K2Node_DynamicCast_0.AsBP VTG Game Instance
+K2Node_SwitchName_0 | Switch on Name | 
+  execute IN  None -> K2Node_Knot_0.OutputPin
+  Selection IN None None -> K2Node_VariableGet_8.CurrentStage
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  Stage_BarStreet_L2 OUT  None
+K2Node_Literal_8 | DirectionalLight | 
+  DirectionalLight0 OUT  None -> K2Node_VariableGet_5.self -> K2Node_CallFunction_30.self
+K2Node_CallFunction_29 | Set Intensity Target is Light Component | LightAtNight
+  execute IN  None -> K2Node_VariableSet_8.then
+  then OUT  None -> K2Node_CallFunction_30.execute
+  self IN  None -> K2Node_VariableGet_5.LightComponent
+  NewIntensity IN 0.480000 None
+K2Node_VariableGet_5 | Get LightComponent | 
+  LightComponent OUT  None -> K2Node_CallFunction_29.self
+  self IN  None -> K2Node_Literal_8.DirectionalLight0
+K2Node_CallFunction_30 | Set Actor Rotation Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_29.then
+  then OUT  None
+  self IN  None -> K2Node_Literal_8.DirectionalLight0
+  NewRotation IN 349.000000,-77.000000,89.300000 None
+  bTeleportPhysics IN false None
+  ReturnValue OUT false None
+K2Node_PromotableOperator_1 | Equal (Name) | 
+  A IN  None -> K2Node_VariableGet_8.CurrentStage
+  B IN Stage_BarStreet_L2 None
+  ReturnValue OUT  None -> K2Node_IfThenElse_5.Condition
+  ErrorTolerance IN  None
+K2Node_IfThenElse_5 | Branch | 
+  execute IN  None
+  Condition IN true None -> K2Node_PromotableOperator_1.ReturnValue
+  then OUT  None
+  else OUT  None
+K2Node_IfThenElse_4 | Branch | 
+  execute IN  None
+  Condition IN true None -> K2Node_VariableGet_6.CurrentStage=Stage_BarStreet_L2
+  then OUT  None -> K2Node_CallFunction_22.execute
+  else OUT  None
+K2Node_VariableGet_6 | Get CurrentStage=Stage_BarStreet_L2 | 
+  CurrentStage=Stage_BarStreet_L2 OUT false None -> K2Node_IfThenElse_4.Condition
+  self IN  None
+EdGraphNode_Comment_9 | Default | Default
+EdGraphNode_Comment_10 | CurrentStage=Stage_BarStreet_L2 | CurrentStage=Stage_BarStreet_L2
+K2Node_Knot_9 | Reroute Node | 
+  InputPin IN  None -> K2Node_Event_2.then
+  OutputPin OUT  None -> K2Node_Knot_1.InputPin
+K2Node_Knot_6 | Reroute Node | 
+  InputPin IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+  OutputPin OUT  None -> K2Node_VariableSet_12.Player Controller
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None
+  OutputPin OUT  None -> K2Node_SwitchName_0.execute
+K2Node_CallFunction_7 | BP Story Level Target is BP Player Sa | 
+  execute IN  None -> K2Node_VariableSet_17.then
+  then OUT  None
+  self IN  None
+K2Node_Knot_5 | Reroute Node | 
+  InputPin IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+  OutputPin OUT  None -> K2Node_VariableSet_17.self
+
+GRAPH Get Shared Component Narrative
+K2Node_FunctionEntry_0 | Get Shared Component Narrative | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  NarrativeShared IN  None
+
+GRAPH GetPlayerUIState
+K2Node_FunctionEntry_0 | Get Player UIState | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  CurrentDialogueStyle IN NewEnumerator0 None
+
+GRAPH IsSaLevel?
+K2Node_FunctionEntry_0 | Is Sa Level? | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  IsSaLevel? IN false None

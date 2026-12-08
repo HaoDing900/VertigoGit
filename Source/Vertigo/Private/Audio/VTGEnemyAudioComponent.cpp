@@ -72,12 +72,42 @@ void UVTGEnemyAudioComponent::TickComponent(float DeltaTime, ELevelTick TickType
 	bDied = bDead;
 	DeadFor = bDead ? DeadFor + DeltaTime : 0.f;
 
+	const bool bInCombat = InCombatProp && InCombatProp->GetPropertyValue_InContainer(Source.Get());
 	if (CombatMusic)
 	{
 		// Death also clears InCombat, so check health first: a kill keeps the music up a moment.
-		const bool bInCombat = InCombatProp && InCombatProp->GetPropertyValue_InContainer(Source.Get());
 		SetMusicPlaying(bDead ? DeadFor < MusicHoldAfterDeath : bInCombat);
 	}
+	TickIdle(DeltaTime, bDead, bInCombat);
+}
+
+float UVTGEnemyAudioComponent::RandomIdleGap() const
+{
+	const float Low = FMath::Max(.5f, IdleGapMin);
+	return FMath::FRandRange(Low, FMath::Max(Low, IdleGapMax));
+}
+
+void UVTGEnemyAudioComponent::TickIdle(float DeltaTime, bool bDead, bool bInCombat)
+{
+	if (!IdleSound || bDead || bInCombat)
+	{
+		// Starts over after a fight: a full gap of quiet, not a murmur the moment it calms down.
+		IdleLeft = -1.f;
+		return;
+	}
+	if (IdleLeft < 0.f)
+	{
+		// The very first one lands anywhere inside a gap, so several of them placed together do not speak in chorus.
+		IdleLeft = IdlePlayed == 0 ? FMath::FRandRange(0.f, 1.f) * RandomIdleGap() : RandomIdleGap();
+		return;
+	}
+	IdleLeft -= DeltaTime;
+	if (IdleLeft > 0.f)
+		return;
+	UGameplayStatics::SpawnSoundAttached(IdleSound, GetOwner()->GetRootComponent(), NAME_None, FVector::ZeroVector,
+		EAttachLocation::KeepRelativeOffset, true, IdleVolume);
+	++IdlePlayed;
+	IdleLeft = RandomIdleGap();
 }
 
 void UVTGEnemyAudioComponent::SetMusicPlaying(bool bPlay)

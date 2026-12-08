@@ -1,0 +1,42 @@
+[2026.11.05-05.24.09:832][974]LogBlueprintUserMessages: [W_NarrativeMenu_QuestJournal] 0
+[2026.11.05-05.24.09:832][974]LogBlueprintUserMessages: [W_NarrativeMenu_QuestJournal] 0
+[2026.11.05-05.24.09:971][980]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.11.05-05.24.09:971][980]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently -> NoCapture
+[2026.11.05-05.24.09:971][980]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockInFullscreen
+[2026.11.05-05.24.09:973][980]LogViewport: Display: Player bShowMouseCursor Changed, True -> False
+[2026.11.05-05.24.09:973][980]LogViewport: Display: Viewport MouseLockMode Changed, LockInFullscreen -> LockOnCapture
+[2026.11.05-05.24.09:973][980]LogViewport: Display: Viewport MouseCaptureMode Changed, NoCapture -> CapturePermanently
+[2026.11.05-05.24.09:973][980]LogLevelSequence: Starting new camera cut: 'Cine_Camera_Actor_1'
+[2026.11.05-05.24.09:975][980]LogOutputDevice: Warning: 
+
+Script Stack (6 frames) :
+/Game/Narrative/Events/1PlayLevelSequence.1PlayLevelSequence_C.ExecuteEvent
+/Game/LevelNSequence/In_Level/L3PoliceStation/BPLM_PoliceStation.BPLM_PoliceStation_C.ExecuteUbergraph_BPLM_PoliceStation
+/Game/LevelNSequence/In_Level/L3PoliceStation/BPLM_PoliceStation.BPLM_PoliceStation_C.CorvosTalk
+/Game/LevelNSequence/In_Level/L3PoliceStation/BPLM_PoliceStation.BPLM_PoliceStation_C.ExecuteUbergraph_BPLM_PoliceStation
+/Game/LevelNSequence/In_Level/L3PoliceStation/BPLM_PoliceStation.BPLM_PoliceStation_C.Receive Smart Trigger Call
+/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C.ExecuteUbergraph_BPA_0SmartTrigger
+
+[2026.11.05-05.24.10:029][980]LogStats: FPlatformStackWalk::StackWalkAndDump -  0.054 s
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: === Handled ensure: ===
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: 
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: Ensure condition failed: TickManager  [File:D:\build\++UE5\Sync\Engine\Source\Runtime\MovieScene\Private\MovieSceneSequencePlayer.cpp] [Line: 1943] 
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: 
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: Stack: 
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff71f25795 UnrealEditor-MovieScene.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff71f12b59 UnrealEditor-MovieScene.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c101ae0 UnrealEditor-Narrative.dll!UNarrativeComponent::PlayDialogueLevelSequence() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\NarrativeComponent.cpp:1499]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0be7f3 UnrealEditor-Narrative.dll!UNarrativeComponent::execPlayDialogueLevelSequence() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\UnrealEditor\Inc\Narrative\UHT\NarrativeComponent.gen.cpp:1604]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffcb0d280 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffcdfc54c UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffce164d4 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffce47c29 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffce1a7b8 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffce19777 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffcb0d280 UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007ffffce1828f UnrealEditor-CoreUObject.dll!UnknownFunction []
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0c6266 UnrealEditor-Narrative.dll!UNarrativeEvent::ExecuteEvent() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\UnrealEditor\Inc\Narrative\UHT\NarrativeEvent.gen.cpp:204]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0e1d91 UnrealEditor-Narrative.dll!UNarrativeNodeBase::ProcessEvents() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\NarrativeNodeBase.cpp:74]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0f3087 UnrealEditor-Narrative.dll!UDialogue::ProcessNodeEvents() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\Dialogue.cpp:922]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0f1e3c UnrealEditor-Narrative.dll!UDialogue::PlayNPCDialogueNode() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\Dialogue.cpp:1149]
+[2026.11.05-05.24.10:029][980]LogOutputDevice: Error: [Callstack] 0x00007fff1c0f2596 UnrealEditor-Narrative.dll!UDialogue::PlayNextNPCReply() [G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\Dialogue.cpp:1409]

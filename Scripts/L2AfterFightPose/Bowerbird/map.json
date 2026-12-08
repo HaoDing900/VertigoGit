@@ -1,0 +1,198 @@
+[
+  {
+    "actor": "/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.LevelSequenceActor_4",
+    "label": "LS_L2BarbackFlashback_Bowerbird",
+    "properties": {
+      "hidden": "False"
+    },
+    "components": [
+      {
+        "name": "SceneComp",
+        "type": "SceneComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False"
+        }
+      },
+      {
+        "name": "Sprite",
+        "type": "BillboardComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      }
+    ]
+  },
+  {
+    "actor": "/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_Cine_Sa_Past_C_1",
+    "label": "BP_Cine_Sa_Past_LSBowerbird",
+    "properties": {
+      "hidden": "False",
+      "IsCutscene?(NeedsManualDetect)": "False",
+      "IdleAnim": "None"
+    },
+    "components": [
+      {
+        "name": "CollisionCylinder",
+        "type": "CapsuleComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "Arrow",
+        "type": "ArrowComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "CharacterMesh0",
+        "type": "SkeletalMeshComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0",
+          "skeletal_mesh_asset": "<Object '/Game/Characters/Sa/Past_Sa/PastSa_Rig.PastSa_Rig' (0x00000475BE1F4600) Class 'SkeletalMesh'>",
+          "anim_class": "<Object '/Game/Characters/Sa/ABP_SaCine.ABP_SaCine_C' (0x00000475A8EC3800) Class 'AnimBlueprintGeneratedClass'>"
+        }
+      },
+      {
+        "name": "Cube(CollideWithISX)",
+        "type": "StaticMeshComponent",
+        "props": {
+          "visible": "False",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "Outline",
+        "type": "SkeletalMeshComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0",
+          "skeletal_mesh_asset": "<Object '/Game/Characters/Sa/Past_Sa/PastSa_Rig.PastSa_Rig' (0x00000475BE1F4600) Class 'SkeletalMesh'>",
+          "anim_class": "None"
+        }
+      },
+      {
+        "name": "Sphere",
+        "type": "SphereComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      }
+    ]
+  },
+  {
+    "actor": "/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_Bowerbird_Still_C_1",
+    "label": "BP_Bowerbird_Still",
+    "properties": {
+      "hidden": "False",
+      "IsCutscene?(NeedsManualDetect)": "False",
+      "IdleAnim": "None"
+    },
+    "components": [
+      {
+        "name": "CollisionCylinder",
+        "type": "CapsuleComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "Arrow",
+        "type": "ArrowComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "CharacterMesh0",
+        "type": "SkeletalMeshComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0",
+          "skeletal_mesh_asset": "<Object '/Game/Characters/BowerBird/Bowerbird_RIG_ue_renamed_.Bowerbird_RIG_ue_renamed_' (0x00000475D7EE0000) Class 'SkeletalMesh'>",
+          "anim_class": "<Object '/Game/Characters/BowerBird/ABP_Bowerbird_StillNPC.ABP_Bowerbird_StillNPC_C' (0x000004757D4FB600) Class 'AnimBlueprintGeneratedClass'>"
+        }
+      },
+      {
+        "name": "Cube(CollideWithISX)",
+        "type": "StaticMeshComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      },
+      {
+        "name": "Outline",
+        "type": "SkeletalMeshComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0",
+          "skeletal_mesh_asset": "None",
+          "anim_class": "None"
+        }
+      }
+    ],
+    "floor_trace": "None",
+    "movement": "<MovementMode.MOVE_NONE: 0>"
+  },
+  {
+    "actor": "/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.LevelSequenceActor_7",
+    "label": "LS_L2BarbackFlashback_Bowerbird2",
+    "properties": {
+      "hidden": "False"
+    },
+    "components": [
+      {
+        "name": "SceneComp",
+        "type": "SceneComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "False"
+        }
+      },
+      {
+        "name": "Sprite",
+        "type": "BillboardComponent",
+        "props": {
+          "visible": "True",
+          "hidden_in_game": "True",
+          "bounds_scale": "1.0",
+          "cached_max_draw_distance": "0.0"
+        }
+      }
+    ]
+  }
+]

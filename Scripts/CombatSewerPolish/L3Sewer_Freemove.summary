@@ -1,0 +1,190 @@
+
+GRAPH DialogueTemplate NODE DialogueNode_NPC_0
+
+GRAPH DialogueTemplate NODE DialogueNode_NPC_1
+
+GRAPH DialogueTemplate NODE DialogueNode_NPC_2
+
+GRAPH DialogueTemplate NODE DialogueNode_NPC_3
+
+GRAPH DialogueTemplate NODE DialogueNode_NPC_4
+
+GRAPH Dialogue Graph NODE DialogueGraphNode_Root_0
+
+GRAPH Dialogue Graph NODE DialogueGraphNode_NPC_0
+
+GRAPH Dialogue Graph NODE DialogueGraphNode_NPC_1
+
+GRAPH Dialogue Graph NODE DialogueGraphNode_NPC_2
+
+GRAPH Dialogue Graph NODE DialogueGraphNode_NPC_3
+
+GRAPH EventGraph NODE K2Node_CustomEvent_0
+CustomFunctionName="OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_Comment"
+  then  -> K2Node_DynamicCast_2 62658C104A4F20CEE41B9CB7741720FF,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_3
+CustomFunctionName="OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_DialogueNode_NPC_4"
+  then  -> K2Node_DynamicCast_2 62658C104A4F20CEE41B9CB7741720FF,
+
+GRAPH EventGraph NODE K2Node_DynamicCast_2
+  execute  -> K2Node_CustomEvent_3 02C3A6BB433FDC7F961F418AFAFBA678,K2Node_CustomEvent_0 735895294863AD8683B841ADB04DCCAE,
+  then  -> K2Node_VariableSet_11 C13DFF9E46BA090C8571A98CD48922E4,
+  CastFailed 
+
+GRAPH EventGraph NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerCharacter")
+  self  default=/Script/Engine.Default__GameplayStatics
+  ReturnValue  -> K2Node_DynamicCast_2 C0121A2E47EB2B63FBC387B968B0C60B,
+
+GRAPH EventGraph NODE K2Node_VariableSet_11
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyle Story or Action or Cine",MemberGuid=CA0978E7458BD91F9CE2AFBBCFC120DE)
+  execute  -> K2Node_DynamicCast_2 C2671F7942119B0886B009ADCE8A49D0,
+  then  -> K2Node_CallFunction_4 E2803246494F82480C8D8BB2DDBE0F79,
+  self  -> K2Node_DynamicCast_2 A5231EB94734A4D7450240B5360A6BD9,
+
+GRAPH EventGraph NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyleChange",MemberGuid=5F8CD1E848E32EBFD2019994E30F3B8B)
+  execute  -> K2Node_VariableSet_11 6EC9B3BF43DE6684937A55AD2E867F7A,
+  then 
+  self  -> K2Node_DynamicCast_2 A5231EB94734A4D7450240B5360A6BD9,
+
+GRAPH EventGraph NODE K2Node_VariableGet_0
+VariableReference=(MemberName="As BP Player Sa",MemberGuid=B221A91A4117DAB639AF8B87B4A01853,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_0
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="NoRunning!SlowDownWalk",MemberGuid=AEC4AFC342A8146CAF0474B5B1C14EC5)
+  execute 
+  then  -> K2Node_VariableSet_12 C13DFF9E46BA090C8571A98CD48922E4,
+  self  -> K2Node_VariableGet_0 2B83138E4FBF6FF878ED2CBFFB54EA29,
+
+GRAPH EventGraph NODE K2Node_VariableSet_12
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyle Story or Action or Cine",MemberGuid=CA0978E7458BD91F9CE2AFBBCFC120DE)
+  execute  -> K2Node_VariableSet_0 B49ACE6245F38FC646D18CB4EECDAD81,
+  then  -> K2Node_CallFunction_7 E2803246494F82480C8D8BB2DDBE0F79,
+  self  -> K2Node_VariableGet_0 2B83138E4FBF6FF878ED2CBFFB54EA29,
+
+GRAPH EventGraph NODE K2Node_CallFunction_7
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyleChange",MemberGuid=5F8CD1E848E32EBFD2019994E30F3B8B)
+  execute  -> K2Node_VariableSet_12 6EC9B3BF43DE6684937A55AD2E867F7A,
+  then 
+  self  -> K2Node_VariableGet_0 2B83138E4FBF6FF878ED2CBFFB54EA29,
+
+GRAPH EventGraph NODE K2Node_VariableSet_3
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="NoRunning!SlowDownWalk",MemberGuid=AEC4AFC342A8146CAF0474B5B1C14EC5)
+  execute 
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+  execute 
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+  ReturnValue 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_DynamicCast_2
+  execute  -> K2Node_CustomEvent_3 02C3A6BB433FDC7F961F418AFAFBA678,K2Node_CustomEvent_0 735895294863AD8683B841ADB04DCCAE,
+  then  -> K2Node_VariableSet_11 C13DFF9E46BA090C8571A98CD48922E4,
+  CastFailed 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerCharacter")
+  self  default=/Script/Engine.Default__GameplayStatics
+  ReturnValue  -> K2Node_DynamicCast_2 C0121A2E47EB2B63FBC387B968B0C60B,
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_VariableSet_11
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyle Story or Action or Cine",MemberGuid=CA0978E7458BD91F9CE2AFBBCFC120DE)
+  execute  -> K2Node_DynamicCast_2 C2671F7942119B0886B009ADCE8A49D0,
+  then  -> K2Node_CallFunction_4 E2803246494F82480C8D8BB2DDBE0F79,
+  self  -> K2Node_DynamicCast_2 A5231EB94734A4D7450240B5360A6BD9,
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyleChange",MemberGuid=5F8CD1E848E32EBFD2019994E30F3B8B)
+  execute  -> K2Node_VariableSet_11 6EC9B3BF43DE6684937A55AD2E867F7A,
+  then 
+  self  -> K2Node_DynamicCast_2 A5231EB94734A4D7450240B5360A6BD9,
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_VariableGet_0
+VariableReference=(MemberName="As BP Player Sa",MemberGuid=B221A91A4117DAB639AF8B87B4A01853,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_VariableSet_0
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="NoRunning!SlowDownWalk",MemberGuid=AEC4AFC342A8146CAF0474B5B1C14EC5)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_VariableSet_12
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyle Story or Action or Cine",MemberGuid=CA0978E7458BD91F9CE2AFBBCFC120DE)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CallFunction_7
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyleChange",MemberGuid=5F8CD1E848E32EBFD2019994E30F3B8B)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_VariableSet_3
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="NoRunning!SlowDownWalk",MemberGuid=AEC4AFC342A8146CAF0474B5B1C14EC5)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+  execute 
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+  ReturnValue 
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CustomEvent_3
+CustomFunctionName="OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_DialogueNode_NPC_4"
+  then  -> K2Node_DynamicCast_2 62658C104A4F20CEE41B9CB7741720FF,
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_CustomEvent_0
+CustomFunctionName="OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_Comment"
+  then  -> K2Node_DynamicCast_2 62658C104A4F20CEE41B9CB7741720FF,
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE DialogueGraphNode_Root_0
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE DialogueGraphNode_NPC_0
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE DialogueGraphNode_NPC_1
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE DialogueGraphNode_NPC_2
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE DialogueGraphNode_NPC_3
+
+GRAPH ExecuteUbergraph_L3Sewer_Freemove NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then 
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_Comment NODE K2Node_FunctionEntry_0
+  then  -> K2Node_SetVariableOnPersistentFrame_0 365556DD4411D7600B3B23A45408E5EB,
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_Comment NODE K2Node_SetVariableOnPersistentFrame_0
+  execute  -> K2Node_FunctionEntry_0 769014174AECA55703F89CACB02DA813,
+  then  -> K2Node_CallFunction_0 0B755350470BD9F95584859836AD3CB9,
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_Comment NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_L3Sewer_Freemove",bSelfContext=True)
+  execute  -> K2Node_SetVariableOnPersistentFrame_0 229D86804A57CEBF0FFA35965567AFE8,
+  then 
+  self 
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_DialogueNode_NPC_4 NODE K2Node_FunctionEntry_0
+  then  -> K2Node_SetVariableOnPersistentFrame_0 454069F440B11AD450B5CEB7AC3B15DE,
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_DialogueNode_NPC_4 NODE K2Node_SetVariableOnPersistentFrame_0
+  execute  -> K2Node_FunctionEntry_0 1938D63A4E97894D7F6B5C896EC72D93,
+  then  -> K2Node_CallFunction_0 9AF7004F423BE49EB38C75B2B3F476CE,
+
+GRAPH OnDialogueNode Started/Finished Playing - L3Sewer_Freemove_DialogueNode_NPC_4 NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_L3Sewer_Freemove",bSelfContext=True)
+  execute  -> K2Node_SetVariableOnPersistentFrame_0 BCC86B214DB3C6207BE1DBAF18E6D00D,
+  then 
+  self 

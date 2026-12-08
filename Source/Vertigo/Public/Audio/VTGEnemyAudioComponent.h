@@ -17,6 +17,8 @@ class USoundBase;
  *  - Combat Music (optional, 2D) fades in when the fight starts, loops, and fades out a moment
  *    after the kill - or right away if the fight ends without one (the toolkit resets the boss).
  *  - Death Sound (optional) plays once at the enemy when its health reaches zero.
+ *  - Idle Sound (optional) murmurs now and then while it has not noticed Sa yet (InCombat false).
+ *    It is the one sound here that cannot be a notify: idle is the AnimBP's, not a montage.
  */
 UCLASS(ClassGroup = (Vertigo), meta = (BlueprintSpawnableComponent))
 class VERTIGO_API UVTGEnemyAudioComponent : public UActorComponent
@@ -55,6 +57,24 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Audio|Death")
 	TObjectPtr<USoundBase> DeathSound;
 
+	/**
+	 * A murmur now and then (a random gap between IdleGapMin and IdleGapMax) while it is alive and out of combat; once the fight is on,
+	 * its montages' Play Sound notifies take over. Moves with it. Empty = quiet.
+	 * The sound needs an attenuation (on the asset) or it is heard across the whole map.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Audio|Idle")
+	TObjectPtr<USoundBase> IdleSound;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Audio|Idle", meta = (ClampMin = "0"))
+	float IdleVolume = 1.f;
+
+	/** Random gap between two idle sounds, in seconds. The first comes somewhere inside one gap, so a group does not speak in chorus. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Audio|Idle", meta = (ClampMin = "0.5", ForceUnits = "s"))
+	float IdleGapMin = 6.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Audio|Idle", meta = (ClampMin = "0.5", ForceUnits = "s"))
+	float IdleGapMax = 12.f;
+
 	/** Property names on the health source component (numeric, numeric, bool). */
 	UPROPERTY(EditAnywhere, Category = "Enemy Audio|Source")
 	FName HealthProperty = TEXT("Health");
@@ -72,6 +92,9 @@ protected:
 
 private:
 	void SetMusicPlaying(bool bPlay);
+	void TickIdle(float DeltaTime, bool bDead, bool bInCombat);
+	float RandomIdleGap() const;
+	friend struct FVTGEnemyCuesTest;
 
 	/** Music cues don't loop on their own; restart while the fight is still on. */
 	UFUNCTION()
@@ -86,4 +109,7 @@ private:
 	bool bMusicWanted = false;
 	bool bDied = false;
 	float DeadFor = 0.f;
+	/** Seconds to the next idle sound; below 0 = not counting yet. */
+	float IdleLeft = -1.f;
+	int32 IdlePlayed = 0;
 };

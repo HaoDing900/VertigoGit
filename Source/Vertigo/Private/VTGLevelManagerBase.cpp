@@ -12,6 +12,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Combat/VTGCombatPresentation.h"
+#include "Combat/VTGCombatStatics.h"
 #include "VTGMailReadingComponent.h"
 #include "NarrativeComponent.h"
 
@@ -218,6 +219,13 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
  bLevelReadyFired = true;
  // Readable from the event itself, so one-time beats can branch without the caller passing a pin.
  bEnteredFromLoad = bFromLoad;
+ // Melee weapons belong to the level: she walks in with her fists and finds one on the way. Here
+ // rather than in each level's own hard initiate, because every level wants it and a level that
+ // forgot would quietly inherit the last one's hammer. Never on a load - a save taken holding the
+ // hammer must come back holding it, which is the trap this whole mechanism exists to avoid.
+ if (!bFromLoad)
+  if (auto* Player = UGameplayStatics::GetPlayerPawn(this, 0))
+   UVTGCombatStatics::ResetMeleeLoadout(Player);
  const bool bRan = RunHardInitiate();
  UE_LOG(LogTemp, Display, TEXT("VTG LEVEL %s hard initiate: event=%s fromLoad=%d activeStage=%s subStage=%s -> %s"),
   *GetName(), HardInitiateEvent.IsNone() ? TEXT("(none set)") : *HardInitiateEvent.ToString(), bFromLoad,

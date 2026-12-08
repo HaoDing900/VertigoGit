@@ -1,0 +1,90 @@
+   Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph'"
+      Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph.K2Node_Event_0'"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_0 A25DF80542B3B885C0EC1D82A64A4089,)
+PinName="Pawn"
+PinName="Controller"
+PinName="NarrativeComponent" LinkedTo=(K2Node_CallFunction_1 5060ECC84764E1335BC0F8AAAEB34377,)
+      Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph.K2Node_CallFunction_4'"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1)
+PinName="execute" LinkedTo=(K2Node_CallFunction_0 EA565AFA49F9E95B35B62EBE74F35353,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_CallFunction_1 C199559A4342C598D6D303AAB1CF65C9,)
+PinName="CameraID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_0 F14B01174010FEC00F7202B55B485DA8,)
+      Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph.K2Node_VariableGet_0'"
+         VariableReference=(MemberName="CameraID",MemberGuid=C4EA43FD43B6BA462C0C5AA986CA273E,bSelfContext=True)
+PinName="CameraID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_4 B55740FB45568227AF5CB09B71E26964,)
+PinName="self"
+      Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph.K2Node_CallFunction_0'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_Event_0 70DD5621456C841C54C57CB673B308F6,)
+PinName="then" LinkedTo=(K2Node_CallFunction_4 72C07B064D497BD13452228E3F14A3FE,)
+PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"
+PinName="Duration" DefaultValue="0.010000" DefaultValue="0.2"
+PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" DefaultValue="LatentInfo"
+      Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:EventGraph.K2Node_CallFunction_1'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="FindActorOfClassInWorldOf")
+PinName="self" DefaultObject="/Script/Vertigo.Default__VTGLevelStatics"
+PinName="WorldSource" LinkedTo=(K2Node_Event_0 C30D870E444CB147360ADB9FACFC163A,)
+PinName="ActorClass" DefaultObject="/Game/LevelNSequence/BPLM.BPLM_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_4 18DFDB9141783CD10892968A839B79FB,)
+   Begin Object Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:SceneThumbnailInfo_0'"
+   Begin Object Name="ExecuteUbergraph_NE_Cam_LockCameraByID" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID'"
+      Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_Event_0'"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_0 A25DF80542B3B885C0EC1D82A64A4089,)
+PinName="Pawn"
+PinName="Controller"
+PinName="NarrativeComponent" LinkedTo=(K2Node_CallFunction_1 5060ECC84764E1335BC0F8AAAEB34377,)
+      Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_CallFunction_4'"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1)
+PinName="execute" LinkedTo=(K2Node_ExecutionSequence_0 99219786421EA4392AE80A9D9F295AD8,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_CallFunction_1 C199559A4342C598D6D303AAB1CF65C9,)
+PinName="CameraID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_0 F14B01174010FEC00F7202B55B485DA8,)
+      Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_VariableGet_0'"
+         VariableReference=(MemberName="CameraID",MemberGuid=C4EA43FD43B6BA462C0C5AA986CA273E,bSelfContext=True)
+PinName="CameraID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_4 B55740FB45568227AF5CB09B71E26964,)
+PinName="self"
+      Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_CallFunction_0'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_Event_0 70DD5621456C841C54C57CB673B308F6,)
+PinName="then" LinkedTo=(K2Node_ExecutionSequence_0 790FFA894FFE9BFD074E8D92BCA22459,)
+PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"
+PinName="Duration" DefaultValue="0.010000" DefaultValue="0.2"
+PinName="LatentInfo" DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" DefaultValue="LatentInfo"
+      Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_CallFunction_1'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="FindActorOfClassInWorldOf")
+PinName="self" DefaultObject="/Script/Vertigo.Default__VTGLevelStatics"
+PinName="WorldSource" LinkedTo=(K2Node_Event_0 C30D870E444CB147360ADB9FACFC163A,)
+PinName="ActorClass" DefaultObject="/Game/LevelNSequence/BPLM.BPLM_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_4 18DFDB9141783CD10892968A839B79FB,)
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_FunctionEntry_0'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+PinName="then"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+      Begin Object Name="K2Node_ExecutionSequence_0" ExportPath="/Script/BlueprintGraph.K2Node_ExecutionSequence'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteUbergraph_NE_Cam_LockCameraByID.K2Node_ExecutionSequence_0'"
+PinName="execute" LinkedTo=(K2Node_CallFunction_0 EA565AFA49F9E95B35B62EBE74F35353,)
+PinName="then_0" LinkedTo=(K2Node_CallFunction_4 72C07B064D497BD13452228E3F14A3FE,)
+PinName="then_1"
+   Begin Object Name="ExecuteEvent" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteEvent'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteEvent.K2Node_FunctionEntry_0'"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+PinName="then" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B53EB80645EEDCC3D06BE490F3C93AF7,)
+PinName="Pawn" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 B550961A4FF482D78622109B2FBC7C79,)
+PinName="Controller" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 0801EE38460F935A06DD2DA6524F4D4D,)
+PinName="NarrativeComponent" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 D0DC49A24F4E0A1536944F8303345E0C,)
+      Begin Object Name="K2Node_SetVariableOnPersistentFrame_0" ExportPath="/Script/BlueprintGraph.K2Node_SetVariableOnPersistentFrame'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteEvent.K2Node_SetVariableOnPersistentFrame_0'"
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 3548B56F47D6767D92D404A9CD57A3B3,)
+PinName="then" LinkedTo=(K2Node_CallFunction_0 25B4BA504AC5E83192A3C7BF9B47BE84,)
+PinName="K2Node_Event_Pawn" LinkedTo=(K2Node_FunctionEntry_0 BD3C81084CCE46CEE39880B849F11E44,)
+PinName="K2Node_Event_Controller" LinkedTo=(K2Node_FunctionEntry_0 564FDECC42866DDAC6428393E6BC6676,)
+PinName="K2Node_Event_NarrativeComponent" LinkedTo=(K2Node_FunctionEntry_0 13E764DB4243153621CA4189091BE4D0,)
+      Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID:ExecuteEvent.K2Node_CallFunction_0'"
+         FunctionReference=(MemberName="ExecuteUbergraph_NE_Cam_LockCameraByID",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SetVariableOnPersistentFrame_0 D312F6B14874E12DFC58AA8F1F4597A8,)
+PinName="then"
+PinName="self"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"

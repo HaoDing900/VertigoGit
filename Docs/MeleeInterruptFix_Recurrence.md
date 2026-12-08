@@ -1,5 +1,7 @@
 # 攻击中断卡住：2026-09-10 复查与修复
 
+> **已被连招 v2 取代**（2026-12）：攻击由 `VTGCombatComponent` 播放和清理，`-run=VTGRepairMelee` 已删除。现行回归：`-run=VTGCombo -Test`。下文是当时的记录。
+
 项目：`E:/HaoGameHubb/VertigoGit`。本次只处理攻击，不搭建或修改关卡。
 
 ## 原因

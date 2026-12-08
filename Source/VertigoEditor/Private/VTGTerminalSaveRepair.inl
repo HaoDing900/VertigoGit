@@ -4,7 +4,7 @@
 #include "UObject/StructOnScope.h"
 #include "Components/CircularThrobber.h"
 #include "VTGSaveKeyWatcher.h"
-#include "Combat/VTGCombatComponent.h"
+#include "Combat/VTGCombatStatics.h"
 #include "VTGLevelManagerBase.h"
 #include "Components/VerticalBox.h"
 #include "MovieScene.h"
@@ -175,15 +175,17 @@ struct FVTGTerminalSaveRegression
   // back up unhurt after a load - which is exactly the "dead vs alive" distinction the save must keep.
   FActorSpawnParameters Corpse;Corpse.Name=TEXT("VTG_DeadEnemyProbe");
   Corpse.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-  auto* Enemy=World->SpawnActor<AActor>(AActor::StaticClass(),FTransform::Identity,Corpse);check(Enemy);
+  // A real AI Behavior enemy: its "Dead?" flag is what IsAlive reads for that system.
+  UClass* EnemyClass=LoadClass<APawn>(nullptr,TEXT("/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter.BP_Enm_BarFighter_C"));check(EnemyClass);
+  auto* Enemy=World->SpawnActor<APawn>(EnemyClass,FTransform::Identity,Corpse);check(Enemy);
   Enemy->SetFlags(RF_WasLoaded);
-  auto* EnemyCombat=NewObject<UVTGCombatComponent>(Enemy);Enemy->AddInstanceComponent(EnemyCombat);EnemyCombat->RegisterComponent();
+  auto* DeadFlag=FindFProperty<FBoolProperty>(EnemyClass,TEXT("Dead?"));check(DeadFlag);
   auto* Snapshot=NewObject<UVTGSaveGame>();
   Save->DestroyedActorIds.Reset();
   Save->GatherWorldState(World,Snapshot);
   check(!Snapshot->DestroyedActors.Contains(Save->ResolveSaveId(Enemy)));   // alive: not recorded
-  EnemyCombat->SetCombatState(EVTGCombatState::Dead);
-  check(EnemyCombat->GetCombatState()==EVTGCombatState::Dead && !EnemyCombat->IsAlive());
+  DeadFlag->SetPropertyValue_InContainer(Enemy,true);
+  check(!UVTGCombatStatics::IsAlive(Enemy));
   auto* AfterDeath=NewObject<UVTGSaveGame>();
   Save->GatherWorldState(World,AfterDeath);
   check(AfterDeath->DestroyedActors.Contains(Save->ResolveSaveId(Enemy)));  // dead: recorded

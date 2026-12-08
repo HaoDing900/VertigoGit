@@ -1,0 +1,296 @@
+GetGoalLocation / K2Node_FunctionEntry_0 Get Goal Location
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+GetGoalLocation / K2Node_FunctionResult_1 Return Node
+  IN execute =  None -> K2Node_MacroInstance_0.Is Not Valid, 
+  IN GoalLocation = 0, 0, 0 None -> K2Node_VariableGet_11.GoalLocation, 
+GetGoalLocation / K2Node_VariableGet_11 Get GoalLocation
+  OUT GoalLocation = 0, 0, 0 None -> K2Node_FunctionResult_1.GoalLocation, 
+  IN self =  None -> 
+GetGoalLocation / K2Node_VariableGet_1 Get GoalActor
+  OUT GoalActor =  None -> K2Node_MacroInstance_0.InputObject, 
+  IN self =  None -> 
+GetGoalLocation / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_FunctionEntry_0.then, 
+  IN InputObject =  None -> K2Node_VariableGet_1.GoalActor, 
+  OUT Is Valid =  None -> K2Node_FunctionResult_0.execute, 
+  OUT Is Not Valid =  None -> K2Node_FunctionResult_1.execute, 
+GetGoalLocation / K2Node_VariableGet_0 Get GoalActor
+  OUT GoalActor =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+GetGoalLocation / K2Node_CallFunction_0 Get Actor Location
+  IN self =  None -> K2Node_VariableGet_0.GoalActor, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_FunctionResult_0.GoalLocation, 
+GetGoalLocation / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  IN GoalLocation = 0, 0, 0 None -> K2Node_CallFunction_0.ReturnValue, 
+GetGoalLocation / EdGraphNode_Comment_4 Comment
+GetTaskDescription / K2Node_FunctionEntry_0 Get Task Description
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+GetTaskDescription / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN ReturnValue =  None -> K2Node_FormatText_2.Result, 
+GetTaskDescription / K2Node_VariableGet_1 Get FriendlyLocationName
+  OUT FriendlyLocationName =  None -> K2Node_FormatText_2.location, 
+  IN self =  None -> 
+GetTaskDescription / K2Node_FormatText_2 Format Text
+  IN Format =  None -> 
+  OUT Result =  None -> K2Node_FunctionResult_0.ReturnValue, 
+  IN verb =  None -> K2Node_CallFunction_0.ReturnValue, 
+  IN location =  None -> K2Node_VariableGet_1.FriendlyLocationName, 
+GetTaskDescription / K2Node_VariableGet_0 Get Invert?
+  OUT Invert? = false None -> K2Node_CallFunction_0.bPickA, 
+  IN self =  None -> 
+GetTaskDescription / K2Node_CallFunction_0 Select String
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = Get away from None -> 
+  IN B = Go to None -> 
+  IN bPickA = false None -> K2Node_VariableGet_0.Invert?, 
+  OUT ReturnValue =  None -> K2Node_FormatText_2.verb, 
+EventGraph / K2Node_Event_0 Event Tick Task
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_MacroInstance_1.Exec, 
+EventGraph / K2Node_CallFunction_12 Get Actor Location
+  IN self =  None -> K2Node_CallFunction_11.ReturnValue, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_13.V1, 
+EventGraph / K2Node_CallFunction_13 Distance (Vector)
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN V1 = 0, 0, 0 None -> K2Node_CallFunction_12.ReturnValue, 
+  IN V2 = 0, 0, 0 None -> K2Node_CallFunction_15.GoalLocation, 
+  OUT ReturnValue = 0.0 None -> K2Node_PromotableOperator_5.A, 
+EventGraph / K2Node_PromotableOperator_5 float < float
+  IN A =  None -> K2Node_CallFunction_13.ReturnValue, 
+  IN B =  None -> K2Node_VariableGet_12.DistanceTolerance, 
+  OUT ReturnValue =  None -> K2Node_PromotableOperator_6.B, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_VariableGet_12 Get DistanceTolerance
+  OUT DistanceTolerance = 0.0 None -> K2Node_PromotableOperator_5.B, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_MacroInstance_1.LoopBody, 
+  IN Condition = true None -> K2Node_PromotableOperator_6.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_CallFunction_4 Complete Task
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_Event_1 Event Begin Task
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+EventGraph / K2Node_VariableGet_14 Get Invert?
+  OUT Invert? = false None -> K2Node_PromotableOperator_6.A, 
+  IN self =  None -> 
+EventGraph / K2Node_PromotableOperator_6 Not Equal (Boolean)
+  IN A =  None -> K2Node_VariableGet_14.Invert?, 
+  IN B =  None -> K2Node_PromotableOperator_5.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_0.Condition, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_VariableGet_7 Get GoalActorClass
+  OUT GoalActorClass =  None -> K2Node_CallFunction_1.Class, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_1 Is Valid Class
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Class =  None -> K2Node_VariableGet_7.GoalActorClass, 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_3.Condition, 
+EventGraph / K2Node_IfThenElse_3 Branch
+  IN execute =  None -> K2Node_CustomEvent_0.then, 
+  IN Condition = true None -> K2Node_CallFunction_1.ReturnValue, 
+  OUT then =  None -> K2Node_IfThenElse_1.execute, 
+  OUT else =  None -> K2Node_IfThenElse_4.execute, 
+EventGraph / K2Node_VariableGet_4 Get GoalActorClass
+  OUT GoalActorClass =  None -> K2Node_CallFunction_6.ActorClass, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_6 Get All Actors Of Class
+  IN execute =  None -> K2Node_IfThenElse_1.else, 
+  OUT then =  None -> K2Node_IfThenElse_5.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  None -> K2Node_VariableGet_4.GoalActorClass, 
+  OUT OutActors =  None -> K2Node_CallArrayFunction_1.TargetArray, K2Node_GetArrayItem_1.Array, 
+EventGraph / K2Node_VariableGet_0 Get GoalActorTag
+  OUT GoalActorTag = None None -> K2Node_PromotableOperator_0.A, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_1 Branch
+  IN execute =  None -> K2Node_IfThenElse_3.then, 
+  IN Condition = true None -> K2Node_PromotableOperator_0.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_5.execute, 
+  OUT else =  None -> K2Node_CallFunction_6.execute, 
+EventGraph / K2Node_PromotableOperator_0 Not Equal (Name)
+  IN A =  None -> K2Node_VariableGet_0.GoalActorTag, 
+  IN B =  None -> 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_1.Condition, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_CallFunction_5 Get All Actors Of Class with Tag
+  IN execute =  None -> K2Node_IfThenElse_1.then, 
+  OUT then =  None -> K2Node_IfThenElse_6.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  None -> K2Node_VariableGet_6.GoalActorClass, 
+  IN Tag = None None -> K2Node_VariableGet_2.GoalActorTag, 
+  OUT OutActors =  None -> K2Node_CallArrayFunction_2.TargetArray, K2Node_GetArrayItem_2.Array, 
+EventGraph / K2Node_VariableGet_6 Get GoalActorClass
+  OUT GoalActorClass =  None -> K2Node_CallFunction_5.ActorClass, 
+  IN self =  None -> 
+EventGraph / K2Node_GetArrayItem_2 Get (a copy)
+  IN Array =  None -> K2Node_CallFunction_5.OutActors, 
+  IN Dimension 1 = 0 None -> 
+  OUT Output =  None -> K2Node_VariableSet_3.GoalActor, 
+EventGraph / K2Node_CallArrayFunction_2 Is Valid Index
+  IN self =  /Script/Engine.Default__KismetArrayLibrary -> 
+  IN TargetArray =  None -> K2Node_CallFunction_5.OutActors, 
+  IN IndexToTest = 0 None -> 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_6.Condition, 
+EventGraph / K2Node_IfThenElse_6 Branch
+  IN execute =  None -> K2Node_CallFunction_5.then, 
+  IN Condition = true None -> K2Node_CallArrayFunction_2.ReturnValue, 
+  OUT then =  None -> K2Node_VariableSet_3.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_GetArrayItem_1 Get (a copy)
+  IN Array =  None -> K2Node_CallFunction_6.OutActors, 
+  IN Dimension 1 = 0 None -> 
+  OUT Output =  None -> K2Node_VariableSet_0.GoalActor, 
+EventGraph / K2Node_CallArrayFunction_1 Is Valid Index
+  IN self =  /Script/Engine.Default__KismetArrayLibrary -> 
+  IN TargetArray =  None -> K2Node_CallFunction_6.OutActors, 
+  IN IndexToTest = 0 None -> 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_5.Condition, 
+EventGraph / K2Node_IfThenElse_5 Branch
+  IN execute =  None -> K2Node_CallFunction_6.then, 
+  IN Condition = true None -> K2Node_CallArrayFunction_1.ReturnValue, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_VariableGet_2 Get GoalActorTag
+  OUT GoalActorTag = None None -> K2Node_CallFunction_5.Tag, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_0 Set GoalActor
+  IN execute =  None -> K2Node_IfThenElse_5.then, 
+  OUT then =  None -> 
+  IN GoalActor =  None -> K2Node_GetArrayItem_1.Output, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_3 Set GoalActor
+  IN execute =  None -> K2Node_IfThenElse_6.then, 
+  OUT then =  None -> 
+  IN GoalActor =  None -> K2Node_GetArrayItem_2.Output, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_15 Get Goal Location
+  IN self =  None -> 
+  OUT GoalLocation = 0, 0, 0 None -> K2Node_CallFunction_13.V2, 
+EventGraph / K2Node_CustomEvent_0 Configure Goal Actor
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_IfThenElse_3.execute, 
+EventGraph / K2Node_CallFunction_2 Configure Goal Actor
+  IN execute =  None -> K2Node_Event_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_11 Get OwningQuest
+  OUT OwningQuest =  None -> K2Node_CallFunction_10.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_10 Get Group Members
+  IN self =  None -> K2Node_VariableGet_11.OwningQuest, 
+  OUT ReturnValue =  None -> K2Node_MacroInstance_1.Array, 
+EventGraph / K2Node_MacroInstance_1 For Each Loop
+  IN Exec =  None -> K2Node_Event_0.then, 
+  IN Array =  None -> K2Node_CallFunction_10.ReturnValue, 
+  OUT LoopBody =  None -> K2Node_IfThenElse_0.execute, 
+  OUT Array Element =  None -> K2Node_CallFunction_11.self, 
+  OUT Array Index =  None -> 
+  OUT Completed =  None -> 
+EventGraph / K2Node_CallFunction_11 Get Controlled Pawn
+  IN self =  None -> K2Node_MacroInstance_1.Array Element, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_12.self, 
+EventGraph / K2Node_VariableGet_1 Get GoalActorTag
+  OUT GoalActorTag = None None -> K2Node_PromotableOperator_1.A, 
+  IN self =  None -> 
+EventGraph / K2Node_PromotableOperator_1 Equal (Name)
+  IN A =  None -> K2Node_VariableGet_1.GoalActorTag, 
+  IN B =  None -> 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_4.Condition, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_IfThenElse_4 Branch
+  IN execute =  None -> K2Node_IfThenElse_3.else, 
+  IN Condition = true None -> K2Node_PromotableOperator_1.ReturnValue, 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_CallFunction_3.execute, 
+EventGraph / K2Node_CallFunction_0 Get All Actors Of Class with Tag
+  IN execute =  None -> K2Node_CallFunction_3.then, 
+  OUT then =  None -> K2Node_IfThenElse_2.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Script/Engine.Actor -> 
+  IN Tag = None None -> K2Node_VariableGet_10.GoalActorTag, 
+  OUT OutActors =  None -> K2Node_CallArrayFunction_0.TargetArray, K2Node_GetArrayItem_0.Array, 
+EventGraph / K2Node_VariableGet_10 Get GoalActorTag
+  OUT GoalActorTag = None None -> K2Node_CallFunction_0.Tag, 
+  IN self =  None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / EdGraphNode_Comment_1 Comment
+EventGraph / K2Node_CallFunction_3 Print String
+  IN execute =  None -> K2Node_IfThenElse_4.else, 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN InString = BPT_GoToLocation Warning: Finding actors with no Actor Class is slower than specifyuing a class. Whilst it will work, we advise against it. None -> 
+  IN bPrintToScreen = true None -> 
+  IN bPrintToLog = true None -> 
+  IN TextColor = (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None -> 
+  IN Duration = 2.000000 None -> 
+  IN Key = None None -> 
+EventGraph / K2Node_GetArrayItem_0 Get (a copy)
+  IN Array =  None -> K2Node_CallFunction_0.OutActors, 
+  IN Dimension 1 = 0 None -> 
+  OUT Output =  None -> K2Node_VariableSet_4.GoalActor, 
+EventGraph / K2Node_CallArrayFunction_0 Is Valid Index
+  IN self =  /Script/Engine.Default__KismetArrayLibrary -> 
+  IN TargetArray =  None -> K2Node_CallFunction_0.OutActors, 
+  IN IndexToTest = 0 None -> 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_2.Condition, 
+EventGraph / K2Node_IfThenElse_2 Branch
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  IN Condition = true None -> K2Node_CallArrayFunction_0.ReturnValue, 
+  OUT then =  None -> K2Node_VariableSet_4.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_VariableSet_4 Set GoalActor
+  IN execute =  None -> K2Node_IfThenElse_2.then, 
+  OUT then =  None -> 
+  IN GoalActor =  None -> K2Node_GetArrayItem_0.Output, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / EdGraphNode_Comment_2 Comment
+GetTaskLocation / K2Node_FunctionEntry_0 Get Task Location
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+GetTaskLocation / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN Location = 0, 0, 0 None -> K2Node_CallFunction_0.GoalLocation, 
+GetTaskLocation / K2Node_CallFunction_0 Get Goal Location
+  IN self =  None -> 
+  OUT GoalLocation = 0, 0, 0 None -> K2Node_FunctionResult_0.Location, 
+GetTaskLocationName / K2Node_FunctionEntry_0 Get Task Location Name
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+GetTaskLocationName / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN Name =  None -> K2Node_VariableGet_0.FriendlyLocationName, 
+GetTaskLocationName / K2Node_VariableGet_0 Get FriendlyLocationName
+  OUT FriendlyLocationName =  None -> K2Node_FunctionResult_0.Name, 
+  IN self =  None -> 
+UberGraphFrame = ()
+GoalLocation = (X=0.000000,Y=0.000000,Z=0.000000)
+DistanceTolerance = 500.000000
+FriendlyLocationName = NSLOCTEXT("", "83A322924FEE830D116800A74C2FFFD2", "Location Name")
+GoalActorClass = None
+GoalActorTag = None
+Invert? = False
+GoalActor = None
+NarrativeUI = None
+RequiredQuantity = 1
+DescriptionOverride = 
+bAutoFillDescription = False
+bOptional = False
+bHidden = False
+TickInterval = 0.200000
+CurrentProgress = 0
+OwningComp = None
+OwningPawn = None
+OwningController = None
+OwningQuest = None

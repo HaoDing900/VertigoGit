@@ -1,0 +1,804 @@
+{
+ "asset": "/Game/Cyberpunk_Gigapack/Materials/Master/MM_OverlayDodge",
+ "material": {
+  "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+  "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+  "two_sided": "False",
+  "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+  "translucency_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+  "material_domain": "<MaterialDomain.MD_SURFACE: 0>",
+  "used_with_skeletal_mesh": "True"
+ },
+ "nodes": {
+  "MaterialExpressionLinearInterpolate_0": {
+   "class": "MaterialExpressionLinearInterpolate",
+   "desc": "",
+   "material_expression_editor_x": "-496",
+   "material_expression_editor_y": "112",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "const_alpha": "0.5",
+   "inputs": {
+    "A": "MaterialExpressionMultiply_3",
+    "B": "MaterialExpressionMultiply_2",
+    "Alpha": "MaterialExpressionFresnel_0"
+   }
+  },
+  "MaterialExpressionMultiply_3": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-726",
+   "material_expression_editor_y": "-184",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionVectorParameter_1",
+    "B": "MaterialExpressionScalarParameter_9"
+   }
+  },
+  "MaterialExpressionVectorParameter_1": {
+   "class": "MaterialExpressionVectorParameter",
+   "parameter_name": "Center_Glow",
+   "group": "None",
+   "default_value": "<Struct 'LinearColor' (0x00000919A8444BF8) {r: 0.060000, g: 0.380000, b: 0.550000, a: 1.000000}>",
+   "desc": "",
+   "material_expression_editor_x": "-880",
+   "material_expression_editor_y": "-192",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_9": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Center Glow Intensity",
+   "group": "None",
+   "default_value": "1.5",
+   "desc": "Brightness of the body between the edges. Keep it well under the edge.",
+   "material_expression_editor_x": "-1156",
+   "material_expression_editor_y": "-154",
+   "inputs": {}
+  },
+  "MaterialExpressionMultiply_2": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-726",
+   "material_expression_editor_y": "56",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionVectorParameter_2",
+    "B": "MaterialExpressionScalarParameter_8"
+   }
+  },
+  "MaterialExpressionVectorParameter_2": {
+   "class": "MaterialExpressionVectorParameter",
+   "parameter_name": "Edge_Glow",
+   "group": "None",
+   "default_value": "<Struct 'LinearColor' (0x00000919A84463F8) {r: 0.550000, g: 0.950000, b: 1.000000, a: 1.000000}>",
+   "desc": "",
+   "material_expression_editor_x": "-896",
+   "material_expression_editor_y": "16",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_8": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Edge Glow Intensity",
+   "group": "None",
+   "default_value": "6.0",
+   "desc": "How hard the silhouette burns. Above 1 it reaches the bloom threshold.",
+   "material_expression_editor_x": "-1156",
+   "material_expression_editor_y": "106",
+   "inputs": {}
+  },
+  "MaterialExpressionFresnel_0": {
+   "class": "MaterialExpressionFresnel",
+   "exponent": "3.5",
+   "base_reflect_fraction": "0.03999999910593033",
+   "desc": "",
+   "material_expression_editor_x": "-1296",
+   "material_expression_editor_y": "160",
+   "inputs": {
+    "ExponentIn": "MaterialExpressionScalarParameter_0",
+    "BaseReflectFractionIn": null,
+    "Normal": null
+   }
+  },
+  "MaterialExpressionScalarParameter_0": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Edge/Center Transition",
+   "group": "None",
+   "default_value": "3.5",
+   "desc": "",
+   "material_expression_editor_x": "-1520",
+   "material_expression_editor_y": "144",
+   "inputs": {}
+  },
+  "MaterialExpressionMultiply_0": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "368",
+   "material_expression_editor_y": "368",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionMaterialFunctionCall_0",
+    "B": "MaterialExpressionLinearInterpolate_2"
+   }
+  },
+  "MaterialExpressionMaterialFunctionCall_0": {
+   "class": "MaterialExpressionMaterialFunctionCall",
+   "material_function": "<Object '/Engine/Functions/Engine_MaterialFunctions01/ImageAdjustment/CheapContrast.CheapContrast' (0x000009197BEC0500) Class 'MaterialFunction'>",
+   "desc": "",
+   "material_expression_editor_x": "-160",
+   "material_expression_editor_y": "368",
+   "inputs": {
+    "In": "MaterialExpressionLinearInterpolate_1",
+    "Contrast": "MaterialExpressionConstant_0"
+   }
+  },
+  "MaterialExpressionLinearInterpolate_1": {
+   "class": "MaterialExpressionLinearInterpolate",
+   "desc": "",
+   "material_expression_editor_x": "-704",
+   "material_expression_editor_y": "368",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "const_alpha": "0.5",
+   "inputs": {
+    "A": "MaterialExpressionScalarParameter_2",
+    "B": "MaterialExpressionScalarParameter_1",
+    "Alpha": "MaterialExpressionFresnel_0"
+   }
+  },
+  "MaterialExpressionScalarParameter_2": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Opacity Center",
+   "group": "None",
+   "default_value": "0.18000000715255737",
+   "desc": "",
+   "material_expression_editor_x": "-1200",
+   "material_expression_editor_y": "368",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_1": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Opacity Edge ",
+   "group": "None",
+   "default_value": "1.0",
+   "desc": "",
+   "material_expression_editor_x": "-1184",
+   "material_expression_editor_y": "464",
+   "inputs": {}
+  },
+  "MaterialExpressionConstant_0": {
+   "class": "MaterialExpressionConstant",
+   "r": "0.30000001192092896",
+   "desc": "",
+   "material_expression_editor_x": "-704",
+   "material_expression_editor_y": "496",
+   "inputs": {}
+  },
+  "MaterialExpressionLinearInterpolate_2": {
+   "class": "MaterialExpressionLinearInterpolate",
+   "desc": "",
+   "material_expression_editor_x": "148",
+   "material_expression_editor_y": "528",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "const_alpha": "0.5",
+   "inputs": {
+    "A": "MaterialExpressionMaterialFunctionCall_3",
+    "B": null,
+    "Alpha": "MaterialExpressionFresnel_0"
+   }
+  },
+  "MaterialExpressionMaterialFunctionCall_3": {
+   "class": "MaterialExpressionMaterialFunctionCall",
+   "material_function": "<Object '/Engine/Functions/Engine_MaterialFunctions03/Blends/Blend_Lighten.Blend_Lighten' (0x00000919A8BCDAC0) Class 'MaterialFunction'>",
+   "desc": "",
+   "material_expression_editor_x": "-128",
+   "material_expression_editor_y": "960",
+   "inputs": {
+    "Blend": "MaterialExpressionVectorParameter_4",
+    "Base": "MaterialExpressionMultiply_16"
+   }
+  },
+  "MaterialExpressionVectorParameter_4": {
+   "class": "MaterialExpressionVectorParameter",
+   "parameter_name": "AddLightColor",
+   "group": "None",
+   "default_value": "<Struct 'LinearColor' (0x00000919A84469F8) {r: 0.383333, g: 0.383333, b: 0.383333, a: 1.000000}>",
+   "desc": "",
+   "material_expression_editor_x": "-368",
+   "material_expression_editor_y": "1072",
+   "inputs": {}
+  },
+  "MaterialExpressionMultiply_16": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-352",
+   "material_expression_editor_y": "960",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionMultiply_5",
+    "B": "MaterialExpressionVectorParameter_3"
+   }
+  },
+  "MaterialExpressionMultiply_5": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-496",
+   "material_expression_editor_y": "928",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionAdd_1",
+    "B": "MaterialExpressionScalarParameter_7"
+   }
+  },
+  "MaterialExpressionAdd_1": {
+   "class": "MaterialExpressionAdd",
+   "desc": "",
+   "material_expression_editor_x": "-608",
+   "material_expression_editor_y": "928",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionTextureSample_2",
+    "B": "MaterialExpressionTextureSample_1"
+   }
+  },
+  "MaterialExpressionTextureSample_2": {
+   "class": "MaterialExpressionTextureSample",
+   "texture": "<Object '/Game/EnvArt/Water/Advanced_Water_Material/effects/Caustics/caustics_01_texture.caustics_01_texture' (0x00000919B3147E00) Class 'Texture2D'>",
+   "desc": "",
+   "material_expression_editor_x": "-944",
+   "material_expression_editor_y": "768",
+   "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+   "inputs": {
+    "UVs": "MaterialExpressionAdd_0",
+    "Tex": null,
+    "Apply View MipBias": null
+   }
+  },
+  "MaterialExpressionAdd_0": {
+   "class": "MaterialExpressionAdd",
+   "desc": "",
+   "material_expression_editor_x": "-1072",
+   "material_expression_editor_y": "704",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionMaterialFunctionCall_1",
+    "B": "MaterialExpressionComponentMask_2"
+   }
+  },
+  "MaterialExpressionMaterialFunctionCall_1": {
+   "class": "MaterialExpressionMaterialFunctionCall",
+   "material_function": "<Object '/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter.ScaleUVsByCenter' (0x000009197C22BE00) Class 'MaterialFunction'>",
+   "desc": "",
+   "material_expression_editor_x": "-1872",
+   "material_expression_editor_y": "608",
+   "inputs": {
+    "UVs": "MaterialExpressionPanner_0",
+    "Texture Scale": "MaterialExpressionScalarParameter_5"
+   }
+  },
+  "MaterialExpressionPanner_0": {
+   "class": "MaterialExpressionPanner",
+   "desc": "",
+   "material_expression_editor_x": "-2032",
+   "material_expression_editor_y": "592",
+   "speed_x": "0.10000000149011612",
+   "speed_y": "0.10000000149011612",
+   "inputs": {
+    "Coordinate": "MaterialExpressionLinearInterpolate_4",
+    "Time": null,
+    "Speed": "MaterialExpressionMultiply_13"
+   }
+  },
+  "MaterialExpressionLinearInterpolate_4": {
+   "class": "MaterialExpressionLinearInterpolate",
+   "desc": "",
+   "material_expression_editor_x": "-2256",
+   "material_expression_editor_y": "880",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "const_alpha": "0.5",
+   "inputs": {
+    "A": "MaterialExpressionLinearInterpolate_3",
+    "B": "MaterialExpressionComponentMask_0",
+    "Alpha": "MaterialExpressionComponentMask_7"
+   }
+  },
+  "MaterialExpressionLinearInterpolate_3": {
+   "class": "MaterialExpressionLinearInterpolate",
+   "desc": "",
+   "material_expression_editor_x": "-2416",
+   "material_expression_editor_y": "752",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "const_alpha": "0.5",
+   "inputs": {
+    "A": "MaterialExpressionComponentMask_4",
+    "B": "MaterialExpressionComponentMask_5",
+    "Alpha": "MaterialExpressionComponentMask_6"
+   }
+  },
+  "MaterialExpressionComponentMask_4": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "False",
+   "g": "True",
+   "b": "True",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-2608",
+   "material_expression_editor_y": "800",
+   "inputs": {
+    "None": "MaterialExpressionMultiply_1"
+   }
+  },
+  "MaterialExpressionMultiply_1": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-2752",
+   "material_expression_editor_y": "832",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionWorldPosition_0",
+    "B": "MaterialExpressionDivide_0"
+   }
+  },
+  "MaterialExpressionWorldPosition_0": {
+   "class": "MaterialExpressionWorldPosition",
+   "desc": "",
+   "material_expression_editor_x": "-3024",
+   "material_expression_editor_y": "784",
+   "inputs": {}
+  },
+  "MaterialExpressionDivide_0": {
+   "class": "MaterialExpressionDivide",
+   "desc": "",
+   "material_expression_editor_x": "-2896",
+   "material_expression_editor_y": "928",
+   "const_a": "1.0",
+   "const_b": "2.0",
+   "inputs": {
+    "A": "MaterialExpressionConstant_2",
+    "B": "MaterialExpressionScalarParameter_3"
+   }
+  },
+  "MaterialExpressionConstant_2": {
+   "class": "MaterialExpressionConstant",
+   "r": "0.009999999776482582",
+   "desc": "",
+   "material_expression_editor_x": "-3040",
+   "material_expression_editor_y": "912",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_3": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Scale",
+   "group": "None",
+   "default_value": "10.0",
+   "desc": "",
+   "material_expression_editor_x": "-3056",
+   "material_expression_editor_y": "992",
+   "inputs": {}
+  },
+  "MaterialExpressionComponentMask_5": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "True",
+   "g": "False",
+   "b": "True",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-2592",
+   "material_expression_editor_y": "928",
+   "inputs": {
+    "None": "MaterialExpressionMultiply_1"
+   }
+  },
+  "MaterialExpressionComponentMask_6": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "False",
+   "g": "True",
+   "b": "False",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-2624",
+   "material_expression_editor_y": "624",
+   "inputs": {
+    "None": "MaterialExpressionRound_0"
+   }
+  },
+  "MaterialExpressionRound_0": {
+   "class": "MaterialExpressionRound",
+   "desc": "",
+   "material_expression_editor_x": "-2752",
+   "material_expression_editor_y": "656",
+   "inputs": {
+    "None": "MaterialExpressionAbs_0"
+   }
+  },
+  "MaterialExpressionAbs_0": {
+   "class": "MaterialExpressionAbs",
+   "desc": "",
+   "material_expression_editor_x": "-2848",
+   "material_expression_editor_y": "656",
+   "inputs": {
+    "None": "MaterialExpressionSceneTexture_0"
+   }
+  },
+  "MaterialExpressionSceneTexture_0": {
+   "class": "MaterialExpressionSceneTexture",
+   "desc": "",
+   "material_expression_editor_x": "-3232",
+   "material_expression_editor_y": "608",
+   "scene_texture_id": "<SceneTextureId.PPI_WORLD_NORMAL: 8>",
+   "inputs": {
+    "UVs": null
+   }
+  },
+  "MaterialExpressionComponentMask_0": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "True",
+   "g": "True",
+   "b": "False",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-2592",
+   "material_expression_editor_y": "848",
+   "inputs": {
+    "None": "MaterialExpressionMultiply_1"
+   }
+  },
+  "MaterialExpressionComponentMask_7": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "False",
+   "g": "False",
+   "b": "True",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-2624",
+   "material_expression_editor_y": "704",
+   "inputs": {
+    "None": "MaterialExpressionRound_0"
+   }
+  },
+  "MaterialExpressionMultiply_13": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-2384",
+   "material_expression_editor_y": "1024",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionScalarParameter_11",
+    "B": "MaterialExpressionConstant2Vector_0"
+   }
+  },
+  "MaterialExpressionScalarParameter_11": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Speed",
+   "group": "None",
+   "default_value": "1.0",
+   "desc": "",
+   "material_expression_editor_x": "-2768",
+   "material_expression_editor_y": "1008",
+   "inputs": {}
+  },
+  "MaterialExpressionConstant2Vector_0": {
+   "class": "MaterialExpressionConstant2Vector",
+   "r": "0.05000000074505806",
+   "g": "0.05000000074505806",
+   "desc": "",
+   "material_expression_editor_x": "-2768",
+   "material_expression_editor_y": "1104",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_5": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Caustics Scale",
+   "group": "None",
+   "default_value": "2.0",
+   "desc": "",
+   "material_expression_editor_x": "-2000",
+   "material_expression_editor_y": "496",
+   "inputs": {}
+  },
+  "MaterialExpressionComponentMask_2": {
+   "class": "MaterialExpressionComponentMask",
+   "r": "True",
+   "g": "True",
+   "b": "False",
+   "a": "False",
+   "desc": "",
+   "material_expression_editor_x": "-1232",
+   "material_expression_editor_y": "768",
+   "inputs": {
+    "None": "MaterialExpressionMultiply_4"
+   }
+  },
+  "MaterialExpressionMultiply_4": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-1328",
+   "material_expression_editor_y": "800",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionTextureSample_3",
+    "B": "MaterialExpressionMultiply_6"
+   }
+  },
+  "MaterialExpressionTextureSample_3": {
+   "class": "MaterialExpressionTextureSample",
+   "texture": "<Object '/Game/EnvArt/Water/Advanced_Water_Material/effects/Caustics/caustics_01_normal.caustics_01_normal' (0x00000919B3147000) Class 'Texture2D'>",
+   "desc": "",
+   "material_expression_editor_x": "-1616",
+   "material_expression_editor_y": "720",
+   "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+   "inputs": {
+    "UVs": "MaterialExpressionMaterialFunctionCall_2",
+    "Tex": null,
+    "Apply View MipBias": null
+   }
+  },
+  "MaterialExpressionMaterialFunctionCall_2": {
+   "class": "MaterialExpressionMaterialFunctionCall",
+   "material_function": "<Object '/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter.ScaleUVsByCenter' (0x000009197C22BE00) Class 'MaterialFunction'>",
+   "desc": "",
+   "material_expression_editor_x": "-1872",
+   "material_expression_editor_y": "736",
+   "inputs": {
+    "UVs": "MaterialExpressionPanner_2",
+    "Texture Scale": "MaterialExpressionScalarParameter_6"
+   }
+  },
+  "MaterialExpressionPanner_2": {
+   "class": "MaterialExpressionPanner",
+   "desc": "",
+   "material_expression_editor_x": "-2032",
+   "material_expression_editor_y": "720",
+   "speed_x": "-0.10000000149011612",
+   "speed_y": "0.10000000149011612",
+   "inputs": {
+    "Coordinate": "MaterialExpressionLinearInterpolate_4",
+    "Time": null,
+    "Speed": "MaterialExpressionMultiply_14"
+   }
+  },
+  "MaterialExpressionMultiply_14": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-2384",
+   "material_expression_editor_y": "1120",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionScalarParameter_11",
+    "B": "MaterialExpressionConstant2Vector_1"
+   }
+  },
+  "MaterialExpressionConstant2Vector_1": {
+   "class": "MaterialExpressionConstant2Vector",
+   "r": "0.10000000149011612",
+   "g": "-0.10000000149011612",
+   "desc": "",
+   "material_expression_editor_x": "-2768",
+   "material_expression_editor_y": "1168",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_6": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Distortion Scale",
+   "group": "None",
+   "default_value": "1.0",
+   "desc": "",
+   "material_expression_editor_x": "-2048",
+   "material_expression_editor_y": "880",
+   "inputs": {}
+  },
+  "MaterialExpressionMultiply_6": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-1584",
+   "material_expression_editor_y": "976",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionScalarParameter_4",
+    "B": "MaterialExpressionConstant_3"
+   }
+  },
+  "MaterialExpressionScalarParameter_4": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Distortion Intensity",
+   "group": "None",
+   "default_value": "1.0",
+   "desc": "",
+   "material_expression_editor_x": "-1824",
+   "material_expression_editor_y": "928",
+   "inputs": {}
+  },
+  "MaterialExpressionConstant_3": {
+   "class": "MaterialExpressionConstant",
+   "r": "0.07999999821186066",
+   "desc": "",
+   "material_expression_editor_x": "-1744",
+   "material_expression_editor_y": "1024",
+   "inputs": {}
+  },
+  "MaterialExpressionTextureSample_1": {
+   "class": "MaterialExpressionTextureSample",
+   "texture": "<Object '/Game/EnvArt/Water/Advanced_Water_Material/effects/Caustics/caustics_01_texture.caustics_01_texture' (0x00000919B3147E00) Class 'Texture2D'>",
+   "desc": "",
+   "material_expression_editor_x": "-1264",
+   "material_expression_editor_y": "1088",
+   "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+   "inputs": {
+    "UVs": "MaterialExpressionAdd_2",
+    "Tex": null,
+    "Apply View MipBias": null
+   }
+  },
+  "MaterialExpressionAdd_2": {
+   "class": "MaterialExpressionAdd",
+   "desc": "",
+   "material_expression_editor_x": "-1072",
+   "material_expression_editor_y": "880",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionMaterialFunctionCall_4",
+    "B": "MaterialExpressionComponentMask_2"
+   }
+  },
+  "MaterialExpressionMaterialFunctionCall_4": {
+   "class": "MaterialExpressionMaterialFunctionCall",
+   "material_function": "<Object '/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter.ScaleUVsByCenter' (0x000009197C22BE00) Class 'MaterialFunction'>",
+   "desc": "",
+   "material_expression_editor_x": "-1808",
+   "material_expression_editor_y": "1120",
+   "inputs": {
+    "UVs": "MaterialExpressionPanner_3",
+    "Texture Scale": "MaterialExpressionScalarParameter_5"
+   }
+  },
+  "MaterialExpressionPanner_3": {
+   "class": "MaterialExpressionPanner",
+   "desc": "",
+   "material_expression_editor_x": "-2064",
+   "material_expression_editor_y": "1120",
+   "speed_x": "-0.10000000149011612",
+   "speed_y": "-0.10000000149011612",
+   "inputs": {
+    "Coordinate": "MaterialExpressionLinearInterpolate_4",
+    "Time": null,
+    "Speed": "MaterialExpressionMultiply_15"
+   }
+  },
+  "MaterialExpressionMultiply_15": {
+   "class": "MaterialExpressionMultiply",
+   "desc": "",
+   "material_expression_editor_x": "-2384",
+   "material_expression_editor_y": "1216",
+   "const_a": "0.0",
+   "const_b": "1.0",
+   "inputs": {
+    "A": "MaterialExpressionScalarParameter_11",
+    "B": "MaterialExpressionConstant2Vector_2"
+   }
+  },
+  "MaterialExpressionConstant2Vector_2": {
+   "class": "MaterialExpressionConstant2Vector",
+   "r": "-0.05999999865889549",
+   "g": "-0.03999999910593033",
+   "desc": "",
+   "material_expression_editor_x": "-2768",
+   "material_expression_editor_y": "1232",
+   "inputs": {}
+  },
+  "MaterialExpressionScalarParameter_7": {
+   "class": "MaterialExpressionScalarParameter",
+   "parameter_name": "Caustics Intensity",
+   "group": "None",
+   "default_value": "2.0",
+   "desc": "",
+   "material_expression_editor_x": "-864",
+   "material_expression_editor_y": "1168",
+   "inputs": {}
+  },
+  "MaterialExpressionVectorParameter_3": {
+   "class": "MaterialExpressionVectorParameter",
+   "parameter_name": "Caustics Color",
+   "group": "None",
+   "default_value": "<Struct 'LinearColor' (0x00000919A8446578) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+   "desc": "",
+   "material_expression_editor_x": "-560",
+   "material_expression_editor_y": "1072",
+   "inputs": {}
+  },
+  "MaterialExpressionVectorParameter_0": {
+   "class": "MaterialExpressionVectorParameter",
+   "parameter_name": "Base Color",
+   "group": "None",
+   "default_value": "<Struct 'LinearColor' (0x00000919A84460F8) {r: 0.251275, g: 0.787124, b: 0.817708, a: 1.000000}>",
+   "desc": "",
+   "material_expression_editor_x": "-496",
+   "material_expression_editor_y": "-208",
+   "inputs": {}
+  }
+ },
+ "outputs": {
+  "MP_EMISSIVE_COLOR": "MaterialExpressionLinearInterpolate_0",
+  "MP_OPACITY": "MaterialExpressionMultiply_0",
+  "MP_BASE_COLOR": "MaterialExpressionVectorParameter_0"
+ },
+ "params": {
+  "scalar": [
+   "Edge/Center Transition",
+   "Opacity Edge ",
+   "Opacity Center",
+   "Scale",
+   "Distortion Intensity",
+   "Caustics Scale",
+   "Distortion Scale",
+   "Caustics Intensity",
+   "Speed",
+   "Edge Glow Intensity",
+   "Center Glow Intensity"
+  ],
+  "vector": [
+   "Base Color",
+   "Center_Glow",
+   "Edge_Glow",
+   "Caustics Color",
+   "AddLightColor"
+  ]
+ },
+ "param_defaults": {
+  "Edge/Center Transition": 3.5,
+  "Opacity Edge ": 1.0,
+  "Opacity Center": 0.18000000715255737,
+  "Scale": 10.0,
+  "Distortion Intensity": 1.0,
+  "Caustics Scale": 2.0,
+  "Distortion Scale": 1.0,
+  "Caustics Intensity": 2.0,
+  "Speed": 1.0,
+  "Edge Glow Intensity": 6.0,
+  "Center Glow Intensity": 1.5,
+  "Base Color": [
+   0.2512750029563904,
+   0.78712397813797,
+   0.8177080154418945,
+   1.0
+  ],
+  "Center_Glow": [
+   0.05999999865889549,
+   0.3799999952316284,
+   0.550000011920929,
+   1.0
+  ],
+  "Edge_Glow": [
+   0.550000011920929,
+   0.949999988079071,
+   1.0,
+   1.0
+  ],
+  "Caustics Color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AddLightColor": [
+   0.3833329975605011,
+   0.3833329975605011,
+   0.3833329975605011,
+   1.0
+  ]
+ }
+}

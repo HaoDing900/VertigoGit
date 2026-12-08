@@ -1,0 +1,1173 @@
+OBJECT /Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C
+EnemyIdentity=None
+Arrow1=None
+HealthBar=None
+StartDialog=None
+TextOverHead=None
+ChildActor=None
+Widget_ScanMark=None
+MeleeCollisionComponent=None
+AIBehaviorsComponent=None
+Timeline_Rotation__Direction_B1D82E3C419EF289277A9A962E94063B=Forward
+Timeline_Rotation=None
+TurnRateGamepad=50.000000
+BehaviorTree=/Script/AIModule.BehaviorTree'/Game/AI/AIBehaviorSystem/Blueprint/AI/BT_Main.BT_Main'
+CurrentHealth=100.000000
+CanBeAssassinated=True
+Is in Dialogue=False
+Row Name=None
+Dialogue Actors=
+WhistleBlower?=False
+CanDialog?=False
+ScanMarkFade=60.000000
+InDark?=False
+Sight Radius In Dark=0.000000
+Range Attack Damage  In Dark=20.000000
+On EnemyDeath=()
+UsePointDamage?=True
+UniversalHitAnim?=False
+Uni Hit Montage to Play=/Script/Engine.AnimMontage'/Game/AI/AIBehaviorSystem/Demo/Animation/AM_HitReact_Front.AM_HitReact_Front'
+UniversalHitVFX?=True
+UniHitVFX_Emitter=/Script/Engine.ParticleSystem'/Game/Resource/MonsterAi_Kit/BloodFX/P_Blood.P_Blood'
+Uni Hit Sound=/Script/Engine.SoundCue'/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_03_Cue.punch_general_body_impact_03_Cue'
+Uni Hit VFX Scale=(X=2.000000,Y=2.000000,Z=2.000000)
+LaunchDirecion=(X=0.000000,Y=0.000000,Z=0.000000)
+UniHitVFX_Niagara=/Script/Niagara.NiagaraSystem'/Game/Resource/VFX/BloodPack/Splash/Niagara/NS_BloodSplash_Low.NS_BloodSplash_Low'
+Dead?=False
+ActieStage=None
+Universal Exists?=False
+As WBP Enemy Health Bar=None
+MeshToFlash=
+EnemyDisplayName=NSLOCTEXT("", "4776AB2E471B85E083C758B36E75E7B7", "Enemy")
+Mesh=/Script/Engine.SkeletalMeshComponent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C:CharacterMesh0'
+CharacterMovement=/Script/Engine.CharacterMovementComponent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C:CharMoveComp'
+CapsuleComponent=/Script/Engine.CapsuleComponent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C:CollisionCylinder'
+ArrowComponent=/Script/Engine.ArrowComponent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C:Arrow'
+BasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+ReplicatedBasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+AnimRootMotionTranslationScale=1.000000
+BaseTranslationOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+BaseRotationOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+ReplicatedServerLastTransformUpdateTimeStamp=0.000000
+ReplayLastTransformUpdateTimeStamp=0.000000
+ReplicatedMovementMode=0
+ReplicatedGravityDirection=(X=0.000000,Y=0.000000,Z=0.000000)
+bInBaseReplication=False
+CrouchedEyeHeight=32.000000
+bIsCrouched=False
+bPressedJump=False
+bSimGravityDisabled=False
+JumpMaxHoldTime=0.000000
+JumpMaxCount=1
+JumpCurrentCount=0
+JumpCurrentCountPreJump=0
+OnReachedJumpApex=()
+LandedDelegate=()
+MovementModeChangedDelegate=()
+OnCharacterMovementUpdated=()
+RepRootMotion=(bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+bUseControllerRotationPitch=False
+bUseControllerRotationYaw=False
+bUseControllerRotationRoll=False
+bCanAffectNavigationGeneration=False
+BaseEyeHeight=64.000000
+AutoPossessPlayer=Disabled
+AutoPossessAI=PlacedInWorldOrSpawned
+RemoteViewPitch=0
+AIControllerClass=/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_EnmAIController.BP_EnmAIController_C'
+PlayerState=None
+Controller=None
+ReceiveControllerChangedDelegate=()
+ReceiveRestartedDelegate=()
+OverrideInputComponentClass=None
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=False
+bReplicateMovement=True
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=False
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=True
+bBlockInput=False
+bCollideWhenPlacing=True
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=True
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=True
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AdjustIfPossibleButDontSpawnIfColliding
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=3.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=/Script/Engine.CapsuleComponent'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base.Default__BP_AI_Base_C:CollisionCylinder'
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=MyPawn_C-1
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=True
+bEditable=True
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=("Enemies")
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH UserConstructionScript
+K2Node_FunctionEntry_19 | Construction Script | 
+  then OUT  None
+
+GRAPH DestroyIfNotOnStage
+K2Node_FunctionEntry_0 | Destroy if Not on Stage | 
+  then OUT  None -> K2Node_IfThenElse_1.execute
+K2Node_CallFunction_3 | Get Game Instance | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ReturnValue OUT  None -> K2Node_DynamicCast_1.Object
+K2Node_DynamicCast_1 | Cast To BP_VTG_GameInstance | 
+  execute IN  None
+  then OUT  None
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_3.ReturnValue
+  AsBP VTG Game Instance OUT  None -> K2Node_VariableGet_0.self
+  bSuccess OUT  None
+K2Node_VariableGet_0 | Get | 
+  CurrentStage_0 OUT None None
+  self IN  None -> K2Node_DynamicCast_1.AsBP VTG Game Instance
+  CurrentStage OUT None None -> K2Node_PromotableOperator_0.A
+K2Node_VariableGet_1 | Get ActieStage | Fill the Stage current in
+  ActieStage OUT None None -> K2Node_PromotableOperator_0.B -> K2Node_CallFunction_2.StageToCheck
+  self IN  None
+K2Node_PromotableOperator_0 | Equal (Name) | 
+  A IN  None -> K2Node_VariableGet_0.CurrentStage
+  B IN  None -> K2Node_VariableGet_1.ActieStage
+  ReturnValue OUT  None
+  ErrorTolerance IN  None
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_DynamicCast_0.then
+  Condition IN true None -> K2Node_CallFunction_2.ReturnValue
+  then OUT  None
+  else OUT  None -> K2Node_CallFunction_1.execute
+K2Node_CallFunction_1 | Destroy Actor Target is Actor | 
+  execute IN  None -> K2Node_IfThenElse_0.else
+  then OUT  None
+  self IN  None
+K2Node_IfThenElse_1 | Branch | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  Condition IN true None -> K2Node_VariableGet_3.Universal Exists?
+  then OUT  None
+  else OUT  None -> K2Node_DynamicCast_0.execute
+K2Node_VariableGet_3 | Get Universal Exists? | 
+  Universal Exists? OUT false None -> K2Node_IfThenElse_1.Condition
+  self IN  None
+K2Node_CallFunction_2 | Is Active Stage | 
+  self IN  /Script/Vertigo.Default__VTGLevelStatics
+  WorldContextObject IN  None
+  StageToCheck IN None None -> K2Node_VariableGet_1.ActieStage
+  ReturnValue OUT false None -> K2Node_IfThenElse_0.Condition
+K2Node_CallFunction_0 | Get Game Instance | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ReturnValue OUT  None -> K2Node_DynamicCast_0.Object
+K2Node_DynamicCast_0 | Cast To BP_VTG_GameInstance | 
+  execute IN  None -> K2Node_IfThenElse_1.else
+  then OUT  None -> K2Node_IfThenElse_0.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_0.ReturnValue
+  AsBP VTG Game Instance OUT  None
+  bSuccess OUT  None
+EdGraphNode_Comment_1 | Legacy | Legacy
+
+GRAPH EventGraph
+K2Node_CustomEvent_20 | Server_RotateToRELIABLE Replicated From Client Executes On Server Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_9.execute
+  Rotation OUT  None -> K2Node_CallFunction_9.Rotation
+K2Node_CustomEvent_14 | Multicast_RotateToRELIABLE Replicated From Server Executes On All Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_25.execute
+  Rotation OUT  None -> K2Node_CallFunction_25.NewRotation
+K2Node_CallFunction_9 | Multicast Rotate To Target is BP AI Base RELIABLE Replicated To All (if server) | 
+  execute IN  None -> K2Node_CustomEvent_20.then
+  then OUT  None
+  self IN  None
+  Rotation IN 0, 0, 0 None -> K2Node_CustomEvent_20.Rotation
+K2Node_CallFunction_25 | Set Actor Rotation Target is Actor | 
+  execute IN  None -> K2Node_CustomEvent_14.then
+  then OUT  None
+  self IN  None
+  NewRotation IN 0, 0, 0 None -> K2Node_CustomEvent_14.Rotation
+  bTeleportPhysics IN false None
+  ReturnValue OUT false None
+K2Node_Timeline_0 | Timeline_Rotation | 
+  Play IN  None
+  PlayFromStart IN  None -> K2Node_CustomEvent_2.then
+  Stop IN  None -> K2Node_CustomEvent_3.then
+  Reverse IN  None
+  ReverseFromEnd IN  None
+  Update OUT  None -> K2Node_MacroInstance_1.exec
+  Finished OUT  None
+  SetNewTime IN  None
+  NewTime IN 0.0 None
+  Direction OUT  None
+K2Node_CallFunction_20 | RInterp To | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  Current IN 0, 0, 0 None -> K2Node_CallFunction_30.ReturnValue
+  Target IN 0, 0, 0 None -> K2Node_CallFunction_13.ReturnValue
+  DeltaTime IN 0.0 None -> K2Node_CallFunction_22.ReturnValue
+  InterpSpeed IN 0.0 None -> K2Node_CustomEvent_2.InterpSpeed
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_29.Rotation
+K2Node_CallFunction_22 | Get World Delta Seconds | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ReturnValue OUT 0.0 None -> K2Node_CallFunction_20.DeltaTime
+K2Node_CustomEvent_2 | StartRotateToPlayer Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_Timeline_0.PlayFromStart
+  InterpSpeed OUT  None -> K2Node_CallFunction_20.InterpSpeed
+K2Node_CallFunction_54 | Get Actor Location Target is Actor | 
+  self IN  None -> K2Node_CallFunction_5.Target
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_28.Target
+K2Node_CallFunction_11 | Get Actor Location Target is Actor | 
+  self IN  None
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_28.Start
+K2Node_CallFunction_28 | Find Look at Rotation | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  Start IN 0, 0, 0 None -> K2Node_CallFunction_11.ReturnValue
+  Target IN 0, 0, 0 None -> K2Node_CallFunction_54.ReturnValue
+  ReturnValue OUT 0, 0, 0 None
+  ReturnValue_Roll OUT 0.0 None
+  ReturnValue_Pitch OUT 0.0 None
+  ReturnValue_Yaw OUT 0.0 None -> K2Node_CallFunction_13.Yaw
+K2Node_CallFunction_29 | Server Rotate To Target is BP AI Base RELIABLE Replicated To Server (if owning client) | 
+  execute IN  None -> K2Node_MacroInstance_1.Is Valid
+  then OUT  None
+  self IN  None
+  Rotation IN 0, 0, 0 None -> K2Node_CallFunction_20.ReturnValue
+K2Node_CallFunction_30 | Get Actor Rotation Target is Actor | 
+  self IN  None
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_20.Current
+K2Node_CustomEvent_3 | StopRotateToPlayer Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_Timeline_0.Stop
+K2Node_MacroInstance_1 | Is Valid | 
+  exec IN  None -> K2Node_Timeline_0.Update
+  InputObject IN  None -> K2Node_CallFunction_5.Target
+  Is Valid OUT  None -> K2Node_CallFunction_29.execute
+  Is Not Valid OUT  None
+EdGraphNode_Comment_9 | Rotate To Player | Rotate To Player
+K2Node_CallFunction_13 | Make Rotator | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  Roll IN 0.0 None
+  Pitch IN 0.0 None
+  Yaw IN 0.0 None -> K2Node_CallFunction_28.ReturnValue_Yaw
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_20.Target
+K2Node_VariableGet_10 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_CallFunction_5.self
+  self IN  None
+K2Node_CallFunction_5 | Get Target Actor Target is BP AIBehaviors Component | 
+  self IN  None -> K2Node_VariableGet_10.AIBehaviorsComponent
+  Target OUT  None -> K2Node_MacroInstance_1.InputObject -> K2Node_CallFunction_54.self
+K2Node_Event_0 | Event PointDamage | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_IfThenElse_0.execute
+  Damage OUT 0.0 None -> K2Node_PromotableOperator_0.B
+  DamageType OUT  None
+  HitLocation OUT 0, 0, 0 None
+  HitNormal OUT 0, 0, 0 None
+  HitComponent OUT  None
+  BoneName OUT None None -> K2Node_CallFunction_26.HitBoneName
+  ShotFromDirection OUT 0, 0, 0 None -> K2Node_CallFunction_41.HitFromDirection -> K2Node_CallFunction_26.HitFrom
+  InstigatedBy OUT  None
+  DamageCauser OUT  None
+  HitInfo OUT  None
+K2Node_VariableSet_3 | Set CurrentHealth | 
+  execute IN  None -> K2Node_IfThenElse_0.then
+  then OUT  None -> K2Node_CallFunction_48.execute
+  CurrentHealth IN 0.0 None -> K2Node_PromotableOperator_0.ReturnValue
+  Output_Get OUT 0.0 None -> K2Node_Knot_5.InputPin -> K2Node_Knot_8.InputPin
+  self IN  None
+K2Node_VariableGet_1 | Get CurrentHealth | 
+  CurrentHealth OUT 0.0 None -> K2Node_PromotableOperator_0.A
+  self IN  None
+K2Node_PromotableOperator_0 | float - float | 
+  A IN  None -> K2Node_VariableGet_1.CurrentHealth
+  B IN  None -> K2Node_Event_0.Damage
+  ReturnValue OUT  None -> K2Node_VariableSet_3.CurrentHealth
+K2Node_PromotableOperator_1 | float <= float | 
+  A IN  None -> K2Node_Knot_5.OutputPin
+  B IN  None
+  ReturnValue OUT  None -> K2Node_IfThenElse_3.Condition
+  ErrorTolerance IN  None
+K2Node_IfThenElse_3 | Branch | 
+  execute IN  None -> K2Node_CallFunction_48.then
+  Condition IN true None -> K2Node_PromotableOperator_1.ReturnValue
+  then OUT  None -> K2Node_CallDelegate_1.execute
+  else OUT  None -> K2Node_CallFunction_33.execute
+EdGraphNode_Comment_8 | Recieve Damage | Recieve Damage
+K2Node_VariableGet_4 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_CallFunction_26.self -> K2Node_CallFunction_33.self -> K2Node_CallFunction_8.self
+  self IN  None
+K2Node_CallFunction_26 | Dead Ragdoll Target is BP AIBehaviors Component | 
+  execute IN  None -> K2Node_CallFunction_31.then
+  then OUT  None -> K2Node_CallFunction_8.execute
+  self IN  None -> K2Node_VariableGet_4.AIBehaviorsComponent
+  HitFrom IN 0, 0, 0 None -> K2Node_Event_0.ShotFromDirection
+  HitBoneName IN None None -> K2Node_Event_0.BoneName
+  Damage Impulse IN 1.000000 None
+  Direction IN NewEnumerator0 None -> K2Node_CallFunction_41.Direction
+K2Node_CallFunction_33 | Hitted Target is BP AIBehaviors Component | 
+  execute IN  None -> K2Node_IfThenElse_3.else
+  then OUT  None -> K2Node_CallFunction_52.execute
+  self IN  None -> K2Node_VariableGet_4.AIBehaviorsComponent
+  HitDirection IN NewEnumerator0 None -> K2Node_CallFunction_41.Direction
+  Duration OUT 0.0 None
+K2Node_CallFunction_41 | Get Hit Direction | 
+  self IN  /Game/AI/AIBehaviorSystem/Blueprint/Library/BP_FunctionLibrary.Default__BP_FunctionLibrary_C
+  HitFromDirection IN 0, 0, 0 None -> K2Node_Event_0.ShotFromDirection
+  AttackedActor IN  None -> K2Node_Self_1.self
+  __WorldContext IN  None
+  Direction OUT NewEnumerator0 None -> K2Node_CallFunction_33.HitDirection -> K2Node_CallFunction_26.Direction -> K2Node_Knot_0.InputPin
+K2Node_Self_1 | Self-Reference | 
+  self OUT  None -> K2Node_CallFunction_41.AttackedActor
+K2Node_ComponentBoundEvent_0 | On Lose Target (AIBehaviorsComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_13.execute
+K2Node_ComponentBoundEvent_1 | On Found Target (AIBehaviorsComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_6.execute
+K2Node_Event_1 | Event AnyDamage | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_IfThenElse_7.execute
+  Damage OUT 0.0 None -> K2Node_PromotableOperator_2.B
+  DamageType OUT  None
+  InstigatedBy OUT  None
+  DamageCauser OUT  None -> K2Node_Knot_9.InputPin
+K2Node_VariableSet_0 | Set CurrentHealth | 
+  execute IN  None -> K2Node_Knot_6.OutputPin
+  then OUT  None -> K2Node_CallFunction_47.execute
+  CurrentHealth IN 0.0 None -> K2Node_PromotableOperator_2.ReturnValue
+  Output_Get OUT 0.0 None -> K2Node_Knot_7.InputPin -> K2Node_Knot_10.InputPin
+  self IN  None
+K2Node_VariableGet_32 | Get CurrentHealth | 
+  CurrentHealth OUT 0.0 None -> K2Node_PromotableOperator_2.A
+  self IN  None
+K2Node_PromotableOperator_2 | float - float | 
+  A IN  None -> K2Node_VariableGet_32.CurrentHealth
+  B IN  None -> K2Node_Event_1.Damage
+  ReturnValue OUT  None -> K2Node_VariableSet_0.CurrentHealth
+K2Node_PromotableOperator_3 | float <= float | 
+  A IN  None -> K2Node_Knot_7.OutputPin
+  B IN  None
+  ReturnValue OUT  None -> K2Node_IfThenElse_4.Condition
+  ErrorTolerance IN  None
+K2Node_IfThenElse_4 | Branch | 
+  execute IN  None -> K2Node_CallFunction_47.then
+  Condition IN true None -> K2Node_PromotableOperator_3.ReturnValue
+  then OUT  None -> K2Node_CallDelegate_0.execute
+  else OUT  None -> K2Node_Knot_2.InputPin
+K2Node_CallFunction_14 | Dead Ragdoll Target is BP AIBehaviors Component | 
+  execute IN  None -> K2Node_PlayMontage_1.then
+  then OUT  None -> K2Node_CallFunction_24.execute
+  self IN  None -> K2Node_VariableGet_3.AIBehaviorsComponent
+  HitFrom IN 0, 0, 0 None
+  HitBoneName IN None None
+  Damage Impulse IN 1000.000000 None
+  Direction IN NewEnumerator0 None
+K2Node_VariableGet_3 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_CallFunction_14.self -> K2Node_CallFunction_24.self
+  self IN  None
+EdGraphNode_Comment_0 | ANYDMG(Non-Directional, Use Receive DMG instead), do not checkbox death anim and hit anim in component | ANYDMG(Non-Directional, Use Receive DMG instead), do not checkbox death anim and hit anim in component
+K2Node_VariableSet_6 | Set CanBeAssassinated | 
+  execute IN  None -> K2Node_ComponentBoundEvent_1.then
+  then OUT  None -> K2Node_DynamicCast_2.execute
+  CanBeAssassinated IN false None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableSet_13 | Set CanBeAssassinated | 
+  execute IN  None -> K2Node_ComponentBoundEvent_0.then
+  then OUT  None
+  CanBeAssassinated IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_Event_5 | Event Locked From I Is Alive | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_55.execute
+K2Node_VariableGet_5 | Get Widget_ScanMark | 
+  Widget_ScanMark OUT  None -> K2Node_CallFunction_55.self
+  self IN  None
+K2Node_CallFunction_55 | Set Visibility Target is Scene Component | 
+  execute IN  None -> K2Node_Event_5.then
+  then OUT  None -> K2Node_ExecutionSequence_0.execute
+  self IN  None -> K2Node_VariableGet_5.Widget_ScanMark
+  bNewVisibility IN true None
+  bPropagateToChildren IN true None
+K2Node_VariableGet_9 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_32.self
+  self IN  None
+K2Node_CallFunction_32 | Set Render Custom Depth Target is Primitive Component | 
+  execute IN  None -> K2Node_ExecutionSequence_0.then_1
+  then OUT  None -> K2Node_CallFunction_40.execute
+  self IN  None -> K2Node_VariableGet_9.Mesh
+  bValue IN true None
+K2Node_CallFunction_4 | Report Noise Event | 
+  execute IN  None -> K2Node_DynamicCast_3.then -> K2Node_DynamicCast_1.then
+  then OUT  None -> K2Node_CallFunction_50.execute
+  self IN  /Script/AIModule.Default__AISense_Hearing
+  WorldContextObject IN  None
+  NoiseLocation IN 0, 0, 0 None -> K2Node_CallFunction_6.ReturnValue
+  Loudness IN 1.000000 None
+  Instigator IN  None
+  MaxRange IN 0.000000 None
+  Tag IN None None
+K2Node_CallFunction_6 | Get Actor Location Target is Actor | 
+  self IN  None
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_4.NoiseLocation
+K2Node_Event_2 | Event Set Is in Dialogue From BP I Dialogue | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_14.execute
+  IsInDialogue OUT false None -> K2Node_VariableSet_14.Is in Dialogue
+K2Node_VariableSet_14 | Set Is in Dialogue | 
+  execute IN  None -> K2Node_Event_2.then
+  then OUT  None
+  Is in Dialogue IN false None -> K2Node_Event_2.IsInDialogue
+  Output_Get OUT false None
+  self IN  None
+K2Node_Event_3 | Event Dialogue Anim From BP I Dialogue | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_12.execute
+  FaceAnim OUT  None
+  AnimMontage OUT  None -> K2Node_CallFunction_12.AnimMontage
+K2Node_CallFunction_12 | Play Anim Montage Target is Character | 
+  execute IN  None -> K2Node_Event_3.then
+  then OUT  None
+  self IN  None
+  AnimMontage IN  None -> K2Node_Event_3.AnimMontage
+  InPlayRate IN 1.000000 None
+  StartSectionName IN None None
+  ReturnValue OUT 0.0 None
+K2Node_CustomEvent_4 | Unlocked Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_23.execute
+K2Node_VariableGet_6 | Get Widget_ScanMark | 
+  Widget_ScanMark OUT  None -> K2Node_CallFunction_23.self
+  self IN  None
+K2Node_CallFunction_23 | Set Visibility Target is Scene Component | 
+  execute IN  None -> K2Node_CustomEvent_4.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_6.Widget_ScanMark
+  bNewVisibility IN false None
+  bPropagateToChildren IN true None
+K2Node_VariableGet_19 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_39.self
+  self IN  None
+K2Node_CallFunction_39 | Set Render Custom Depth Target is Primitive Component | 
+  execute IN  None -> K2Node_CallFunction_40.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_19.Mesh
+  bValue IN false None
+K2Node_CallFunction_35 | Delay | 
+  execute IN  None -> K2Node_ExecutionSequence_0.then_0
+  then OUT  None -> K2Node_CallFunction_19.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None -> K2Node_VariableGet_18.ScanMarkFade
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_19 | Unlocked Target is BP AI Base | 
+  execute IN  None -> K2Node_CallFunction_35.then
+  then OUT  None
+  self IN  None
+EdGraphNode_Comment_1 | Locked(Scanned) | Locked(Scanned)
+K2Node_VariableGet_18 | Get ScanMarkFade | 
+  ScanMarkFade OUT 0.0 None -> K2Node_CallFunction_35.Duration
+  self IN  None
+K2Node_ExecutionSequence_0 | Sequence | 
+  execute IN  None -> K2Node_CallFunction_55.then
+  then_0 OUT  None -> K2Node_CallFunction_35.execute
+  then_1 OUT  None -> K2Node_CallFunction_32.execute
+K2Node_CallFunction_40 | Delay | 
+  execute IN  None -> K2Node_CallFunction_32.then
+  then OUT  None -> K2Node_CallFunction_39.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_Event_4 | Event Lock Door From BPI Interact Pyro | 
+  OutputDelegate OUT  None
+  then OUT  None
+K2Node_Event_7 | Event Peek From BPI Interact Pyro | 
+  OutputDelegate OUT  None
+  then OUT  None
+K2Node_Event_8 | Event Interact From BPI Interact Pyro | 
+  OutputDelegate OUT  None
+  then OUT  None
+  Actor OUT  None
+K2Node_CallFunction_8 | Deactivate Target is Actor Component | 
+  execute IN  None -> K2Node_CallFunction_26.then
+  then OUT  None -> K2Node_CallFunction_21.execute
+  self IN  None -> K2Node_VariableGet_4.AIBehaviorsComponent
+K2Node_CallFunction_24 | Deactivate Target is Actor Component | 
+  execute IN  None -> K2Node_CallFunction_14.then
+  then OUT  None -> K2Node_CallFunction_10.execute
+  self IN  None -> K2Node_VariableGet_3.AIBehaviorsComponent
+K2Node_CallFunction_21 | Deactivate Target is Actor Component | 
+  execute IN  None -> K2Node_CallFunction_8.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_13.MeleeCollisionComponent
+K2Node_VariableGet_13 | Get MeleeCollisionComponent | 
+  MeleeCollisionComponent OUT  None -> K2Node_CallFunction_21.self
+  self IN  None
+K2Node_CallDelegate_1 | Call On Enemy Death | 
+  execute IN  None -> K2Node_IfThenElse_3.then
+  then OUT  None -> K2Node_MacroInstance_2.execute
+  self IN  None
+K2Node_DynamicCast_1 | Cast To BP_Player_May | 
+  execute IN  None -> K2Node_IfThenElse_1.else
+  then OUT  None -> K2Node_CallFunction_4.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_18.ReturnValue
+  AsBP Player May OUT  None
+  bSuccess OUT  None
+K2Node_CallFunction_18 | Get Player Character | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_1.Object
+K2Node_CallFunction_3 | Get Player Character | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_3.Object
+K2Node_DynamicCast_3 | Cast To BP_Player_Sa | 
+  execute IN  None -> K2Node_IfThenElse_1.then
+  then OUT  None -> K2Node_CallFunction_4.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_3.ReturnValue
+  AsBP Player Sa OUT  None
+  bSuccess OUT  None
+K2Node_IfThenElse_1 | Branch | 
+  execute IN  None -> K2Node_DynamicCast_2.then
+  Condition IN true None -> K2Node_VariableGet_2.SaLevel?
+  then OUT  None -> K2Node_DynamicCast_3.execute
+  else OUT  None -> K2Node_DynamicCast_1.execute
+K2Node_DynamicCast_2 | Cast To PC_Game_VTG | 
+  execute IN  None -> K2Node_VariableSet_6.then
+  then OUT  None -> K2Node_IfThenElse_1.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_7.ReturnValue
+  AsPC Game VTG OUT  None -> K2Node_VariableGet_2.self
+  bSuccess OUT  None
+K2Node_VariableGet_2 | Get SaLevel? | 
+  SaLevel? OUT false None -> K2Node_IfThenElse_1.Condition
+  self IN  None -> K2Node_DynamicCast_2.AsPC Game VTG
+EdGraphNode_Comment_4 | Sa Or May? | Sa Or May?
+K2Node_CallFunction_7 | Get Player Controller | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_2.Object
+K2Node_CallFunction_10 | Deactivate Target is Actor Component | 
+  execute IN  None -> K2Node_CallFunction_24.then
+  then OUT  None -> K2Node_MacroInstance_3.execute
+  self IN  None -> K2Node_VariableGet_0.MeleeCollisionComponent
+K2Node_VariableGet_0 | Get MeleeCollisionComponent | 
+  MeleeCollisionComponent OUT  None -> K2Node_CallFunction_10.self
+  self IN  None
+K2Node_CallFunction_31 | Delay | 
+  execute IN  None -> K2Node_MacroInstance_2.Completed
+  then OUT  None -> K2Node_CallFunction_26.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.000000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallDelegate_0 | Call On Enemy Death | 
+  execute IN  None -> K2Node_IfThenElse_4.then
+  then OUT  None -> K2Node_VariableSet_1.execute
+  self IN  None
+K2Node_CallFunction_15 | Hitted Target is BP AIBehaviors Component | 
+  execute IN  None -> K2Node_PlayMontage_0.then
+  then OUT  None -> K2Node_CallFunction_51.execute
+  self IN  None -> K2Node_VariableGet_30.AIBehaviorsComponent
+  HitDirection IN NewEnumerator0 None -> K2Node_Knot_0.OutputPin
+  Duration OUT 0.0 None
+K2Node_VariableGet_15 | Get UsePointDamage? | 
+  UsePointDamage? OUT false None -> K2Node_IfThenElse_2.Condition
+  self IN  None
+K2Node_IfThenElse_2 | Branch | 
+  execute IN  None -> K2Node_IfThenElse_7.else
+  Condition IN true None -> K2Node_VariableGet_15.UsePointDamage?
+  then OUT  None
+  else OUT  None -> K2Node_Knot_6.InputPin
+K2Node_VariableGet_14 | Get UsePointDamage? | 
+  UsePointDamage? OUT false None -> K2Node_IfThenElse_0.Condition
+  self IN  None
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_Event_0.then
+  Condition IN true None -> K2Node_VariableGet_14.UsePointDamage?
+  then OUT  None -> K2Node_VariableSet_3.execute
+  else OUT  None
+K2Node_PlayMontage_0 | Play Montage | 
+  execute IN  None -> K2Node_CallFunction_64.then
+  then OUT  None -> K2Node_CallFunction_15.execute
+  OnCompleted OUT  None
+  OnBlendOut OUT  None
+  OnInterrupted OUT  None
+  OnNotifyBegin OUT  None
+  OnNotifyEnd OUT  None
+  NotifyName OUT  None
+  InSkeletalMeshComponent IN  None -> K2Node_VariableGet_12.Mesh
+  MontageToPlay IN  None -> K2Node_VariableGet_7.Uni Hit Montage to Play
+  PlayRate IN 1.000000 None
+  StartingPosition IN 0.100000 None
+  StartingSection IN None None
+K2Node_VariableGet_16 | Get UniversalHitAnim? | 
+  UniversalHitAnim? OUT false None -> K2Node_IfThenElse_6.Condition
+  self IN  None
+K2Node_IfThenElse_6 | Branch | 
+  execute IN  None -> K2Node_CallFunction_51.then
+  Condition IN true None -> K2Node_VariableGet_16.UniversalHitAnim?
+  then OUT  None -> K2Node_CallFunction_36.execute
+  else OUT  None
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_41.Direction
+  OutputPin OUT  None -> K2Node_CallFunction_15.HitDirection
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None -> K2Node_IfThenElse_4.else
+  OutputPin OUT  None -> K2Node_IfThenElse_5.execute
+K2Node_VariableGet_7 | Get Uni Hit Montage to Play | 
+  Uni Hit Montage to Play OUT  None -> K2Node_PlayMontage_0.MontageToPlay
+  self IN  None
+K2Node_VariableGet_8 | Get MeleeCollisionComponent | 
+  MeleeCollisionComponent OUT  None -> K2Node_CallFunction_58.self
+  self IN  None
+K2Node_CallFunction_58 | Server Spawn Hit VFX And Sound Target is BP Collision Component RELIABLE Replicated To Server (if owning client) | Default_Niagara
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_8.MeleeCollisionComponent
+  HitResult IN  None
+  EmitterTemplate IN  None
+  Sound IN  None -> K2Node_VariableGet_28.Uni Hit Sound
+  VFX Scale IN 1.000000,1.000000,1.000000 None -> K2Node_VariableGet_29.Uni Hit VFX Scale
+  Niagara IN  None -> K2Node_VariableGet_11.UniHitVFX_Niagara
+K2Node_VariableGet_28 | Get Uni Hit Sound | 
+  Uni Hit Sound OUT  None -> K2Node_CallFunction_58.Sound
+  self IN  None
+K2Node_VariableGet_29 | Get Uni Hit VFX Scale | 
+  Uni Hit VFX Scale OUT 0, 0, 0 None -> K2Node_CallFunction_58.VFX Scale
+  self IN  None
+K2Node_CallFunction_17 | Launch Character Target is Character | 
+  execute IN  None -> K2Node_Knot_4.OutputPin -> K2Node_Knot_1.OutputPin
+  then OUT  None
+  self IN  None
+  LaunchVelocity IN 0, 0, 0 None
+  LaunchVelocity_X IN 0.0 None -> K2Node_CallFunction_46.X
+  LaunchVelocity_Y IN 0.0 None -> K2Node_CallFunction_46.Y
+  LaunchVelocity_Z IN 0.0 None
+  bXYOverride IN false None
+  bZOverride IN false None
+K2Node_Self_0 | Self-Reference | 
+  self OUT  None -> K2Node_CallFunction_38.self
+K2Node_CallFunction_38 | Get Actor Location Target is Actor | 
+  self IN  None -> K2Node_Self_0.self
+  ReturnValue OUT 0, 0, 0 None -> K2Node_PromotableOperator_4.A
+K2Node_CallFunction_42 | Get Actor Location Target is Actor | 
+  self IN  None -> K2Node_Knot_3.OutputPin
+  ReturnValue OUT 0, 0, 0 None -> K2Node_PromotableOperator_4.B
+K2Node_PromotableOperator_4 | vector - vector | 
+  A IN  None -> K2Node_CallFunction_38.ReturnValue
+  B IN  None -> K2Node_CallFunction_42.ReturnValue
+  ReturnValue OUT  None -> K2Node_CallFunction_43.A
+K2Node_CallFunction_43 | Normalize | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  A IN 0, 0, 0 None -> K2Node_PromotableOperator_4.ReturnValue
+  Tolerance IN 0.000100 None
+  ReturnValue OUT 0, 0, 0 None -> K2Node_PromotableOperator_7.A
+K2Node_PromotableOperator_7 | vector * vector | LaunchStrength
+  A IN  None -> K2Node_CallFunction_43.ReturnValue
+  B IN 100.000000 None
+  ReturnValue OUT  None -> K2Node_CallFunction_46.InVec
+K2Node_CallFunction_46 | Break Vector | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  InVec IN 0, 0, 0 None -> K2Node_PromotableOperator_7.ReturnValue
+  X OUT 0.0 None -> K2Node_CallFunction_17.LaunchVelocity_X
+  Y OUT 0.0 None -> K2Node_CallFunction_17.LaunchVelocity_Y
+  Z OUT 0.0 None
+K2Node_Knot_3 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_9.OutputPin
+  OutputPin OUT  None -> K2Node_CallFunction_42.self
+EdGraphNode_Comment_2 | Hit LaunchBackward | Hit LaunchBackward
+K2Node_VariableGet_11 | Get UniHitVFX_Niagara | 
+  UniHitVFX_Niagara OUT  None -> K2Node_CallFunction_58.Niagara
+  self IN  None
+K2Node_CallFunction_34 | Spawn System at Location | 
+  execute IN  None
+  then OUT  None
+  self IN  /Script/Niagara.Default__NiagaraFunctionLibrary
+  WorldContextObject IN  None
+  SystemTemplate IN  None
+  Location IN 0, 0, 0 None
+  Rotation IN 0, 0, 0 None
+  Scale IN 1.000000,1.000000,1.000000 None
+  bAutoDestroy IN true None
+  bAutoActivate IN true None
+  PoolingMethod IN None None
+  bPreCullCheck IN true None
+  ReturnValue OUT  None
+K2Node_CallFunction_44 | Spawn Sound at Location | 
+  execute IN  None
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  None
+  Location IN 0, 0, 0 None
+  Rotation IN 0, 0, 0 None
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  AttenuationSettings IN  None
+  ConcurrencySettings IN  None
+  bAutoDestroy IN true None
+  ReturnValue OUT  None
+EdGraphNode_Comment_3 | Unuse, set them in PlayerBP | Unuse, set them in PlayerBP
+EdGraphNode_Comment_5 | On Found Target | On Found Target
+K2Node_VariableGet_12 | Get Mesh | 
+  Mesh OUT  None -> K2Node_PlayMontage_0.InSkeletalMeshComponent -> K2Node_PlayMontage_1.InSkeletalMeshComponent
+  self IN  None
+K2Node_PlayMontage_1 | Play Montage | Death Animation(Don't use in component)
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None -> K2Node_CallFunction_14.execute
+  OnCompleted OUT  None
+  OnBlendOut OUT  None
+  OnInterrupted OUT  None
+  OnNotifyBegin OUT  None
+  OnNotifyEnd OUT  None
+  NotifyName OUT  None
+  InSkeletalMeshComponent IN  None -> K2Node_VariableGet_12.Mesh
+  MontageToPlay IN  /Game/AI/AIBehaviorSystem/Demo/Animation/am_cut_Ready_Fight_01_Knockdown_A1_Montage.am_cut_Ready_Fight_01_Knockdown_A1_Montage
+  PlayRate IN 1.500000 None
+  StartingPosition IN 0.000000 None
+  StartingSection IN None None
+K2Node_Message_0 | Dead?(for Cutsence) Target is BPI on Enm Death | 
+  execute IN  None -> K2Node_CallFunction_27.then
+  then OUT  None
+  self IN  None -> K2Node_Self_2.self
+K2Node_Self_2 | Self-Reference | 
+  self OUT  None -> K2Node_Message_0.self
+K2Node_MacroInstance_2 | Do Once | 
+  execute IN  None -> K2Node_CallDelegate_1.then
+  Reset IN  None
+  Start Closed IN  None
+  Completed OUT  None -> K2Node_CallFunction_31.execute
+K2Node_MacroInstance_3 | Do Once | 
+  execute IN  None -> K2Node_CallFunction_10.then
+  Reset IN  None
+  Start Closed IN  None
+  Completed OUT  None -> K2Node_CallFunction_27.execute
+K2Node_VariableSet_1 | Set Dead? | 
+  execute IN  None -> K2Node_CallDelegate_0.then
+  then OUT  None -> K2Node_PlayMontage_1.execute
+  Dead? IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_IfThenElse_5 | Branch | 
+  execute IN  None -> K2Node_Knot_2.OutputPin
+  Condition IN true None -> K2Node_VariableGet_17.Dead?
+  then OUT  None
+  else OUT  None -> K2Node_CallFunction_64.execute
+K2Node_VariableGet_17 | Get Dead? | 
+  Dead? OUT false None -> K2Node_IfThenElse_5.Condition
+  self IN  None
+K2Node_CallFunction_27 | Delay | 
+  execute IN  None -> K2Node_MacroInstance_3.Completed
+  then OUT  None -> K2Node_Message_0.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CustomEvent_5 | HitStop+CamShake Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_4.execute
+  Duration OUT  None -> K2Node_VariableSet_4.CustomTimeDilation
+K2Node_CallFunction_36 | Hit Stop+ Cam Shake Target is BP AI Base | 
+  execute IN  None -> K2Node_IfThenElse_6.then
+  then OUT  None -> K2Node_CallFunction_60.execute
+  self IN  None
+  Duration IN 0.150000 None
+K2Node_CallFunction_63 | Delay | 
+  execute IN  None -> K2Node_CallFunction_270.then
+  then OUT  None -> K2Node_VariableSet_5.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableSet_4 | Set CustomTimeDilation | 
+  execute IN  None -> K2Node_CustomEvent_5.then
+  then OUT  None -> K2Node_CallFunction_270.execute
+  CustomTimeDilation IN 0.0 None -> K2Node_CustomEvent_5.Duration
+  Output_Get OUT 0.0 None
+  self IN  None
+K2Node_VariableSet_5 | Set CustomTimeDilation | 
+  execute IN  None -> K2Node_CallFunction_63.then
+  then OUT  None
+  CustomTimeDilation IN 1.000000 None
+  Output_Get OUT 0.0 None
+  self IN  None
+K2Node_CallFunction_268 | Get Player Controller | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_VariableGet_147.self
+K2Node_VariableGet_147 | Get PlayerCameraManager | 
+  PlayerCameraManager OUT  None -> K2Node_CallFunction_270.self
+  self IN  None -> K2Node_CallFunction_268.ReturnValue
+K2Node_CallFunction_270 | Start Camera Shake Target is Player Camera Manager | GettingHitCauseCamShake
+  execute IN  None -> K2Node_VariableSet_4.then
+  then OUT  None -> K2Node_CallFunction_63.execute
+  self IN  None -> K2Node_VariableGet_147.PlayerCameraManager
+  ShakeClass IN  /Game/OtherMaterials/Vefects/Stylized_Galaxy_Shader/Demo/Shared/Cam/Sudden_Cam_Shake.Sudden_Cam_Shake_C
+  Scale IN 0.040000 None
+  PlaySpace IN CameraLocal None
+  UserPlaySpaceRot IN 0, 0, 0 None
+  ReturnValue OUT  None
+K2Node_Knot_4 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_60.then
+  OutputPin OUT  None -> K2Node_CallFunction_17.execute
+K2Node_VariableGet_20 | Get HealthBar | 
+  HealthBar OUT  None -> K2Node_CallFunction_37.self
+  self IN  None
+K2Node_CallFunction_37 | Get User Widget Object Target is Widget Component | 
+  self IN  None -> K2Node_VariableGet_20.HealthBar
+  ReturnValue OUT  None -> K2Node_DynamicCast_0.Object
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_52.then
+  OutputPin OUT  None -> K2Node_CallFunction_17.execute
+K2Node_DynamicCast_0 | Cast To WBP_EnemyHealthBar | 
+  execute IN  None -> K2Node_Event_6.then
+  then OUT  None -> K2Node_VariableSet_2.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_37.ReturnValue
+  AsWBP Enemy Health Bar OUT  None -> K2Node_CallFunction_45.self -> K2Node_VariableSet_2.As WBP Enemy Health Bar
+  bSuccess OUT  None
+K2Node_CallFunction_45 | Update Health UI Target is WBP Enemy Health Bar | 
+  execute IN  None -> K2Node_VariableSet_2.then
+  then OUT  None -> K2Node_CallArrayFunction_0.execute
+  self IN  None -> K2Node_DynamicCast_0.AsWBP Enemy Health Bar -> K2Node_VariableSet_2.Output_Get
+  CurrentHealth IN 0.0 None -> K2Node_VariableGet_22.CurrentHealth
+  MaxHealth IN 100.000000 None
+K2Node_Knot_5 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableSet_3.Output_Get
+  OutputPin OUT  None -> K2Node_PromotableOperator_1.A
+K2Node_Event_6 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_DynamicCast_0.execute
+K2Node_VariableSet_2 | Set As WBP Enemy Health Bar | 
+  execute IN  None -> K2Node_DynamicCast_0.then
+  then OUT  None -> K2Node_CallFunction_45.execute
+  As WBP Enemy Health Bar IN  None -> K2Node_DynamicCast_0.AsWBP Enemy Health Bar
+  Output_Get OUT  None -> K2Node_CallFunction_45.self
+  self IN  None
+K2Node_VariableGet_23 | Get As WBP Enemy Health Bar | 
+  As WBP Enemy Health Bar OUT  None -> K2Node_CallFunction_48.self
+  self IN  None
+K2Node_CallFunction_48 | Update Health UI Target is WBP Enemy Health Bar | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_IfThenElse_3.execute
+  self IN  None -> K2Node_VariableGet_23.As WBP Enemy Health Bar
+  CurrentHealth IN 0.0 None -> K2Node_Knot_8.OutputPin
+  MaxHealth IN 100.000000 None
+K2Node_VariableGet_22 | Get CurrentHealth | 
+  CurrentHealth OUT 0.0 None -> K2Node_CallFunction_45.CurrentHealth
+  self IN  None
+K2Node_Knot_8 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableSet_3.Output_Get
+  OutputPin OUT  None -> K2Node_CallFunction_48.CurrentHealth
+K2Node_VariableGet_21 | Get As WBP Enemy Health Bar | 
+  As WBP Enemy Health Bar OUT  None -> K2Node_CallFunction_47.self
+  self IN  None
+K2Node_CallFunction_47 | Update Health UI Target is WBP Enemy Health Bar | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None -> K2Node_IfThenElse_4.execute
+  self IN  None -> K2Node_VariableGet_21.As WBP Enemy Health Bar
+  CurrentHealth IN 0.0 None -> K2Node_Knot_10.OutputPin
+  MaxHealth IN 100.000000 None
+K2Node_Knot_9 | Reroute Node | 
+  InputPin IN  None -> K2Node_Event_1.DamageCauser
+  OutputPin OUT  None -> K2Node_Knot_3.InputPin
+K2Node_CustomEvent_0 | ShowHealthBar Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_49.execute
+K2Node_VariableGet_24 | Get HealthBar | 
+  HealthBar OUT  None -> K2Node_CallFunction_49.self
+  self IN  None
+K2Node_CallFunction_49 | Set Visibility Target is Scene Component | 
+  execute IN  None -> K2Node_CustomEvent_0.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_24.HealthBar
+  bNewVisibility IN true None
+  bPropagateToChildren IN false None
+K2Node_CallFunction_50 | Show Health Bar Target is BP AI Base | 
+  execute IN  None -> K2Node_CallFunction_4.then
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_52 | Spawn System Attached | 
+  execute IN  None -> K2Node_CallFunction_33.then
+  then OUT  None -> K2Node_Knot_1.InputPin
+  self IN  /Script/Niagara.Default__NiagaraFunctionLibrary
+  SystemTemplate IN  /Game/Resource/VFX/BloodPack/Burst/Niagara/NS_BloodBurst_High.NS_BloodBurst_High
+  AttachToComponent IN  None -> K2Node_VariableGet_26.Mesh
+  AttachPointName IN None None
+  Location IN 0, 0, 0 None
+  Rotation IN 0, 0, 0 None
+  LocationType IN KeepRelativeOffset None
+  bAutoDestroy IN false None
+  bAutoActivate IN true None
+  PoolingMethod IN None None
+  bPreCullCheck IN true None
+  ReturnValue OUT  None
+K2Node_VariableGet_26 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_52.AttachToComponent
+  self IN  None
+K2Node_CallFunction_51 | Spawn System Attached | 
+  execute IN  None -> K2Node_CallFunction_15.then
+  then OUT  None -> K2Node_IfThenElse_6.execute
+  self IN  /Script/Niagara.Default__NiagaraFunctionLibrary
+  SystemTemplate IN  /Game/Resource/VFX/BloodPack/Burst/Niagara/NS_BloodBurst_Low.NS_BloodBurst_Low
+  AttachToComponent IN  None -> K2Node_VariableGet_27.Arrow1
+  AttachPointName IN None None
+  Location IN 0, 0, 0 None
+  Rotation IN 0, 0, 0 None
+  LocationType IN KeepRelativeOffset None
+  bAutoDestroy IN false None
+  bAutoActivate IN true None
+  PoolingMethod IN None None
+  bPreCullCheck IN true None
+  ReturnValue OUT  None
+K2Node_VariableGet_27 | Get Arrow1 | 
+  Arrow1 OUT  None -> K2Node_CallFunction_51.AttachToComponent
+  self IN  None
+K2Node_VariableGet_30 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_CallFunction_15.self
+  self IN  None
+K2Node_Knot_6 | Reroute Node | 
+  InputPin IN  None -> K2Node_IfThenElse_2.else
+  OutputPin OUT  None -> K2Node_VariableSet_0.execute
+K2Node_Knot_7 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableSet_0.Output_Get
+  OutputPin OUT  None -> K2Node_PromotableOperator_3.A
+K2Node_Knot_10 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableSet_0.Output_Get
+  OutputPin OUT  None -> K2Node_CallFunction_47.CurrentHealth
+K2Node_MacroInstance_4 | For Each Loop | 
+  Exec IN  None -> K2Node_CustomEvent_1.then
+  Array IN  None -> K2Node_VariableGet_31.MeshToFlash
+  LoopBody OUT  None -> K2Node_CallFunction_59.execute
+  Array Element OUT  None -> K2Node_CallFunction_59.self
+  Array Index OUT  None
+  Completed OUT  None -> K2Node_CallFunction_56.execute
+K2Node_CallFunction_59 | Set Overlay Material Target is Mesh Component | 
+  execute IN  None -> K2Node_MacroInstance_4.LoopBody
+  then OUT  None
+  self IN  None -> K2Node_MacroInstance_4.Array Element
+  NewOverlayMaterial IN  /Game/Characters/VTGCharacterShader/MM_VTGChara_Hit_Unlit1.MM_VTGChara_Hit_Unlit1
+K2Node_CustomEvent_1 | StartHitFlash Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_MacroInstance_4.Exec
+K2Node_CallFunction_56 | Delay | 
+  execute IN  None -> K2Node_MacroInstance_4.Completed
+  then OUT  None -> K2Node_MacroInstance_0.Exec
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.070000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_MacroInstance_0 | For Each Loop | 
+  Exec IN  None -> K2Node_CallFunction_56.then
+  Array IN  None -> K2Node_VariableGet_33.MeshToFlash
+  LoopBody OUT  None -> K2Node_CallFunction_2.execute
+  Array Element OUT  None -> K2Node_CallFunction_2.self
+  Array Index OUT  None
+  Completed OUT  None
+K2Node_CallFunction_2 | Set Overlay Material Target is Mesh Component | 
+  execute IN  None -> K2Node_MacroInstance_0.LoopBody
+  then OUT  None
+  self IN  None -> K2Node_MacroInstance_0.Array Element
+  NewOverlayMaterial IN  None
+K2Node_CallFunction_60 | Start Hit Flash Target is BP AI Base | 
+  execute IN  None -> K2Node_CallFunction_36.then
+  then OUT  None -> K2Node_Knot_4.InputPin
+  self IN  None
+K2Node_VariableGet_31 | Get MeshToFlash | 
+  MeshToFlash OUT  None -> K2Node_MacroInstance_4.Array
+  self IN  None
+K2Node_VariableGet_33 | Get MeshToFlash | 
+  MeshToFlash OUT  None -> K2Node_MacroInstance_0.Array
+  self IN  None
+K2Node_VariableGet_34 | Get MeshToFlash | 
+  MeshToFlash OUT  None -> K2Node_CallArrayFunction_0.TargetArray
+  self IN  None
+K2Node_CallArrayFunction_0 | Add | 
+  execute IN  None -> K2Node_CallFunction_45.then
+  then OUT  None
+  self IN  /Script/Engine.Default__KismetArrayLibrary
+  TargetArray IN  None -> K2Node_VariableGet_34.MeshToFlash
+  NewItem IN  None -> K2Node_VariableGet_35.Mesh
+  ReturnValue OUT 0 None
+K2Node_VariableGet_35 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallArrayFunction_0.NewItem
+  self IN  None
+K2Node_CustomEvent_6 | HitStop Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_77.execute
+  Duration OUT  None -> K2Node_CallFunction_247.Duration
+K2Node_CallFunction_247 | Delay | 
+  execute IN  None -> K2Node_VariableSet_77.then
+  then OUT  None -> K2Node_VariableSet_49.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None -> K2Node_CustomEvent_6.Duration
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableSet_77 | Set CustomTimeDilation | 
+  execute IN  None -> K2Node_CustomEvent_6.then
+  then OUT  None -> K2Node_CallFunction_247.execute
+  CustomTimeDilation IN 0.0 None
+  Output_Get OUT 0.0 None
+  self IN  None
+K2Node_VariableSet_49 | Set CustomTimeDilation | 
+  execute IN  None -> K2Node_CallFunction_247.then
+  then OUT  None
+  CustomTimeDilation IN 1.000000 None
+  Output_Get OUT 0.0 None
+  self IN  None
+K2Node_CallFunction_64 | Hit Stop Target is BP AI Base | 
+  execute IN  None -> K2Node_IfThenElse_5.else
+  then OUT  None -> K2Node_PlayMontage_0.execute
+  self IN  None
+  Duration IN 0.300000 None
+K2Node_VariableGet_38 | Get Dead? | 
+  Dead? OUT false None -> K2Node_IfThenElse_7.Condition
+  self IN  None
+K2Node_IfThenElse_7 | Branch | 
+  execute IN  None -> K2Node_Event_1.then
+  Condition IN true None -> K2Node_VariableGet_38.Dead?
+  then OUT  None
+  else OUT  None -> K2Node_IfThenElse_2.execute
+
+GRAPH On EnemyDeath
+K2Node_FunctionEntry_0 | On Enemy Death | 
+  then OUT  None
+
+GRAPH IsAlive?
+K2Node_FunctionEntry_0 | Is Alive? | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  Alive? IN false None -> K2Node_PromotableOperator_0.ReturnValue
+K2Node_VariableGet_0 | Get CurrentHealth | 
+  CurrentHealth OUT 0.0 None -> K2Node_PromotableOperator_0.A
+  self IN  None
+K2Node_PromotableOperator_0 | float > float | 
+  A IN  None -> K2Node_VariableGet_0.CurrentHealth
+  B IN  None
+  ReturnValue OUT  None -> K2Node_FunctionResult_0.Alive?
+  ErrorTolerance IN  None
+
+GRAPH CanBeAssassinated?
+K2Node_FunctionEntry_0 | Can be Assassinated? | 
+  then OUT  None -> K2Node_IfThenElse_1.execute
+K2Node_FunctionResult_1 | Return Node | 
+  execute IN  None -> K2Node_IfThenElse_1.then
+  CanAssassnate? IN true None
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_IfThenElse_1.else
+  CanAssassnate? IN false None
+K2Node_VariableGet_2 | Get CanBeAssassinated | 
+  CanBeAssassinated OUT false None -> K2Node_IfThenElse_1.Condition
+  self IN  None
+K2Node_IfThenElse_1 | Branch | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  Condition IN true None -> K2Node_VariableGet_2.CanBeAssassinated
+  then OUT  None -> K2Node_FunctionResult_1.execute
+  else OUT  None -> K2Node_FunctionResult_0.execute
+
+GRAPH GetIsInDialogue
+K2Node_FunctionEntry_0 | Get Is in Dialogue | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  IsInDialogue IN false None -> K2Node_VariableGet_2.Is in Dialogue
+K2Node_VariableGet_2 | Get Is in Dialogue | 
+  Is in Dialogue OUT false None -> K2Node_FunctionResult_0.IsInDialogue
+  self IN  None
+
+GRAPH RowName
+K2Node_FunctionEntry_0 | Row Name | 
+  then OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  RowName IN None None -> K2Node_VariableGet_3.Row Name
+K2Node_VariableGet_3 | Get Row Name | 
+  Row Name OUT None None -> K2Node_FunctionResult_0.RowName
+  self IN  None

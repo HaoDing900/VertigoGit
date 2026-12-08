@@ -1,0 +1,178 @@
+[
+  {
+    "game_instance_default_stage": "None"
+  },
+  {
+    "name": "/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_0ISXInteractiveCollision_C_1",
+    "location": "<Struct 'Vector' (0x000001A6686DED80) {x: 620.597963, y: 16201.361817, z: -657.110823}>",
+    "CanInteract?": "True",
+    "ActiveStage?": "L3Sewer",
+    "TRIGGER ID": "L3_OpenRoundDoor",
+    "DoOnce?": "True",
+    "components": [
+      {
+        "name": "DefaultSceneRoot",
+        "class": "/Script/Engine.SceneComponent"
+      },
+      {
+        "name": "BillboardComponent_1",
+        "class": "/Script/Engine.BillboardComponent",
+        "location": "<Struct 'Vector' (0x000001A668CD5790) {x: 620.597963, y: 16201.361817, z: -657.110823}>",
+        "scale": "<Struct 'Vector' (0x000001A668CD5790) {x: 0.500000, y: 0.500000, z: 0.500000}>",
+        "generate_overlap": false,
+        "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+        "object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+        "profile": "NoCollision",
+        "visibility": "<CollisionResponseType.ECR_IGNORE: 0>",
+        "camera": "<CollisionResponseType.ECR_IGNORE: 0>",
+        "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>"
+      },
+      {
+        "name": "Cube(Don't Change)",
+        "class": "/Script/Engine.StaticMeshComponent",
+        "location": "<Struct 'Vector' (0x000001A668CD5830) {x: 620.597963, y: 16201.361817, z: -657.110823}>",
+        "scale": "<Struct 'Vector' (0x000001A668CD5830) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+        "generate_overlap": true,
+        "collision": "<CollisionEnabled.NO_COLLISION: 0>",
+        "object_type": "<CollisionChannel.ECC_ISX: 14>",
+        "profile": "Custom",
+        "visibility": "<CollisionResponseType.ECR_BLOCK: 2>",
+        "camera": "<CollisionResponseType.ECR_OVERLAP: 1>",
+        "pawn_response": "<CollisionResponseType.ECR_BLOCK: 2>"
+      },
+      {
+        "name": "CollisionBox(ChangeSizeHere)",
+        "class": "/Script/Engine.BoxComponent",
+        "location": "<Struct 'Vector' (0x000001A668CD5BA0) {x: 620.597963, y: 16100.368777, z: -637.662957}>",
+        "scale": "<Struct 'Vector' (0x000001A668CD5BA0) {x: 5.097838, y: 6.886899, z: 3.237230}>",
+        "generate_overlap": true,
+        "collision": "<CollisionEnabled.QUERY_ONLY: 1>",
+        "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+        "profile": "Custom",
+        "visibility": "<CollisionResponseType.ECR_BLOCK: 2>",
+        "camera": "<CollisionResponseType.ECR_OVERLAP: 1>",
+        "pawn_response": "<CollisionResponseType.ECR_OVERLAP: 1>",
+        "extent": "<Struct 'Vector' (0x000001A668CD5BA0) {x: 163.130829, y: 220.380783, z: 103.591354}>"
+      },
+      {
+        "name": "AC_ActorInteractionComponent",
+        "class": "/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C",
+        "ShowInteractionIcon": "True",
+        "WB Interact Widget": "None",
+        "IsInteractionEnabled": "True",
+        "InteractionIconOffset": "<Struct 'Vector' (0x00000A5C149BDFE8) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "OverrideDetectionDistance": "600.0",
+        "OverridePickUpDistance": "1000.0",
+        "Interaction Text": "EXAMINE"
+      }
+    ],
+    "traces": [
+      {
+        "offset": [
+          150,
+          0,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          -150,
+          0,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          0,
+          150,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          0,
+          -150,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          150,
+          -150,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          -150,
+          -150,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          300,
+          0,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          0,
+          300,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      },
+      {
+        "offset": [
+          0,
+          -300,
+          80
+        ],
+        "blocking": true,
+        "actors": [
+          "BP_0ISXInteractiveCollision_C_1"
+        ]
+      }
+    ]
+  },
+  {
+    "player_detector": "InventoryXCollision",
+    "collision": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "generate_overlap": true,
+    "ISX_response": "<CollisionResponseType.ECR_OVERLAP: 1>",
+    "dynamic_response": "<CollisionResponseType.ECR_OVERLAP: 1>"
+  }
+]

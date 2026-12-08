@@ -1,0 +1,222 @@
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetGraphDisplayText")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 FB1AD5B440D417DD050A87844D790AEF,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetGraphDisplayText")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 08F776E94E822845F6F1B5AD68D9859E,)
+  PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_0 0706837048CC58A997A9A1947E93A558,)
+Begin Object Name="K2Node_FormatText_0" ExportPath="/Script/BlueprintGraph.K2Node_FormatText'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_FormatText_0'"
+  PinName="Format"
+  PinName="Result" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 1671662743676D4C9F95EE9C1602E5CA,)
+  PinName="QuestName" LinkedTo=(K2Node_CallFunction_3 151619B5420830DB0ACDE3BC71816D78,)
+  PinName="State" LinkedTo=(K2Node_Select_1 243C49CB4A1E7ED704F96588EE86CAB4,)
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Conv_TextToString")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InText" LinkedTo=(K2Node_FormatText_0 DD9A554F4CEB37F2A0338AB61589A061,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 C31523634D4DDD533FF954B28FC2E10F,)
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_VariableGet_0'"
+VariableReference=(MemberName="Quest",MemberGuid=5EFAC3A44C35276CF3867BB677D5EEE7,bSelfContext=True)
+  PinName="Quest" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_3 EF3E2C774B372B40C6484FBF965B7DE9,)
+  PinName="self"
+Begin Object Name="K2Node_FormatText_1" ExportPath="/Script/BlueprintGraph.K2Node_FormatText'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_FormatText_1'"
+  PinName="Format"
+  PinName="Result" Direction="EGPD_Output" LinkedTo=(K2Node_Select_1 FCC28D0F4E7BE49B479D94ADDFE24B80,)
+  PinName="state" LinkedTo=(K2Node_VariableGet_1 9377D621490488303A3548A4501902EA,)
+Begin Object Name="K2Node_Select_1" ExportPath="/Script/BlueprintGraph.K2Node_Select'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_Select_1'"
+  PinName="Option 0"
+  PinName="Option 1" LinkedTo=(K2Node_FormatText_1 3AED73E74CCFEA30A57505ABA41F6DC8,)
+  PinName="Index" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_CallFunction_2 F39443AA46D1B2C9BFA979A8DBE6A059,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_FormatText_0 EB1430954DF7E0669C63E69E70CF7503,)
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_VariableGet_1'"
+VariableReference=(MemberName="Optional Start from ID",MemberGuid=5109B80743347B521090F5B75895A587,bSelfContext=True)
+  PinName="Optional Start from ID" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_2 33F7BCEA45B5BE26614647B0B64919EC,K2Node_FormatText_1 D52120DE4E4F90E42F25EEB5F0E7498F,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="NotEqual_NameName")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="A" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 9377D621490488303A3548A4501902EA,)
+  PinName="B" DefaultValue="None" DefaultValue="None"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_Select_1 E0F970DC460F237BF7C9D4A2D49154CF,)
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="GetClassDisplayName")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="Class" LinkedTo=(K2Node_VariableGet_0 47C9A7524E31542F8912E1839F427433,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_FormatText_0 693957AD4DFFB6DBEB173CB6CACF4123,)
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 0CFDE2BD0C664A17B0FFDABDD94D1B71,)
+  PinName="Pawn" Direction="EGPD_Output"
+  PinName="Controller" Direction="EGPD_Output"
+  PinName="NarrativeComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 8E29B617F7234FD8B554B1180FEBAAD7,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_0 28DE6BAE9B7841158FDA01346B838360,)
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent.K2Node_VariableGet_0'"
+VariableReference=(MemberName="Quest",MemberGuid=5EFAC3A44C35276CF3867BB677D5EEE7,bSelfContext=True)
+  PinName="Quest" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 A19BC61CCB7F456DB082EECC91E1FC9F,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent.K2Node_VariableGet_1'"
+VariableReference=(MemberName="Optional Start from ID",MemberGuid=5109B80743347B521090F5B75895A587,bSelfContext=True)
+  PinName="Optional Start from ID" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_0 938B8D7B2E284AED88D0A5694C56D49F,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginQuest")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 0AA01DBC470F834309D49FA86EFF70DA,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 641739FA48A2659200FF479264736ED1,)
+  PinName="self" LinkedTo=(K2Node_FunctionEntry_0 F95B56B9456F0990ACEA1F8503CA8FBE,)
+  PinName="QuestClass" LinkedTo=(K2Node_VariableGet_0 41A7C3CD4315C23BFDD1EA8B9802792F,)
+  PinName="StartFromID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 504539214F8BDE738D007690F90BEAB4,)
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetHintText.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetHintText")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 6728678548927661C4426DBA7E0941D2,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetHintText.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetHintText")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 2C6C42BA4DC1DEE7D5C546867EADD02E,)
+  PinName="ReturnValue"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetGraphDisplayText")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 FB1AD5B440D417DD050A87844D790AEF,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetGraphDisplayText")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 08F776E94E822845F6F1B5AD68D9859E,)
+  PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_0 0706837048CC58A997A9A1947E93A558,)
+Begin Object Name="K2Node_FormatText_0" ExportPath="/Script/BlueprintGraph.K2Node_FormatText'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_FormatText_0'"
+  PinName="Format"
+  PinName="Result" Direction="EGPD_Output"
+  PinName="QuestName"
+  PinName="State"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Conv_TextToString")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InText" LinkedTo=(K2Node_CallFunction_1 8E13295841C5275D9632C0B8AA3EB4A3,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 C31523634D4DDD533FF954B28FC2E10F,)
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_VariableGet_0'"
+VariableReference=(MemberName="Quest",MemberGuid=5EFAC3A44C35276CF3867BB677D5EEE7,bSelfContext=True)
+  PinName="Quest" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_3 EF3E2C774B372B40C6484FBF965B7DE9,)
+  PinName="self"
+Begin Object Name="K2Node_FormatText_1" ExportPath="/Script/BlueprintGraph.K2Node_FormatText'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_FormatText_1'"
+  PinName="Format"
+  PinName="Result" Direction="EGPD_Output"
+  PinName="state"
+Begin Object Name="K2Node_Select_1" ExportPath="/Script/BlueprintGraph.K2Node_Select'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_Select_1'"
+  PinName="Option 0" LinkedTo=(K2Node_PureAssignmentStatement_0 56640B6545925E390D38E1A6BFF0BE03,)
+  PinName="Option 1" LinkedTo=(K2Node_CallFunction_5 38A9C26340263181A2AF57885AED011E,)
+  PinName="Index" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_PureAssignmentStatement_1 CF04EC824AC102ED9632BC890269E0B5,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_MakeStruct_1 7BAC70A3472F1EE03E4412A9FC082BEA,)
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_VariableGet_1'"
+VariableReference=(MemberName="Optional Start from ID",MemberGuid=5109B80743347B521090F5B75895A587,bSelfContext=True)
+  PinName="Optional Start from ID" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_2 33F7BCEA45B5BE26614647B0B64919EC,K2Node_CallFunction_6 AD7FBCD24E3111A970C6F585B8DF7FDF,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="NotEqual_NameName")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+  PinName="A" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 9377D621490488303A3548A4501902EA,)
+  PinName="B" DefaultValue="None" DefaultValue="None"
+  PinName="ReturnValue" Direction="EGPD_Output" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_PureAssignmentStatement_1 EBE95443464E31547B2AE7AD263B4B3F,)
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="GetClassDisplayName")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+  PinName="Class" LinkedTo=(K2Node_VariableGet_0 47C9A7524E31542F8912E1839F427433,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_4 AC1DEFC9440AD69B6A53EC80F0A139BD,)
+Begin Object Name="K2Node_MakeArray_0" ExportPath="/Script/BlueprintGraph.K2Node_MakeArray'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_MakeArray_0'"
+  PinName="Array" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_1 7B41A3364C4C2598CEAA81B13D427027,)
+  PinName="[0]" LinkedTo=(K2Node_MakeStruct_0 04C6A1E24D31A08768BFA0A8DDB913B9,)
+  PinName="[1]" LinkedTo=(K2Node_MakeStruct_1 98283F1F4EF81689499245B93DF2DEAC,)
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Format")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InPattern"
+  PinName="InArgs" LinkedTo=(K2Node_MakeArray_0 F1E7DAA145B4CCADD1025C9A875B959E,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 1671662743676D4C9F95EE9C1602E5CA,)
+Begin Object Name="K2Node_MakeStruct_0" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_MakeStruct_0'"
+  PinName="FormatArgumentData" Direction="EGPD_Output" LinkedTo=(K2Node_MakeArray_0 BB37D59A429CE7B415113EAD55E83377,)
+  PinName="ArgumentName" DefaultValue="QuestName"
+  PinName="ArgumentValueType" DefaultValue="Text" DefaultValue="Int"
+  PinName="ArgumentValue" LinkedTo=(K2Node_CallFunction_4 B98293D641E6B4DBA7949D961082B615,)
+  PinName="ArgumentValueInt" DefaultValue="0" DefaultValue="0"
+  PinName="ArgumentValueFloat" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueDouble" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueGender" DefaultValue="Masculine" DefaultValue="Masculine"
+Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_4'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Conv_StringToText")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InString" LinkedTo=(K2Node_CallFunction_3 151619B5420830DB0ACDE3BC71816D78,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_MakeStruct_0 FE60756C427339ED23EE2DA6F41E2BEA,)
+Begin Object Name="K2Node_MakeStruct_1" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_MakeStruct_1'"
+  PinName="FormatArgumentData" Direction="EGPD_Output" LinkedTo=(K2Node_MakeArray_0 E08F8A13497A9DEBAD0CE08102AD9033,)
+  PinName="ArgumentName" DefaultValue="State"
+  PinName="ArgumentValueType" DefaultValue="Text" DefaultValue="Int"
+  PinName="ArgumentValue" LinkedTo=(K2Node_Select_1 243C49CB4A1E7ED704F96588EE86CAB4,)
+  PinName="ArgumentValueInt" DefaultValue="0" DefaultValue="0"
+  PinName="ArgumentValueFloat" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueDouble" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueGender" DefaultValue="Masculine" DefaultValue="Masculine"
+Begin Object Name="K2Node_MakeArray_1" ExportPath="/Script/BlueprintGraph.K2Node_MakeArray'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_MakeArray_1'"
+  PinName="Array" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_5 170324A140572728AA63868CDD439B74,)
+  PinName="[0]" LinkedTo=(K2Node_MakeStruct_2 DF9596FE4EA436D08C9CC1B617B1D56F,)
+Begin Object Name="K2Node_CallFunction_5" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_5'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Format")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InPattern"
+  PinName="InArgs" LinkedTo=(K2Node_MakeArray_1 8B0EEA3441F52EF9A48665803BA3EFE5,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_Select_1 FCC28D0F4E7BE49B479D94ADDFE24B80,)
+Begin Object Name="K2Node_MakeStruct_2" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_MakeStruct_2'"
+  PinName="FormatArgumentData" Direction="EGPD_Output" LinkedTo=(K2Node_MakeArray_1 6433F4444FA4054F7129BBB195326817,)
+  PinName="ArgumentName" DefaultValue="state"
+  PinName="ArgumentValueType" DefaultValue="Text" DefaultValue="Int"
+  PinName="ArgumentValue" LinkedTo=(K2Node_CallFunction_6 D1AE1E9545B6BC8CA66B27AFB4681E79,)
+  PinName="ArgumentValueInt" DefaultValue="0" DefaultValue="0"
+  PinName="ArgumentValueFloat" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueDouble" DefaultValue="0.000000" DefaultValue="0.000000"
+  PinName="ArgumentValueGender" DefaultValue="Masculine" DefaultValue="Masculine"
+Begin Object Name="K2Node_CallFunction_6" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_CallFunction_6'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetTextLibrary'",MemberName="Conv_NameToText")
+  PinName="self" DefaultObject="/Script/Engine.Default__KismetTextLibrary"
+  PinName="InName" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 9377D621490488303A3548A4501902EA,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_MakeStruct_2 8B7976164EB486CF4349998364F4BAE7,)
+Begin Object Name="K2Node_TemporaryVariable_0" ExportPath="/Script/BlueprintGraph.K2Node_TemporaryVariable'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_TemporaryVariable_0'"
+  PinName="Variable" Direction="EGPD_Output" LinkedTo=(K2Node_PureAssignmentStatement_0 EA05BBB94FDE5E0EFCA4439DA5EB483C,)
+Begin Object Name="K2Node_PureAssignmentStatement_0" ExportPath="/Script/BlueprintGraph.K2Node_PureAssignmentStatement'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_PureAssignmentStatement_0'"
+  PinName="Variable" LinkedTo=(K2Node_TemporaryVariable_0 9CC57777419B749F6C07E3BEC6E45D17,)
+  PinName="Value"
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_Select_1 37C1D097453996A559C8E8BA8C0A4ED8,)
+Begin Object Name="K2Node_TemporaryVariable_1" ExportPath="/Script/BlueprintGraph.K2Node_TemporaryVariable'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_TemporaryVariable_1'"
+  PinName="Variable" Direction="EGPD_Output" LinkedTo=(K2Node_PureAssignmentStatement_1 F898A74745F1F46E2A8A219637F7DBCD,)
+Begin Object Name="K2Node_PureAssignmentStatement_1" ExportPath="/Script/BlueprintGraph.K2Node_PureAssignmentStatement'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetGraphDisplayText_MERGED.K2Node_PureAssignmentStatement_1'"
+  PinName="Variable" LinkedTo=(K2Node_TemporaryVariable_1 CF7F913F4C0B4BD89061479A45940970,)
+  PinName="Value" DefaultValue="false" DefaultValue="false" LinkedTo=(K2Node_CallFunction_2 F39443AA46D1B2C9BFA979A8DBE6A059,)
+  PinName="ReturnValue" Direction="EGPD_Output" LinkedTo=(K2Node_Select_1 E0F970DC460F237BF7C9D4A2D49154CF,)
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 0CFDE2BD0C664A17B0FFDABDD94D1B71,)
+  PinName="Pawn" Direction="EGPD_Output"
+  PinName="Controller" Direction="EGPD_Output"
+  PinName="NarrativeComponent" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 8E29B617F7234FD8B554B1180FEBAAD7,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  PinName="execute" LinkedTo=(K2Node_CallFunction_0 28DE6BAE9B7841158FDA01346B838360,)
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent_MERGED.K2Node_VariableGet_0'"
+VariableReference=(MemberName="Quest",MemberGuid=5EFAC3A44C35276CF3867BB677D5EEE7,bSelfContext=True)
+  PinName="Quest" Direction="EGPD_Output" LinkedTo=(K2Node_CallFunction_0 A19BC61CCB7F456DB082EECC91E1FC9F,)
+  PinName="self"
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent_MERGED.K2Node_VariableGet_1'"
+VariableReference=(MemberName="Optional Start from ID",MemberGuid=5109B80743347B521090F5B75895A587,bSelfContext=True)
+  PinName="Optional Start from ID" Direction="EGPD_Output" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_CallFunction_0 938B8D7B2E284AED88D0A5694C56D49F,)
+  PinName="self"
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:ExecuteEvent_MERGED.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginQuest")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 0AA01DBC470F834309D49FA86EFF70DA,)
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 641739FA48A2659200FF479264736ED1,)
+  PinName="self" LinkedTo=(K2Node_FunctionEntry_0 F95B56B9456F0990ACEA1F8503CA8FBE,)
+  PinName="QuestClass" LinkedTo=(K2Node_VariableGet_0 41A7C3CD4315C23BFDD1EA8B9802792F,)
+  PinName="StartFromID" DefaultValue="None" DefaultValue="None" LinkedTo=(K2Node_VariableGet_1 504539214F8BDE738D007690F90BEAB4,)
+  PinName="ReturnValue" Direction="EGPD_Output"
+Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetHintText_MERGED.K2Node_FunctionEntry_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetHintText")
+  PinName="then" Direction="EGPD_Output" LinkedTo=(K2Node_FunctionResult_0 6728678548927661C4426DBA7E0941D2,)
+Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest:GetHintText_MERGED.K2Node_FunctionResult_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="GetHintText")
+  PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 2C6C42BA4DC1DEE7D5C546867EADD02E,)
+  PinName="ReturnValue"

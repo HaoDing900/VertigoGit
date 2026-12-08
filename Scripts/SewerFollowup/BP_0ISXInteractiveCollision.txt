@@ -1,0 +1,926 @@
+
+OBJECT /Game/Blueprints/BP_0ISXInteractiveCollision.Default__BP_0ISXInteractiveCollision_C
+CollisionBox(ChangeSizeHere)=None
+AC_ActorInteractionComponent=None
+Cube(Don't Change)=None
+DefaultSceneRoot=None
+CanInteract?=True
+ActiveStage?=None
+Trigger BPLMEvent?=True
+DoOnce?=False
+TRIGGER ID=TRIGGER ID
+InteractionTextOverride=
+OnInteract=()
+Lock Cam on Interact?=True
+Lock Cam Point=None
+bUseControllerRotationPitch=False
+bUseControllerRotationYaw=False
+bUseControllerRotationRoll=False
+bCanAffectNavigationGeneration=False
+BaseEyeHeight=64.000000
+AutoPossessPlayer=Disabled
+AutoPossessAI=PlacedInWorld
+RemoteViewPitch=0
+AIControllerClass=/Script/CoreUObject.Class'/Script/AIModule.AIController'
+PlayerState=None
+Controller=None
+ReceiveControllerChangedDelegate=()
+ReceiveRestartedDelegate=()
+OverrideInputComponentClass=None
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=False
+bReplicateMovement=True
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=False
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=True
+bBlockInput=False
+bCollideWhenPlacing=True
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=True
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=True
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AdjustIfPossibleButDontSpawnIfColliding
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=3.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=None
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=True
+bEditable=True
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+OBJECT /Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C:DefaultSceneRoot_GEN_VARIABLE
+AttachParent=None
+AttachSocketName=None
+RelativeLocation=(X=0.000000,Y=0.000000,Z=0.000000)
+RelativeRotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)
+RelativeScale3D=(X=1.000000,Y=1.000000,Z=1.000000)
+ComponentVelocity=(X=0.000000,Y=0.000000,Z=0.000000)
+bAbsoluteLocation=False
+bAbsoluteRotation=False
+bAbsoluteScale=False
+bVisible=True
+bShouldUpdatePhysicsVolume=False
+bHiddenInGame=False
+bBoundsChangeTriggersStreamingDataRebuild=False
+bUseAttachParentBound=False
+bComputeFastLocalBounds=False
+bComputeBoundsOnceForGame=False
+bComputedBoundsOnceForGame=False
+bIsNotRenderAttachmentRoot=False
+bVisualizeComponent=True
+Mobility=Movable
+DetailMode=DM_Low
+PhysicsVolumeChangedDelegate=()
+PrimaryComponentTick=(TickGroup=TG_DuringPhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+ComponentTags=
+AssetUserData=
+UCSSerializationIndex=-1
+bNetAddressable=False
+bReplicateUsingRegisteredSubObjectList=False
+bReplicates=False
+bCreatedByConstructionScript=False
+bInstanceComponent=False
+bAutoActivate=False
+bEditableWhenInherited=True
+bCanEverAffectNavigation=False
+bIsEditorOnly=False
+bIsVisualizationComponent=False
+bNeedsUCSSerializationIndexEvaluted=False
+CreationMethod=Native
+OnComponentActivated=()
+OnComponentDeactivated=()
+UCSModifiedProperties=
+
+OBJECT /Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C:Cube(Don't Change)_GEN_VARIABLE
+ForcedLodModel=0
+PreviousLODLevel=0
+MinLOD=0
+SubDivisionStepSize=32
+StaticMesh=/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'
+WireframeColorOverride=(B=255,G=255,R=255,A=255)
+bForceNaniteForMasked=False
+bDisallowNanite=False
+bForceDisableNanite=False
+bEvaluateWorldPositionOffset=True
+bWorldPositionOffsetWritesVelocity=True
+bEvaluateWorldPositionOffsetInRayTracing=False
+WorldPositionOffsetDisableDistance=0
+StaticMeshImportVersion=0
+bOverrideWireframeColor=False
+bOverrideMinLOD=False
+bDisallowMeshPaintPerInstance=False
+bIgnoreInstanceForTextureStreaming=False
+bOverrideLightMapRes=False
+bCastDistanceFieldIndirectShadow=False
+bOverrideDistanceFieldSelfShadowBias=False
+bUseSubDivisions=True
+bUseDefaultCollision=False
+bCustomOverrideVertexColorPerLOD=False
+bDisplayNaniteFallbackMesh=False
+bSortTriangles=False
+bReverseCulling=False
+OverriddenLightMapRes=64
+DistanceFieldIndirectShadowMinVisibility=0.100000
+DistanceFieldSelfShadowBias=0.000000
+StreamingDistanceMultiplier=1.000000
+IrrelevantLights=
+StreamingTextureData=
+StaticMeshDerivedDataKey=
+MaterialStreamingRelativeBoxes=
+LightmassSettings=(bUseTwoSidedLighting=False,bShadowIndirectOnly=False,bUseEmissiveForStaticLighting=False,bUseVertexNormalForHemisphereGather=False,EmissiveLightFalloffExponent=8.000000,EmissiveLightExplicitInfluenceRadius=0.000000,EmissiveBoost=1.000000,DiffuseBoost=1.000000,FullyOccludedSamplesFraction=1.000000)
+OverrideMaterials=("/Script/Engine.Material'/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial'")
+OverlayMaterial=None
+OverlayMaterialMaxDrawDistance=0.000000
+bEnableMaterialParameterCaching=False
+MinDrawDistance=0.000000
+LDMaxDrawDistance=0.000000
+CachedMaxDrawDistance=0.000000
+DepthPriorityGroup=SDPG_World
+ViewOwnerDepthPriorityGroup=SDPG_World
+IndirectLightingCacheQuality=ILCQ_Point
+LightmapType=Default
+HLODBatchingPolicy=None
+bEnableAutoLODGeneration=True
+bIsActorTextureStreamingBuiltData=False
+bIsValidTextureStreamingBuiltData=False
+bNeverDistanceCull=False
+bAlwaysCreatePhysicsState=False
+bGenerateOverlapEvents=True
+bMultiBodyOverlap=False
+bTraceComplexOnMove=False
+bReturnMaterialOnMove=False
+bUseViewOwnerDepthPriorityGroup=False
+bAllowCullDistanceVolume=True
+bVisibleInReflectionCaptures=True
+bVisibleInRealTimeSkyCaptures=True
+bVisibleInRayTracing=True
+bRenderInMainPass=True
+bRenderInDepthPass=True
+bReceivesDecals=True
+bHoldout=False
+bOwnerNoSee=False
+bOnlyOwnerSee=False
+bTreatAsBackgroundForOcclusion=False
+bUseAsOccluder=True
+bSelectable=True
+bConsiderForActorPlacementWhenHidden=False
+bForceMipStreaming=False
+bHasPerInstanceHitProxies=False
+CastShadow=True
+bEmissiveLightSource=False
+bAffectDynamicIndirectLighting=True
+bAffectIndirectLightingWhileHidden=False
+bAffectDistanceFieldLighting=True
+bCastDynamicShadow=True
+bCastStaticShadow=True
+ShadowCacheInvalidationBehavior=Auto
+bCastVolumetricTranslucentShadow=False
+bCastContactShadow=True
+bSelfShadowOnly=False
+bCastFarShadow=False
+bCastInsetShadow=False
+bCastCinematicShadow=False
+bCastHiddenShadow=False
+bCastShadowAsTwoSided=False
+bLightAsIfStatic=False
+bLightAttachmentsAsGroup=False
+bExcludeFromLightAttachmentGroup=False
+bReceiveMobileCSMShadows=True
+bSingleSampleShadowFromStationaryLights=False
+bIgnoreRadialImpulse=False
+bIgnoreRadialForce=False
+bApplyImpulseOnDamage=True
+bReplicatePhysicsToAutonomousProxy=True
+bFillCollisionUnderneathForNavmesh=False
+AlwaysLoadOnClient=True
+AlwaysLoadOnServer=True
+bUseEditorCompositing=False
+bRenderCustomDepth=False
+bVisibleInSceneCaptureOnly=False
+bHiddenInSceneCapture=False
+bRayTracingFarField=False
+bHasNoStreamableTextures=False
+bStaticWhenNotMoveable=True
+bHasCustomNavigableGeometry=Yes
+HitProxyPriority=HPP_World
+ExcludeForSpecificHLODLevels=
+CanBeCharacterBase=ECB_Yes
+bUseMaxLODAsImposter=False
+bBatchImpostersAsInstances=False
+CanCharacterStepUpOn=ECB_Yes
+LightingChannels=(bChannel0=True,bChannel1=False,bChannel2=False)
+RayTracingGroupId=-1
+VisibilityId=-1
+CustomDepthStencilValue=0
+CustomPrimitiveData=(Data=)
+TranslucencySortPriority=0
+TranslucencySortDistanceOffset=0.000000
+RuntimeVirtualTextures=
+VirtualTextureLodBias=0
+VirtualTextureCullMips=0
+VirtualTextureMinCoverage=0
+VirtualTextureRenderPassType=Exclusive
+BoundsScale=1.000000
+BodyInstance=(ObjectType=ECC_GameTraceChannel1,CollisionEnabled=NoCollision,SleepFamily=Normal,DOFMode=Default,bUseCCD=False,bIgnoreAnalyticCollisions=False,bNotifyRigidBodyCollision=False,bSmoothEdgeCollisions=False,bLockTranslation=True,bLockRotation=True,bLockXTranslation=False,bLockYTranslation=False,bLockZTranslation=False,bLockXRotation=False,bLockYRotation=False,bLockZRotation=False,bOverrideMaxAngularVelocity=False,bOverrideMaxDepenetrationVelocity=False,bOverrideWalkableSlopeOnInstance=False,bInterpolateWhenSubStepping=True,bInertiaConditioning=True,CollisionProfileName="Custom",PositionSolverIterationCount=8,VelocitySolverIterationCount=1,CollisionResponses=(ResponseArray=((Channel="Camera",Response=ECR_Overlap))),MaxDepenetrationVelocity=0.000000,MassInKgOverride=100.000000,LinearDamping=0.010000,AngularDamping=0.000000,CustomDOFPlaneNormal=(X=0.000000,Y=0.000000,Z=0.000000),COMNudge=(X=0.000000,Y=0.000000,Z=0.000000),MassScale=1.000000,InertiaTensorScale=(X=1.000000,Y=1.000000,Z=1.000000),WalkableSlopeOverride=(WalkableSlopeBehavior=WalkableSlope_Default,WalkableSlopeAngle=0.000000),PhysMaterialOverride=None,MaxAngularVelocity=3600.000000,CustomSleepThresholdMultiplier=1.000000,StabilizationThresholdMultiplier=1.000000,PhysicsBlendWeight=0.000000,bSimulatePhysics=False,bOverrideMass=False,bEnableGravity=True,bUpdateKinematicFromSimulation=False,bAutoWeld=True,bStartAwake=True,bGenerateWakeEvents=False,bUpdateMassWhenScaleChanges=True)
+OnComponentHit=()
+OnComponentBeginOverlap=()
+OnComponentEndOverlap=()
+OnComponentWake=()
+OnComponentSleep=()
+OnComponentPhysicsStateChanged=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+RayTracingGroupCullingPriority=CP_4_DEFAULT
+CustomDepthStencilWriteMask=ERSM_Default
+ExcludeFromHLODLevels=0
+LODParentPrimitive=None
+AttachParent=None
+AttachSocketName=None
+RelativeLocation=(X=0.000000,Y=0.000000,Z=0.000000)
+RelativeRotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)
+RelativeScale3D=(X=1.000000,Y=1.000000,Z=1.000000)
+ComponentVelocity=(X=0.000000,Y=0.000000,Z=0.000000)
+bAbsoluteLocation=False
+bAbsoluteRotation=False
+bAbsoluteScale=False
+bVisible=False
+bShouldUpdatePhysicsVolume=False
+bHiddenInGame=False
+bBoundsChangeTriggersStreamingDataRebuild=True
+bUseAttachParentBound=False
+bComputeFastLocalBounds=False
+bComputeBoundsOnceForGame=False
+bComputedBoundsOnceForGame=False
+bIsNotRenderAttachmentRoot=False
+bVisualizeComponent=False
+Mobility=Movable
+DetailMode=DM_Low
+PhysicsVolumeChangedDelegate=()
+PrimaryComponentTick=(TickGroup=TG_DuringPhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+ComponentTags=
+AssetUserData=
+UCSSerializationIndex=-1
+bNetAddressable=False
+bReplicateUsingRegisteredSubObjectList=False
+bReplicates=False
+bCreatedByConstructionScript=False
+bInstanceComponent=False
+bAutoActivate=False
+bEditableWhenInherited=True
+bCanEverAffectNavigation=True
+bIsEditorOnly=False
+bIsVisualizationComponent=False
+bNeedsUCSSerializationIndexEvaluted=False
+CreationMethod=Native
+OnComponentActivated=()
+OnComponentDeactivated=()
+UCSModifiedProperties=
+
+OBJECT /Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C:AC_ActorInteractionComponent_GEN_VARIABLE
+OnInteract_Server=()
+OnSelectItem_Server=()
+OnHighlight=()
+OnDehiglight=()
+OnCanInteract=()
+WidgetComponent=None
+WB Interact Widget=None
+ShowInteractionIcon=True
+InteractionIconOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+Interaction Text=NSLOCTEXT("[45BB6B121BA0C7661A40B7C5806D7A5A]", "A7B827FA4C4F56E281689B94CED4CD7F", "EXAMINE")
+OpenInventoryForItemSelection=False
+InteractiveItems=
+RemoveItemAfterSuccessfulInteract=False
+DisableSelectionAfterSeccsessfull=False
+DisableInteractionafterSeccsessfull=False
+DisableInteractAfterFirstInteract=False
+IsInteractionEnabled=True
+OverrideDetectionDistance=-1.000000
+OverridePickUpDistance=-1.000000
+Guid=00000000000000000000000000000000
+WasSelectedSuccessfully=False
+Inventory Component Reference=None
+HideWidgetTimerHandler=()
+CustomSaveData=(IsOpened_1_E88682D64415704372E9C0AEE7125D8A=False)
+IsHoldEvent=False
+TimeToInteract=0.500000
+OnHold=()
+PrimaryComponentTick=(TickGroup=TG_DuringPhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+ComponentTags=
+AssetUserData=
+UCSSerializationIndex=-1
+bNetAddressable=False
+bReplicateUsingRegisteredSubObjectList=False
+bReplicates=True
+bCreatedByConstructionScript=False
+bInstanceComponent=False
+bAutoActivate=False
+bEditableWhenInherited=True
+bCanEverAffectNavigation=False
+bIsEditorOnly=False
+bIsVisualizationComponent=False
+bNeedsUCSSerializationIndexEvaluted=False
+CreationMethod=Native
+OnComponentActivated=()
+OnComponentDeactivated=()
+UCSModifiedProperties=
+
+OBJECT /Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C:CollisionBox(ChangeSizeHere)_GEN_VARIABLE
+BoxExtent=(X=32.000000,Y=32.000000,Z=32.000000)
+LineThickness=0.000000
+AreaClass=/Script/CoreUObject.Class'/Script/NavigationSystem.NavArea_Obstacle'
+ShapeColor=(B=157,G=149,R=223,A=255)
+bDrawOnlyIfSelected=False
+bShouldCollideWhenPlacing=False
+bDynamicObstacle=False
+AreaClassOverride=None
+bUseSystemDefaultObstacleAreaClass=True
+MinDrawDistance=0.000000
+LDMaxDrawDistance=0.000000
+CachedMaxDrawDistance=0.000000
+DepthPriorityGroup=SDPG_World
+ViewOwnerDepthPriorityGroup=SDPG_World
+IndirectLightingCacheQuality=ILCQ_Point
+LightmapType=Default
+HLODBatchingPolicy=None
+bEnableAutoLODGeneration=True
+bIsActorTextureStreamingBuiltData=False
+bIsValidTextureStreamingBuiltData=False
+bNeverDistanceCull=False
+bAlwaysCreatePhysicsState=False
+bGenerateOverlapEvents=True
+bMultiBodyOverlap=False
+bTraceComplexOnMove=False
+bReturnMaterialOnMove=False
+bUseViewOwnerDepthPriorityGroup=False
+bAllowCullDistanceVolume=True
+bVisibleInReflectionCaptures=True
+bVisibleInRealTimeSkyCaptures=True
+bVisibleInRayTracing=True
+bRenderInMainPass=True
+bRenderInDepthPass=True
+bReceivesDecals=True
+bHoldout=False
+bOwnerNoSee=False
+bOnlyOwnerSee=False
+bTreatAsBackgroundForOcclusion=False
+bUseAsOccluder=False
+bSelectable=True
+bConsiderForActorPlacementWhenHidden=False
+bForceMipStreaming=False
+bHasPerInstanceHitProxies=False
+CastShadow=False
+bEmissiveLightSource=False
+bAffectDynamicIndirectLighting=True
+bAffectIndirectLightingWhileHidden=False
+bAffectDistanceFieldLighting=True
+bCastDynamicShadow=False
+bCastStaticShadow=True
+ShadowCacheInvalidationBehavior=Auto
+bCastVolumetricTranslucentShadow=False
+bCastContactShadow=True
+bSelfShadowOnly=False
+bCastFarShadow=False
+bCastInsetShadow=False
+bCastCinematicShadow=False
+bCastHiddenShadow=False
+bCastShadowAsTwoSided=False
+bLightAsIfStatic=False
+bLightAttachmentsAsGroup=False
+bExcludeFromLightAttachmentGroup=True
+bReceiveMobileCSMShadows=True
+bSingleSampleShadowFromStationaryLights=False
+bIgnoreRadialImpulse=False
+bIgnoreRadialForce=False
+bApplyImpulseOnDamage=True
+bReplicatePhysicsToAutonomousProxy=True
+bFillCollisionUnderneathForNavmesh=False
+AlwaysLoadOnClient=True
+AlwaysLoadOnServer=True
+bUseEditorCompositing=True
+bRenderCustomDepth=False
+bVisibleInSceneCaptureOnly=False
+bHiddenInSceneCapture=False
+bRayTracingFarField=False
+bHasNoStreamableTextures=False
+bStaticWhenNotMoveable=True
+bHasCustomNavigableGeometry=Yes
+HitProxyPriority=HPP_World
+ExcludeForSpecificHLODLevels=
+CanBeCharacterBase=ECB_Yes
+bUseMaxLODAsImposter=False
+bBatchImpostersAsInstances=False
+CanCharacterStepUpOn=ECB_Yes
+LightingChannels=(bChannel0=True,bChannel1=False,bChannel2=False)
+RayTracingGroupId=-1
+VisibilityId=-1
+CustomDepthStencilValue=0
+CustomPrimitiveData=(Data=)
+TranslucencySortPriority=0
+TranslucencySortDistanceOffset=0.000000
+RuntimeVirtualTextures=
+VirtualTextureLodBias=0
+VirtualTextureCullMips=0
+VirtualTextureMinCoverage=0
+VirtualTextureRenderPassType=Exclusive
+BoundsScale=1.000000
+BodyInstance=(ObjectType=ECC_WorldDynamic,CollisionEnabled=QueryOnly,SleepFamily=Normal,DOFMode=Default,bUseCCD=False,bIgnoreAnalyticCollisions=False,bNotifyRigidBodyCollision=False,bSmoothEdgeCollisions=False,bLockTranslation=True,bLockRotation=True,bLockXTranslation=False,bLockYTranslation=False,bLockZTranslation=False,bLockXRotation=False,bLockYRotation=False,bLockZRotation=False,bOverrideMaxAngularVelocity=False,bOverrideMaxDepenetrationVelocity=False,bOverrideWalkableSlopeOnInstance=False,bInterpolateWhenSubStepping=True,bInertiaConditioning=True,CollisionProfileName="Custom",PositionSolverIterationCount=8,VelocitySolverIterationCount=1,CollisionResponses=(ResponseArray=((Channel="WorldDynamic",Response=ECR_Overlap),(Channel="Pawn",Response=ECR_Overlap),(Channel="PhysicsBody",Response=ECR_Overlap),(Channel="Vehicle",Response=ECR_Overlap),(Channel="Destructible",Response=ECR_Overlap),(Channel="WorldStatic",Response=ECR_Overlap),(Channel="Camera",Response=ECR_Overlap),(Channel="FixCam",Response=ECR_Ignore),(Channel="ISX"))),MaxDepenetrationVelocity=0.000000,MassInKgOverride=100.000000,LinearDamping=0.010000,AngularDamping=0.000000,CustomDOFPlaneNormal=(X=0.000000,Y=0.000000,Z=0.000000),COMNudge=(X=0.000000,Y=0.000000,Z=0.000000),MassScale=1.000000,InertiaTensorScale=(X=1.000000,Y=1.000000,Z=1.000000),WalkableSlopeOverride=(WalkableSlopeBehavior=WalkableSlope_Default,WalkableSlopeAngle=0.000000),PhysMaterialOverride=None,MaxAngularVelocity=3600.000000,CustomSleepThresholdMultiplier=1.000000,StabilizationThresholdMultiplier=1.000000,PhysicsBlendWeight=0.000000,bSimulatePhysics=False,bOverrideMass=False,bEnableGravity=True,bUpdateKinematicFromSimulation=False,bAutoWeld=True,bStartAwake=True,bGenerateWakeEvents=False,bUpdateMassWhenScaleChanges=True)
+OnComponentHit=()
+OnComponentBeginOverlap=()
+OnComponentEndOverlap=()
+OnComponentWake=()
+OnComponentSleep=()
+OnComponentPhysicsStateChanged=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+RayTracingGroupCullingPriority=CP_4_DEFAULT
+CustomDepthStencilWriteMask=ERSM_Default
+ExcludeFromHLODLevels=0
+LODParentPrimitive=None
+AttachParent=None
+AttachSocketName=None
+RelativeLocation=(X=0.000000,Y=0.000000,Z=0.000000)
+RelativeRotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)
+RelativeScale3D=(X=1.000000,Y=1.000000,Z=1.000000)
+ComponentVelocity=(X=0.000000,Y=0.000000,Z=0.000000)
+bAbsoluteLocation=False
+bAbsoluteRotation=False
+bAbsoluteScale=False
+bVisible=True
+bShouldUpdatePhysicsVolume=False
+bHiddenInGame=True
+bBoundsChangeTriggersStreamingDataRebuild=False
+bUseAttachParentBound=False
+bComputeFastLocalBounds=False
+bComputeBoundsOnceForGame=False
+bComputedBoundsOnceForGame=False
+bIsNotRenderAttachmentRoot=False
+bVisualizeComponent=False
+Mobility=Movable
+DetailMode=DM_Low
+PhysicsVolumeChangedDelegate=()
+PrimaryComponentTick=(TickGroup=TG_DuringPhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+ComponentTags=
+AssetUserData=
+UCSSerializationIndex=-1
+bNetAddressable=False
+bReplicateUsingRegisteredSubObjectList=False
+bReplicates=False
+bCreatedByConstructionScript=False
+bInstanceComponent=False
+bAutoActivate=False
+bEditableWhenInherited=True
+bCanEverAffectNavigation=True
+bIsEditorOnly=False
+bIsVisualizationComponent=False
+bNeedsUCSSerializationIndexEvaluted=False
+CreationMethod=Native
+OnComponentActivated=()
+OnComponentDeactivated=()
+UCSModifiedProperties=
+
+GRAPH UserConstructionScript
+K2Node_FunctionEntry_0 | Construction Script | 
+  then OUT  None
+
+GRAPH DestroyIfNotOnStage
+K2Node_FunctionEntry_0 | Destroy if Not on Stage | 
+  then OUT  None -> K2Node_IfThenElse_0.execute
+K2Node_CallFunction_3 | Get Game Instance | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ReturnValue OUT  None -> K2Node_DynamicCast_1.Object
+K2Node_DynamicCast_1 | Cast To BP_VTG_GameInstance | 
+  execute IN  None
+  then OUT  None
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_3.ReturnValue
+  AsBP VTG Game Instance OUT  None -> K2Node_VariableGet_3.self
+  bSuccess OUT  None
+K2Node_VariableGet_3 | Get CurrentStage | 
+  CurrentStage OUT None None -> K2Node_PromotableOperator_0.A
+  self IN  None -> K2Node_DynamicCast_1.AsBP VTG Game Instance
+K2Node_PromotableOperator_0 | Equal (Name) | 
+  A IN  None -> K2Node_VariableGet_3.CurrentStage
+  B IN  None -> K2Node_VariableGet_1.ActiveStage?
+  ReturnValue OUT  None -> K2Node_IfThenElse_3.Condition
+  ErrorTolerance IN  None
+K2Node_IfThenElse_3 | Branch | 
+  execute IN  None
+  Condition IN true None -> K2Node_PromotableOperator_0.ReturnValue
+  then OUT  None
+  else OUT  None
+K2Node_CallFunction_1 | Destroy Actor Target is Actor | 
+  execute IN  None -> K2Node_IfThenElse_0.else
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_1 | Get ActiveStage? | 
+  ActiveStage? OUT None None -> K2Node_PromotableOperator_0.B
+  self IN  None
+K2Node_CallFunction_2 | Is Active Stage | 
+  self IN  /Script/Vertigo.Default__VTGLevelStatics
+  WorldContextObject IN  None
+  StageToCheck IN None None -> K2Node_VariableGet_4.ActiveStage?
+  ReturnValue OUT false None -> K2Node_IfThenElse_0.Condition
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  Condition IN true None -> K2Node_CallFunction_2.ReturnValue
+  then OUT  None
+  else OUT  None -> K2Node_CallFunction_1.execute
+EdGraphNode_Comment_2 | Legacy | Legacy
+K2Node_VariableGet_4 | Get ActiveStage? | 
+  ActiveStage? OUT None None -> K2Node_CallFunction_2.StageToCheck
+  self IN  None
+
+GRAPH EventGraph
+K2Node_Event_0 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_14.execute
+K2Node_VariableGet_0 | Get Cube(Don't Change) | (For Interaction Element Icon.)Don't change the scale or collision of the cube
+  Cube(Don't Change) OUT  None
+  self IN  None
+K2Node_ComponentBoundEvent_0 | On Interact Server (AC_ActorInteractionComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_ExecutionSequence_90.execute
+  InventoryComponent OUT  None
+  InteractionComponent OUT  None
+K2Node_CallFunction_9 | Set Interaction Enabled Target is AC Actor Interaction Component | 
+  execute IN  None -> K2Node_CallFunction_10.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_7.AC_ActorInteractionComponent
+  IsInteractionEnabled IN true None
+K2Node_VariableGet_7 | Get AC_ActorInteractionComponent | 
+  AC_ActorInteractionComponent OUT  None -> K2Node_CallFunction_9.self -> K2Node_CallFunction_10.self
+  self IN  None
+K2Node_CallFunction_10 | Show Widget Target is AC Actor Interaction Component | 
+  execute IN  None -> K2Node_CallFunction_18.then
+  then OUT  None -> K2Node_CallFunction_9.execute
+  self IN  None -> K2Node_VariableGet_7.AC_ActorInteractionComponent
+  bNewVisibility IN true None
+K2Node_CustomEvent_0 | Set AC Interact Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_IfThenElse_4.execute
+K2Node_IfThenElse_4 | Branch | 
+  execute IN  None -> K2Node_CustomEvent_0.then
+  Condition IN true None -> K2Node_VariableGet_5.CanInteract?
+  then OUT  None -> K2Node_CallFunction_17.execute
+  else OUT  None -> K2Node_Knot_2.InputPin
+K2Node_VariableGet_5 | Get CanInteract? | 
+  CanInteract? OUT false None -> K2Node_IfThenElse_4.Condition
+  self IN  None
+K2Node_CallFunction_1 | Set Interaction Enabled Target is AC Actor Interaction Component | 
+  execute IN  None -> K2Node_CallFunction_3.then
+  then OUT  None -> K2Node_CallFunction_22.execute
+  self IN  None -> K2Node_VariableGet_1.AC_ActorInteractionComponent
+  IsInteractionEnabled IN false None
+K2Node_VariableGet_1 | Get AC_ActorInteractionComponent | 
+  AC_ActorInteractionComponent OUT  None -> K2Node_CallFunction_1.self -> K2Node_CallFunction_3.self
+  self IN  None
+K2Node_CallFunction_3 | Show Widget Target is AC Actor Interaction Component | 
+  execute IN  None -> K2Node_CallFunction_19.then
+  then OUT  None -> K2Node_CallFunction_1.execute
+  self IN  None -> K2Node_VariableGet_1.AC_ActorInteractionComponent
+  bNewVisibility IN false None
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None -> K2Node_IfThenElse_4.else
+  OutputPin OUT  None -> K2Node_CallFunction_15.execute
+K2Node_CallFunction_0 | Destroy if Not on Stage Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_CallFunction_14.then
+  then OUT  None -> K2Node_CallFunction_16.execute
+  self IN  None
+K2Node_MacroInstance_0 | Do Once | 
+  execute IN  None -> K2Node_IfThenElse_1.then
+  Reset IN  None
+  Start Closed IN  None
+  Completed OUT  None -> K2Node_VariableSet_0.execute
+K2Node_IfThenElse_3 | Branch | 
+  execute IN  None -> K2Node_ExecutionSequence_90.then_0
+  Condition IN true None -> K2Node_VariableGet_8.Trigger BPLMEvent?
+  then OUT  None -> K2Node_IfThenElse_1.execute
+  else OUT  None -> K2Node_CallDelegate_0.execute
+K2Node_Message_0 | Receive Smart Trigger Call Target is BPI Level Manager | 
+  execute IN  None -> K2Node_MacroInstance_1.LoopBody
+  then OUT  None
+  self IN  None -> K2Node_MacroInstance_1.Array Element
+  Incoming ID IN None None -> K2Node_VariableGet_2.TRIGGER ID
+K2Node_VariableGet_2 | Get TRIGGER ID | 
+  TRIGGER ID OUT None None -> K2Node_Message_0.Incoming ID
+  self IN  None
+K2Node_CallFunction_4 | Get All Actors Of Class | 
+  execute IN  None -> K2Node_Knot_1.OutputPin -> K2Node_ExecutionSequence_0.then_0
+  then OUT  None -> K2Node_MacroInstance_1.Exec
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  /Game/LevelNSequence/BPLM.BPLM_C
+  OutActors OUT  None -> K2Node_MacroInstance_1.Array
+K2Node_MacroInstance_1 | For Each Loop | 
+  Exec IN  None -> K2Node_CallFunction_4.then
+  Array IN  None -> K2Node_CallFunction_4.OutActors
+  LoopBody OUT  None -> K2Node_Message_0.execute
+  Array Element OUT  None -> K2Node_Message_0.self
+  Array Index OUT  None
+  Completed OUT  None
+K2Node_VariableGet_3 | Get DoOnce? | 
+  DoOnce? OUT false None -> K2Node_IfThenElse_1.Condition
+  self IN  None
+K2Node_IfThenElse_1 | Branch | 
+  execute IN  None -> K2Node_IfThenElse_3.then
+  Condition IN true None -> K2Node_VariableGet_3.DoOnce?
+  then OUT  None -> K2Node_MacroInstance_0.execute
+  else OUT  None -> K2Node_Knot_0.InputPin
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_IfThenElse_1.else
+  OutputPin OUT  None -> K2Node_Knot_1.InputPin
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_0.OutputPin
+  OutputPin OUT  None -> K2Node_CallFunction_4.execute
+EdGraphNode_Comment_0 | Triggers BPLM Event | Triggers BPLM Event
+K2Node_VariableGet_8 | Get Trigger BPLMEvent? | 
+  Trigger BPLMEvent? OUT false None -> K2Node_IfThenElse_3.Condition
+  self IN  None
+K2Node_VariableSet_0 | Set CanInteract? | 
+  execute IN  None -> K2Node_MacroInstance_0.Completed
+  then OUT  None -> K2Node_CallFunction_2.execute
+  CanInteract? IN false None
+  Output_Get OUT false None
+  self IN  None
+K2Node_ExecutionSequence_0 | Sequence | 
+  execute IN  None -> K2Node_CallFunction_2.then
+  then_0 OUT  None -> K2Node_CallFunction_4.execute
+  then_1 OUT  None -> K2Node_CallFunction_5.execute
+K2Node_CallFunction_5 | Delay | 
+  execute IN  None -> K2Node_ExecutionSequence_0.then_1
+  then OUT  None -> K2Node_CallFunction_12.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_7 | Set AC Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_CallFunction_16.then
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_2 | Set AC Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None -> K2Node_ExecutionSequence_0.execute
+  self IN  None
+K2Node_CustomEvent_2 | EnableInteract Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_3.execute
+K2Node_VariableSet_3 | Set CanInteract? | 
+  execute IN  None -> K2Node_CustomEvent_2.then
+  then OUT  None -> K2Node_CallFunction_8.execute
+  CanInteract? IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_CallFunction_8 | Set AC Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None
+  self IN  None
+K2Node_CustomEvent_1 | DisableInteract Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_2.execute
+K2Node_VariableSet_2 | Set CanInteract? | 
+  execute IN  None -> K2Node_CustomEvent_1.then
+  then OUT  None -> K2Node_CallFunction_6.execute
+  CanInteract? IN false None
+  Output_Get OUT false None
+  self IN  None
+K2Node_CallFunction_6 | Set AC Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_VariableSet_2.then
+  then OUT  None -> K2Node_CallFunction_20.execute
+  self IN  None
+K2Node_VariableGet_4 | Get AC_ActorInteractionComponent | 
+  AC_ActorInteractionComponent OUT  None -> K2Node_CallFunction_11.self
+  self IN  None
+K2Node_CallFunction_11 | Set Interaction Text Target is AC Actor Interaction Component | 
+  execute IN  None -> K2Node_IfThenElse_0.else
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_4.AC_ActorInteractionComponent
+  Interaction Text IN  None -> K2Node_VariableGet_6.InteractionTextOverride
+K2Node_VariableGet_6 | Get InteractionTextOverride | 
+  InteractionTextOverride OUT  None -> K2Node_CallFunction_11.Interaction Text -> K2Node_CallFunction_13.InText
+  self IN  None
+K2Node_CustomEvent_3 | SetInteractionText Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_IfThenElse_0.execute
+K2Node_CallFunction_13 | Text Is Empty | 
+  self IN  /Script/Engine.Default__KismetTextLibrary
+  InText IN  None -> K2Node_VariableGet_6.InteractionTextOverride
+  ReturnValue OUT false None -> K2Node_IfThenElse_0.Condition
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_CustomEvent_3.then
+  Condition IN true None -> K2Node_CallFunction_13.ReturnValue
+  then OUT  None
+  else OUT  None -> K2Node_CallFunction_11.execute
+K2Node_CallFunction_14 | Set Interaction Text Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_Event_0.then
+  then OUT  None -> K2Node_CallFunction_0.execute
+  self IN  None
+K2Node_CustomEvent_4 | TurnOffInteract Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_19.execute
+K2Node_CallFunction_15 | Turn Off Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_Knot_2.OutputPin
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_12 | Turn Off Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_CallFunction_5.then
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_16 | Delay | 
+  execute IN  None -> K2Node_CallFunction_0.then
+  then OUT  None -> K2Node_CallFunction_7.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CustomEvent_5 | TurnOnInteract Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_18.execute
+K2Node_CallFunction_17 | Turn on Interact Target is BP 0ISXInteractive Collision | 
+  execute IN  None -> K2Node_IfThenElse_4.then
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_19 | Set Collision Enabled Target is Primitive Component | 
+  execute IN  None -> K2Node_CustomEvent_4.then
+  then OUT  None -> K2Node_CallFunction_3.execute
+  self IN  None -> K2Node_VariableGet_10.CollisionBox(ChangeSizeHere) -> K2Node_VariableGet_13.Cube(Don't Change)
+  NewType IN NoCollision None
+K2Node_CallFunction_18 | Set Collision Enabled Target is Primitive Component | 
+  execute IN  None -> K2Node_CustomEvent_5.then
+  then OUT  None -> K2Node_CallFunction_10.execute
+  self IN  None -> K2Node_VariableGet_10.CollisionBox(ChangeSizeHere) -> K2Node_VariableGet_13.Cube(Don't Change)
+  NewType IN QueryOnly None
+K2Node_VariableGet_10 | Get CollisionBox(ChangeSizeHere) | CollideWithISX
+  CollisionBox(ChangeSizeHere) OUT  None -> K2Node_CallFunction_19.self -> K2Node_CallFunction_18.self
+  self IN  None
+K2Node_CallFunction_20 | Print String | 
+  execute IN  None -> K2Node_CallFunction_6.then
+  then OUT  None
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  InString IN Hello None -> K2Node_CallFunction_21.ReturnValue
+  bPrintToScreen IN true None
+  bPrintToLog IN true None
+  TextColor IN (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None
+  Duration IN 2.000000 None
+  Key IN None None
+K2Node_CallFunction_21 | Get Display Name | 
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  Object IN  None -> K2Node_Self_0.self
+  ReturnValue OUT  None -> K2Node_CallFunction_20.InString
+K2Node_Self_0 | Self-Reference | 
+  self OUT  None -> K2Node_CallFunction_21.Object
+K2Node_VariableGet_13 | Get Cube(Don't Change) | 
+  Cube(Don't Change) OUT  None -> K2Node_CallFunction_19.self -> K2Node_CallFunction_18.self
+  self IN  None
+K2Node_CallFunction_22 | Print String | 
+  execute IN  None -> K2Node_CallFunction_1.then
+  then OUT  None
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  InString IN I'm off None
+  bPrintToScreen IN true None
+  bPrintToLog IN true None
+  TextColor IN (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None
+  Duration IN 2.000000 None
+  Key IN None None
+K2Node_CallDelegate_0 | Call On Interact | 
+  execute IN  None -> K2Node_IfThenElse_3.else
+  then OUT  None
+  self IN  None
+K2Node_ExecutionSequence_90 | Sequence | 
+  execute IN  None -> K2Node_ComponentBoundEvent_0.then
+  then_0 OUT  None -> K2Node_IfThenElse_3.execute
+  then_1 OUT  None -> K2Node_IfThenElse_90.execute
+K2Node_IfThenElse_90 | Branch | 
+  execute IN  None -> K2Node_ExecutionSequence_90.then_1
+  Condition IN true None -> K2Node_CommutativeAssociativeBinaryOperator_90.ReturnValue
+  then OUT  None -> K2Node_CallFunction_90.execute
+  else OUT  None
+K2Node_CommutativeAssociativeBinaryOperator_90 | AND Boolean | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  A IN false None -> K2Node_VariableGet_90.Lock Cam on Interact?
+  B IN false None -> K2Node_CallFunction_91.ReturnValue
+  ReturnValue OUT false None -> K2Node_IfThenElse_90.Condition
+K2Node_VariableGet_90 | Get Lock Cam on Interact? | 
+  Lock Cam on Interact? OUT false None -> K2Node_CommutativeAssociativeBinaryOperator_90.A
+  self IN  None
+K2Node_CallFunction_91 | Is Valid | 
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  Object IN  None -> K2Node_VariableGet_91.Lock Cam Point
+  ReturnValue OUT false None -> K2Node_CommutativeAssociativeBinaryOperator_90.B
+K2Node_VariableGet_91 | Get Lock Cam Point | 
+  Lock Cam Point OUT  None -> K2Node_CallFunction_91.Object -> K2Node_CallFunction_92.CameraPoint
+  self IN  None
+K2Node_CallFunction_90 | Get All Actors Of Class | 
+  execute IN  None -> K2Node_IfThenElse_90.then
+  then OUT  None -> K2Node_MacroInstance_90.Exec
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  /Game/LevelNSequence/BPLM.BPLM_C
+  OutActors OUT  None -> K2Node_MacroInstance_90.Array
+K2Node_MacroInstance_90 | For Each Loop | 
+  Exec IN  None -> K2Node_CallFunction_90.then
+  Array IN  None -> K2Node_CallFunction_90.OutActors
+  LoopBody OUT  None -> K2Node_CallFunction_92.execute
+  Array Element OUT  None -> K2Node_CallFunction_92.self
+  Array Index OUT  None
+  Completed OUT  None
+K2Node_CallFunction_92 | Lock Camera Point Target is BPLM | 
+  execute IN  None -> K2Node_MacroInstance_90.LoopBody
+  then OUT  None
+  self IN  None -> K2Node_MacroInstance_90.Array Element
+  CameraPoint IN  None -> K2Node_VariableGet_91.Lock Cam Point
+EdGraphNode_Comment_90 | Lock Camera on Interact (Narrative releases it when the dialogue ends). For BP_1CameraLockAutoTrigger | Lock Camera on Interact (Narrative releases it when the dialogue ends). For BP_1CameraLockAutoTrigger
+
+GRAPH OnInteract
+K2Node_FunctionEntry_0 | On Interact | 
+  then OUT  None

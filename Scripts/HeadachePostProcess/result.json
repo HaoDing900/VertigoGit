@@ -1,0 +1,16 @@
+{
+  "blueprint": "/Game/VTG/Blueprints/BP_HeadachePostProcess",
+  "material": "/Game/VTG/Materials/PostProcess/Headache/M_PP_Headache.M_PP_Headache",
+  "scalar_parameter": "HeadacheIntensity",
+  "default_volume_intensity": 1.0,
+  "default_parent_intensity": 0.0,
+  "design_scene_color_samples": 2,
+  "tick": false,
+  "scope": "Editor-preview volume only",
+  "material_statistics": {
+    "num_pixel_shader_instructions": 119,
+    "num_pixel_texture_samples": 4,
+    "num_samplers": 1
+  },
+  "note": "Custom HLSL sample counts are not fully represented by MaterialStatistics. GPU time is not benchmarked."
+}

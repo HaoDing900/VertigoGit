@@ -1,0 +1,215 @@
+== combo moves
+? /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist09_Inplace_Montage.ANM_Sa_FightFist09_Inplace_Montage
+? /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FistFight0.ANM_Sa_FistFight0
+? /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage
+? /Game/Characters/Sa/Anm/Combat/Kick/KickCombo/Combat_Sa_Kick_Combo02_1_Inplace_Montage.Combat_Sa_Kick_Combo02_1_Inplace_Montage
+? /Game/Characters/Sa/Anm/Combat/Kick/KickCombo/Combat_Sa_Kick_Combo02_2_Inplace_Montage.Combat_Sa_Kick_Combo02_2_Inplace_Montage
+-- montage /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist09_Inplace_Montage.ANM_Sa_FightFist09_Inplace_Montage len 1.2000000476837158
+dump error ANM_Sa_FightFist09_Inplace_Montage AnimMontage: Property 'Notifies' for attribute 'notifies' on 'AnimMontage' is protected and cannot be read
+-- montage /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FistFight0.ANM_Sa_FistFight0 len 0.7666666507720947
+dump error ANM_Sa_FistFight0 AnimMontage: Property 'Notifies' for attribute 'notifies' on 'AnimMontage' is protected and cannot be read
+-- montage /Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage len 1.4666666984558105
+dump error ANM_Sa_FightFist03_Inplace1_Montage AnimMontage: Property 'Notifies' for attribute 'notifies' on 'AnimMontage' is protected and cannot be read
+-- montage /Game/Characters/Sa/Anm/Combat/Kick/KickCombo/Combat_Sa_Kick_Combo02_1_Inplace_Montage.Combat_Sa_Kick_Combo02_1_Inplace_Montage len 2.0
+dump error Combat_Sa_Kick_Combo02_1_Inplace_Montage AnimMontage: Property 'Notifies' for attribute 'notifies' on 'AnimMontage' is protected and cannot be read
+-- montage /Game/Characters/Sa/Anm/Combat/Kick/KickCombo/Combat_Sa_Kick_Combo02_2_Inplace_Montage.Combat_Sa_Kick_Combo02_2_Inplace_Montage len 2.0999999046325684
+dump error Combat_Sa_Kick_Combo02_2_Inplace_Montage AnimMontage: Property 'Notifies' for attribute 'notifies' on 'AnimMontage' is protected and cannot be read
+== sounds named punch/hit/impact/kick/whoosh and who uses them
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/whoosh_swish_high_fast_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_03_Cue', '/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_LS_Sa_KickDrunk1']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/whoosh_swish_high_fast_01 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/whoosh_swish_high_fast_01_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/whoosh_swish_high_fast_04 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_04_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_03_Cue SoundCue <- ['/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist03_Inplace1_Montage']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/whoosh_swish_high_fast_01_Cue SoundCue <- ['/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist09_Inplace_Montage']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_04_Cue SoundCue <- ['/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FistFight0']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/sw_impactmetal2 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactMetal']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/sw_impactmetal1 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactMetal']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/sw_impactflesh3 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactFlesh']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/sw_impactflesh2 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactFlesh']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/sw_impactflesh1 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactFlesh']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactMetal SoundCue <- ['/Game/AI/AIBehaviorSystem/Blueprint/Projectile/BP_BulletProjectile']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/ImpactFlesh SoundCue <- ['/Game/AI/AIBehaviorSystem/Blueprint/Projectile/BP_BulletProjectile']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_ImpactL_Cue SoundCue <- ['/Game/Characters/NPC/Bolt/BP_Bolt_Action', '/Game/Characters/Enemy/SoldiersOfKaalor/BP_SdlOfKalr/BP_AI_SldOfKalr_Range_Male', '/Game/2DArt/AvatarArt/BP/BP_FilmBooth_Bolt', '/Game/2DArt/AvatarArt/BP/BP_FilmBooth_Varta', '/Game/Characters/Enemy/SoldiersOfKaalor/BP_SdlOfKalr/BP_AI_SldOfKalr_Range_Female', '/Game/Characters/Enemy/SoldiersOfKaalor/BP_SdlOfKalr/BP_AI_SldOfKalr', '/Game/AI/AIBehaviorSystem/Blueprint/AI/Example/BP_AI_SoldierRange', '/Game/2DArt/AvatarArt/BP/BP_FilmBooth_IPHA_C', '/Game/2DArt/AvatarArt/BP/BP_FilmBooth_IPHA_P', '/Game/Characters/Enemy/SoldiersOfKaalor/BP_SdlOfKalr/BP_AI_SldOfKalr_Melee_Male', '/Game/AI/AIBehaviorSystem/Blueprint/AI/Example/BP_AI_SoldierRange_Companion', '/Game/AI/AIBehaviorSystem/Blueprint/AI/Example/BP_AI_TeammateBase', '/Game/Characters/NPC/StreetGoons/BP_Enm_SteetGoon3_Brosky', '/Game/AI/AIBehaviorSystem/Blueprint/AI/Example/BP_AI_Zombie', '/Game/AI/AIBehaviorSystem/Blueprint/AI/Example/BP_AI_SoldierMelee']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_Impact04 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_ImpactL_Cue']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_Impact03 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_ImpactL_Cue']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_Impact02 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_ImpactL_Cue']
+/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_Impact01 SoundWave <- ['/Game/AI/AIBehaviorSystem/Demo/Audio/Impact/A_Guardian_ImpactL_Cue']
+/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_EggMother_Swing SoundCue <- ['/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_Headbutt']
+/Game/Resource/VFX/Blood_VFX/Audio/SFX_Vefects_Blood_Bullet_Hit SoundWave <- ['/Game/Resource/VFX/Blood_VFX/Audio/SFX_Vefects_Blood_Bullet_Hit_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/whoosh_swish_high_fast_04 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/whoosh_swish_high_fast_04_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/whoosh_swish_high_fast_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/whoosh_swish_high_fast_03_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/whoosh_swish_high_fast_02 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/whoosh_swish_high_fast_02_Cue', '/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_PreDrunkFight']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_grit_wet_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_grit_wet_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_grit_wet_impact_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_grit_wet_impact_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_grit_wet_impact_06 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_grit_wet_impact_06_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_general_body_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_general_body_impact_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_general_body_impact_03_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_general_body_impact_02_Cue', '/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara', '/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon1Misto', '/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_01 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/punch_general_body_impact_01_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/metal_lid_movement_impact_10 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/metal_lid_movement_impact_10_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/metal_lid_movement_impact_09 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/metal_lid_movement_impact_09_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/metal_lid_movement_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/metal_lid_movement_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/cinematic_deep_low_whoosh_impact_05 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5Clinic_IPHAThreatsSa', '/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5Clinic_PhilipApproachUlises', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/cinematic_deep_low_whoosh_impact_05_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/cinematic_deep_low_whoosh_impact_04 SoundWave <- ['/Game/LevelNSequence/In_Level/L3PoliceStation/NLS_L3_CorvosShovePadIntoSa', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/cinematic_deep_low_whoosh_impact_04_Cue', '/Game/LevelNSequence/In_Level/L4BlackMarket/NLS_CyanRetail']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/cinematic_deep_low_whoosh_impact_02 SoundWave <- ['/Game/LevelNSequence/In_Level/L4BlackMarket/L4BlackMarketEntrance/LS_L4_Entrance_MeetIPHAP', '/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5Clinic_PhilipProjectionIntro', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/cinematic_deep_low_whoosh_impact_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/cinematic_buildup_reverse_whoosh_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/cinematic_buildup_reverse_whoosh_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/cinematic_buildup_reverse_whoosh_01 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/cinematic_buildup_reverse_whoosh_01_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_metal_heavy_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_metal_heavy_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_metal_heavy_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_metal_heavy_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_metal_heavy_05 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_metal_heavy_05_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_metal_heavy_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_metal_heavy_03_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_metal_heavy_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_metal_heavy_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_ice_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_ice_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_body_flesh_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_body_flesh_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/bullet_impact_body_flesh_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Cues/bullet_impact_body_flesh_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_03_Cue SoundCue <- ['/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/whoosh_swish_high_fast_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/whoosh_swish_high_fast_01 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/whoosh_swish_high_fast_01_Cue', '/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_grit_wet_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_grit_wet_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_grit_wet_impact_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_grit_wet_impact_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_grit_wet_impact_06 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_grit_wet_impact_06_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_03_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_01 SoundWave <- ['/Game/ThirdPerson/Blueprints/BP_Player_Sa', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_01_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/metal_lid_movement_impact_10 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/metal_lid_movement_impact_10_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/metal_lid_movement_impact_09 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/metal_lid_movement_impact_09_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/metal_lid_movement_impact_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/metal_lid_movement_impact_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/cinematic_deep_low_whoosh_impact_05 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/cinematic_deep_low_whoosh_impact_05_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/cinematic_deep_low_whoosh_impact_04 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/cinematic_deep_low_whoosh_impact_04_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/cinematic_deep_low_whoosh_impact_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/cinematic_deep_low_whoosh_impact_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/cinematic_buildup_reverse_whoosh_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/cinematic_buildup_reverse_whoosh_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/cinematic_buildup_reverse_whoosh_01 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/cinematic_buildup_reverse_whoosh_01_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_metal_heavy_08 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_metal_heavy_08_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_metal_heavy_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_metal_heavy_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_metal_heavy_05 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_metal_heavy_05_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_metal_heavy_03 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_metal_heavy_03_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_metal_heavy_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_metal_heavy_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_ice_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_ice_02_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_body_flesh_07_Cue SoundCue <- ['/Game/ThirdPerson/Blueprints/BackUp/BP_Player_May', '/Game/ThirdPerson/Blueprints/BP_Player_Sa']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_body_flesh_07 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_body_flesh_07_Cue', '/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_body_flesh_07_Cue']
+/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_body_flesh_02 SoundWave <- ['/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/bullet_impact_body_flesh_02_Cue']
+/Game/SFX/MonsterNCreatures/BST09_BEASTIARIUM_VENOMBRUTE/BST09_BEASTIARIUM_VENOMBRUTE_DESIGNED_KIT/used/PS_DK_BST09_BEASTIARIUM__hit_05 SoundWave <- ['/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_SeaEgg_Hurt']
+/Game/SFX/MonsterNCreatures/BST09_BEASTIARIUM_VENOMBRUTE/BST09_BEASTIARIUM_VENOMBRUTE_DESIGNED_KIT/used/PS_DK_BST09_BEASTIARIUM__hit_04 SoundWave <- ['/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_SeaEgg_Hurt']
+/Game/SFX/MonsterNCreatures/BST09_BEASTIARIUM_VENOMBRUTE/BST09_BEASTIARIUM_VENOMBRUTE_DESIGNED_KIT/used/PS_DK_BST09_BEASTIARIUM__hit_03 SoundWave <- ['/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_SeaEgg_Hurt', '/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_EggMother_Hurt']
+/Game/SFX/MonsterNCreatures/BST09_BEASTIARIUM_VENOMBRUTE/BST09_BEASTIARIUM_VENOMBRUTE_DESIGNED_KIT/used/PS_DK_BST09_BEASTIARIUM__hit_02 SoundWave <- ['/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_EggMother_Hurt']
+/Game/SFX/MonsterNCreatures/BST09_BEASTIARIUM_VENOMBRUTE/BST09_BEASTIARIUM_VENOMBRUTE_DESIGNED_KIT/used/PS_DK_BST09_BEASTIARIUM__hit_01 SoundWave <- ['/Game/Characters/Monster/SeaMonsterBoss/Audio/used/SC_EggMother_Hurt']
+/Game/SFX/Ovani/Underwater/Impact_Bubble_004 SoundWave <- ['/Game/LevelNSequence/In_Level/L3Apartment/LS/Squid/BLS_L3_Apt_SuqidLayEgg']
+/Game/SFX/Ovani/Whoosh/Whoosh_Air_Vibe_005 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay']
+/Game/SFX/Ovani/Whoosh/Whoosh_Air_Vibe_001 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/ShoppingCenterYard/LS_L5ClinicYard_IntroMay']
+/Game/SFX/PuzzleButtons/wav/Slide_Metal_With_End_Hit__3_ SoundWave <- ['/Game/SFX/PuzzleButtons/cues/Slide_Metal_With_End_Hit__3__Cue']
+/Game/SFX/PuzzleButtons/wav/Slide_Metal_With_End_Hit__2_ SoundWave <- ['/Game/SFX/PuzzleButtons/cues/Slide_Metal_With_End_Hit__2__Cue']
+/Game/SFX/PuzzleButtons/wav/Slide_Metal_With_End_Hit__1_ SoundWave <- ['/Game/SFX/PuzzleButtons/cues/Slide_Metal_With_End_Hit__1__Cue']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_9_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_9_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_8_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_8_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_7_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_7_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_6_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_6_Mono', '/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5Clinic_PhilipApproachUlises']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_5_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_5_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_4_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_4_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_3_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_3_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_2_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_2_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Explosions_Impacts/S_sub_impact_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Explosions_Impacts/C_sub_impact_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_7_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_7_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_6_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_6_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_5_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_5_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_4_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_4_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_3_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_3_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_2_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_2_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Hitmarkers/S_hitmarker_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Hitmarkers/C_hitmarker_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Pickup_and_Putdown/S_whoosh_pickup_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Pickup_and_Putdown/C_whoosh_pickup_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_whoosh_2_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_whoosh_2_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_whoosh_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_whoosh_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_simple_energy_whoosh_2_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_simple_energy_whoosh_2_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_simple_energy_whoosh_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_simple_energy_whoosh_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_7_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_7_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_6_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_6_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_5_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_5_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_4_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_4_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_3_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_3_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_2_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_2_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Mono/Miscellaneous/Whooshes/S_armor_whoosh_1_Mono SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Mono/Miscellaneous/Whooshes/C_armor_whoosh_1_Mono']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_9_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_9_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_8_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_8_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_7_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_7_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_6_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_6_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_5_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_5_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_4_Stereo SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5_UlisesCane', '/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_4_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_3_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_3_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_2_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_2_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Explosions_Impacts/S_sub_impact_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Explosions_Impacts/C_sub_impact_1_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_7_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_7_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_6_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_6_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_5_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_5_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_4_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_4_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_3_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_3_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_2_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_2_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Hitmarkers/S_hitmarker_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Hitmarkers/C_hitmarker_1_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Pickup_and_Putdown/S_whoosh_pickup_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Pickup_and_Putdown/C_whoosh_pickup_1_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_whoosh_2_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_whoosh_2_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_whoosh_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_whoosh_1_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_simple_energy_whoosh_2_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_simple_energy_whoosh_2_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_simple_energy_whoosh_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_simple_energy_whoosh_1_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_7_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_7_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_6_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_6_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_5_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_5_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_4_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_4_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_3_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_3_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_2_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_2_Stereo']
+/Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Miscellaneous/Whooshes/S_armor_whoosh_1_Stereo SoundWave <- ['/Game/SFX/Real_Science_Fiction_Weapons/Cues/Stereo/Miscellaneous/Whooshes/C_armor_whoosh_1_Stereo']
+/Game/SFX/Spaceship_SFX_Pack/WAVS/WAV_SFS_Interior_Background_Impact_3 SoundWave <- ['/Game/LevelNSequence/In_Level/L5Clinic/NLS_L5Clinic_PhilipProjectionIntro']
+/Game/VFX/SlashTrail_SoftTofu/Resource/Audio/Hit/SW_Hit_01 SoundWave <- ['/Game/VFX/SlashTrail_SoftTofu/Resource/Audio/Hit/SC_Hit_Cue']
+/Game/VFX/SlashTrail_SoftTofu/Resource/Audio/Hit/SC_Hit_Cue SoundCue <- ['/Game/VFX/SlashTrail_SoftTofu/Blueprint/BP_Slash_Projectile_Rotate']
+== sound deps of /Game/ThirdPerson/Blueprints/BP_Player_Sa
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_03 SoundWave
+    /Game/SFX/Character/Ting_Coins SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_06_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_01 SoundWave
+    /Game/SFX/Character/SaArmor/SW_SaArmor_RunStart_01 SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Naked_Feet_Deep_01_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_05 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_02 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_06 SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_03_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_06 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_01 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_04 SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_05_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_05 SoundWave
+    /Game/SFX/Character/SaArmor/SW_SaArmor_RunStart_03 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_01 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_03 SoundWave
+    /Game/SFX/GeneralInteraction/InterfaceSound/082_Select_Signal_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_05 SoundWave
+    /Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/bullet_impact_body_flesh_07_Cue SoundCue
+    /Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Primary_Weapons/Laser_Guns/S_laser_shot_3_dry_Stereo_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Naked_Feet_Deep_05_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_03 SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Naked_Feet_Deep_06_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_02_Cue SoundCue
+    /Game/SFX/Real_Science_Fiction_Weapons/WAVs/Stereo/Reloading/S_clip_empty_Stereo SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_04 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_04 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_02 SoundWave
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_04_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_06 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_06 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_04 SoundWave
+    /Game/SFX/Ovani/PlayerStatus/Low_Health_A SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_05 SoundWave
+    /Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_01 SoundWave
+    /Game/SFX/Character/SaArmor/SW_SaArmor_RunStart_02 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_water_walk_02 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_wood_walk_03 SoundWave
+    /Game/SFX/Character/SaFootstep/Settings/SA_Footsteps SoundAttenuation
+    /Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_01_Cue SoundCue
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_metal_low_walk_02 SoundWave
+    /Game/SFX/Character/SaFootstep/Surfaces/footstep_concrete_walk_01 SoundWave
+== sound deps of /Game/AI/AIBehaviorSystem/Blueprint/AI/BP_AI_Base
+    /Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_03_Cue SoundCue
+== sound deps of /Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter
+    /Game/SFX/Sound/Attenuation/SA_General SoundAttenuation
+    /Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_02 SoundWave
+    /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Pains/Pain_Medium_001_Cue SoundCue
+    /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Attacks/Attacking_Small_005_Cue SoundCue
+    /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Hums__Whistles/Whistling_Admire_002_Cue SoundCue

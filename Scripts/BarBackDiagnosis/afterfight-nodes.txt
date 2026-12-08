@@ -1,0 +1,1850 @@
+   Begin Object Name="EventGraph"
+      Begin Object Name="EdGraphNode_Comment_0"
+         NodeComment="AutoSaveSessionInspect"
+      Begin Object Name="EdGraphNode_Comment_1"
+         NodeComment="Unused"
+      Begin Object Name="EdGraphNode_Comment_10"
+         NodeComment="NPC Hyping"
+      Begin Object Name="EdGraphNode_Comment_11"
+         NodeComment="T Pose Bug"
+      Begin Object Name="EdGraphNode_Comment_12"
+         NodeComment="Legacy"
+      Begin Object Name="EdGraphNode_Comment_13"
+         NodeComment="Make sure background LS played before Important LS"
+      Begin Object Name="EdGraphNode_Comment_14"
+         NodeComment="Stage_BarStreet_L2"
+      Begin Object Name="EdGraphNode_Comment_15"
+         NodeComment="Set InitialNPC"
+      Begin Object Name="EdGraphNode_Comment_16"
+         NodeComment="AutoSave"
+      Begin Object Name="EdGraphNode_Comment_17"
+         NodeComment="Teleport BP"
+      Begin Object Name="EdGraphNode_Comment_18"
+         NodeComment="TEST"
+      Begin Object Name="EdGraphNode_Comment_2"
+         NodeComment="Cam+NPC Change Into Combat"
+      Begin Object Name="EdGraphNode_Comment_3"
+         NodeComment="Character"
+      Begin Object Name="EdGraphNode_Comment_4"
+         NodeComment="Play In Level Cutscene_FightIntro"
+      Begin Object Name="EdGraphNode_Comment_5"
+         NodeComment="Lighting Night"
+      Begin Object Name="EdGraphNode_Comment_6"
+         NodeComment="BlackScreen"
+      Begin Object Name="EdGraphNode_Comment_7"
+         NodeComment="Stage check"
+      Begin Object Name="EdGraphNode_Comment_8"
+         NodeComment="Switch the location between Battle BP/Cinematic BP"
+      Begin Object Name="EdGraphNode_Comment_9"
+         NodeComment="Background LS"
+      Begin Object Name="K2Node_AddDelegate_0"
+         DelegateReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="OnFinished")
+PinName="execute" LinkedTo=(K2Node_CallFunction_113 185E51294D826D247C0EF198A3EC354E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_1 24A7338E4FF3708646E3B8835CF738B9,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_40 59CDD4424E90E4BCE2787D8A73FE5952,)  
+PinName="Delegate" LinkedTo=(K2Node_CustomEvent_16 246853B34C6FB3E0F181149D5E6A8C85,)  
+      Begin Object Name="K2Node_AddDelegate_1"
+         DelegateReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="OnFinished")
+PinName="execute" LinkedTo=(K2Node_CallFunction_114 5E36C928433BFDC461291E8945D4DC33,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D2426FC54962CBEE368814AB6D106FD0,)  
+PinName="Delegate" LinkedTo=(K2Node_CustomEvent_1 04D2D933411C4D7B54D9CFB5CB42BFA6,)  
+      Begin Object Name="K2Node_AssignDelegate_0"
+         DelegateReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="OnFinished")
+PinName="execute" LinkedTo=(K2Node_VariableSet_9 B38AA1444F9DE51C6CD714A42D38ED2E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_71 7F19560C46A74F4DC6EA8E9E2A1B3516,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_92 59CDD4424E90E4BCE2787D8A73FE5952,)  
+PinName="Delegate" LinkedTo=(K2Node_CustomEvent_5 C2C1001C4A26C4663A207FAA164C8B30,)  
+      Begin Object Name="K2Node_CallFunction_1"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Play")
+PinName="execute" LinkedTo=(K2Node_AddDelegate_0 4A070EB1425E3D9E32B459B863DDE552,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_78 557D6172432DA70FF57ED1AD930AC925,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_40 59CDD4424E90E4BCE2787D8A73FE5952,)  
+      Begin Object Name="K2Node_CallFunction_10"
+         FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+         NodeComment="if z<0, use 360 - (-z)number. eg: -79=281"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_17 CD77DF97465184BBD1F38798304BCC1E,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_7 BD8648304BA37D39E90A818763F4CCB7,)  
+PinName="NewTransform"   
+PinName="NewTransform_Location"  DefaultValue="5.594885,5913.486936,247.591500" 
+PinName="NewTransform_Rotation"  DefaultValue="0.000000,281.000000,0.000000" 
+PinName="NewTransform_Scale"  DefaultValue="1.000000,1.000000,1.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_100"
+         FunctionReference=(MemberName="L2_EnterCombat",MemberGuid=5E95B4A04E37EE21D27B7AA17012EE92,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_102 B1704A6C48E6179761D92BA59276A4B0,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_101"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="PlayerIndex"  DefaultValue="0" 
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_103 32AB3E694D5CA1B65C069EB64F2B55BB,)  
+      Begin Object Name="K2Node_CallFunction_102"
+         FunctionReference=(MemberName="L2_InitializeNPC",MemberGuid=9CECEAA943631B5EB8733CA4C39D7165,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_IfThenElse_7 5959355645A84085FB7301BB7EE275F0,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_100 DA67CD5E4AC52AC25F6B9792FA1B99B6,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_103"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Controller'",MemberName="ResetIgnoreInputFlags")
+PinName="execute" LinkedTo=(K2Node_CallFunction_91 77CB570D4ECEC5C70CD29CB7470E2920,)  
+PinName="then" LinkedTo=(K2Node_Knot_4 C456B65148729BA0D913B99DF1AB0B94,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_101 EA9CBDF947F4E95353F67B9A0D213BA4,)  
+      Begin Object Name="K2Node_CallFunction_104"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+PinName="execute" LinkedTo=(K2Node_CallFunction_95 D316A402434BCDFA93B85E99D82F8645,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_1 21165AAB45153C0EDA93A6AD879BD0F3,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_10 4175DAA147E4485572BF76808A43F6D2,)  
+PinName="NewMovementMode"  DefaultValue="MOVE_Walking" 
+PinName="NewCustomMode"  DefaultValue="0" 
+      Begin Object Name="K2Node_CallFunction_106"
+         FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_93 0EE724F04F92CA176DFF83BFE72CA667,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_120 D0B470DE43C83BE842C91EB6A62A6B1E,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_107"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_23 05ED87C54E82095E20387ABFFBF6B70F,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_27 A70DC1AD481F655629CD95B6C58A31DE,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_30 B05C3FF64B9B6EF8A5A542BF93F7936C,)  
+PinName="Dialogue"   DefaultObject="/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Freemove_Street_NPC.L2_Freemove_Street_NPC_C"
+PinName="PlayParams"  DefaultValue="(StartFromID=\" 
+PinName="PlayParams_StartFromID"  DefaultValue="L2_Freemove_Street_NPC_DialogueNode_NPC_3" 
+PinName="PlayParams_Priority"  DefaultValue="1" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_108"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequencePlayer'",MemberName="CreateLevelSequencePlayer")
+PinName="execute" LinkedTo=(K2Node_VariableSet_2 7B1DD38F477F88BB2B0BDFA7F46EE470,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_112 339976464033D274D147AA86FDEDBA4C,)  
+PinName="self"   DefaultObject="/Script/LevelSequence.Default__LevelSequencePlayer"
+PinName="WorldContextObject"   
+PinName="LevelSequence" LinkedTo=(K2Node_VariableSet_2 9259099A463BDC82CA361181E58095C7,)  
+PinName="Settings"   
+PinName="OutActor"   
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_20 C128903A4DF3ADBD3D61419A5CF3BC66,K2Node_CallFunction_65 B965BF01436016DCFA112C97E0170E04,K2Node_CallFunction_112 FA22D1474BD8C06302304CB2C8DBBF80,)  
+      Begin Object Name="K2Node_CallFunction_109"
+         FunctionReference=(MemberName="Lighting_Night",MemberGuid=6A35F10F44AC8122A93BD49667E95D38,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_24 C85A4B9144A8593543211CA544D01763,)  
+PinName="then" LinkedTo=(K2Node_IfThenElse_4 0ECF9CD14AC1950B97861D9670AB1567,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_11"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",MemberName="SetViewTargetWithBlend")
+PinName="execute" LinkedTo=(K2Node_CallFunction_6 695F11474F406C80B79287B83FCDA19A,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_16 943C965644EDAF6D781AD68597EAC757,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_13 F2BEAFC14DCC01BBBE0E4582856399C4,)  
+PinName="NewViewTarget" LinkedTo=(K2Node_Knot_5 1B7C141549746859DB903CBC64B5CF36,)  
+PinName="BlendTime"  DefaultValue="0.500000" 
+PinName="BlendFunc"  DefaultValue="VTBlend_EaseOut" 
+PinName="BlendExp"  DefaultValue="0.000000" 
+PinName="bLockOutgoing"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_110"
+         FunctionReference=(MemberName="RestrictLeave",MemberGuid=973AB1F747635EA95DA880BA34DBE92A,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SwitchName_1 05C22B484B74A9CE53F2D1802D6073F1,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_111"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+PinName="execute" LinkedTo=(K2Node_SwitchName_2 6171651A47A834AF70F7269F6404237E,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_44 3BADB67B440D2DF737D6F0A63D0A0E53,)  
+PinName="Dialogue"   DefaultObject="/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Street_NPC.L2_Street_NPC_C"
+PinName="PlayParams"  DefaultValue="(StartFromID=\" 
+PinName="PlayParams_StartFromID"  DefaultValue="L2_Street_NPC_DialogueNode_NPC_3" 
+PinName="PlayParams_Priority"  DefaultValue="-1" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_112"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="SetPlayRate")
+PinName="execute" LinkedTo=(K2Node_CallFunction_108 392A3DED475FB47B2744DA8C63E2206A,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_20 476EC18F470D1AEA4B7C239FFB113C0B,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_108 C615B9244F9EBB63B45E99BD02D5F0B5,)  
+PinName="PlayRate" LinkedTo=(K2Node_VariableGet_45 074734984E36315710B4D69EF2AD50E8,) DefaultValue="0.0" 
+      Begin Object Name="K2Node_CallFunction_113"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="SetPlayRate")
+PinName="execute" LinkedTo=(K2Node_CallFunction_40 F599EE494FA043CCBB956C91707AAB77,)  
+PinName="then" LinkedTo=(K2Node_AddDelegate_0 2AC9F92E44D7984A9BE26190023BD369,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_40 59CDD4424E90E4BCE2787D8A73FE5952,)  
+PinName="PlayRate" LinkedTo=(K2Node_VariableGet_46 6EE9BEFE4C85FC55A17C9D8F23F104E9,) DefaultValue="0.0" 
+      Begin Object Name="K2Node_CallFunction_114"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="SetPlayRate")
+PinName="execute" LinkedTo=(K2Node_CallFunction_5 98812F8E495736312C931E974B8CA8BC,)  
+PinName="then" LinkedTo=(K2Node_AddDelegate_1 32AD7F154542B5E8C6CE108918BEA7FD,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D2426FC54962CBEE368814AB6D106FD0,)  
+PinName="PlayRate" LinkedTo=(K2Node_VariableGet_47 AD731EDA43A8A1B49B5F8A8B9578544E,) DefaultValue="0.0" 
+      Begin Object Name="K2Node_CallFunction_115"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="SetPlayRate")
+PinName="execute" LinkedTo=(K2Node_CallFunction_7 CA3368384CA6808C2AC38BB2E2CB3B69,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_0 1D4E176C409AB5870B89129AB102B7A4,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_92 59CDD4424E90E4BCE2787D8A73FE5952,)  
+PinName="PlayRate" LinkedTo=(K2Node_VariableGet_48 9B3ABED94EF48A9066E10F983A013CE0,) DefaultValue="0.0" 
+      Begin Object Name="K2Node_CallFunction_117"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="AddToViewport")
+PinName="execute" LinkedTo=(K2Node_CreateWidget_1 1C42CDF84798C5B238D3DB8BF7FFED54,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_CreateWidget_1 8C9C936F44FD7984F6CDF29849BE22A8,)  
+PinName="ZOrder"  DefaultValue="0" 
+      Begin Object Name="K2Node_CallFunction_118"
+         FunctionReference=(MemberName="AfterFightDialogue",MemberGuid=0820149E47A55A7CE6472ABE5844799F,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_10 9C9776B04046083D7D11148B0274CB1A,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_119"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_Knot_2 322A122246622D16F8D1BD9AD6B3EF8E,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_10 CF30667A4B67D6DCBE84E8A2EFE5E809,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="1.000000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_12"
+         FunctionReference=(MemberName="SetActorEnableCollision",bSelfContext=True)
+PinName="execute"   
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_Knot_3 F2D1D545469FCE4349697C9D3164665E,)  
+PinName="bNewActorEnableCollision"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_120"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+PinName="execute" LinkedTo=(K2Node_CallFunction_106 B23C0EB34ED25FD5DABA39AF9D203411,)  
+PinName="then" LinkedTo=(K2Node_Message_2 44A55E5F40449F3075269F989462FCCD,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="InString" LinkedTo=(K2Node_CallFunction_169 6B9C43BB452805312AAAD2BB277F6C83,) DefaultValue="Hello" 
+PinName="bPrintToScreen"  DefaultValue="true" 
+PinName="bPrintToLog"  DefaultValue="true" 
+PinName="TextColor"  DefaultValue="(R=0.000000,G=0.660000,B=1.000000,A=1.000000)" 
+PinName="Duration"  DefaultValue="2.000000" 
+PinName="Key"  DefaultValue="None" 
+      Begin Object Name="K2Node_CallFunction_121"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AudioComponent'",MemberName="FadeOut")
+PinName="execute" LinkedTo=(K2Node_CallFunction_87 42C1DC7B44481F6EC0994AA3D06E5C3D,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_88 648F9C5B4A6697DBD8CC24A512F03A55,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_56 106AFA6E4C2B12CDBC68C4A7F7D3ADF7,)  
+PinName="FadeOutDuration"  DefaultValue="2.000000" 
+PinName="FadeVolumeLevel"  DefaultValue="0.0" 
+PinName="FadeCurve"  DefaultValue="Linear" 
+      Begin Object Name="K2Node_CallFunction_122"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="GetCurrentDialogue")
+PinName="self" LinkedTo=(K2Node_VariableGet_51 F011836D497F7D26757E3EA5DEB89C0A,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_169 41B9342E454EB488FCA13ABD8C615144,)  
+      Begin Object Name="K2Node_CallFunction_123"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="SpawnSound2D")
+PinName="execute" LinkedTo=(K2Node_CallFunction_13 9490E0204E612A702AE2ECA04C4884B0,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_18 FE2429CA4B1F0040E8E8AC999499A695,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="Sound"   DefaultObject="/Game/SFX/Detective_Music_Loops/Credits/Credits_1A_wDrums.Credits_1A_wDrums"
+PinName="VolumeMultiplier"  DefaultValue="0.300000" 
+PinName="PitchMultiplier"  DefaultValue="1.000000" 
+PinName="StartTime"  DefaultValue="0.000000" 
+PinName="ConcurrencySettings"  DefaultValue="None" 
+PinName="bPersistAcrossLevelTransition"  DefaultValue="false" 
+PinName="bAutoDestroy"  DefaultValue="true" 
+PinName="ReturnValue" LinkedTo=(K2Node_VariableSet_18 06BC2D3845D959F8B59740B79FB3A829,)  
+      Begin Object Name="K2Node_CallFunction_124"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+         NodeComment="TEST DIALOGUE"
+PinName="execute"   
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_37 9C7340FE413188A2B9AF9A82A121E1D3,)  
+PinName="Dialogue"   DefaultObject="/Game/Narrative/Dialogues/Levels/L4BlackMarket/Entrance/L4_Entrance_BlackMarket_SaThoughts.L4_Entrance_BlackMarket_SaThoughts_C"
+PinName="PlayParams"  DefaultValue="(StartFromID=\" 
+PinName="PlayParams_StartFromID"  DefaultValue="L4_Entrance_BlackMarket_SaThoughts_DialogueNode_NPC_1" 
+PinName="PlayParams_Priority"  DefaultValue="-1" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_126"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="ToggleCombatMode",MemberGuid=17738BEA4AFFA3C211C40EB8C6043C94)
+PinName="execute" LinkedTo=(K2Node_VariableSet_20 D69AB247470F65BE510B0C99115D37C2,)  
+PinName="then" LinkedTo=(K2Node_ExecutionSequence_0 750CC0EC4280E971323F81A36057242B,)  
+PinName="self" LinkedTo=(K2Node_Knot_6 3D5ED8DC4A7F61A5A94EE7BF44D23169,)  
+      Begin Object Name="K2Node_CallFunction_13"
+         FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+         NodeComment="if z<0, use 360 - (-z)number. eg: -79=281"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_11 CD77DF97465184BBD1F38798304BCC1E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_123 99C329E6425ABF27444DFE88B7FEC98C,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_7 BD8648304BA37D39E90A818763F4CCB7,)  
+PinName="NewTransform"   
+PinName="NewTransform_Location"  DefaultValue="-473.779197,2539.866664,247.590903" 
+PinName="NewTransform_Rotation"  DefaultValue="0.000000,281.000000,0.000000" 
+PinName="NewTransform_Scale"  DefaultValue="1.000000,1.000000,1.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_14"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="K2_SetTimerDelegate")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_4 C54CC51F4ECCFDC0DE67FD9D50B5B329,)  
+PinName="then"   
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="Delegate" LinkedTo=(K2Node_CustomEvent_3 5485DC2749ECB30FABBD98ADCFFFD8AD,)  
+PinName="Time"  DefaultValue="0.500000" 
+PinName="bLooping"  DefaultValue="true" 
+PinName="InitialStartDelay"  DefaultValue="0.000000" 
+PinName="InitialStartDelayVariance"  DefaultValue="0.000000" 
+PinName="ReturnValue"   
+      Begin Object Name="K2Node_CallFunction_15"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_IntInt")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="A" LinkedTo=(K2Node_CallFunction_99 799B196143DF12116B3434A9E77B0351,) DefaultValue="0" 
+PinName="B"  DefaultValue="2" 
+PinName="ReturnValue" LinkedTo=(VTG_L2AfterFightBranch FAC602B148BA7140680DDAA6E75CE218,) DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_16"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+PinName="execute" LinkedTo=(K2Node_CallFunction_11 9C8B132B4CBDCDB35793B29FEB40796B,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_81 1A2AF8A4445FDA5CAB0A1AB2CFB7E513,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_4 2D1BCB3D431F1119B54DB1AFC3AE6835,)  
+PinName="NewMovementMode"  DefaultValue="MOVE_Walking" 
+PinName="NewCustomMode"  DefaultValue="0" 
+      Begin Object Name="K2Node_CallFunction_169"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="GetDisplayName")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="Object" LinkedTo=(K2Node_CallFunction_122 FCA548C44B7D16C09301C980188B7C7B,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_120 212CD2E946D4AA45046C6AA4F652AE24,)  
+      Begin Object Name="K2Node_CallFunction_17"
+         FunctionReference=(MemberName="PlayFightIntroSequence",MemberGuid=CA4718124C90913C6DAE9A9FE674479D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_IfThenElse_5 F45511564A64C210F4CA93A8F1E5C631,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_15 8402528E47504542A8EC09950E7F9A73,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_18"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_1 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_MacroInstance_3 2198DFDF447D13A00FA634B08713EA29,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="0.2" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_19"
+         FunctionReference=(MemberName="K2_SetActorRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_MacroInstance_3 CF123C94417BA864D31E9DBDCEB1D5F3,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_42 69D624144025B6BEF4AC60A2157BDC80,)  
+PinName="NewRotation"  DefaultValue="12.000000,89.000000,1.370000" 
+PinName="bTeleportPhysics"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_20"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Play")
+PinName="execute" LinkedTo=(K2Node_CallFunction_112 BBFC815547B25E146D2AE8A94CEF3D0B,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_5 23772EB94818D9A4ACBDAE93D9D5456E,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_108 C615B9244F9EBB63B45E99BD02D5F0B5,)  
+      Begin Object Name="K2Node_CallFunction_21"
+         FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_36 8D1E47424F8C26FD43D4E39E61D2A4E9,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_22"
+         FunctionReference=(MemberName="TeleportPlayer",MemberGuid=0CA1A37C4C075E52C64B39B09A082DAA,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_0 144937B34F2894675E58E08883811986,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_9 21165AAB45153C0EDA93A6AD879BD0F3,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_23"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_56 C55E2F9848CC11CB18C4A2BF5A99583D,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_57 3A4B6C7E4CFEB1247CDDDEAC9F196B2E,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_30 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="-886.088867,-37.841312,236.126465" 
+PinName="NewRotation"  DefaultValue="0.000000,80.000000,0.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_24"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ReturnValue" LinkedTo=(K2Node_DynamicCast_0 5387019F4457EFDDECE275B4D0DDA405,)  
+      Begin Object Name="K2Node_CallFunction_25"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="AddToViewport")
+PinName="execute" LinkedTo=(K2Node_CreateWidget_0 C83477F64BE8025CAD7869B08A66973D,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_CreateWidget_0 F697C5054F8CDD69FC4CD09033E37B8B,)  
+PinName="ZOrder"  DefaultValue="100" 
+      Begin Object Name="K2Node_CallFunction_26"
+         FunctionReference=(MemberName="K2_TeleportTo",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_9 CD77DF97465184BBD1F38798304BCC1E,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_6 3CE162A74203D426C53EE1826CF6A4A8,)  
+PinName="DestLocation"  DefaultValue="403.922552,2872.234555,56.930612" 
+PinName="DestRotation"  DefaultValue="0, 0, 0" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_27"
+         FunctionReference=(MemberName="Teleport Away fNPC",MemberGuid=1D476E474FAA200C029E788DA97B1DFB,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_107 AB9D8D834FEEA86B1BD2CB93F42673A2,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_67 205F9E884B5F0B0E800C32A33CC8EFDE,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_28"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_57 314D4C714323049B4E6EF8B0101149B2,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_CallFunction_47 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="968.566943,4733.377962,208.552086" 
+PinName="NewRotation"  DefaultValue="0.000000,83.000000,356.680000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_29"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_49 58A243EE406582CA014E668597AEAEB0,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_4 99F102C1408A3E73A07D2C91D280E7DC,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="1.900000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_30"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CallFunction_54 5819144340286EFA40F475891754ABE7,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_58 66E030BE47231471A66266903CBE7B8D,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/Thief/BP_GNPC_M_Thief_ElectronShop.BP_GNPC_M_Thief_ElectronShop_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_23 0A95A57A4F579C0AB7DD2A8856D241A0,)  
+      Begin Object Name="K2Node_CallFunction_31"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+PinName="execute" LinkedTo=(K2Node_CallFunction_55 ABBC71154BF58F95F646D0A5B4A0A19B,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_43 2EC5461A4A88655DFB8347AE2FF8A380,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_11 BDC5E31542F69A3E86381496270E875B,)  
+PinName="Dialogue"   DefaultObject="/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Freemove_Street_NPC.L2_Freemove_Street_NPC_C"
+PinName="PlayParams"  DefaultValue="(StartFromID=\" 
+PinName="PlayParams_StartFromID"  DefaultValue="L2_Street_NPC_DialogueNode_NPC_ps5conversationbystore" 
+PinName="PlayParams_Priority"  DefaultValue="2" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_32"
+         FunctionReference=(MemberName="DisableInput",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_10 0FF3DDAC4A91814A71E2E28E5F5EFC51,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_Knot_3 F2D1D545469FCE4349697C9D3164665E,)  
+PinName="PlayerController"   
+      Begin Object Name="K2Node_CallFunction_33"
+         FunctionReference=(MemberName="SetActorHiddenInGame",bSelfContext=True)
+PinName="execute"   
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_Knot_3 F2D1D545469FCE4349697C9D3164665E,)  
+PinName="bNewHidden"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_34"
+         FunctionReference=(MemberName="SetActorTickEnabled",bSelfContext=True)
+PinName="execute"   
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_Knot_3 F2D1D545469FCE4349697C9D3164665E,)  
+PinName="bEnabled"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_35"
+         FunctionReference=(MemberName="L2_PlayEntrySequence+ActionMode",MemberGuid=87DBEE7F4E6285DB78864998FDB2AAC4,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_63 A69090754797A612315C4390B66896F9,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_36"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute"   
+PinName="then" LinkedTo=(K2Node_CallFunction_21 D24E825C412F29B791C8C48658A3DCC2,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="1.500000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_37"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+PinName="self" LinkedTo=(K2Node_VariableGet_61 32F3BF3A48D30D0FC417CEB83A0327C5,)  
+PinName="ReturnValue" LinkedTo=(K2Node_Message_1 4C7F177E4D1B14ED7D692F90FFF5F0BD,)  
+      Begin Object Name="K2Node_CallFunction_39"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PlayerController'",MemberName="SetViewTargetWithBlend")
+PinName="execute" LinkedTo=(K2Node_CallFunction_67 8EB32E184F071A1AFFE4D5A5BFA39F54,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_95 65E323534AD79012ED49AE808D25F5D7,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_12 FF8028B84560595BCA38948FF3722B5C,)  
+PinName="NewViewTarget" LinkedTo=(K2Node_VariableGet_20 EF7A5BBE4512DD1D5912F4B72F59A6A4,)  
+PinName="BlendTime"  DefaultValue="0.500000" 
+PinName="BlendFunc"  DefaultValue="VTBlend_EaseOut" 
+PinName="BlendExp"  DefaultValue="0.000000" 
+PinName="bLockOutgoing"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_4"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelEntrySequenceComponent'",MemberName="CreateEntryPlayer")
+PinName="execute" LinkedTo=(K2Node_CallFunction_29 A7A040574CCB5587CAB780BE1BA1BC4D,)  
+PinName="then" LinkedTo=(K2Node_Message_1 0A6882A74F17DDC5A0A69089A468D3F4,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_57 2F7B3F6649A68A8A407A9E85ED677E0F,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_114 87D9EC2A4F0E5AB0902BB2B3C30245F2,K2Node_CallFunction_5 F5B88CC7423F27189B92369B256C0CC5,K2Node_AddDelegate_1 EA361B0F44B82A39E2C95AB923B2E324,)  
+      Begin Object Name="K2Node_CallFunction_40"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequencePlayer'",MemberName="CreateLevelSequencePlayer")
+PinName="execute" LinkedTo=(K2Node_CallFunction_90 5540F33541A2E9DDF9F8E59772DD9ADB,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_113 EC67744B43E893FA676AF7BC0D5C8763,)  
+PinName="self"   DefaultObject="/Script/LevelSequence.Default__LevelSequencePlayer"
+PinName="WorldContextObject"   
+PinName="LevelSequence"   DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation"
+PinName="Settings"   
+PinName="Settings_bAutoPlay"  DefaultValue="False" 
+PinName="Settings_LoopCount"  DefaultValue="(Value=0)" 
+PinName="Settings_PlayRate"  DefaultValue="1.000000" 
+PinName="Settings_StartTime"  DefaultValue="0.000000" 
+PinName="Settings_bRandomStartTime"  DefaultValue="False" 
+PinName="Settings_bRestoreState"  DefaultValue="False" 
+PinName="Settings_bDisableMovementInput"  DefaultValue="False" 
+PinName="Settings_bDisableLookAtInput"  DefaultValue="False" 
+PinName="Settings_bHidePlayer"  DefaultValue="False" 
+PinName="Settings_bHideHud"  DefaultValue="true" 
+PinName="Settings_bDisableCameraCuts"  DefaultValue="False" 
+PinName="Settings_bPauseAtEnd"  DefaultValue="False" 
+PinName="OutActor" LinkedTo=(K2Node_CallFunction_9 8334B94747281805F0AB90881E55A588,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_1 EB15E5B042C2C29F4DCA229ABCB7B62B,K2Node_AddDelegate_0 598BF69A42FDFDBC17F462AB3A0DE9A0,K2Node_CallFunction_113 F4A5E09F4C52E5DDFDA50A8E2B52AFE6,)  
+      Begin Object Name="K2Node_CallFunction_41"
+         FunctionReference=(MemberName="FinishSequenceForceLookReturnToPlayer",MemberGuid=10C89D1D4196BD425C46F2AF25480B17,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_1 B0E6D54147EC0152E1EAC6826FA64CE6,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_14 95744E3E43E6CC179D0EDF8D398ED2D3,)  
+PinName="self"   
+PinName="ForceLookAtTarget"  DefaultValue="true" 
+PinName="UsePitch"  DefaultValue="true" 
+PinName="BlendTime"  DefaultValue="0.300000" 
+PinName="ReturnLookTarget" LinkedTo=(K2Node_VariableGet_41 3002991C41E99B0B8AE517A267E04C1A,)  
+      Begin Object Name="K2Node_CallFunction_42"
+         FunctionReference=(MemberName="Fade2s_AddDelayAfter",MemberGuid=1AE496B84345D9844D9D5BBF8594EAFE,bSelfContext=True)
+PinName="execute" LinkedTo=(VTG_L2CompleteAfterFight C7C7FA624AB9AFFBDC4B35AA66BB234B,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_43"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_31 EA5BFBAA4A3C4A473535F38C170FD13C,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_66 5BD7F09B47420FA0CE7C8C92AEF390ED,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="2.000000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_44"
+         FunctionReference=(MemberName="CameraWorkLastFrame",MemberGuid=AAF2EED540B55A480ECA41BB853ED17B,bSelfContext=True)
+PinName="execute"   
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_45"
+         FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+         NodeComment="if z<0, use 360 - (-z)number. eg: -79=281"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_11 5959355645A84085FB7301BB7EE275F0,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_Knot_1 A4212D70432CAE48323A2E8D0D919F23,)  
+PinName="NewTransform"   
+PinName="NewTransform_Location"  DefaultValue="-541.419495,1976.867065,249.269821" 
+PinName="NewTransform_Rotation"  DefaultValue="0.000000,281.000000,0.000000" 
+PinName="NewTransform_Scale"  DefaultValue="1.000000,1.000000,1.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="true" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_46"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_12 CBB36174499A3A65BD9D42A2D1F0D461,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_19 B45838734F9E87DD648C0BB6A4965F1E,)  
+PinName="NewLocation"  DefaultValue="5.594885,5961.038478,247.591489" 
+PinName="NewRotation"  DefaultValue="0.000000,262.000000,0.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_47"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CallFunction_58 5819144340286EFA40F475891754ABE7,)  
+PinName="then" LinkedTo=(K2Node_Knot_0 7767183349DA237E9571599D2DDD4873,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/FemaleClient/BP_FemaleClient_StillNPC.BP_FemaleClient_StillNPC_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_28 BC1A5E3548CDF6E73F3DA18F73807235,)  
+      Begin Object Name="K2Node_CallFunction_48"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_21 B50C80E443171051B26C6CA89CBCA26E,)  
+PinName="then" LinkedTo=(K2Node_PlayMontage_1 B980AA8E4E9504A5D011D7B4A9676CE9,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_F_Somb.BP_GNPC_F_Somb_C"
+PinName="ReturnValue" LinkedTo=(K2Node_VariableGet_22 84F8EE284BDFD8855D3C9DB70545FFD0,)  
+      Begin Object Name="K2Node_CallFunction_49"
+         FunctionReference=(MemberName="Fade",MemberGuid=3E5C3A664FBBF17A32F67D92AEA3E89C,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_0 7C56B0F641C8FFD02363E7923D747417,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_29 D37D2C074394E99734C86A8F99DF4445,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_5"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelEntrySequenceComponent'",MemberName="PlayEntryPlayer")
+PinName="execute" LinkedTo=(K2Node_Message_1 C0B0E22949BEF83AB75F6DBA70B00C86,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_114 8688F94A4E4092BAB63A11B17855B359,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_57 2F7B3F6649A68A8A407A9E85ED677E0F,)  
+PinName="InPlayer" LinkedTo=(K2Node_CallFunction_4 D2426FC54962CBEE368814AB6D106FD0,)  
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_50"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_61 5819144340286EFA40F475891754ABE7,)  
+PinName="then" LinkedTo=(K2Node_PlayMontage_2 B980AA8E4E9504A5D011D7B4A9676CE9,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_61 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="-884.354762,830.713846,228.631584" 
+PinName="NewRotation"  DefaultValue="0.000000,350.000000,0.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_51"
+         FunctionReference=(MemberName="Set BackgroundNPC Initial Location",MemberGuid=0D2BBCCB45D54CC5B30E4CBE0C530258,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_20 2EF4CF524CDCECA14E61AC975D2500A1,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_69 0411F64949FE012C2C225CAE1D66F0AF,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_52"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_PlayMontage_1 C5EA298A425FE3E6C70E8F99C83FA45F,)  
+PinName="then" LinkedTo=(K2Node_PlayMontage_0 B980AA8E4E9504A5D011D7B4A9676CE9,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_M_HoboDante.BP_GNPC_M_HoboDante_C"
+PinName="ReturnValue" LinkedTo=(K2Node_VariableGet_23 23A526104765ED5B515E7EB5A1C1189E,)  
+      Begin Object Name="K2Node_CallFunction_53"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute"   
+PinName="then" LinkedTo=(K2Node_PlayMontage_3 B980AA8E4E9504A5D011D7B4A9676CE9,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_62 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="734.031046,2091.042056,268.686219" 
+PinName="NewRotation"  DefaultValue="0.000000,83.000000,356.680000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_54"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_IfThenElse_6 5959355645A84085FB7301BB7EE275F0,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_30 66E030BE47231471A66266903CBE7B8D,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_F_Somb.BP_GNPC_F_Somb_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_56 0A95A57A4F579C0AB7DD2A8856D241A0,)  
+      Begin Object Name="K2Node_CallFunction_55"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_19 F8C816D64F42F2F3444C278910CC73D4,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_31 6DA805494E65C38E7C016588458A2214,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="1.500000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_56"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_Knot_0 A0BA2346457C931C8034ED9988AD32A3,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_23 40F137804E269D3626E951A4B705D64D,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_54 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="-838.756714,136.527298,228.631592" 
+PinName="NewRotation"  DefaultValue="0.000000,115.000000,0.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_57"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_23 C55E2F9848CC11CB18C4A2BF5A99583D,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_28 3A4B6C7E4CFEB1247CDDDEAC9F196B2E,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_58 C6A72A84442F1A890D50818C8ECC43EF,)  
+PinName="NewLocation"  DefaultValue="734.031046,2091.042056,268.686219" 
+PinName="NewRotation"  DefaultValue="0.000000,83.000000,356.680000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_58"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CallFunction_30 5819144340286EFA40F475891754ABE7,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_47 66E030BE47231471A66266903CBE7B8D,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_M_HoboDante.BP_GNPC_M_HoboDante_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_57 BC1A5E3548CDF6E73F3DA18F73807235,)  
+      Begin Object Name="K2Node_CallFunction_59"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="BP_ActionLevel",MemberGuid=26C4A3EB446D2D718BDD9EAAA198C701)
+PinName="execute" LinkedTo=(K2Node_VariableSet_16 B3001DD547437FEAABA14F9CB385EE25,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_0 58F3F8FB48D8DADD3D1B39979BBF52C1,)  
+      Begin Object Name="K2Node_CallFunction_6"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_2 31748B184F2714199D9FCC8B2358C200,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_11 91B923594E5DCB6C349C029467A7B68A,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C"
+PinName="ReturnValue"   
+      Begin Object Name="K2Node_CallFunction_61"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_22 B50C80E443171051B26C6CA89CBCA26E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_50 40F137804E269D3626E951A4B705D64D,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_F_Somb.BP_GNPC_F_Somb_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_50 0A95A57A4F579C0AB7DD2A8856D241A0,K2Node_VariableGet_24 84F8EE284BDFD8855D3C9DB70545FFD0,)  
+      Begin Object Name="K2Node_CallFunction_62"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_PlayMontage_2 C5EA298A425FE3E6C70E8F99C83FA45F,)  
+PinName="then"   
+PinName="self"   DefaultObject="/Script/Engine.Default__GameplayStatics"
+PinName="WorldContextObject"   
+PinName="ActorClass"   DefaultObject="/Game/Characters/NPC/GenericOnes/BP_GNPC_M_HoboDante.BP_GNPC_M_HoboDante_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_53 BC1A5E3548CDF6E73F3DA18F73807235,K2Node_VariableGet_25 23A526104765ED5B515E7EB5A1C1189E,)  
+      Begin Object Name="K2Node_CallFunction_63"
+         FunctionReference=(MemberName="L2_InitializeNPC",MemberGuid=9CECEAA943631B5EB8733CA4C39D7165,bSelfContext=True)
+PinName="execute" LinkedTo=(VTG_L2AfterFightBranch 77F429B845CA99A1D542C4927BAD905C,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_35 E7EECD364F386C6BE12226A8603853D9,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_64"
+         FunctionReference=(MemberName="L2_Activate Level Manager",MemberGuid=F117CA1F49058D1E226B9D8033BC466A,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_6 E9B81C0D41AA4E716F59A996AB9D5F71,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_65"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="IsPlaying")
+PinName="self" LinkedTo=(K2Node_CallFunction_108 C615B9244F9EBB63B45E99BD02D5F0B5,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_72 C814B31347F82BE0E2E19AA15657C408,) DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_66"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+PinName="execute" LinkedTo=(K2Node_CallFunction_43 ABBC71154BF58F95F646D0A5B4A0A19B,)  
+PinName="then"   
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="InString" LinkedTo=(K2Node_CallFunction_72 7394CCCC43AF1AFF378EF0B84D49038D,) DefaultValue="Hello" 
+PinName="bPrintToScreen"  DefaultValue="true" 
+PinName="bPrintToLog"  DefaultValue="true" 
+PinName="TextColor"  DefaultValue="(R=0.000000,G=0.660000,B=1.000000,A=1.000000)" 
+PinName="Duration"  DefaultValue="2.000000" 
+PinName="Key"  DefaultValue="None" 
+      Begin Object Name="K2Node_CallFunction_67"
+         FunctionReference=(MemberName="TeleportfEnmToFront",MemberGuid=44BF000249837A8277F91F937C2B341E,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_27 A6357B50479A0616131A41B6F3875585,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_39 91B923594E5DCB6C349C029467A7B68A,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_68"
+         FunctionReference=(MemberName="K2_TeleportTo",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_13 CD77DF97465184BBD1F38798304BCC1E,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_6 3CE162A74203D426C53EE1826CF6A4A8,)  
+PinName="DestLocation"  DefaultValue="-559.922451,1582.050859,234.913217" 
+PinName="DestRotation"  DefaultValue="0.000000,281.000000,0.000000" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_69"
+         FunctionReference=(MemberName="Set FNPC Initial Position",MemberGuid=07A30E254408FF11FA96299BF30F6C6C,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_51 F1754E8048943FB8C75237A25052B21E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_70 87D23F4F4BD19DC34C83BF8DC3D40CB2,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_7"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Play")
+PinName="execute" LinkedTo=(K2Node_CallFunction_92 F599EE494FA043CCBB956C91707AAB77,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_115 4ADB764A4927DCFD65F02E909B553122,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_92 59CDD4424E90E4BCE2787D8A73FE5952,)  
+      Begin Object Name="K2Node_CallFunction_70"
+         FunctionReference=(MemberName="Set Enm Initial Position",MemberGuid=E603BA6F4A661E8FF2F4CA9EEDA65C48,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_69 9E218645482DA972B39C39883AC8B2E9,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_76 90638BBB492DF823F23F4AA89A08F57B,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_71"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C'",MemberName="ActivateCollision",MemberGuid=63978BFE4D95D4F298292CAEEE3CA450)
+PinName="execute" LinkedTo=(K2Node_AssignDelegate_0 6DBC10C04CD90CF97ADBC09F5CDA8751,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_50 FAF6A65E475007DC34E614BED906E89E,)  
+      Begin Object Name="K2Node_CallFunction_72"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetStringLibrary'",MemberName="Conv_BoolToString")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetStringLibrary"
+PinName="InBool" LinkedTo=(K2Node_CallFunction_65 8EB87F2D4F8D54A1CDFEAF8792E05533,) DefaultValue="false" 
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_66 D5D174A54C0740FD04D15EA54B95E0B2,)  
+      Begin Object Name="K2Node_CallFunction_73"
+         FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_5 2CBEEBF64E7EB204D1B8ADABA0A07C26,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_74 648F9C5B4A6697DBD8CC24A512F03A55,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_74"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_73 17E41886493DDB2B95DA1BAF58632131,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_96 A7A8DBF942A10ED467C104849F1EC13C,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="0.2" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_75"
+         FunctionReference=(MemberName="PlaySequence_Robbery",MemberGuid=3057188146ABCFE25C3E79BC997E0F78,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SwitchName_1 A4C873794696BAFF7E7CE0A26751B171,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_76"
+         FunctionReference=(MemberName="SetActorHiddenInGame",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_70 71154E2C4E608A495216F5BD1CE3ADCC,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_33 CB5D1C4144CE9E0ADBCC9BA1C12BB67B,)  
+PinName="bNewHidden"  DefaultValue="true" 
+      Begin Object Name="K2Node_CallFunction_77"
+         FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_98 C898D75D4BF5C1D3F96476AB0CB380F7,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_34 CB5D1C4144CE9E0ADBCC9BA1C12BB67B,)  
+PinName="NewLocation"  DefaultValue="-648.626816,4915.098356,257.474564" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_78"
+         FunctionReference=(MemberName="NPC Hype Ends",MemberGuid=C79CD81743679E4CDD4B8EA2D676C07B,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_1 CA3368384CA6808C2AC38BB2E2CB3B69,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_79"
+         FunctionReference=(MemberName="NPCHyping",MemberGuid=D2D2CD294C1A10A7C786779F18500097,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_12 0250DB4444AED2B91952AEA446AEAB34,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_8"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="BP_ActionLevel",MemberGuid=26C4A3EB446D2D718BDD9EAAA198C701)
+PinName="execute"   
+PinName="then" LinkedTo=(K2Node_VariableSet_17 011717714436A38594FE53894F73FB7F,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_58 2D80EF5649A7F12FDD9C018F1B378A83,)  
+      Begin Object Name="K2Node_CallFunction_80"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+PinName="execute" LinkedTo=(K2Node_SwitchName_1 9452BB2B4076CDD45E75C49B7EA90D56,)  
+PinName="then"   
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="InString"  DefaultValue="FailedMatch" 
+PinName="bPrintToScreen"  DefaultValue="true" 
+PinName="bPrintToLog"  DefaultValue="true" 
+PinName="TextColor"  DefaultValue="(R=0.000000,G=0.660000,B=1.000000,A=1.000000)" 
+PinName="Duration"  DefaultValue="2.000000" 
+PinName="Key"  DefaultValue="None" 
+      Begin Object Name="K2Node_CallFunction_81"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_16 F9743A204552BE61D2ECEAB38D9CE139,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_85 DB4FBE7345ABC49602425088825902B9,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="0.600000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_82"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+         NodeComment="Female Client Conv"
+PinName="execute" LinkedTo=(K2Node_Message_0 209A33664CD03E9F20DC749B294FAA24,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_37 9C7340FE413188A2B9AF9A82A121E1D3,)  
+PinName="Dialogue"   DefaultObject="/Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Street_NPC.L2_Street_NPC_C"
+PinName="PlayParams"  DefaultValue="(StartFromID=\" 
+PinName="PlayParams_StartFromID"  DefaultValue="L2_Street_NPC_DialogueNode_NPC_11" 
+PinName="PlayParams_Priority"  DefaultValue="-1" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_83"
+         FunctionReference=(MemberName="PlayFightIntroSequence",MemberGuid=CA4718124C90913C6DAE9A9FE674479D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SwitchName_1 8DB1324F4BFD39FDF519C186EC0AD6BD,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_84"
+         FunctionReference=(MemberName="AfterFightDialogue",MemberGuid=0820149E47A55A7CE6472ABE5844799F,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SwitchName_1 67CC354C42FC6C556C414AA88374D353,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_85"
+         FunctionReference=(MemberName="AfterFightDialogue",MemberGuid=0820149E47A55A7CE6472ABE5844799F,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_81 2DDA90054A63B2F8F3C03CBDCACCB6F9,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_11 618EB2EA4D0FBA65AAE2A481A16C7BFB,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_86"
+         FunctionReference=(MemberName="RobberDialogue",MemberGuid=7919320744C278978AA6B8A2B9FC4972,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_IfThenElse_8 5959355645A84085FB7301BB7EE275F0,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_2 4EB259D34591254EB4D74AAE71DAAC41,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_87"
+         FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_15 90F45D074D60F053F59D328476247171,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_121 90F1D4034602EF4282599BA21A325267,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_32 2B9C82C942792CAA818E2FA23259C962,K2Node_VariableGet_49 FAF6A65E475007DC34E614BED906E89E,)  
+      Begin Object Name="K2Node_CallFunction_88"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_121 54755B624D1BF84E201F3AB6DC957D92,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_89 A0C063734A4F733F2BAF6D8E49EA54C7,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="0.500000" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_89"
+         FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_88 5540F33541A2E9DDF9F8E59772DD9ADB,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_90 648F9C5B4A6697DBD8CC24A512F03A55,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_9"
+         FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+PinName="execute"   
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_CallFunction_40 F91970AE4F1A3FD6E93E58868D969A30,)  
+      Begin Object Name="K2Node_CallFunction_90"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+PinName="execute" LinkedTo=(K2Node_CallFunction_89 17E41886493DDB2B95DA1BAF58632131,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_40 DBCF8BBA4C127748F17881BFC8B9C997,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetSystemLibrary"
+PinName="WorldContextObject"   
+PinName="Duration"  DefaultValue="0.2" 
+PinName="LatentInfo"  DefaultValue="(Linkage=-1,UUID=-1,ExecutionFunction=\" 
+      Begin Object Name="K2Node_CallFunction_91"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSaveCoordinator'",MemberName="AutoSave")
+PinName="execute" LinkedTo=(K2Node_CallFunction_96 89B9012D4E570E0ABBAB91AE7C948E22,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_103 EEE3181E47748F924FCF59BC68378729,)  
+PinName="self" LinkedTo=(K2Node_GetSubsystem_0 F8A043A44A30CD13E1475298D828BC40,)  
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_92"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequencePlayer'",MemberName="CreateLevelSequencePlayer")
+PinName="execute" LinkedTo=(K2Node_VariableSet_3 56C8774A4011B395653233B8D56644BE,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_7 24A7338E4FF3708646E3B8835CF738B9,)  
+PinName="self"   DefaultObject="/Script/LevelSequence.Default__LevelSequencePlayer"
+PinName="WorldContextObject"   
+PinName="LevelSequence" LinkedTo=(K2Node_VariableSet_4 F80632B148D2B9D8CD70729C02BA9A6F,)  
+PinName="Settings"   
+PinName="Settings_bAutoPlay"  DefaultValue="False" 
+PinName="Settings_LoopCount"  DefaultValue="(Value=0)" 
+PinName="Settings_PlayRate"  DefaultValue="1.000000" 
+PinName="Settings_StartTime"  DefaultValue="0.000000" 
+PinName="Settings_bRandomStartTime"  DefaultValue="False" 
+PinName="Settings_bRestoreState"  DefaultValue="False" 
+PinName="Settings_bDisableMovementInput"  DefaultValue="False" 
+PinName="Settings_bDisableLookAtInput"  DefaultValue="False" 
+PinName="Settings_bHidePlayer"  DefaultValue="False" 
+PinName="Settings_bHideHud"  DefaultValue="true" 
+PinName="Settings_bDisableCameraCuts"  DefaultValue="False" 
+PinName="Settings_bPauseAtEnd"  DefaultValue="False" 
+PinName="OutActor"   
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_7 EB15E5B042C2C29F4DCA229ABCB7B62B,K2Node_AssignDelegate_0 E5B1CAD54B6FAAD60E0390B9BB26AD3C,K2Node_CallFunction_115 83EC878F4BA8E6EC0C8F2A9C94E04D4E,)  
+      Begin Object Name="K2Node_CallFunction_93"
+         FunctionReference=(MemberName="LockPlayerInput",MemberGuid=039CCA55482C1150072BDDACF667D176,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_26 44A74CFE477F78F58B54D8A6E683B755,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_106 9D7214D1468C6342A3CE5A920DB21183,)  
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_94"
+         FunctionReference=(MemberName="L2_EnterCombat",MemberGuid=5E95B4A04E37EE21D27B7AA17012EE92,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_Knot_4 50E06F184D69B71710323C942D1CE907,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CallFunction_95"
+         FunctionReference=(MemberName="EnableInput",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_39 9C8B132B4CBDCDB35793B29FEB40796B,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_104 87D11E3D4F2367FA3676C9AD75C43630,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_20 EF7A5BBE4512DD1D5912F4B72F59A6A4,)  
+PinName="PlayerController" LinkedTo=(K2Node_VariableGet_12 FF8028B84560595BCA38948FF3722B5C,)  
+      Begin Object Name="K2Node_CallFunction_96"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSaveCoordinator'",MemberName="SetPersistentInt")
+PinName="execute" LinkedTo=(K2Node_CallFunction_74 5540F33541A2E9DDF9F8E59772DD9ADB,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_91 8EA99528462BE7F3549F8C92EA22AAA8,)  
+PinName="self" LinkedTo=(K2Node_GetSubsystem_0 F8A043A44A30CD13E1475298D828BC40,)  
+PinName="Key"  DefaultValue="L2StreetFightPhase" 
+PinName="Value"  DefaultValue="1" 
+      Begin Object Name="K2Node_CallFunction_98"
+         FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_14 CBB36174499A3A65BD9D42A2D1F0D461,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_77 576DD45C4BE8597A68F1B9A3ABAC4E56,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_9 0F01A0B340AC3C1B5C98B7BC6D372710,)  
+PinName="NewLocation"  DefaultValue="-372.011417,3079.386851,234.913234" 
+PinName="NewRotation"  DefaultValue="0.000000,181.000000,0.000000" 
+PinName="bSweep"  DefaultValue="false" 
+PinName="SweepHitResult"   
+PinName="bTeleport"  DefaultValue="false" 
+PinName="ReturnValue"  DefaultValue="false" 
+      Begin Object Name="K2Node_CallFunction_99"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSaveCoordinator'",MemberName="GetPersistentInt")
+PinName="self" LinkedTo=(K2Node_GetSubsystem_1 F8A043A44A30CD13E1475298D828BC40,)  
+PinName="Key"  DefaultValue="L2StreetFightPhase" 
+PinName="DefaultValue"  DefaultValue="0" 
+PinName="ReturnValue" LinkedTo=(K2Node_PromotableOperator_1 20CF6BD545BBC08496C5E6AEC353ACC5,K2Node_CallFunction_15 8CF41B3944E99666AC746FB0CA2EF5AB,) DefaultValue="0" 
+      Begin Object Name="VTG_L2CompleteAfterFight"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGL2FightStateComponent'",MemberName="CompleteAfterFight")
+         NodeComment="Restore final NPC/player state, persist phase 2 before dialogue"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_16 0752FA824E38FC040E2C49AFBE263964,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_42 8C31416A453F0C3C1D77ECA94322D653,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_35 EF27A3394C32A4A804418085A1E98262,)  
+PinName="FemaleClient" LinkedTo=(K2Node_VariableGet_53 D8389309464F14E7E52D1A9DD4701F80,)  
+      Begin Object Name="VTG_L2ResumeAfterFight"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGL2FightStateComponent'",MemberName="ResumeAfterFight")
+         NodeComment="Wait for OnSlotLoaded; restore NPCs without replaying fight or moving saved player"
+PinName="execute" LinkedTo=(VTG_L2AfterFightBranch 4D96B099452AF9D991668A8921DCA7B5,)  
+PinName="then"   
+PinName="self" LinkedTo=(K2Node_VariableGet_54 BDD7F7AD4ABC6256F4C97697806462E5,)  
+PinName="FemaleClient" LinkedTo=(K2Node_VariableGet_55 4BAC31EB42E2599380106EA584479383,)  
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_0"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+         NodeComment="NPR"
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_8 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_6 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="ColorContrastDf0" 
+PinName="ParameterValue"  DefaultValue="0.100000" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_1"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+         NodeComment="Skywell"
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_5 09748C144F7C2C6D59BE7294E28E87EE,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_18 AFF9C96E414F836187D0CB905F55694A,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/EnvArt/EnvMaterial/MPC_VTGCityAssets.MPC_VTGCityAssets"
+PinName="ParameterName"  DefaultValue="SkyWell_LightIntensity(DefaultForDay10,Viewport3.6)" 
+PinName="ParameterValue"  DefaultValue="1.500000" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_2"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+         NodeComment="NPR"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_28 766C4A194DAFED6F2C9635894D4BF77C,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_3 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="NPRBrightnessOverall(Viswindow230" 
+PinName="ParameterValue"  DefaultValue="9.000000" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_3"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+         NodeComment="NPR"
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_2 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_4 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="ShadowIntensity(-1Dark+1Light)Df2" 
+PinName="ParameterValue"  DefaultValue="2.700000" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_4"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+         NodeComment="NPR"
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_3 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_8 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="Sa_MultiplyBrightnessOnEyes" 
+PinName="ParameterValue"  DefaultValue="1.500000" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_5"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetVectorParameterValue")
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_6 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_1 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="NPRColorBlend" 
+PinName="ParameterValue" LinkedTo=(K2Node_VariableGet_36 5644E83B4302BAD1CD9B9797BB85FF60,)  
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_6"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_0 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_5 3C77090C4A1DE8A712A04FAC6E2EF424,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="Sa_EyeVariation_1Bloodshot" 
+PinName="ParameterValue"  DefaultValue="0.0" 
+      Begin Object Name="K2Node_CallMaterialParameterCollectionFunction_8"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+PinName="execute" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_4 D8F2A6604CC5B27905E75DA921EFEC2E,)  
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_0 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMaterialLibrary"
+PinName="WorldContextObject"   
+PinName="Collection"   DefaultObject="/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor"
+PinName="ParameterName"  DefaultValue="ColorSaturationDf1" 
+PinName="ParameterValue"  DefaultValue="0.900000" 
+      Begin Object Name="K2Node_CallParentFunction_0"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+         NodeComment="The Child\'s Event Begin play overides the Parent, so Add This"
+PinName="execute" LinkedTo=(K2Node_Event_0 9900A2724223757C540E7999B921E061,)  
+PinName="then"   
+PinName="self"   
+      Begin Object Name="K2Node_CreateWidget_0"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_25 410E3D2E4CADF6926BFC069C9D011389,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_25 0DADFAC4431E0ED7DA2D929DB4C56D4D,)  
+PinName="Class" LinkedTo=(K2Node_VariableGet_8 5BB8AE6C44CD1ED6E38702B4F6D1947C,)  
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_25 84ED6C4946F94681CA6178A55E836730,)  
+PinName="OwningPlayer"   
+      Begin Object Name="K2Node_CreateWidget_1"
+PinName="execute" LinkedTo=(K2Node_ExecutionSequence_0 42DF431643D1B565472F428DD368B153,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_117 CD5FFDF44F8E2D17EEB53FB7F6684B82,)  
+PinName="Class"   DefaultObject="/Game/Widget/Tutorials/WBP_Tutorial_Battle.WBP_Tutorial_Battle_C"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_117 58A6B9104ED1B14E8368138FDA7D25C6,)  
+PinName="OwningPlayer"   
+      Begin Object Name="K2Node_CustomEvent_0"
+         CustomFunctionName="L2_PlayEntrySequence+ActionMode"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_49 2BD96CF74C2974036C45F2A4FA386560,)  
+      Begin Object Name="K2Node_CustomEvent_1"
+         CustomFunctionName="OnFinished_L2EntrySequence"
+PinName="OutputDelegate" LinkedTo=(K2Node_AddDelegate_1 35CF930742CFDF2AFE06A5A942F83308,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_41 838946A4447A14DDD396F392F09A3637,)  
+      Begin Object Name="K2Node_CustomEvent_10"
+         CustomFunctionName="Disable and Hide Player "
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_32 41985E9D4160C0762D7F27826716F099,)  
+      Begin Object Name="K2Node_CustomEvent_11"
+         CustomFunctionName="TeleportfEnmToFront"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_13 B69ED2084EF5AB633A7017954588DC5E,)  
+      Begin Object Name="K2Node_CustomEvent_12"
+         CustomFunctionName="Set Enm Initial Position"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_46 A42D291E4987456D90B70283A28AF703,)  
+      Begin Object Name="K2Node_CustomEvent_13"
+         CustomFunctionName="TeleportfNPCToFront"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_68 C6CC866F4F08AEC14C50A0BEAE7F9DB8,)  
+      Begin Object Name="K2Node_CustomEvent_14"
+         CustomFunctionName="Set FNPC Initial Position"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_98 A42D291E4987456D90B70283A28AF703,)  
+      Begin Object Name="K2Node_CustomEvent_15"
+         CustomFunctionName="PlayAfterFightSequence"
+         NodeComment="After Fight LS"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_87 6198BA7348D6C816B813A28E4F36C25C,)  
+      Begin Object Name="K2Node_CustomEvent_16"
+         CustomFunctionName="OnFinished_AfterFight"
+PinName="OutputDelegate" LinkedTo=(K2Node_AddDelegate_0 AF27DAE746464C9196C5A699C644794E,)  
+PinName="then" LinkedTo=(VTG_L2CompleteAfterFight 9BB6B261441F54E6B8684F97EEDA9223,)  
+      Begin Object Name="K2Node_CustomEvent_17"
+         CustomFunctionName="Teleport Away fEnm"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_10 B69ED2084EF5AB633A7017954588DC5E,)  
+      Begin Object Name="K2Node_CustomEvent_18"
+         CustomFunctionName="Set BackgroundNPC Initial Location"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_IfThenElse_6 0ECF9CD14AC1950B97861D9670AB1567,)  
+      Begin Object Name="K2Node_CustomEvent_19"
+         CustomFunctionName="RobberDialogue"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_55 2EC5461A4A88655DFB8347AE2FF8A380,)  
+      Begin Object Name="K2Node_CustomEvent_2"
+         CustomFunctionName="CameraWorkLastFrame"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_6 C808FC2A4BFA51FF860E93B2A4038AB7,)  
+      Begin Object Name="K2Node_CustomEvent_20"
+         CustomFunctionName="L2_InitializeNPC"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_51 5C3C546D4B72698F597E6B89EB2C0128,)  
+      Begin Object Name="K2Node_CustomEvent_21"
+         CustomFunctionName="NPC Hype Ends"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_48 66E030BE47231471A66266903CBE7B8D,)  
+      Begin Object Name="K2Node_CustomEvent_22"
+         CustomFunctionName="NPCHyping"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_61 66E030BE47231471A66266903CBE7B8D,)  
+      Begin Object Name="K2Node_CustomEvent_23"
+         CustomFunctionName="L2_EnterCombat"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_107 BF6A7F884118E815409C26B8D6AAEE3E,)  
+      Begin Object Name="K2Node_CustomEvent_24"
+         CustomFunctionName="L2_Activate Level Manager"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_109 349BFD124C94F1F86C2A2D8A3FA06516,)  
+      Begin Object Name="K2Node_CustomEvent_25"
+         CustomFunctionName="Fade"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CreateWidget_0 176A262B4757BED55747D8A9962D6B46,)  
+      Begin Object Name="K2Node_CustomEvent_26"
+         CustomFunctionName="AfterFightDialogue"
+         NodeComment="L2StreetLastDialogue"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_93 CEF290F247F11A6E34CF81A0ABB40C56,)  
+      Begin Object Name="K2Node_CustomEvent_28"
+         CustomFunctionName="Lighting_Night"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_2 08B66CCF44C6BCD5B8E65C89E61EF8BB,)  
+      Begin Object Name="K2Node_CustomEvent_29"
+         CustomFunctionName="RestrictLeave"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_SwitchName_2 A6943ED94005D17AE0435EBF6290A252,)  
+      Begin Object Name="K2Node_CustomEvent_3"
+         CustomFunctionName="DecideifCombatSequence"
+PinName="OutputDelegate" LinkedTo=(K2Node_CallFunction_14 B9CB3EA747EF471CE8893AB315206D4F,)  
+PinName="then" LinkedTo=(K2Node_IfThenElse_1 2E8942754C3F3D9DFD6FB9A4BD74B592,)  
+      Begin Object Name="K2Node_CustomEvent_4"
+         CustomFunctionName="OnEnemyTriggered"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_14 E668FD2748F5B0A5DA989F94E181F317,)  
+      Begin Object Name="K2Node_CustomEvent_5"
+         CustomFunctionName="OnFinished_CombatIntro"
+         NodeComment="DrunkFight"
+PinName="OutputDelegate" LinkedTo=(K2Node_AssignDelegate_0 F64A3478415E6927DF9B3D8ABCD82E2D,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_73 A0C063734A4F733F2BAF6D8E49EA54C7,)  
+      Begin Object Name="K2Node_CustomEvent_6"
+         CustomFunctionName="PlayFightIntroSequence"
+         NodeComment="Fight Intro LS"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_IfThenElse_9 0ECF9CD14AC1950B97861D9670AB1567,)  
+      Begin Object Name="K2Node_CustomEvent_7"
+         CustomFunctionName="TeleportPlayer"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_IfThenElse_11 0ECF9CD14AC1950B97861D9670AB1567,)  
+      Begin Object Name="K2Node_CustomEvent_8"
+         CustomFunctionName="PlaySequence_Robbery"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_IfThenElse_8 0ECF9CD14AC1950B97861D9670AB1567,)  
+      Begin Object Name="K2Node_CustomEvent_9"
+         CustomFunctionName="Teleport Away fNPC"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallFunction_26 C6CC866F4F08AEC14C50A0BEAE7F9DB8,)  
+      Begin Object Name="K2Node_DynamicCast_0"
+PinName="Object" LinkedTo=(K2Node_CallFunction_24 667E64F94BB41411CF240DAF8C4CBDF2,)  
+PinName="AsBP VTG Game Instance" LinkedTo=(K2Node_VariableGet_14 8820849748A38D0F1EF991950BB9559C,K2Node_VariableSet_13 297095F747DAA4F9793322BD0A2DA2A3,)  
+PinName="bSuccess"   
+      Begin Object Name="K2Node_EnumEquality_0"
+PinName="ReturnValue" LinkedTo=(K2Node_IfThenElse_5 00B2F6BC4A3CCA458408D0AD05F10B12,)  
+PinName="A" LinkedTo=(K2Node_VariableGet_3 FEFD7FF14B2CBC9338E70488DC6686DA,)  
+PinName="B"  DefaultValue="NewEnumerator1" 
+      Begin Object Name="K2Node_Event_0"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_CallParentFunction_0 4AE58A354F084C5155A85383F2B84294,)  
+      Begin Object Name="K2Node_Event_1"
+         NodeComment="ConnectWithSmartTrigger"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_SwitchName_1 B0D287EA49E021D82F60B18D4287BD8C,)  
+PinName="Incoming ID" LinkedTo=(K2Node_SwitchName_1 61007AB04B0F05AFCE18BF916C5992C8,) DefaultValue="None" 
+      Begin Object Name="K2Node_Event_2"
+PinName="OutputDelegate"   
+PinName="then" LinkedTo=(K2Node_VariableSet_8 E6F0C5114D8A259574902AA41C858BEF,)  
+PinName="Stage" LinkedTo=(K2Node_SwitchName_0 5C625C8E426BD1B680A44A926363BA5B,K2Node_VariableSet_8 6947BB904B956E21C6CBA4873B05494D,) DefaultValue="None" 
+      Begin Object Name="K2Node_ExecutionSequence_0"
+PinName="execute" LinkedTo=(K2Node_CallFunction_126 CAA6C75F4D4C51C448C0679824D424A2,)  
+PinName="then_0"   
+PinName="then_1" LinkedTo=(K2Node_CreateWidget_1 E151F80545551D02AB80AF97A6B46479,)  
+      Begin Object Name="K2Node_GetSubsystem_0"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_91 E4464291435F9515DCBF3A93F35CCAAA,K2Node_CallFunction_96 CD0C7086486DD82E68041F91538B3B15,)  
+      Begin Object Name="K2Node_GetSubsystem_1"
+PinName="ReturnValue" LinkedTo=(K2Node_CallFunction_99 7736743A49B7DB44ED92EEBA65794C18,)  
+      Begin Object Name="K2Node_IfThenElse_0"
+PinName="execute" LinkedTo=(K2Node_VariableSet_13 4B92543C4878A88A63E29FB00EB5FCCB,)  
+PinName="Condition" LinkedTo=(K2Node_PromotableOperator_0 BF2A8015485AD23D47FBE78B03073885,) DefaultValue="true" 
+PinName="then"   
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_1"
+         NodeComment="Sequence A triggered"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_3 68708E034674EC3578BE3B9BAE13D795,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_1 25BC405A4CF5C49CAE6FA3AFF258690E,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_IfThenElse_2 2E8942754C3F3D9DFD6FB9A4BD74B592,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_11"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_7 2F8049564CBF4B882CAF84B0AE45196E,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_31 32DD7DD74BF2BB8C2E30A6A5C4E75317,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_CallFunction_45 B69ED2084EF5AB633A7017954588DC5E,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_2"
+         NodeComment="if B sequence triggered"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_1 F45511564A64C210F4CA93A8F1E5C631,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_17 BE5206FD4029B269EFB051AECB58A41C,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_IfThenElse_3 2E8942754C3F3D9DFD6FB9A4BD74B592,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_3"
+         NodeComment="If Important Sequence should lock cam"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_2 F45511564A64C210F4CA93A8F1E5C631,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_2 95CE7E8A4E4E4CD1DC75BBA72F2B6B37,) DefaultValue="true" 
+PinName="then"   
+PinName="else" LinkedTo=(K2Node_IfThenElse_5 2E8942754C3F3D9DFD6FB9A4BD74B592,)  
+      Begin Object Name="K2Node_IfThenElse_4"
+PinName="execute" LinkedTo=(K2Node_CallFunction_109 C161CF2B47A34FE77EDF5E8CA4627287,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_27 32DD7DD74BF2BB8C2E30A6A5C4E75317,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_IfThenElse_7 0ECF9CD14AC1950B97861D9670AB1567,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_5"
+         NodeComment="If B sequence has played"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_3 D450238B4C80490F819A669B1D6BD9CC,)  
+PinName="Condition" LinkedTo=(K2Node_EnumEquality_0 05BBB34340891410092987AFDCFD9CC5,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_CallFunction_17 E998F813407882DC261C2FBE2D481625,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_6"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_18 89F4A876427E0041BEF0A5BC73853AB2,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_26 32DD7DD74BF2BB8C2E30A6A5C4E75317,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_CallFunction_54 66E030BE47231471A66266903CBE7B8D,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_7"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_4 5959355645A84085FB7301BB7EE275F0,)  
+PinName="Condition" LinkedTo=(K2Node_PromotableOperator_1 000D14A94B34ABB0906E108677697FCD,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_CallFunction_102 A01BEF3C428DD39DCA445984190950BC,)  
+PinName="else" LinkedTo=(VTG_L2AfterFightBranch A69136AC42AF64C21B1E8E8F5A2C3F75,)  
+      Begin Object Name="K2Node_IfThenElse_8"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_8 5B70113C4DAA51ADC22AF0962FD1B744,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_28 32DD7DD74BF2BB8C2E30A6A5C4E75317,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_CallFunction_86 6CBE718947EAA833EA0BF08AFC1FE409,)  
+PinName="else"   
+      Begin Object Name="K2Node_IfThenElse_9"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_6 470B068D44B7903BF84110A357E1BFD2,)  
+PinName="Condition" LinkedTo=(K2Node_VariableGet_29 32DD7DD74BF2BB8C2E30A6A5C4E75317,) DefaultValue="true" 
+PinName="then" LinkedTo=(K2Node_VariableSet_4 6D732C074DCFAE5B2EB13AAD3DF862E5,)  
+PinName="else"   
+      Begin Object Name="VTG_L2AfterFightBranch"
+PinName="execute" LinkedTo=(K2Node_IfThenElse_7 28FB78DE41C1934CD2BB248642714D73,)  
+PinName="Condition" LinkedTo=(K2Node_CallFunction_15 1BDC4BDF49E4F0DA4A5972BD1C3A8726,) DefaultValue="true" 
+PinName="then" LinkedTo=(VTG_L2ResumeAfterFight 7DBCBD404B04E0C5F6D7D083351D61AF,)  
+PinName="else" LinkedTo=(K2Node_CallFunction_63 FF27949B4F99892E1052439BCFEBB2E7,)  
+      Begin Object Name="K2Node_Knot_0"
+PinName="InputPin" LinkedTo=(K2Node_CallFunction_47 5819144340286EFA40F475891754ABE7,)  
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_56 40F137804E269D3626E951A4B705D64D,)  
+      Begin Object Name="K2Node_Knot_1"
+PinName="InputPin" LinkedTo=(K2Node_VariableGet_18 2E82D00A49B21BFCA6F400A821A1B638,)  
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_45 A7E3129A42E00B42B018D39D2D7F4AB8,)  
+      Begin Object Name="K2Node_Knot_2"
+PinName="InputPin"   
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_119 59AC0E2A4B5CDFDABE9A18AF5E7312BA,)  
+      Begin Object Name="K2Node_Knot_3"
+PinName="InputPin" LinkedTo=(K2Node_VariableGet_21 70B74FFD4CFFD2FD30E9B7A127E9C44F,)  
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_34 7568B9CD4626E73F92E191BC609D1D59,K2Node_CallFunction_12 EB07C85945647CD8B8661AAFF972B8EF,K2Node_CallFunction_33 E79F7D1941A5FBBE79D5F79476C6EC72,K2Node_CallFunction_32 528CB90740D871C08743CC83908AD899,)  
+      Begin Object Name="K2Node_Knot_4"
+PinName="InputPin" LinkedTo=(K2Node_CallFunction_103 3074688441D38D2B3E5FC588C0F92DC3,)  
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_94 3E726E824D218BCBE262718C277F0C6E,)  
+      Begin Object Name="K2Node_Knot_5"
+PinName="InputPin" LinkedTo=(K2Node_VariableGet_38 918E46D54C79D8C77D94F98C72F3B81F,)  
+PinName="OutputPin" LinkedTo=(K2Node_VariableGet_4 D75974E247F97529E6E7CAAA7E157DB4,K2Node_CallFunction_11 EF9A405C45E01B7D5B0673AC509806BA,)  
+      Begin Object Name="K2Node_Knot_6"
+PinName="InputPin" LinkedTo=(K2Node_VariableGet_15 2D80EF5649A7F12FDD9C018F1B378A83,)  
+PinName="OutputPin" LinkedTo=(K2Node_CallFunction_126 2DA6B7974073B4377500A7AD300CC669,)  
+      Begin Object Name="K2Node_MacroInstance_3"
+PinName="exec" LinkedTo=(K2Node_CallFunction_18 E34CF44A4299FB33C9DFFFBA31C2695E,)  
+PinName="InputObject" LinkedTo=(K2Node_VariableGet_42 69D624144025B6BEF4AC60A2157BDC80,)  
+PinName="Is Valid" LinkedTo=(K2Node_CallFunction_19 65AE5C2946F17B99CCFE5DB2A6E7E5F2,)  
+PinName="Is Not Valid"   
+      Begin Object Name="K2Node_Message_0"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+PinName="execute" LinkedTo=(K2Node_Message_2 DE28085B40262077724550BEFD15EF83,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_82 03BACFA94D07640F21DE36A9A9649475,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_39 63DB202F418A90564090999ADAAA9000,)  
+PinName="NewIdle"   DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Sequence3/LSANM_L2_Sa_OnGround_Still.LSANM_L2_Sa_OnGround_Still"
+      Begin Object Name="K2Node_Message_1"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+PinName="execute" LinkedTo=(K2Node_CallFunction_4 698407AC4AD653D6A8C2FC90A5BA7B61,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_5 B3CA66394C299AFB1C40B2BA5DAB6572,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_37 5E4DA1184B8B8B0546A5A68EDF18FDFD,)  
+PinName="IsCutscene"  DefaultValue="true" 
+      Begin Object Name="K2Node_Message_2"
+         FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+PinName="execute" LinkedTo=(K2Node_CallFunction_120 F0A00C1A4AE77606A000169FC9882540,)  
+PinName="then" LinkedTo=(K2Node_Message_0 B75C55B843B5901F9547549F71DD8C8F,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_39 63DB202F418A90564090999ADAAA9000,)  
+PinName="IsCutscene"  DefaultValue="true" 
+      Begin Object Name="K2Node_PlayMontage_0"
+PinName="execute" LinkedTo=(K2Node_CallFunction_52 5819144340286EFA40F475891754ABE7,)  
+PinName="then"   
+PinName="OnCompleted"   
+PinName="OnBlendOut"   
+PinName="OnInterrupted"   
+PinName="OnNotifyBegin"   
+PinName="OnNotifyEnd"   
+PinName="NotifyName"   
+PinName="InSkeletalMeshComponent" LinkedTo=(K2Node_VariableGet_23 E7906C13418DF06FF77CD5A85F22C409,)  
+PinName="MontageToPlay"   DefaultObject="/Game/Characters/NPC/GenericOnes/ANM/CosmosMiamiDudes/Anim_Sit_Floor_1_Montage.Anim_Sit_Floor_1_Montage"
+PinName="PlayRate"  DefaultValue="1.000000" 
+PinName="StartingPosition"  DefaultValue="0.000000" 
+PinName="StartingSection"  DefaultValue="None" 
+      Begin Object Name="K2Node_PlayMontage_1"
+PinName="execute" LinkedTo=(K2Node_CallFunction_48 5819144340286EFA40F475891754ABE7,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_52 66E030BE47231471A66266903CBE7B8D,)  
+PinName="OnCompleted"   
+PinName="OnBlendOut"   
+PinName="OnInterrupted"   
+PinName="OnNotifyBegin"   
+PinName="OnNotifyEnd"   
+PinName="NotifyName"   
+PinName="InSkeletalMeshComponent"   
+PinName="MontageToPlay"   DefaultObject="/Game/Characters/NPC/GenericOnes/ANM/FabGirls/ANM_FabGirl2_Idle3_Montage.ANM_FabGirl2_Idle3_Montage"
+PinName="PlayRate"  DefaultValue="1.000000" 
+PinName="StartingPosition"  DefaultValue="0.000000" 
+PinName="StartingSection"  DefaultValue="None" 
+      Begin Object Name="K2Node_PlayMontage_2"
+PinName="execute" LinkedTo=(K2Node_CallFunction_50 C55E2F9848CC11CB18C4A2BF5A99583D,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_62 66E030BE47231471A66266903CBE7B8D,)  
+PinName="OnCompleted"   
+PinName="OnBlendOut"   
+PinName="OnInterrupted"   
+PinName="OnNotifyBegin"   
+PinName="OnNotifyEnd"   
+PinName="NotifyName"   
+PinName="InSkeletalMeshComponent" LinkedTo=(K2Node_VariableGet_24 A857C9D344A10C9B7F432BAF4F9844B8,)  
+PinName="MontageToPlay"   DefaultObject="/Game/Characters/NPC/GenericOnes/ANM/FabGirls/A_Fistpump_02_Montage.A_Fistpump_02_Montage"
+PinName="PlayRate"  DefaultValue="1.000000" 
+PinName="StartingPosition"  DefaultValue="0.000000" 
+PinName="StartingSection"  DefaultValue="None" 
+      Begin Object Name="K2Node_PlayMontage_3"
+PinName="execute" LinkedTo=(K2Node_CallFunction_53 314D4C714323049B4E6EF8B0101149B2,)  
+PinName="then"   
+PinName="OnCompleted"   
+PinName="OnBlendOut"   
+PinName="OnInterrupted"   
+PinName="OnNotifyBegin"   
+PinName="OnNotifyEnd"   
+PinName="NotifyName"   
+PinName="InSkeletalMeshComponent" LinkedTo=(K2Node_VariableGet_25 E7906C13418DF06FF77CD5A85F22C409,)  
+PinName="MontageToPlay"   DefaultObject="/Game/Characters/NPC/GenericOnes/ANM/CosmosMiamiDudes/A_Chear_Loop_02_Montage.A_Chear_Loop_02_Montage"
+PinName="PlayRate"  DefaultValue="1.000000" 
+PinName="StartingPosition"  DefaultValue="0.000000" 
+PinName="StartingSection"  DefaultValue="None" 
+      Begin Object Name="K2Node_PromotableOperator_0"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+PinName="A" LinkedTo=(K2Node_VariableGet_14 14FFE6D74301E15C51343398F300A2EE,)  
+PinName="B"  DefaultValue="Stage_BarStreet_L2" 
+PinName="ReturnValue" LinkedTo=(K2Node_IfThenElse_0 49BFBDEE4D9D9C4DF9291788FDF9516D,)  
+PinName="ErrorTolerance"   
+      Begin Object Name="K2Node_PromotableOperator_1"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_IntInt")
+PinName="A" LinkedTo=(K2Node_CallFunction_99 799B196143DF12116B3434A9E77B0351,)  
+PinName="B"  DefaultValue="1" 
+PinName="ReturnValue" LinkedTo=(K2Node_IfThenElse_7 3ED92D1844C18ABA66BD7F922F7D20AF,)  
+PinName="ErrorTolerance"   
+      Begin Object Name="K2Node_SwitchName_0"
+PinName="Default"   
+PinName="execute" LinkedTo=(K2Node_VariableSet_8 C80F2F4B4EB3606E0FF584827F818E33,)  
+PinName="Selection" LinkedTo=(K2Node_Event_2 A397AAB54B9470DAD0F132B5CEBC8E6D,) DefaultValue="None" 
+PinName="NotEqual_NameName"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="Stage_BarStreet_L2" LinkedTo=(K2Node_VariableSet_6 646BF7324A5984627F736A8D83EF671D,)  
+      Begin Object Name="K2Node_SwitchName_1"
+PinName="Default" LinkedTo=(K2Node_CallFunction_80 584CFF4E45C5C5A0E5EEE8BB58BA58EE,)  
+PinName="execute" LinkedTo=(K2Node_Event_1 041CBA194C2196DE49C56391724BE635,)  
+PinName="Selection" LinkedTo=(K2Node_Event_1 B583C5D1453D757C91EB50BB85BE2565,) DefaultValue="None" 
+PinName="NotEqual_NameName"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="LS_Robbery" LinkedTo=(K2Node_CallFunction_75 461A7F954C29FBBC117349965610BD5C,)  
+PinName="LS_FightIntro" LinkedTo=(K2Node_CallFunction_83 2AF855C3430ADD1F0F31ACB01877E8BF,)  
+PinName="JumpToTestDialogue" LinkedTo=(K2Node_CallFunction_84 DB4FBE7345ABC49602425088825902B9,)  
+PinName="RestrictLeave" LinkedTo=(K2Node_CallFunction_110 E0969C0A4A3BE1F273CA74B99E2BC078,)  
+      Begin Object Name="K2Node_SwitchName_2"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_29 6E17832F42B3619584BA28A06698FFBD,)  
+PinName="Selection" LinkedTo=(K2Node_VariableGet_43 192746C745EE2FF5F5718EB1D684F41A,) DefaultValue="None" 
+PinName="NotEqual_NameName"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="Stage_BarStreet_L2" LinkedTo=(K2Node_CallFunction_111 A868B7104373FAFD2A66A3A1B4EB475D,)  
+      Begin Object Name="K2Node_VariableGet_0"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableSet_16 5892626B44A580C4A9CD48850D0B6BB4,K2Node_CallFunction_59 3480E2244C320B34B5F7A7A0D0D88DDD,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_1"
+         VariableReference=(MemberName="L2_Triggered_Enemy",MemberGuid=BA4F005242BB29E12D9B4ABDE5427388,bSelfContext=True)
+PinName="L2_Triggered_Enemy" LinkedTo=(K2Node_IfThenElse_1 00B2F6BC4A3CCA458408D0AD05F10B12,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_10"
+         VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+PinName="CharacterMovement" LinkedTo=(K2Node_CallFunction_104 71C6750C45810238E3406697C70C244C,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_20 EF7A5BBE4512DD1D5912F4B72F59A6A4,)  
+      Begin Object Name="K2Node_VariableGet_11"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+PinName="Narrative" LinkedTo=(K2Node_CallFunction_31 B2FF1BF24B5C89F54232AEAE99C1FFA1,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_5 2152587B4D270D37E0A95480CCD7AC08,)  
+      Begin Object Name="K2Node_VariableGet_12"
+         VariableReference=(MemberName="Player Controller",MemberGuid=D5081A4D4C98851FBE79F68EF907E51A,bSelfContext=True)
+PinName="Player Controller" LinkedTo=(K2Node_CallFunction_39 223CEDCF4B0301F13C0E1C9CDFCF22E2,K2Node_CallFunction_95 2197952B40E7DAF67EEE5CAA8C019A1E,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_13"
+         VariableReference=(MemberName="Player Controller",MemberGuid=D5081A4D4C98851FBE79F68EF907E51A,bSelfContext=True)
+PinName="Player Controller" LinkedTo=(K2Node_CallFunction_11 223CEDCF4B0301F13C0E1C9CDFCF22E2,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_14"
+         VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+PinName="CurrentStage" LinkedTo=(K2Node_PromotableOperator_0 EE2AD71B423E2AD6FFA0C5A99C9F0411,) DefaultValue="None" 
+PinName="self" LinkedTo=(K2Node_DynamicCast_0 677E5DCE43643E93F16DFFA4F26C5BF5,)  
+      Begin Object Name="K2Node_VariableGet_15"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableSet_20 DEE0A825430F8D0068AFED9E7104D924,K2Node_Knot_6 9490701947940838379CAD9A347ECDE8,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_16"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableGet_30 81E6D93C482D4D66D1F199ACB66E515B,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_17"
+         VariableReference=(MemberName="L2_Triggered_Thief",MemberGuid=C13D2FF64F8C57383D21BEB01BF760D6,bSelfContext=True)
+PinName="L2_Triggered_Thief" LinkedTo=(K2Node_IfThenElse_2 00B2F6BC4A3CCA458408D0AD05F10B12,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_18"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_Knot_1 A3D1EF714C23F044FD24E7B679414200,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_19"
+         VariableReference=(MemberName="L2_EnmBarFighter",MemberGuid=B8CEA0F040299BC15BB19BB7F9B58221,bSelfContext=True)
+PinName="L2_EnmBarFighter" LinkedTo=(K2Node_CallFunction_46 8CE5912E45D72DCD10D0F98168253370,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_2"
+         VariableReference=(MemberName="L2_EnmSeqPlaying",MemberGuid=79723DC94AAD90EAD1A3608FBC2D1661,bSelfContext=True)
+PinName="L2_EnmSeqPlaying" LinkedTo=(K2Node_IfThenElse_3 00B2F6BC4A3CCA458408D0AD05F10B12,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_20"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_CallFunction_39 EF9A405C45E01B7D5B0673AC509806BA,K2Node_VariableSet_12 FB0C5F3D45000651E2E3239432015B2D,K2Node_CallFunction_95 C8C8ABF4442F7C0E64F4858A449CB1AE,K2Node_VariableGet_10 075F4D464098EBF6ABB8ECB9B9010143,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_21"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_Knot_3 06AF5AAB4A1FD4CE0BA6D2A0C426935E,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_22"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/NPC/GenericOnes/BP_GNPC_Parent_Size01.BP_GNPC_Parent_Size01_C'",MemberName="SkeletalMesh")
+PinName="SkeletalMesh"   
+PinName="self" LinkedTo=(K2Node_CallFunction_48 C6A72A84442F1A890D50818C8ECC43EF,)  
+      Begin Object Name="K2Node_VariableGet_23"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/NPC/GenericOnes/BP_GNPC_Parent_Size01.BP_GNPC_Parent_Size01_C'",MemberName="SkeletalMesh")
+PinName="SkeletalMesh" LinkedTo=(K2Node_PlayMontage_0 4940F0944BDA491A01DE2BA8977F153B,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_52 C6A72A84442F1A890D50818C8ECC43EF,)  
+      Begin Object Name="K2Node_VariableGet_24"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/NPC/GenericOnes/BP_GNPC_Parent_Size01.BP_GNPC_Parent_Size01_C'",MemberName="SkeletalMesh")
+PinName="SkeletalMesh" LinkedTo=(K2Node_PlayMontage_2 4940F0944BDA491A01DE2BA8977F153B,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_61 C6A72A84442F1A890D50818C8ECC43EF,)  
+      Begin Object Name="K2Node_VariableGet_25"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/NPC/GenericOnes/BP_GNPC_Parent_Size01.BP_GNPC_Parent_Size01_C'",MemberName="SkeletalMesh")
+PinName="SkeletalMesh" LinkedTo=(K2Node_PlayMontage_3 4940F0944BDA491A01DE2BA8977F153B,)  
+PinName="self" LinkedTo=(K2Node_CallFunction_62 C6A72A84442F1A890D50818C8ECC43EF,)  
+      Begin Object Name="K2Node_VariableGet_26"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0" LinkedTo=(K2Node_IfThenElse_6 3ED92D1844C18ABA66BD7F922F7D20AF,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_27"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0" LinkedTo=(K2Node_IfThenElse_4 3ED92D1844C18ABA66BD7F922F7D20AF,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_28"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0" LinkedTo=(K2Node_IfThenElse_8 3ED92D1844C18ABA66BD7F922F7D20AF,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_29"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0" LinkedTo=(K2Node_IfThenElse_9 3ED92D1844C18ABA66BD7F922F7D20AF,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_3"
+         VariableReference=(MemberName="LevelPhaseForL2StreetFight",MemberGuid=7EE314324E194E4A2334649D6044095D,bSelfContext=True)
+PinName="LevelPhaseForL2StreetFight" LinkedTo=(K2Node_EnumEquality_0 DC61048E42C069E8F387E0B32CE5F95A,) DefaultValue="NewEnumerator0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_30"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+PinName="Narrative" LinkedTo=(K2Node_CallFunction_107 1235726B4AFE6FD373D6AD8261B8759D,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_16 1F19D3894D0FA156497A1BBCF0F82AC3,)  
+      Begin Object Name="K2Node_VariableGet_31"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0" LinkedTo=(K2Node_IfThenElse_11 3ED92D1844C18ABA66BD7F922F7D20AF,) DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_32"
+         VariableReference=(MemberName="L2_EnmBarFighter",MemberGuid=B8CEA0F040299BC15BB19BB7F9B58221,bSelfContext=True)
+PinName="L2_EnmBarFighter" LinkedTo=(K2Node_CallFunction_87 CC35AC5F44D07BBD6888F19650534DFC,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_33"
+         VariableReference=(MemberName="L2_FemaleClient",MemberGuid=66321C86445DDE296A02E080CB9DBEF3,bSelfContext=True)
+PinName="L2_FemaleClient" LinkedTo=(K2Node_CallFunction_76 E5CA0389458038D8F37C60A7EDE3C56A,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_34"
+         VariableReference=(MemberName="L2_FemaleClient",MemberGuid=66321C86445DDE296A02E080CB9DBEF3,bSelfContext=True)
+PinName="L2_FemaleClient" LinkedTo=(K2Node_CallFunction_77 AC60E79A41182B9005B6A3A898295F75,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_35"
+         VariableReference=(MemberName="L2FightState",bSelfContext=True)
+PinName="L2FightState" LinkedTo=(VTG_L2CompleteAfterFight E4AF56EB40E2B4D3FE32C8ADD1DA023A,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_36"
+         VariableReference=(MemberName="NPR_ColorTint_Night",MemberGuid=F08A3E7B48641C2EB12781BB82184A32,bSelfContext=True)
+PinName="NPR_ColorTint_Night" LinkedTo=(K2Node_CallMaterialParameterCollectionFunction_5 83EC98C347B75FEEE819A4BA6F88E98B,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_37"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+PinName="Narrative" LinkedTo=(K2Node_CallFunction_82 AA2F649A4567B5E94386548915DEE6C9,K2Node_CallFunction_124 577A7F884CECA605BAA5D1A2092300F7,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_39 63DB202F418A90564090999ADAAA9000,)  
+      Begin Object Name="K2Node_VariableGet_38"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_Knot_5 5BF8536F4A388D03DF9A2C97F3C9C4F1,K2Node_VariableSet_11 FB0C5F3D45000651E2E3239432015B2D,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_39"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableGet_37 8CCF79C34FA7F642505DA4A17E63A322,K2Node_Message_0 B50EE595478836F781E62C9A965089E2,K2Node_Message_2 0BF7BE224F1D8F281E17ED9FE674E2B5,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_4"
+         VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+PinName="CharacterMovement" LinkedTo=(K2Node_CallFunction_16 AF35CA014EE97592E1A0729267705F84,)  
+PinName="self" LinkedTo=(K2Node_Knot_5 1B7C141549746859DB903CBC64B5CF36,)  
+      Begin Object Name="K2Node_VariableGet_41"
+         VariableReference=(MemberName="L2_EntryLSEndForceLook",MemberGuid=C04D7E344DEB9ED0B6BC82A1809EBB74,bSelfContext=True)
+PinName="L2_EntryLSEndForceLook" LinkedTo=(K2Node_CallFunction_41 ADEF80BC4E1EE0F2F31DDFB5B4CB8EFD,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_42"
+         VariableReference=(MemberName="NPR Light",MemberGuid=492662224A08CE5773DE5EA5D81603D6,bSelfContext=True)
+PinName="NPR Light" LinkedTo=(K2Node_MacroInstance_3 EC91ADA345FB4EE45FBC6CB406017189,K2Node_CallFunction_19 B6A19787497C4B969474718C457A17AB,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_43"
+         VariableReference=(MemberName="Stage",MemberGuid=285D89B244437222DC5C46898A79106D,bSelfContext=True)
+PinName="Stage" LinkedTo=(K2Node_SwitchName_2 455DEF944E61547B5BE40AB3831F6AFE,) DefaultValue="None" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_44"
+         VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+PinName="Narrative" LinkedTo=(K2Node_CallFunction_111 36C77F134710CF701A4C9893F2C2B365,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_45"
+         VariableReference=(MemberName="Play Rate",MemberGuid=ACB1295F46EDB296C9C173889077118F,bSelfContext=True)
+PinName="Play Rate" LinkedTo=(K2Node_CallFunction_112 6E4A13044EE11B70AACD2F97B5D0E409,) DefaultValue="0.0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_46"
+         VariableReference=(MemberName="Play Rate",MemberGuid=ACB1295F46EDB296C9C173889077118F,bSelfContext=True)
+PinName="Play Rate" LinkedTo=(K2Node_CallFunction_113 C066558B451D37F1118B78BF4E3A2E7B,) DefaultValue="0.0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_47"
+         VariableReference=(MemberName="Play Rate",MemberGuid=ACB1295F46EDB296C9C173889077118F,bSelfContext=True)
+PinName="Play Rate" LinkedTo=(K2Node_CallFunction_114 A481EFF74F9488FD42DEFB83D5ECD12C,) DefaultValue="0.0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_48"
+         VariableReference=(MemberName="Play Rate",MemberGuid=ACB1295F46EDB296C9C173889077118F,bSelfContext=True)
+PinName="Play Rate" LinkedTo=(K2Node_CallFunction_115 93E7EF8B44B52042C137099DD13B05BF,) DefaultValue="0.0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_49"
+         VariableReference=(MemberName="FightAreaCollision",MemberGuid=E17CCB2440BA9D5A013F4A988AA09A79,bSelfContext=True)
+PinName="FightAreaCollision" LinkedTo=(K2Node_CallFunction_87 CC35AC5F44D07BBD6888F19650534DFC,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_5"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableGet_11 1A33EE494537CABA0E103B90C26C9699,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_50"
+         VariableReference=(MemberName="FightAreaCollision",MemberGuid=E17CCB2440BA9D5A013F4A988AA09A79,bSelfContext=True)
+PinName="FightAreaCollision" LinkedTo=(K2Node_CallFunction_71 FCED3777456D1120DEDA87860FA9BB40,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_51"
+         VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+PinName="Narrative" LinkedTo=(K2Node_CallFunction_122 938A8F774EEC954AF5F60B9A6FEE56E1,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_52"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableSet_10 C01B24B9406ED31E859DF48AB2893617,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_53"
+         VariableReference=(MemberName="L2_FemaleClient",MemberGuid=66321C86445DDE296A02E080CB9DBEF3,bSelfContext=True)
+PinName="L2_FemaleClient" LinkedTo=(VTG_L2CompleteAfterFight F78AB6B149DC987799690C995A122608,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_54"
+         VariableReference=(MemberName="L2FightState",bSelfContext=True)
+PinName="L2FightState" LinkedTo=(VTG_L2ResumeAfterFight D213C32547CDA9646EE248BAD9F1E322,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_55"
+         VariableReference=(MemberName="L2_FemaleClient",MemberGuid=66321C86445DDE296A02E080CB9DBEF3,bSelfContext=True)
+PinName="L2_FemaleClient" LinkedTo=(VTG_L2ResumeAfterFight B99A260B4512B9FA965927B770629EFE,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_56"
+         VariableReference=(MemberName="BGM",MemberGuid=7619D4C64246B60758750488DE5530E2,bSelfContext=True)
+PinName="BGM" LinkedTo=(K2Node_CallFunction_121 4E81CA2A41BC30D876CDCD84E3BF0AC9,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_57"
+         VariableReference=(MemberName="LevelEntrySequence",bSelfContext=True)
+PinName="LevelEntrySequence" LinkedTo=(K2Node_CallFunction_4 B1E3A2994293121E393247878EB643EB,K2Node_CallFunction_5 4502A1C644C033C8442643AF30DBB03F,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_58"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableSet_17 FD5A40334BCD3237762D8799D4D30D95,K2Node_CallFunction_8 176ECEB14DBA91ED92950DB51EAB24F4,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_59"
+         VariableReference=(MemberName="VTGLevelEntrySequence",bSelfContext=True)
+PinName="VTGLevelEntrySequence"   
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_6"
+         VariableReference=(MemberName="L2_NPCBarFighter",MemberGuid=004923DA4ED2FD5711CD43BFB7199CCA,bSelfContext=True)
+PinName="L2_NPCBarFighter" LinkedTo=(K2Node_CallFunction_26 E275C9614F5F7E44E7ECF9A977831245,K2Node_CallFunction_68 E275C9614F5F7E44E7ECF9A977831245,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_60"
+         VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+PinName="Player Pawn" LinkedTo=(K2Node_VariableGet_61 2C58BB9046B01B3423EB50B47B0E0815,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_61"
+         VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+PinName="Mesh" LinkedTo=(K2Node_CallFunction_37 8E3FDC1841848D2D16646D9F5EF39A94,)  
+PinName="self" LinkedTo=(K2Node_VariableGet_60 A5C89A20459CC54D0D7C9CA55933041A,)  
+      Begin Object Name="K2Node_VariableGet_7"
+         VariableReference=(MemberName="L2_EnmBarFighter",MemberGuid=B8CEA0F040299BC15BB19BB7F9B58221,bSelfContext=True)
+PinName="L2_EnmBarFighter" LinkedTo=(K2Node_CallFunction_13 A7E3129A42E00B42B018D39D2D7F4AB8,K2Node_CallFunction_10 A7E3129A42E00B42B018D39D2D7F4AB8,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_8"
+         VariableReference=(MemberName="WBPFade",MemberGuid=24CB006C4C30F7D14614CA8962595691,bSelfContext=True)
+PinName="WBPFade" LinkedTo=(K2Node_CreateWidget_0 D25FFD2546A02C0B46EF7982F88B58E5,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableGet_9"
+         VariableReference=(MemberName="L2_NPCBarFighter",MemberGuid=004923DA4ED2FD5711CD43BFB7199CCA,bSelfContext=True)
+PinName="L2_NPCBarFighter" LinkedTo=(K2Node_CallFunction_98 8CE5912E45D72DCD10D0F98168253370,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_0"
+         VariableReference=(MemberName="L2_EnmSeqPlaying",MemberGuid=79723DC94AAD90EAD1A3608FBC2D1661,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_115 71F783BA4312902991950EBA9A6A2C40,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_22 7A296CF14AF5D3916713EA8704F30095,)  
+PinName="L2_EnmSeqPlaying"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_1"
+         VariableReference=(MemberName="LevelPhaseForL2StreetFight",MemberGuid=7EE314324E194E4A2334649D6044095D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_104 0B99A162463E858716B19F9EE9728AED,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_12 618EB2EA4D0FBA65AAE2A481A16C7BFB,)  
+PinName="LevelPhaseForL2StreetFight"  DefaultValue="NewEnumerator3" 
+PinName="Output_Get"  DefaultValue="NewEnumerator0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_10"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="StoryMode?",MemberGuid=918DC3E74022BAD1DE6308B49BCC3E76)
+PinName="execute" LinkedTo=(K2Node_CallFunction_119 089E1AEB45D6E84A46EF22AF9B033922,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_118 88C778E6401569E0A6BEBFA8CECBE373,)  
+PinName="StoryMode?"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_52 54498C7440C60B26A895F6882B669A53,)  
+      Begin Object Name="K2Node_VariableSet_11"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="GunOrFistEquipped",MemberGuid=20FF86A94A432665C6A1A7A64244302E)
+PinName="execute" LinkedTo=(K2Node_CallFunction_85 2595418B41ED23B6BE73699726350B56,)  
+PinName="then"   
+PinName="GunOrFistEquipped"  DefaultValue="false" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_38 918E46D54C79D8C77D94F98C72F3B81F,)  
+      Begin Object Name="K2Node_VariableSet_12"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="GunOrFistEquipped",MemberGuid=20FF86A94A432665C6A1A7A64244302E)
+PinName="execute" LinkedTo=(K2Node_VariableSet_1 B38AA1444F9DE51C6CD714A42D38ED2E,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_79 6769B1D94C80595FAE368B9CFF43A0DF,)  
+PinName="GunOrFistEquipped"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_20 EF7A5BBE4512DD1D5912F4B72F59A6A4,)  
+      Begin Object Name="K2Node_VariableSet_13"
+         VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+PinName="execute"   
+PinName="then" LinkedTo=(K2Node_IfThenElse_0 FE69D58E4F3B5A2504BAD4B7E1338D9F,)  
+PinName="CurrentStage"  DefaultValue="Stage_BarStreet_L2" 
+PinName="Output_Get"  DefaultValue="None" 
+PinName="self" LinkedTo=(K2Node_DynamicCast_0 677E5DCE43643E93F16DFFA4F26C5BF5,)  
+      Begin Object Name="K2Node_VariableSet_14"
+         VariableReference=(MemberName="LevelPhaseForL2StreetFight",MemberGuid=7EE314324E194E4A2334649D6044095D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_41 115B6D6846197F3797585D9E258AF738,)  
+PinName="then"   
+PinName="LevelPhaseForL2StreetFight"  DefaultValue="NewEnumerator0" 
+PinName="Output_Get"  DefaultValue="NewEnumerator0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_15"
+         VariableReference=(MemberName="L2_Substage_HadEnteredFight?",MemberGuid=781F1D274ED0ADBB8035189DB48007A3,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_17 1CF53A124F167B87032012A79395AE5D,)  
+PinName="then"   
+PinName="L2_Substage_HadEnteredFight?"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_16"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="CanPunch?",MemberGuid=13FCEF9846A7A9EC4AF0DC985CB25DEB)
+PinName="execute"   
+PinName="then" LinkedTo=(K2Node_CallFunction_59 68D621D541EFBA96483D32B7A0E3E9C7,)  
+PinName="CanPunch?"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_0 58F3F8FB48D8DADD3D1B39979BBF52C1,)  
+      Begin Object Name="K2Node_VariableSet_17"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="CanPunch?",MemberGuid=13FCEF9846A7A9EC4AF0DC985CB25DEB)
+PinName="execute" LinkedTo=(K2Node_CallFunction_8 72565F2A41CED1425835A5943915726C,)  
+PinName="then"   
+PinName="CanPunch?"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_58 2D80EF5649A7F12FDD9C018F1B378A83,)  
+      Begin Object Name="K2Node_VariableSet_18"
+         VariableReference=(MemberName="BGM",MemberGuid=7619D4C64246B60758750488DE5530E2,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_123 EF6544344F646BB2A61383AAA12359AB,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_20 73A06B2F41E12D1476205383F363FF9A,)  
+PinName="BGM" LinkedTo=(K2Node_CallFunction_123 2744870045322C53FF658E94F3D75663,)  
+PinName="Output_Get"   
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_2"
+         VariableReference=(MemberName="L2_SequenceL2_B_InBackground_0",MemberGuid=79326B234FBBB2CDE88C818FF48FB8E6,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_86 755ADF2541B26E4B59AC0F9053631EE6,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_108 B7C7187C4EF9E5C9330E74A5980649F1,)  
+PinName="L2_SequenceL2_B_InBackground_0"   DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_ElectronShopRobbery.LS_L2BarStreet_ElectronShopRobbery"
+PinName="Output_Get" LinkedTo=(K2Node_CallFunction_108 304412774BAD59104E6777AB94EA103E,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_20"
+         VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="InCombat",MemberGuid=3FA1A3BF46FED448BB4037B85460AF5C)
+PinName="execute" LinkedTo=(K2Node_VariableSet_18 7B54B23843D59DF8B7B0EF9F9E7F0063,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_126 DC6FA9B646B1702C7B88D9918D010845,)  
+PinName="InCombat"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self" LinkedTo=(K2Node_VariableGet_15 2D80EF5649A7F12FDD9C018F1B378A83,)  
+      Begin Object Name="K2Node_VariableSet_3"
+         VariableReference=(MemberName="L2_Triggered_Enemy",MemberGuid=BA4F005242BB29E12D9B4ABDE5427388,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_4 D7740E264A200748C7E06A821E839478,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_92 DBCF8BBA4C127748F17881BFC8B9C997,)  
+PinName="L2_Triggered_Enemy"  DefaultValue="false" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_4"
+         VariableReference=(MemberName="L2_SequenceA_InLevel_0",MemberGuid=2C32FDF94FD3C79685E3EC84971B1690,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_IfThenElse_9 5959355645A84085FB7301BB7EE275F0,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_3 B9B78C354E3E631AC5EEFC83E38FAC09,)  
+PinName="L2_SequenceA_InLevel_0"   DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_PreDrunkFight.LS_L2BarStreet_PreDrunkFight"
+PinName="Output_Get" LinkedTo=(K2Node_CallFunction_92 3D671A2E4A7FE7DE2510D2B0D5B081F8,)  
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_5"
+         VariableReference=(MemberName="LevelPhaseForL2StreetFight",MemberGuid=7EE314324E194E4A2334649D6044095D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_20 985EEDBC496D1DDC5ADBFE8EDEB2BE0C,)  
+PinName="then" LinkedTo=(K2Node_VariableSet_7 C460CD224DA35FA96401638F1CD31578,)  
+PinName="LevelPhaseForL2StreetFight"  DefaultValue="NewEnumerator1" 
+PinName="Output_Get"  DefaultValue="NewEnumerator0" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_6"
+         VariableReference=(MemberName="L2_CurrentStage=Stage_BarStreet_L2_0",MemberGuid=B3639B664D5B6D03C74D4AA7C0840DFD,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_SwitchName_0 92EFC77044829081B15207B77CF0D791,)  
+PinName="then" LinkedTo=(K2Node_CallFunction_64 5E922B6244DD7B402B65BC916851C204,)  
+PinName="L2_CurrentStage=Stage_BarStreet_L2_0"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_7"
+         VariableReference=(MemberName="L2_Triggered_Thief",MemberGuid=C13D2FF64F8C57383D21BEB01BF760D6,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_VariableSet_5 5B79F22C4073A3B09EC0C9AF23D0BE11,)  
+PinName="then"   
+PinName="L2_Triggered_Thief"  DefaultValue="true" 
+PinName="Output_Get"  DefaultValue="false" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_8"
+         VariableReference=(MemberName="Stage",MemberGuid=285D89B244437222DC5C46898A79106D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_Event_2 4FA61A6347406D5A91C96E8C1960B106,)  
+PinName="then" LinkedTo=(K2Node_SwitchName_0 264DEB894F8654900BF0F7849ADEAF57,)  
+PinName="Stage" LinkedTo=(K2Node_Event_2 A397AAB54B9470DAD0F132B5CEBC8E6D,) DefaultValue="None" 
+PinName="Output_Get"  DefaultValue="None" 
+PinName="self"   
+      Begin Object Name="K2Node_VariableSet_9"
+         VariableReference=(MemberName="LevelPhaseForL2StreetFight",MemberGuid=7EE314324E194E4A2334649D6044095D,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_CallFunction_22 EF08FE694E589F18C649C39199BDE8D0,)  
+PinName="then" LinkedTo=(K2Node_AssignDelegate_0 A5872D6C4F76FFFB797ACB8CF48F0911,)  
+PinName="LevelPhaseForL2StreetFight"  DefaultValue="NewEnumerator2" 
+PinName="Output_Get"  DefaultValue="NewEnumerator0" 
+PinName="self"   
+      Begin Object Name="K2Node_MakeStruct_0"
+PinName="MovieSceneSequencePlaybackSettings"   
+PinName="bAutoPlay"   
+PinName="LoopCount"   
+PinName="PlayRate"   
+PinName="StartTime"   
+PinName="bRandomStartTime"   
+PinName="bRestoreState"   
+PinName="bDisableMovementInput"   
+PinName="bDisableLookAtInput"   
+PinName="bHidePlayer"   
+PinName="bHideHud"   
+PinName="bDisableCameraCuts"   
+PinName="bPauseAtEnd"   
+      Begin Object Name="K2Node_CallFunction_0"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="Location"   
+PinName="Rotation"   
+PinName="Scale"   
+PinName="ReturnValue"   
+      Begin Object Name="K2Node_CallFunction_2"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="Location"   
+PinName="Rotation"   
+PinName="Scale"   
+PinName="ReturnValue"   
+      Begin Object Name="K2Node_CallFunction_3"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+PinName="self"   DefaultObject="/Script/Engine.Default__KismetMathLibrary"
+PinName="Location"   
+PinName="Rotation"   
+PinName="Scale"   
+PinName="ReturnValue"   
+      Begin Object Name="K2Node_MakeStruct_1"
+PinName="MovieSceneSequencePlaybackSettings"   
+PinName="bAutoPlay"   
+PinName="LoopCount"   
+PinName="PlayRate"   
+PinName="StartTime"   
+PinName="bRandomStartTime"   
+PinName="bRestoreState"   
+PinName="bDisableMovementInput"   
+PinName="bDisableLookAtInput"   
+PinName="bHidePlayer"   
+PinName="bHideHud"   
+PinName="bDisableCameraCuts"   
+PinName="bPauseAtEnd"   
+      Begin Object Name="K2Node_MakeStruct_2"
+PinName="DialoguePlayParams"   
+PinName="StartFromID"   
+PinName="Priority"   
+      Begin Object Name="K2Node_MakeStruct_3"
+PinName="DialoguePlayParams"   
+PinName="StartFromID"   
+PinName="Priority"   
+      Begin Object Name="K2Node_MakeStruct_4"
+PinName="DialoguePlayParams"   
+PinName="StartFromID"   
+PinName="Priority"   
+      Begin Object Name="K2Node_MakeStruct_5"
+PinName="DialoguePlayParams"   
+PinName="StartFromID"   
+PinName="Priority"   
+      Begin Object Name="K2Node_MakeStruct_6"
+PinName="DialoguePlayParams"   
+PinName="StartFromID"   
+PinName="Priority"   
+   Begin Object Name="UserConstructionScript"
+      Begin Object Name="K2Node_FunctionEntry_0"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+PinName="then"   
+   Begin Object Name="SceneThumbnailInfo_0"

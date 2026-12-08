@@ -1,0 +1,682 @@
+Begin Object Name="EdGraphNode_Comment_14" ExportPath="/Script/UnrealEd.EdGraphNode_Comment'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.EdGraphNode_Comment_14'"
+Begin Object Name="EdGraphNode_Comment_2" ExportPath="/Script/UnrealEd.EdGraphNode_Comment'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.EdGraphNode_Comment_2'"
+Begin Object Name="EdGraphNode_Comment_4" ExportPath="/Script/UnrealEd.EdGraphNode_Comment'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.EdGraphNode_Comment_4'"
+Begin Object Name="EdGraphNode_Comment_5" ExportPath="/Script/UnrealEd.EdGraphNode_Comment'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.EdGraphNode_Comment_5'"
+Begin Object Name="EdGraphNode_Comment_7" ExportPath="/Script/UnrealEd.EdGraphNode_Comment'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.EdGraphNode_Comment_7'"
+Begin Object Name="K2Node_AssignDelegate_0" ExportPath="/Script/BlueprintGraph.K2Node_AssignDelegate'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_AssignDelegate_0'"
+execute -> K2Node_CallFunction_42 2272A3944F08B53E43D6A488786D1E3B, default= 
+then -> K2Node_CallFunction_15 D746B5244B5600931DD0E786E1F165CB, default= 
+self -> K2Node_VariableGet_10 15AF0CDF4BD2F4D23F7F9DB03134B178, default= 
+Delegate -> K2Node_CustomEvent_0 BDD3271040062C3FA3BA96BE0921A927, default= 
+Begin Object Name="K2Node_CallFunction_11" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_11'"
+FunctionReference=(MemberName="SetActorHiddenInGame",bSelfContext=True)
+execute -> K2Node_Message_1 EA26288649E8845A5A091CB007503B62, default= 
+then -> K2Node_CallFunction_14 E9323D2B4F49DA6A8AAAABA72CCBF00A, default= 
+self -> K2Node_VariableGet_9 D71B3D274C6210FAF31EA488F05B1A6A, default= 
+bNewHidden ->  default=true 
+Begin Object Name="K2Node_CallFunction_12" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_12'"
+FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+execute -> K2Node_CallFunction_19 77679644414DD1829B1F45BD612AEEA9, default= 
+then -> K2Node_VariableSet_15 3DEE51BD43565D9BD8553DA4113A2CC1, default= 
+self ->  default= 
+NewTransform ->  default= 
+NewTransform_Location ->  default=4216.839685,761.996237,-214.803297 
+NewTransform_Rotation ->  default=0.000000,-71.160000,0.000000 
+NewTransform_Scale ->  default=1.000000,1.000000,1.000000 
+bSweep ->  default=false 
+SweepHitResult ->  default= 
+bTeleport ->  default=false 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_13" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_13'"
+FunctionReference=(MemberName="FCConversationAfterChoice",MemberGuid=2FAB7F1A4F53AF05E21562809EC29881,bSelfContext=True)
+execute -> K2Node_SwitchName_1 46FE25E744A70ED095C7AE9C6B31D514, default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_14" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_14'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+execute -> K2Node_CallFunction_11 898FBF964956FE91FADAFEA2F889A3E0, default= 
+then -> K2Node_VariableSet_8 761062104CC1A6348D696B9E42261A28, default= 
+self ->  default= /Script/Engine.Default__GameplayStatics
+WorldContextObject ->  default= 
+ActorClass ->  default= /Game/Characters/NPC/FemaleClient/BP_FemaleClient_StillNPC.BP_FemaleClient_StillNPC_C
+ReturnValue -> K2Node_VariableSet_8 74E25BB643EA1D0191F1C1831D328AC4, default= 
+Begin Object Name="K2Node_CallFunction_15" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_15'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+execute -> K2Node_AssignDelegate_0 E8C766AA4641A9708FF85380F98D35A6, default= 
+then -> K2Node_CallFunction_18 A050EFD44F2F1D82DEF72E8F7D51D1D5, default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+Duration ->  default=5.000000 
+LatentInfo ->  default=(Linkage=-1,UUID=-1,ExecutionFunction=\ 
+Begin Object Name="K2Node_CallFunction_16" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_16'"
+FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+execute -> K2Node_VariableSet_8 C3C9D0D54A4F75986A28788F36C8E462, default= 
+then -> K2Node_VariableSet_0 4DB3B77C4BC473B1B5ADEBB6DC298CCB, default= 
+self -> K2Node_VariableSet_8 215A461E4CCE9C8EA48F50B688F92F7E, default= 
+NewTransform ->  default= 
+NewTransform_Location ->  default=453.612774,1306.617590,262.512323 
+NewTransform_Rotation ->  default=0.000000,21.770000,0.000000 
+NewTransform_Scale ->  default=1.000000,1.000000,1.000000 
+bSweep ->  default=false 
+SweepHitResult ->  default= 
+bTeleport ->  default=false 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_17" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_17'"
+FunctionReference=(MemberName="L2_DrunkConversationAfterFCConversation",MemberGuid=6EC89E0342AB546A727AAD9B3331992B,bSelfContext=True)
+execute -> K2Node_SwitchName_1 98554AB94C5609B7980E069423D9E258, default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_18" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_18'"
+FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+execute -> K2Node_CallFunction_15 35D4F4A14B3EB14F87C32D9BE8CDEEF7, default= 
+then ->  default= 
+self -> K2Node_VariableGet_0 A6BF0F9442587B3AC73D23A3540EF504, default= 
+NewTransform ->  default= 
+NewTransform_Location ->  default=540.945414,1463.097341,248.785395 
+NewTransform_Rotation ->  default=0.000000,355.000000,0.000000 
+NewTransform_Scale ->  default=1.000000,1.000000,1.000000 
+bSweep ->  default=false 
+SweepHitResult ->  default= 
+bTeleport ->  default=false 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_19" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_19'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_7 32DBCDD74D1F1AEC9F129B85400AD35D, default= 
+then -> K2Node_CallFunction_12 B579704A44CBF266576A3E8143CC02F9, default= 
+self -> K2Node_VariableSet_8 215A461E4CCE9C8EA48F50B688F92F7E, default= 
+Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_2'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyleChange",MemberGuid=5F8CD1E848E32EBFD2019994E30F3B8B)
+execute -> K2Node_VariableSet_1 4A5293B14DD4EAC0106702941924C910, default= 
+then -> K2Node_Knot_1 6F79E4B3443C90CE7B9606BCE79BC8A4, default= 
+self -> K2Node_VariableGet_16 D59CDF5F4682877C9E11E1B555473E21, default= 
+Begin Object Name="K2Node_CallFunction_21" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_21'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+execute -> K2Node_CallFunction_3 0A0CA8444E0F26BD89241AA4CFB9FAED, default= 
+then ->  default= 
+self -> K2Node_VariableGet_7 15AF0CDF4BD2F4D23F7F9DB03134B178, default= 
+Dialogue ->  default= /Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_NPC.L2_Bar_NPC_C
+PlayParams ->  default=(StartFromID=\ 
+PlayParams_StartFromID ->  default=L2_Bar_NPC_DialogueNode_NPC_133 
+PlayParams_Priority ->  default=-1 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_22" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_22'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="TurnInvisibale",MemberGuid=E48BE927430255897DA516BF25945AF0)
+execute -> K2Node_CallFunction_29 6332C28145D50913424CAB81493865FF, default= 
+then -> K2Node_VariableSet_1 32DC12FC435CEB5AF52B5FAE8FE51628, default= 
+self -> K2Node_VariableGet_16 D59CDF5F4682877C9E11E1B555473E21, default= 
+Begin Object Name="K2Node_CallFunction_23" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_23'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="IsActiveStage")
+self ->  default= /Script/Vertigo.Default__VTGLevelStatics
+WorldContextObject ->  default= 
+StageToCheck -> K2Node_VariableGet_5 6A5F70AE409A3776EC563991EB8D8378, default=None 
+ReturnValue -> K2Node_IfThenElse_0 49BFBDEE4D9D9C4DF9291788FDF9516D, default=false 
+Begin Object Name="K2Node_CallFunction_24" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_24'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetGameInstance")
+self ->  default= /Script/Engine.Default__GameplayStatics
+WorldContextObject ->  default= 
+ReturnValue -> K2Node_DynamicCast_0 5387019F4457EFDDECE275B4D0DDA405, default= 
+Begin Object Name="K2Node_CallFunction_25" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_25'"
+FunctionReference=(MemberName="TestCam",MemberGuid=EA0CA5C94034E03E983EE78384C4A02E,bSelfContext=True)
+execute ->  default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_26" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_26'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+execute -> K2Node_CustomEvent_1 374BF21B44D7B38B9DEE47B86BC8B88B, default= 
+then ->  default= 
+self -> K2Node_VariableGet_7 15AF0CDF4BD2F4D23F7F9DB03134B178, default= 
+Dialogue ->  default= /Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_FClient_AfterChoice.L2_Bar_FClient_AfterChoice_C
+PlayParams ->  default=(StartFromID=\ 
+PlayParams_StartFromID ->  default=None 
+PlayParams_Priority ->  default=-1 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_27" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_27'"
+FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+execute -> K2Node_CustomEvent_3 FF00349E434849DF912F66831E562108, default= 
+then -> K2Node_CallFunction_3 DCE81154418AB406AA5576A4FC69AAA8, default= 
+self -> K2Node_VariableGet_13 16F1DA164B7DEFE0977964B41465A0B7, default= 
+NewTransform -> K2Node_VariableGet_14 C0AD894640DF95B131B73AA0BB79D4A7, default= 
+bSweep ->  default=false 
+SweepHitResult ->  default= 
+bTeleport ->  default=false 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_28" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_28'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerController")
+self ->  default= /Script/Engine.Default__GameplayStatics
+WorldContextObject ->  default= 
+PlayerIndex ->  default=0 
+ReturnValue -> K2Node_CallFunction_29 DC9F147246F5A8E0BA078FADAEB26026, default= 
+Begin Object Name="K2Node_CallFunction_29" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_29'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Controller'",MemberName="Possess")
+execute -> K2Node_CallFunction_30 71ABD64045C84853F0CFFC8C58B82F08, default= 
+then -> K2Node_CallFunction_22 3557D5D6454336F543564D8274736E12, default= 
+self -> K2Node_CallFunction_28 434DACEF4CE3EC514E35128C0C932D43, default= 
+InPawn -> K2Node_VariableGet_16 D59CDF5F4682877C9E11E1B555473E21, default= 
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_3'"
+FunctionReference=(MemberName="SetActorHiddenInGame",bSelfContext=True)
+execute -> K2Node_CallFunction_27 4B3DF58E4994A4534AEBD1B7A7FE7247, default= 
+then -> K2Node_CallFunction_21 6F57D3784EE654064D3BE6BA98BBB78D, default= 
+self -> K2Node_VariableGet_4 EC5C5A9A490E665942B9EBA7AD38ECA3, default= 
+bNewHidden ->  default=false 
+Begin Object Name="K2Node_CallFunction_30" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_30'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+execute -> K2Node_CustomEvent_2 73B9FB684AAC8C287A8F449017D43385, default= 
+then -> K2Node_CallFunction_29 0CB435D04710BF39245C139BEB5BC60F, default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+Duration ->  default=0.400000 
+LatentInfo ->  default=(Linkage=-1,UUID=-1,ExecutionFunction=\ 
+Begin Object Name="K2Node_CallFunction_31" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_31'"
+FunctionReference=(MemberName="IntroClientConversation",MemberGuid=A24E7F74476F0FD74EE1F98DB542D97C,bSelfContext=True)
+execute -> K2Node_SwitchName_0 09DAB784456621C5A53B0887E7869BC6, default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_32" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_32'"
+FunctionReference=(MemberName="FClientConv_InitializeLSCharacter",MemberGuid=222D41E446594B049D92F688FD8BC0F4,bSelfContext=True)
+execute -> K2Node_Knot_4 AD6B813E4E5CC18E5545D6ABDC007C13, default= 
+then -> K2Node_CallFunction_46 0A72D59F4C43D7AB92104B94226B2A2D, default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_33" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_33'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="TurnVisible",MemberGuid=E15D9BC7475C8A149411DFA475A7F25D)
+execute ->  default= 
+then ->  default= 
+self -> K2Node_VariableGet_15 B1D51D4241E3DE1AFF25CE8624575058, default= 
+Begin Object Name="K2Node_CallFunction_34" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_34'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+execute ->  default= 
+then -> K2Node_VariableSet_4 DFAF7C294126EEFB783722BC3A136824, default= 
+self ->  default= /Script/Engine.Default__GameplayStatics
+WorldContextObject ->  default= 
+ActorClass ->  default= /Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C
+ReturnValue -> K2Node_VariableSet_4 5DEEDE704D3C3F275518CA8A5ED37DC4, default= 
+Begin Object Name="K2Node_CallFunction_36" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_36'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+execute -> K2Node_CallFunction_4 0A0CA8444E0F26BD89241AA4CFB9FAED, default= 
+then -> K2Node_VariableSet_12 756F6B7E4039ADB6BF18298EB06718EA, default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+Duration ->  default=0.2 
+LatentInfo ->  default=(Linkage=-1,UUID=-1,ExecutionFunction=\ 
+Begin Object Name="K2Node_CallFunction_37" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_37'"
+FunctionReference=(MemberName="K2_SetActorTransform",bSelfContext=True)
+execute -> K2Node_Knot_1 C01E6F834F8DCF41D329169780FB6925, default= 
+then -> K2Node_Message_3 BF62DF664230AF651CDF709C8D234E7F, default= 
+self -> K2Node_VariableGet_9 D71B3D274C6210FAF31EA488F05B1A6A, default= 
+NewTransform ->  default= 
+NewTransform_Location ->  default=458.285881,1495.267212,236.378112 
+NewTransform_Rotation ->  default=0.000000,130.000000,0.000000 
+NewTransform_Scale ->  default=1.000000,1.000000,1.000000 
+bSweep ->  default=false 
+SweepHitResult ->  default= 
+bTeleport ->  default=false 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_38" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_38'"
+FunctionReference=(MemberName="NPCDrugDealerGirl",MemberGuid=074519C049644EA058C732BDAD7E53F7,bSelfContext=True)
+execute -> K2Node_SwitchName_1 19020F574DBE089D7F2F47BCE10E4C99, default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_4'"
+FunctionReference=(MemberName="SetActorHiddenInGame",bSelfContext=True)
+execute -> K2Node_CustomEvent_0 CC4865EF4951793E828AF7B826B5D146, default= 
+then -> K2Node_CallFunction_36 7287850049E899C1D101FC9769EFB9B1, default= 
+self -> K2Node_VariableGet_2 3EB8B1894020A1BC9A5DFFAEEDD45D94, default= 
+bNewHidden ->  default=false 
+Begin Object Name="K2Node_CallFunction_40" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_40'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_12 11C8E96A428AAAA0D0160387EAC64128, default= 
+then -> K2Node_IfThenElse_1 73DF677142BE2187B0934E91E511FDDE, default= 
+self -> K2Node_VariableGet_23 71F775E54CD22833169619A7EC18ED1E, default= 
+Begin Object Name="K2Node_CallFunction_41" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_41'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_11 367D4F834C086F91E7F4FBB94466E3FD, default= 
+then ->  default= 
+self -> K2Node_VariableGet_24 E7F230A64DF94E4B9CCC5F81B5B66672, default= 
+Begin Object Name="K2Node_CallFunction_42" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_42'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+execute -> K2Node_CallFunction_9 EAD98E814AD95AB45ECA3C9F701431B3, default= 
+then -> K2Node_AssignDelegate_0 220EFEFF4D2032314A6665A45ECD1375, default= 
+self -> K2Node_VariableGet_10 15AF0CDF4BD2F4D23F7F9DB03134B178, default= 
+Dialogue ->  default= /Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_NPC.L2_Bar_NPC_C
+PlayParams ->  default=(StartFromID=\ 
+PlayParams_StartFromID ->  default=L2_Street_NPC_DialogueNode_NPC_0 
+PlayParams_Priority ->  default=-1 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_44" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_44'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_9 2196BFB640336E7E9C4B8A980819552A, default= 
+then -> K2Node_CallFunction_50 28B364C94C49AAFB7FF92EA7E3974E2D, default= 
+self -> K2Node_VariableGet_19 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+Begin Object Name="K2Node_CallFunction_45" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_45'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
+execute -> K2Node_Event_2 B5B357AC477AE407A3043E8A4D2794C9, default= 
+then ->  default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+InString -> K2Node_GetEnumeratorNameAsString_0 0A79F48C494DEB8E04DCBBB6E869CF59, default=Hello 
+bPrintToScreen ->  default=true 
+bPrintToLog ->  default=true 
+TextColor ->  default=(R=0.000000,G=0.660000,B=1.000000,A=1.000000) 
+Duration ->  default=2.000000 
+Key ->  default=None 
+Begin Object Name="K2Node_CallFunction_46" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_46'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="TurnInvisibale",MemberGuid=E48BE927430255897DA516BF25945AF0)
+execute -> K2Node_CallFunction_32 69B76CF04C56E3C63D66DAA1F7EFF766, default= 
+then -> K2Node_CallFunction_9 900F51E54924ABA97DB472BEED03964B, default= 
+self -> K2Node_VariableGet_17 3CEB368B49E05B686C565BB1B68B7BD2, default= 
+Begin Object Name="K2Node_CallFunction_47" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_47'"
+FunctionReference=(MemberName="L2_CryingFC",MemberGuid=29250336459D83967BE725A39CF314CD,bSelfContext=True)
+execute -> K2Node_IfThenElse_1 C92A910C4C7123009C4845852BAC3F87, default= 
+then ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_CallFunction_48" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_48'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_10 2196BFB640336E7E9C4B8A980819552A, default= 
+then -> K2Node_CallFunction_51 28B364C94C49AAFB7FF92EA7E3974E2D, default= 
+self -> K2Node_VariableGet_21 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+Begin Object Name="K2Node_CallFunction_50" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_50'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="StopAnimMontage")
+execute -> K2Node_CallFunction_44 F969EF924C4D433240C476B8ED09311C, default= 
+then ->  default= 
+self -> K2Node_VariableGet_19 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+AnimMontage ->  default=None 
+Begin Object Name="K2Node_CallFunction_51" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_51'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="StopAnimMontage")
+execute -> K2Node_CallFunction_48 F969EF924C4D433240C476B8ED09311C, default= 
+then ->  default= 
+self -> K2Node_VariableGet_21 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+AnimMontage ->  default=None 
+Begin Object Name="K2Node_CallFunction_52" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_52'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+execute -> K2Node_VariableSet_15 367D4F834C086F91E7F4FBB94466E3FD, default= 
+then -> K2Node_Message_0 5C5B1AC641D003C0962552AEA4B5B95A, default= 
+self -> K2Node_VariableGet_22 CED2EF3B4BC2B0A043A237822EA4C421, default= 
+Begin Object Name="K2Node_CallFunction_53" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_53'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+self -> K2Node_VariableGet_25 0988688F4025E35FE2B2EC8902480D23, default= 
+ReturnValue -> K2Node_Message_0 C259A1654200CF9BF9C05D8388E5302D, default= 
+Begin Object Name="K2Node_CallFunction_54" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_54'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+self -> K2Node_VariableGet_26 4450E97843ECA506FFFF478090AAFE0F, default= 
+ReturnValue -> K2Node_Message_1 43642C07417C3B77D63E97ACC49DF809, default= 
+Begin Object Name="K2Node_CallFunction_6" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_6'"
+FunctionReference=(MemberName="FinishSequenceForceLookReturnToPlayer",MemberGuid=10C89D1D4196BD425C46F2AF25480B17,bSelfContext=True)
+execute -> K2Node_CustomEvent_5 8C180D604D48008DA201C5B71D05C678, default= 
+then ->  default= 
+self ->  default= 
+ForceLookAtTarget ->  default=true 
+UsePitch ->  default=false 
+BlendTime ->  default=0.300000 
+ReturnLookTarget ->  default= 
+Begin Object Name="K2Node_CallFunction_7" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_7'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+execute -> K2Node_CustomEvent_6 BC5247184EDE8EFC8A2C458361FA29A9, default= 
+then ->  default= 
+self -> K2Node_VariableGet_1 15AF0CDF4BD2F4D23F7F9DB03134B178, default= 
+Dialogue ->  default= /Game/Narrative/Dialogues/Levels/L2BarNStreetOutside/L2_Bar_NPC.L2_Bar_NPC_C
+PlayParams ->  default=(StartFromID=\ 
+PlayParams_StartFromID ->  default=L2_Bar_NPC_DialogueNode_NPC_121 
+PlayParams_Priority ->  default=-1 
+ReturnValue ->  default=false 
+Begin Object Name="K2Node_CallFunction_8" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_8'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+execute -> K2Node_CallParentFunction_0 6FE74D7A45D9D0A217DE1BA6D56D7A7F, default= 
+then -> K2Node_VariableSet_2 5737ADA741499F69E2BC82836E37D2BB, default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+Duration ->  default=0.100000 
+LatentInfo ->  default=(Linkage=-1,UUID=-1,ExecutionFunction=\ 
+Begin Object Name="K2Node_CallFunction_9" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_9'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+execute -> K2Node_CallFunction_46 2A6DCF854FE3EF862D9C5A87FE8E973A, default= 
+then -> K2Node_CallFunction_42 6F57D3784EE654064D3BE6BA98BBB78D, default= 
+self ->  default= /Script/Engine.Default__KismetSystemLibrary
+WorldContextObject ->  default= 
+Duration ->  default=1.000000 
+LatentInfo ->  default=(Linkage=-1,UUID=-1,ExecutionFunction=\ 
+Begin Object Name="K2Node_CallParentFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallParentFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallParentFunction_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+execute -> K2Node_Event_0 FEF11BE949A2E384C56B66B6681C43D8, default= 
+then -> K2Node_CallFunction_8 E156500F45592177E82CF396BBD5FEDA, default= 
+self ->  default= 
+Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_0'"
+CustomFunctionName="OnDialogueFinished_Event"
+OutputDelegate -> K2Node_AssignDelegate_0 74F03EB74C738B80F77FBEA3DC8B1F5D, default= 
+then -> K2Node_CallFunction_4 DCE81154418AB406AA5576A4FC69AAA8, default= 
+Dialogue ->  default= 
+bStartingNewDialogue ->  default= 
+Begin Object Name="K2Node_CustomEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_1'"
+CustomFunctionName="FCConversationAfterChoice"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_26 6F57D3784EE654064D3BE6BA98BBB78D, default= 
+Begin Object Name="K2Node_CustomEvent_2" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_2'"
+CustomFunctionName="FClientConv_InitializeLSCharacter"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_30 9B2FF95146A12759152F0097EE5DE0C4, default= 
+Begin Object Name="K2Node_CustomEvent_3" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_3'"
+CustomFunctionName="L2_DrunkConversationAfterFCConversation"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_27 9C9495554620B564B673FCA6B035EE69, default= 
+Begin Object Name="K2Node_CustomEvent_4" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_4'"
+CustomFunctionName="IntroClientConversation"
+OutputDelegate ->  default= 
+then -> K2Node_Knot_4 0B063264451B07C0593942A285E92EA7, default= 
+Begin Object Name="K2Node_CustomEvent_5" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_5'"
+CustomFunctionName="TestCam"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_6 0CFA125A401DB85954A767A3C9F4DFFE, default= 
+Begin Object Name="K2Node_CustomEvent_6" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_6'"
+CustomFunctionName="NPCDrugDealerGirl"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_7 6F57D3784EE654064D3BE6BA98BBB78D, default= 
+Begin Object Name="K2Node_CustomEvent_7" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CustomEvent_7'"
+CustomFunctionName="L2_CryingFC"
+OutputDelegate ->  default= 
+then -> K2Node_VariableSet_10 BFAE90C94B945B8723283C8DDFA34DCE, default= 
+Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_DynamicCast_0'"
+Object -> K2Node_CallFunction_24 667E64F94BB41411CF240DAF8C4CBDF2, default= 
+AsBP VTG Game Instance -> K2Node_VariableGet_5 1284C38B49F468AC0DB6B386C23203FD, default= 
+bSuccess ->  default= 
+Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Event_0'"
+OutputDelegate ->  default= 
+then -> K2Node_CallParentFunction_0 4AE58A354F084C5155A85383F2B84294, default= 
+Begin Object Name="K2Node_Event_1" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Event_1'"
+OutputDelegate ->  default= 
+then -> K2Node_VariableSet_6 BAF062AD43888F9C496E6B9260D5DAAB, default= 
+Stage -> K2Node_VariableSet_6 185B3AD449090259560794A2BE6DF53A, default=None 
+Begin Object Name="K2Node_Event_2" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Event_2'"
+OutputDelegate ->  default= 
+then -> K2Node_CallFunction_45 9388FD5F495B2395139CD7A5C088D1AE, default= 
+EndPlayReason -> K2Node_GetEnumeratorNameAsString_0 BCA576F44ACDBFFC5FEC1AAD54A083DB, default=Destroyed 
+Begin Object Name="K2Node_Event_3" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Event_3'"
+OutputDelegate ->  default= 
+then -> K2Node_SwitchName_1 B0D287EA49E021D82F60B18D4287BD8C, default= 
+Incoming ID -> K2Node_SwitchName_1 61007AB04B0F05AFCE18BF916C5992C8, default=None 
+Begin Object Name="K2Node_GetEnumeratorNameAsString_0" ExportPath="/Script/BlueprintGraph.K2Node_GetEnumeratorNameAsString'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_GetEnumeratorNameAsString_0'"
+Enumerator -> K2Node_Event_2 4CE3F9AB41B05ECAEFC362B829BC58E3, default= 
+ReturnValue -> K2Node_CallFunction_45 D16F1D184EF22349BC6013B2CF68D56F, default= 
+Begin Object Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_IfThenElse_0'"
+execute ->  default= 
+Condition -> K2Node_CallFunction_23 06ED8F0544CA76028716A088506A1381, default=true 
+then ->  default= 
+else ->  default= 
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_IfThenElse_1'"
+execute -> K2Node_CallFunction_40 641DE4E14B159C4B7C557F92FD92CC36, default= 
+Condition -> K2Node_VariableGet_20 385AEC594628FBAE6E389B93838CFE84, default=true 
+then -> K2Node_CallFunction_47 B08BA4B149EA0D69879ED69FEC708019, default= 
+else -> K2Node_VariableSet_9 BFAE90C94B945B8723283C8DDFA34DCE, default= 
+Begin Object Name="K2Node_Knot_0" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Knot_0'"
+InputPin ->  default= 
+OutputPin ->  default= 
+Begin Object Name="K2Node_Knot_1" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Knot_1'"
+InputPin -> K2Node_CallFunction_2 7B91AC9147CA5833BF13D383C339ED17, default= 
+OutputPin -> K2Node_CallFunction_37 AE1C9C3F4E09E69E6F55EE927555EBA8, default= 
+Begin Object Name="K2Node_Knot_2" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Knot_2'"
+InputPin ->  default= 
+OutputPin ->  default= 
+Begin Object Name="K2Node_Knot_4" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Knot_4'"
+InputPin -> K2Node_CustomEvent_4 F9CC574646471734A1041894DF243711, default= 
+OutputPin -> K2Node_CallFunction_32 B8C73144408B032250CB15BB474CFDA5, default= 
+Begin Object Name="K2Node_Knot_5" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Knot_5'"
+InputPin ->  default= 
+OutputPin ->  default= 
+Begin Object Name="K2Node_Message_0" ExportPath="/Script/BlueprintGraph.K2Node_Message'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Message_0'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+execute -> K2Node_CallFunction_52 9F0979664A4165C868038AA0B537AB95, default= 
+then ->  default= 
+self -> K2Node_CallFunction_53 99C229EC4CB9B52D9FC79AA6FC5A8604, default= 
+IsCutscene ->  default=false 
+Begin Object Name="K2Node_Message_1" ExportPath="/Script/BlueprintGraph.K2Node_Message'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Message_1'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+execute -> K2Node_Message_3 7392A5D94C0E5657F851078A75A6E59E, default= 
+then -> K2Node_CallFunction_11 46D2713F43A56269FEDF56BC039FB8AE, default= 
+self -> K2Node_CallFunction_54 DF369AEE4BF8067ADF83D49C991471F9, default= 
+IsCutscene ->  default=false 
+Begin Object Name="K2Node_Message_3" ExportPath="/Script/BlueprintGraph.K2Node_Message'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_Message_3'"
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+execute -> K2Node_CallFunction_37 BE80EBD94263C58C545F5CACC6B2EC2C, default= 
+then -> K2Node_Message_1 FA88FC864101E3C2322CF3A9606635C2, default= 
+self -> K2Node_VariableGet_9 D71B3D274C6210FAF31EA488F05B1A6A, default= 
+NewIdle ->  default= /Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_IDLE_casc.CANM_Sa_SittingOnBarChair_IDLE_casc
+Begin Object Name="K2Node_SwitchName_0" ExportPath="/Script/BlueprintGraph.K2Node_SwitchName'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_SwitchName_0'"
+Default ->  default= 
+execute -> K2Node_VariableSet_6 526EE0104C605766C0CBAD8E59468951, default= 
+Selection -> K2Node_VariableSet_6 870CC7AF453CC7D2A2DE0C8CE8950935, default=None 
+NotEqual_NameName ->  default= /Script/Engine.Default__KismetMathLibrary
+Stage_Bar_Intro -> K2Node_CallFunction_31 74122FFA45D4E4F6664FA880DFDF45BB, default= 
+Begin Object Name="K2Node_SwitchName_1" ExportPath="/Script/BlueprintGraph.K2Node_SwitchName'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_SwitchName_1'"
+Default ->  default= 
+execute -> K2Node_Event_3 00707291440A0C9B6E6E499134640583, default= 
+Selection -> K2Node_Event_3 B9649106451B84684FF899A47F0520BC, default=None 
+NotEqual_NameName ->  default= /Script/Engine.Default__KismetMathLibrary
+FCConversationAfterChoice -> K2Node_CallFunction_13 A3C91DEA442E93C7A62292BD43C41870, default= 
+DrunkConversation -> K2Node_CallFunction_17 5D004F7646EB56BD6DC0808331EDC11A, default= 
+TestCam ->  default= 
+NPCDrugDealerGirl -> K2Node_CallFunction_38 9F30DDEA4C41566B5A53E893516D753B, default= 
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_0'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_CallFunction_18 D990386F44CD246EFE414BAA0D631DB4, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_1'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+Narrative -> K2Node_CallFunction_7 4197AB30454DE65269393095FDC7C3F4, default= 
+self -> K2Node_VariableGet_6 23561D684E4A47AF980559AF4381DDF2, default= 
+Begin Object Name="K2Node_VariableGet_10" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_10'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+Narrative -> K2Node_CallFunction_42 4197AB30454DE65269393095FDC7C3F4,K2Node_AssignDelegate_0 19F56554439993B81AB54E9E2A5CA209, default= 
+self -> K2Node_VariableGet_18 23561D684E4A47AF980559AF4381DDF2, default= 
+Begin Object Name="K2Node_VariableGet_11" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_11'"
+VariableReference=(MemberName="GameInstance",MemberGuid=C1903F2A43EF6535AFA2CFA8EDC0C591,bSelfContext=True)
+GameInstance -> K2Node_VariableSet_2 EC8558334E10A13AF1770B8ED47BDA7A, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_12" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_12'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_VariableGet_7 29AA34E9419820EDED8AE8AE85D6DBE0, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_13" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_13'"
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+Player Cinematic -> K2Node_CallFunction_27 E401DC0C43D4D4812EA0AF97A5356AD3, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_14" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_14'"
+VariableReference=(MemberName="Sa_DrunkConv_Transform",MemberGuid=EDC96CA549A40F57B331B7B9AECBD28E,bSelfContext=True)
+Sa_DrunkConv_Transform -> K2Node_CallFunction_27 90823CF0490427281DA68F8A422FD11D, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_15" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_15'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_CallFunction_33 5B92453D4EAD865F3CA47899C44D4207, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_16" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_16'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_CallFunction_29 5DB17186452CCF81FFC7FF88440C914E,K2Node_CallFunction_2 ACACCAC245CF5106DD5F6E82CBA46E53,K2Node_VariableSet_1 84DC3E89486E53B766C4809F921219EA,K2Node_CallFunction_22 80470DA94E47EB659FD45C95D3449054, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_17" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_17'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_CallFunction_46 104AE6074C9A83647735A580E5E9D855, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_18" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_18'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_VariableGet_10 29AA34E9419820EDED8AE8AE85D6DBE0, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_19" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_19'"
+VariableReference=(MemberName="NPC_FemaleCharacter_L2",MemberGuid=0D79CCED4176FD82C5D79787411D39A0,bSelfContext=True)
+NPC_FemaleCharacter_L2 -> K2Node_VariableSet_9 A410349143779F96D0DA2EA2D7599FC1,K2Node_CallFunction_44 1273DD5841BF074C2729579E7C69CBB1,K2Node_CallFunction_50 2F07EC7D49CD44C6BEEF7EA648DBB211, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_2'"
+VariableReference=(MemberName="L2_Trigger_EndDrunkConversation",MemberGuid=A88EB2B94EDA50D9BA53578178DCF0A9,bSelfContext=True)
+L2_Trigger_EndDrunkConversation -> K2Node_CallFunction_4 CDDE3B284C4DF75BEFBC6BB902772F55, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_20" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_20'"
+VariableReference=(MemberName="L2_FC_CryingAfterConv?",MemberGuid=603C3C8E4DF3FF8C75CDFFA8ABED9797,bSelfContext=True)
+L2_FC_CryingAfterConv? -> K2Node_IfThenElse_1 6AC3F2A54FE4E94131CD188FC328C51F, default=false 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_21" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_21'"
+VariableReference=(MemberName="NPC_FemaleCharacter_L2",MemberGuid=0D79CCED4176FD82C5D79787411D39A0,bSelfContext=True)
+NPC_FemaleCharacter_L2 -> K2Node_VariableSet_10 A410349143779F96D0DA2EA2D7599FC1,K2Node_CallFunction_48 1273DD5841BF074C2729579E7C69CBB1,K2Node_CallFunction_51 2F07EC7D49CD44C6BEEF7EA648DBB211, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_22" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_22'"
+VariableReference=(MemberName="NPC_BarFighter_L2",MemberGuid=4ECDC119436823B9ECC7A989CF6C53D1,bSelfContext=True)
+NPC_BarFighter_L2 -> K2Node_VariableSet_15 7CC3B40640735496DA838D9CB1195F30,K2Node_CallFunction_52 BFC660D7461E68D16B7CE397B063B906,K2Node_VariableGet_25 3D3AAA6F44686F87F7A156B3972E48F0, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_23" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_23'"
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+Player Cinematic -> K2Node_CallFunction_40 AE059B554C824913C79BE9A317761F80,K2Node_VariableSet_12 6993397F4DA6047F15BFA7B83748B010, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_24" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_24'"
+VariableReference=(MemberName="NPC_BarFighter_L2",MemberGuid=4ECDC119436823B9ECC7A989CF6C53D1,bSelfContext=True)
+NPC_BarFighter_L2 -> K2Node_VariableSet_11 7CC3B40640735496DA838D9CB1195F30,K2Node_CallFunction_41 4E01ABEB47629AC620417C9A586A98C2, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_25" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_25'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+Mesh -> K2Node_CallFunction_53 86B8EF684E828540EEA1A2956F3E7140, default= 
+self -> K2Node_VariableGet_22 CED2EF3B4BC2B0A043A237822EA4C421, default= 
+Begin Object Name="K2Node_VariableGet_26" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_26'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+Mesh -> K2Node_CallFunction_54 2CBF741B459A3605D10FEFA28B9DF71D, default= 
+self -> K2Node_VariableGet_9 D71B3D274C6210FAF31EA488F05B1A6A, default= 
+Begin Object Name="K2Node_VariableGet_4" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_4'"
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+Player Cinematic -> K2Node_CallFunction_3 CDDE3B284C4DF75BEFBC6BB902772F55, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_5" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_5'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+CurrentStage -> K2Node_CallFunction_23 7ACE924C406AC76B6C7E7CB0FC5BA08D, default=None 
+self -> K2Node_DynamicCast_0 677E5DCE43643E93F16DFFA4F26C5BF5, default= 
+Begin Object Name="K2Node_VariableGet_6" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_6'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+Player Pawn -> K2Node_VariableGet_1 29AA34E9419820EDED8AE8AE85D6DBE0, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableGet_7" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_7'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative")
+Narrative -> K2Node_CallFunction_26 4197AB30454DE65269393095FDC7C3F4,K2Node_CallFunction_21 4197AB30454DE65269393095FDC7C3F4, default= 
+self -> K2Node_VariableGet_12 23561D684E4A47AF980559AF4381DDF2, default= 
+Begin Object Name="K2Node_VariableGet_9" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableGet_9'"
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+Player Cinematic -> K2Node_CallFunction_37 EA2D97764809EF584ECBAC9D5FB819F6,K2Node_Message_3 70780BB4483A5EB83AC94C96743A98D3,K2Node_VariableGet_26 A26685754C47D9BED1E8D3918471D7CA,K2Node_CallFunction_11 DD4A592D44FFD70989759C99511B6D48, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_0'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="CanInteract?",MemberGuid=9D53A775417BE6A5AD7DEAAB63AF0CC3)
+execute -> K2Node_CallFunction_16 BAA3059D4E24EA0265D1E18A41E6CB42, default= 
+then -> K2Node_VariableSet_7 C7268B034CE3F405C149329B34EE18AC, default= 
+CanInteract? ->  default=false 
+Output_Get ->  default=false 
+self -> K2Node_VariableSet_8 215A461E4CCE9C8EA48F50B688F92F7E, default= 
+Begin Object Name="K2Node_VariableSet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_1'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DialogueStyle Story or Action or Cine",MemberGuid=CA0978E7458BD91F9CE2AFBBCFC120DE)
+execute -> K2Node_CallFunction_22 2783D0F047D6D55AF3D258B7E0294E73, default= 
+then -> K2Node_CallFunction_2 E2F9F6F8473201DDE7952EAC57928A3C, default= 
+DialogueStyle Story or Action or Cine ->  default=Cine 
+Output_Get ->  default=None 
+self -> K2Node_VariableGet_16 D59CDF5F4682877C9E11E1B555473E21, default= 
+Begin Object Name="K2Node_VariableSet_10" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_10'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute -> K2Node_CustomEvent_7 CC690C2C414C5D89AF6524AA23634BC0, default= 
+then -> K2Node_CallFunction_48 E066A5B946FF00155796AF98225C08D4, default= 
+IdleAnim ->  default= /Game/Characters/NPC/FemaleClient/ANM/Anim_FClient_Sit_Crying.Anim_FClient_Sit_Crying
+Output_Get ->  default= 
+self -> K2Node_VariableGet_21 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+Begin Object Name="K2Node_VariableSet_11" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_11'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute ->  default= 
+then -> K2Node_CallFunction_41 CEEE059C4C711BFE52E40592CB2A6F56, default= 
+IdleAnim ->  default= /Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Breathing.CANM_NPC_DrunkByDoor_Breathing
+Output_Get ->  default= 
+self -> K2Node_VariableGet_24 E7F230A64DF94E4B9CCC5F81B5B66672, default= 
+Begin Object Name="K2Node_VariableSet_12" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_12'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute -> K2Node_CallFunction_36 17EA3D574DC35206762B1D95822E5189, default= 
+then -> K2Node_CallFunction_40 04F5A4E741241BCC267E2B988FEFB111, default= 
+IdleAnim ->  default= /Game/Characters/Sa/Anm/Loco/Sa_am_Stand_Idle_02.Sa_am_Stand_Idle_02
+Output_Get ->  default= 
+self -> K2Node_VariableGet_23 71F775E54CD22833169619A7EC18ED1E, default= 
+Begin Object Name="K2Node_VariableSet_15" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_15'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute -> K2Node_CallFunction_12 BAA3059D4E24EA0265D1E18A41E6CB42, default= 
+then -> K2Node_CallFunction_52 594BBD5644A26904C343A88EF18C0F05, default= 
+IdleAnim ->  default= /Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Breathing.CANM_NPC_DrunkByDoor_Breathing
+Output_Get ->  default= 
+self -> K2Node_VariableGet_22 CED2EF3B4BC2B0A043A237822EA4C421, default= 
+Begin Object Name="K2Node_VariableSet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_2'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+execute -> K2Node_CallFunction_8 CF320469483FE63C87E2A1A6C77E8423, default= 
+then ->  default= 
+CurrentStage ->  default=Stage_Bar_Intro 
+Output_Get ->  default=None 
+self -> K2Node_VariableGet_11 64240F9F4FBFF389BB632EBB1E9E202D, default= 
+Begin Object Name="K2Node_VariableSet_4" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_4'"
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+execute -> K2Node_CallFunction_34 253253D44A116B7E4DDAD491919B5C3C, default= 
+then ->  default= 
+Player Pawn -> K2Node_CallFunction_34 7F072ACB4F8F04EFDBBF04A38F63F05A, default= 
+Output_Get ->  default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableSet_6" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_6'"
+VariableReference=(MemberName="Stage",MemberGuid=1B45888242F53921C32331AB150976D2,bSelfContext=True)
+execute -> K2Node_Event_1 79A645F54633A33118BBCC9370A09C71, default= 
+then -> K2Node_SwitchName_0 6E1AE20F4E29408DC9CB85813F151378, default= 
+Stage -> K2Node_Event_1 6F763C7C4305501B131A038B8618EF1F, default=None 
+Output_Get -> K2Node_SwitchName_0 29B8A6E843902B4D6D9B3DAD8B1026C2, default=None 
+self ->  default= 
+Begin Object Name="K2Node_VariableSet_7" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_7'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute -> K2Node_VariableSet_0 87FC55984C1A1F899F30EE85CC16061F, default= 
+then -> K2Node_CallFunction_19 F8EA2BEA46C0493BA2EF2A9542BFF1A3, default= 
+IdleAnim ->  default= /Game/Characters/NPC/FemaleClient/ANM/Anim_FClient_Sit_LegsCrossed1.Anim_FClient_Sit_LegsCrossed1
+Output_Get ->  default= 
+self -> K2Node_VariableSet_8 215A461E4CCE9C8EA48F50B688F92F7E, default= 
+Begin Object Name="K2Node_VariableSet_8" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_8'"
+VariableReference=(MemberName="NPC_FemaleCharacter_L2",MemberGuid=0D79CCED4176FD82C5D79787411D39A0,bSelfContext=True)
+execute -> K2Node_CallFunction_14 548356A343FB6FC233668498C42469CA, default= 
+then -> K2Node_CallFunction_16 B579704A44CBF266576A3E8143CC02F9, default= 
+NPC_FemaleCharacter_L2 -> K2Node_CallFunction_14 27ECDC5D4FE7F98D66C3888EA8DD3094, default= 
+Output_Get -> K2Node_CallFunction_16 78DD70B9431FA49AB5DCBCA95C7E85CE,K2Node_VariableSet_0 3D8874B149E0648B5E8FE69D209C5338,K2Node_VariableSet_7 954B1D9C407E45E4EF140D8CE521A02C,K2Node_CallFunction_19 F58CEFB84FFD44866B49A4A76F16EA54, default= 
+self ->  default= 
+Begin Object Name="K2Node_VariableSet_9" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_VariableSet_9'"
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+execute -> K2Node_IfThenElse_1 450318D745F6FD1DA3E5C58E48A3D886, default= 
+then -> K2Node_CallFunction_44 E066A5B946FF00155796AF98225C08D4, default= 
+IdleAnim ->  default= /Game/Characters/NPC/FemaleClient/ANM/Anim_FClient_Sit_Worrying.Anim_FClient_Sit_Worrying
+Output_Get ->  default= 
+self -> K2Node_VariableGet_19 8E0CA13D49B71CF75DC2BAACBF4B7C16, default= 
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+self ->  default= /Script/Engine.Default__KismetMathLibrary
+Location ->  default= 
+Rotation ->  default= 
+Scale ->  default= 
+ReturnValue ->  default= 
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+self ->  default= /Script/Engine.Default__KismetMathLibrary
+Location ->  default= 
+Rotation ->  default= 
+Scale ->  default= 
+ReturnValue ->  default= 
+Begin Object Name="K2Node_CallFunction_5" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_5'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+self ->  default= /Script/Engine.Default__KismetMathLibrary
+Location ->  default= 
+Rotation ->  default= 
+Scale ->  default= 
+ReturnValue ->  default= 
+Begin Object Name="K2Node_MakeStruct_0" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_MakeStruct_0'"
+DialoguePlayParams ->  default= 
+StartFromID ->  default= 
+Priority ->  default= 
+Begin Object Name="K2Node_MakeStruct_1" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_MakeStruct_1'"
+DialoguePlayParams ->  default= 
+StartFromID ->  default= 
+Priority ->  default= 
+Begin Object Name="K2Node_MakeStruct_2" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_MakeStruct_2'"
+DialoguePlayParams ->  default= 
+StartFromID ->  default= 
+Priority ->  default= 
+Begin Object Name="K2Node_CallFunction_10" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_CallFunction_10'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="MakeTransform")
+self ->  default= /Script/Engine.Default__KismetMathLibrary
+Location ->  default= 
+Rotation ->  default= 
+Scale ->  default= 
+ReturnValue ->  default= 
+Begin Object Name="K2Node_MakeStruct_3" ExportPath="/Script/BlueprintGraph.K2Node_MakeStruct'/Game/LevelNSequence/In_Level/L2Bar/BPLM_BarBack.BPLM_BarBack:EventGraph.K2Node_MakeStruct_3'"
+DialoguePlayParams ->  default= 
+StartFromID ->  default= 
+Priority ->  default= 

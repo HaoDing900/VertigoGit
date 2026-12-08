@@ -1,0 +1,570 @@
+{
+  "skeletons": [
+    "/Game/Characters/Sa/PortableTerminal/PortableTerminal_RIG_Skeleton.PortableTerminal_RIG_Skeleton",
+    "/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton"
+  ],
+  "scanned": 373,
+  "animations": [
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/MM_Sa_Land",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep_Landing",
+          "time": null,
+          "bone": "foot_l",
+          "landing": true
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/Sa_am_Loco_Walk_Fwd_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": 0.35,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": 0.95,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/Updated/ANM_Sa_Walk_Fixed",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Crouch_Loco_Walk_Bwd_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Crouch_Loco_Walk_Fwd_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Crouch_Loco_Walk_Left_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Crouch_Loco_Walk_Right_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Jog_01_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Jog_Bwd_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Jog_Left_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Jog_Right_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Walk_Bwd_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Walk_FwdLeft_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Loco/am_Loco_Walk_FwdRight_NoRM",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Jog_Bwd",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Jog_Fwd",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Jog_L90",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Jog_R90",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Walk_Female_B",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Walk_Female_F",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Walk_Female_FL",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_Hammer/Hammer_Walk_Female_FR",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/Characters/Sa/Anm/Sa_RunFwdLoop1New",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_r",
+          "landing": false
+        },
+        {
+          "kind": "VTGFootstep",
+          "notify_class": "VTGFootstepNotify",
+          "notify_name": "VTG_Footstep",
+          "time": null,
+          "bone": "foot_l",
+          "landing": false
+        }
+      ]
+    },
+    {
+      "path": "/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_LS_Sa_KickDrunk1",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "PlaySound",
+          "notify_class": "AnimNotify_PlaySound",
+          "notify_name": "PlaySound",
+          "time": null,
+          "sound": "/Game/SFX/FootstepAndFoleySounds/Footsteps/MonoVersions/Wavs/footstep_concrete_land_09.footstep_concrete_land_09"
+        }
+      ]
+    },
+    {
+      "path": "/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSAM_Sa_L2IntroPushDoor",
+      "type": "AnimSequence",
+      "notifies": [
+        {
+          "kind": "PlaySound",
+          "notify_class": "AnimNotify_PlaySound",
+          "notify_name": "PlaySound",
+          "time": null,
+          "sound": "/Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_01_Cue.Footstep_Boots_01_Cue"
+        },
+        {
+          "kind": "PlaySound",
+          "notify_class": "AnimNotify_PlaySound",
+          "notify_name": "PlaySound",
+          "time": null,
+          "sound": "/Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_02_Cue.Footstep_Boots_02_Cue"
+        },
+        {
+          "kind": "PlaySound",
+          "notify_class": "AnimNotify_PlaySound",
+          "notify_name": "PlaySound",
+          "time": null,
+          "sound": "/Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_03_Cue.Footstep_Boots_03_Cue"
+        },
+        {
+          "kind": "PlaySound",
+          "notify_class": "AnimNotify_PlaySound",
+          "notify_name": "PlaySound",
+          "time": null,
+          "sound": "/Game/SFX/Character/SaFootstep/Cues/Footstep_Boots_04_Cue.Footstep_Boots_04_Cue"
+        }
+      ]
+    }
+  ]
+}

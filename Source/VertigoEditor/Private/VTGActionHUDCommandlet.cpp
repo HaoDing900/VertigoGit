@@ -86,6 +86,24 @@ namespace ActionRepair
 
 struct FVTGActionHUDRegression
 {
+ // The overhead bar hides while idle and comes back on a hit or on lock-on. Reads the knobs, pins no numbers.
+ static void IdleHide(APawn* Pawn,AActor* Enemy,UVTGEnemyIdentityComponent* Identity,UUserWidget* Widget)
+ {
+  auto* Combat=FindFProperty<FBoolProperty>(Pawn->GetClass(),TEXT("InCombat"));auto* Target=FindFProperty<FObjectPropertyBase>(Pawn->GetClass(),TEXT("CurrentTarget"));check(Combat && Target && Widget);
+  const float Idle=Identity->HideAfterIdleSeconds,Fade=Identity->HideFadeSeconds;check(Idle>0.f && Fade>0.f);
+  Identity->BeginPlay();
+  Identity->UpdateBar(0.f);checkf(Identity->GetBarOpacity()==0.f && Widget->GetRenderOpacity()==0.f,TEXT("a fresh enemy's bar starts hidden"));
+  Enemy->OnTakeAnyDamage.Broadcast(Enemy,1.f,nullptr,nullptr,nullptr);checkf(Widget->GetRenderOpacity()==1.f,TEXT("a hit shows it at once"));
+  Identity->UpdateBar(Idle-.05f);checkf(Widget->GetRenderOpacity()==1.f,TEXT("still shown just before the idle time"));
+  Identity->UpdateBar(.1f);checkf(Widget->GetRenderOpacity()>0.f && Widget->GetRenderOpacity()<1.f,TEXT("then fades"));
+  Identity->UpdateBar(Fade);checkf(Widget->GetRenderOpacity()==0.f,TEXT("and is gone after the fade"));
+  Combat->SetPropertyValue_InContainer(Pawn,true);Target->SetObjectPropertyValue_InContainer(Pawn,Enemy);
+  Identity->UpdateBar(.016f);checkf(Widget->GetRenderOpacity()==1.f,TEXT("lock-on shows it"));
+  Identity->UpdateBar(Idle+Fade);checkf(Widget->GetRenderOpacity()==1.f,TEXT("and keeps it while locked"));
+  Target->SetObjectPropertyValue_InContainer(Pawn,nullptr);Combat->SetPropertyValue_InContainer(Pawn,false);
+  Identity->UpdateBar(Fade+.01f);checkf(Widget->GetRenderOpacity()==0.f,TEXT("unlocked and idle: hidden again"));
+  UE_LOG(LogTemp,Display,TEXT("ENEMY BAR IDLE HIDE PASS: hidden fresh, shown on hit, fades after %.2fs idle, shown while locked."),Idle);
+ }
  static void Run(UBlueprint* Player,UWidgetBlueprint* Action,UWidgetBlueprint* Bar)
  {
   const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(true).CreateNavigation(false).CreateAISystem(false).ShouldSimulatePhysics(false);
@@ -104,6 +122,7 @@ struct FVTGActionHUDRegression
   UWidgetComponent* HealthBar=nullptr;for(UActorComponent* C:Enemy->GetComponents())if(auto* W=Cast<UWidgetComponent>(C);W && W->GetWidgetClass()==Bar->GeneratedClass)HealthBar=W;check(HealthBar);HealthBar->InitWidget();
   auto* Name=FindFProperty<FTextProperty>(Enemy->GetClass(),TEXT("EnemyDisplayName"));check(Name);Name->SetPropertyValue_InContainer(Enemy,FText::FromString(TEXT("CUSTOM NAME")));Identity->RefreshName();
   auto* Text=Cast<UTextBlock>(HealthBar->GetUserWidgetObject()->GetWidgetFromName(TEXT("EnemyName")));check(Text && Text->GetText().ToString()==TEXT("CUSTOM NAME") && HealthBar->GetDrawSize().Y>=40);
+  IdleHide(Pawn,Enemy,Identity,HealthBar->GetUserWidgetObject());
   for(const TCHAR* Path : {TEXT("/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara"),TEXT("/Game/Characters/NPC/StreetGoons/BP_Enm_SteetGoon3_Brosky"),TEXT("/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter"),TEXT("/Game/Characters/Monster/SeaMonsterBoss/BP_SeaMonster_Egg")})
   {
    auto* BP=LoadObject<UBlueprint>(nullptr,Path);check(BP);auto* Actor=World->SpawnActor<AActor>(BP->GeneratedClass,FTransform::Identity,Spawn);check(Actor);

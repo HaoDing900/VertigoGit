@@ -1,0 +1,796 @@
+{
+  "mesh": "<Object '/Game/Characters/Sa/Sa_Rig3.Sa_Rig3' (0x00000ADC329C0000) Class 'SkeletalMesh'>",
+  "postprocess": "<Object '/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C' (0x00000ADC2E350E00) Class 'AnimBlueprintGeneratedClass'>",
+  "bodies": [],
+  "physics_error": "PhysicsAsset: Property 'SkeletalBodySetups' for attribute 'SkeletalBodySetups' on 'PhysicsAsset' is protected and cannot be read",
+  "animations": [
+    {
+      "asset": "/Game/Characters/Sa/Anm/ANM_Sa_InjuredForBlend",
+      "skeleton": "<Object '/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton' (0x00000ADC3BFA9000) Class 'Skeleton'>",
+      "bones": [
+        {
+          "bone": "Earrring",
+          "length_min": 1.3923323776053256,
+          "length_max": 1.3923323776053256
+        },
+        {
+          "bone": "arm_stretch_l",
+          "length_min": 15.948322296151398,
+          "length_max": 15.9483222961514
+        },
+        {
+          "bone": "arm_twist_l",
+          "length_min": 1.5544634313122907e-05,
+          "length_max": 1.5544634313122907e-05
+        },
+        {
+          "bone": "forearm_stretch_l",
+          "length_min": 30.61869621276995,
+          "length_max": 30.618696212770022
+        },
+        {
+          "bone": "forearm_twist_l",
+          "length_min": 11.700656890872077,
+          "length_max": 11.700656890872077
+        },
+        {
+          "bone": "hand_l",
+          "length_min": 23.40130233764792,
+          "length_max": 23.40130233764792
+        },
+        {
+          "bone": "c_index1_base_l",
+          "length_min": 5.508923727483709,
+          "length_max": 5.508923727483709
+        },
+        {
+          "bone": "c_index1_l",
+          "length_min": 5.411231040954809,
+          "length_max": 5.411231040954809
+        },
+        {
+          "bone": "c_index2_l",
+          "length_min": 3.617212533962669,
+          "length_max": 3.617212533962669
+        },
+        {
+          "bone": "c_index3_l",
+          "length_min": 3.7348217964202495,
+          "length_max": 3.7348217964202495
+        },
+        {
+          "bone": "c_middle1_base_l",
+          "length_min": 4.492374294649771,
+          "length_max": 4.492374294649771
+        },
+        {
+          "bone": "c_middle1_l",
+          "length_min": 5.839412689217013,
+          "length_max": 5.839412689217013
+        },
+        {
+          "bone": "c_middle2_l",
+          "length_min": 4.7732014656114625,
+          "length_max": 4.7732014656114625
+        },
+        {
+          "bone": "c_middle3_l",
+          "length_min": 4.102496147155882,
+          "length_max": 4.102496147155882
+        },
+        {
+          "bone": "c_pinky1_base_l",
+          "length_min": 3.812684855538658,
+          "length_max": 3.812684855538658
+        },
+        {
+          "bone": "c_pinky1_l",
+          "length_min": 5.327444553376982,
+          "length_max": 5.327444553376982
+        },
+        {
+          "bone": "c_pinky2_l",
+          "length_min": 3.4551010131909177,
+          "length_max": 3.4551010131909177
+        },
+        {
+          "bone": "c_pinky3_l",
+          "length_min": 2.705962657941649,
+          "length_max": 2.705962657941649
+        },
+        {
+          "bone": "c_ring1_base_l",
+          "length_min": 4.004853223943765,
+          "length_max": 4.004853223943765
+        },
+        {
+          "bone": "c_ring1_l",
+          "length_min": 5.584563255310089,
+          "length_max": 5.584563255310089
+        },
+        {
+          "bone": "c_ring2_l",
+          "length_min": 4.698758125305316,
+          "length_max": 4.698758125305316
+        },
+        {
+          "bone": "c_ring3_l",
+          "length_min": 3.7048108577739143,
+          "length_max": 3.7048108577739143
+        },
+        {
+          "bone": "c_thumb1_l",
+          "length_min": 3.8216722353179193,
+          "length_max": 3.8216722353179193
+        },
+        {
+          "bone": "c_thumb2_l",
+          "length_min": 4.329483985901404,
+          "length_max": 4.329483985901404
+        },
+        {
+          "bone": "c_thumb3_l",
+          "length_min": 4.571162223817696,
+          "length_max": 4.571162223817696
+        },
+        {
+          "bone": "arm_stretch_r",
+          "length_min": 15.948322296151428,
+          "length_max": 15.948322296151428
+        },
+        {
+          "bone": "arm_twist_r",
+          "length_min": 1.5544634313122907e-05,
+          "length_max": 1.5544634313122907e-05
+        },
+        {
+          "bone": "forearm_stretch_r",
+          "length_min": 30.618696212768896,
+          "length_max": 30.618696212768896
+        },
+        {
+          "bone": "forearm_twist_r",
+          "length_min": 11.700656890872077,
+          "length_max": 11.700656890872077
+        },
+        {
+          "bone": "hand_r",
+          "length_min": 23.40130233764794,
+          "length_max": 23.40130233764794
+        },
+        {
+          "bone": "c_index1_base_r",
+          "length_min": 5.508923727483709,
+          "length_max": 5.508923727483709
+        },
+        {
+          "bone": "c_index1_r",
+          "length_min": 5.411231040954791,
+          "length_max": 5.411231040954791
+        },
+        {
+          "bone": "c_index2_r",
+          "length_min": 3.6172125339624532,
+          "length_max": 3.6172125339624532
+        },
+        {
+          "bone": "c_index3_r",
+          "length_min": 3.7348217964202557,
+          "length_max": 3.7348217964202557
+        },
+        {
+          "bone": "c_middle1_base_r",
+          "length_min": 4.492374294649771,
+          "length_max": 4.492374294649771
+        },
+        {
+          "bone": "c_middle1_r",
+          "length_min": 5.839412689216852,
+          "length_max": 5.839412689216852
+        },
+        {
+          "bone": "c_middle2_r",
+          "length_min": 4.773201465611585,
+          "length_max": 4.773201465611585
+        },
+        {
+          "bone": "c_middle3_r",
+          "length_min": 4.102496147155883,
+          "length_max": 4.102496147155883
+        },
+        {
+          "bone": "c_pinky1_base_r",
+          "length_min": 3.812684855538658,
+          "length_max": 3.812684855538658
+        },
+        {
+          "bone": "c_pinky1_r",
+          "length_min": 5.327444553376941,
+          "length_max": 5.327444553376941
+        },
+        {
+          "bone": "c_pinky2_r",
+          "length_min": 3.4551010131910918,
+          "length_max": 3.4551010131910918
+        },
+        {
+          "bone": "c_pinky3_r",
+          "length_min": 2.705962657941674,
+          "length_max": 2.705962657941674
+        },
+        {
+          "bone": "c_ring1_base_r",
+          "length_min": 4.004853223943765,
+          "length_max": 4.004853223943765
+        },
+        {
+          "bone": "c_ring1_r",
+          "length_min": 5.58456325531008,
+          "length_max": 5.58456325531008
+        },
+        {
+          "bone": "c_ring2_r",
+          "length_min": 4.6987581253052975,
+          "length_max": 4.6987581253052975
+        },
+        {
+          "bone": "c_ring3_r",
+          "length_min": 3.704810857773909,
+          "length_max": 3.704810857773909
+        },
+        {
+          "bone": "c_thumb1_r",
+          "length_min": 3.8216722353179193,
+          "length_max": 3.8216722353179193
+        },
+        {
+          "bone": "c_thumb2_r",
+          "length_min": 4.329483985901433,
+          "length_max": 4.329483985901433
+        },
+        {
+          "bone": "c_thumb3_r",
+          "length_min": 4.571162223817709,
+          "length_max": 4.571162223817709
+        },
+        {
+          "bone": "ik_hand_root",
+          "length_min": 0.0,
+          "length_max": 0.0
+        },
+        {
+          "bone": "ik_hand_gun",
+          "length_min": 113.12178014218652,
+          "length_max": 113.12178014218652
+        },
+        {
+          "bone": "ik_hand_l",
+          "length_min": 100.79858755897183,
+          "length_max": 100.79858755897183
+        },
+        {
+          "bone": "ik_hand_r",
+          "length_min": 6.5936628026820085e-06,
+          "length_max": 6.5936628026820085e-06
+        }
+      ]
+    },
+    {
+      "asset": "/Game/Characters/May/Anim/May_RetargetAnm/ANM_May_Walk_Injured1",
+      "skeleton": "<Object '/Game/Characters/May/Mesh/May_rig_Main_Reimport_Skeleton.May_rig_Main_Reimport_Skeleton' (0x00000ADC40242A00) Class 'Skeleton'>",
+      "bones": [
+        {
+          "bone": "arm_stretch_l",
+          "length_min": 12.940579414367859,
+          "length_max": 12.94057941436786
+        },
+        {
+          "bone": "arm_twist_l",
+          "length_min": 1.6402449779130028,
+          "length_max": 1.6402449779130028
+        },
+        {
+          "bone": "forearm_stretch_l",
+          "length_min": 26.58188629150557,
+          "length_max": 26.58188629150558
+        },
+        {
+          "bone": "forearm_twist_l",
+          "length_min": 12.650427818299551,
+          "length_max": 12.650427818299551
+        },
+        {
+          "bone": "hand_l",
+          "length_min": 25.30086898803964,
+          "length_max": 25.300868988039642
+        },
+        {
+          "bone": "c_index1_base_l",
+          "length_min": 3.5369412131819553,
+          "length_max": 3.5369412131819553
+        },
+        {
+          "bone": "c_index1_l",
+          "length_min": 5.935083389296412,
+          "length_max": 5.935083389296412
+        },
+        {
+          "bone": "c_index2_l",
+          "length_min": 2.4989507198338416,
+          "length_max": 2.4989507198338416
+        },
+        {
+          "bone": "c_index3_l",
+          "length_min": 2.6314425468487412,
+          "length_max": 2.6314425468487412
+        },
+        {
+          "bone": "c_middle1_base_l",
+          "length_min": 3.1001286639245977,
+          "length_max": 3.1001286639245977
+        },
+        {
+          "bone": "c_middle1_l",
+          "length_min": 6.057769775392628,
+          "length_max": 6.057769775392628
+        },
+        {
+          "bone": "c_middle2_l",
+          "length_min": 2.7517068386101617,
+          "length_max": 2.7517068386101617
+        },
+        {
+          "bone": "c_middle3_l",
+          "length_min": 2.7958126068202027,
+          "length_max": 2.7958126068202027
+        },
+        {
+          "bone": "c_pinky1_base_l",
+          "length_min": 3.4990974478776242,
+          "length_max": 3.4990974478776242
+        },
+        {
+          "bone": "c_pinky1_l",
+          "length_min": 5.37735223770232,
+          "length_max": 5.37735223770232
+        },
+        {
+          "bone": "c_pinky2_l",
+          "length_min": 1.7429777383852574,
+          "length_max": 1.7429777383852574
+        },
+        {
+          "bone": "c_pinky3_l",
+          "length_min": 1.6510783434142011,
+          "length_max": 1.6510783434142011
+        },
+        {
+          "bone": "c_ring1_base_l",
+          "length_min": 3.2231695878269964,
+          "length_max": 3.2231695878269964
+        },
+        {
+          "bone": "c_ring1_l",
+          "length_min": 5.832517623925017,
+          "length_max": 5.832517623925017
+        },
+        {
+          "bone": "c_ring2_l",
+          "length_min": 2.5512735843709686,
+          "length_max": 2.5512735843709686
+        },
+        {
+          "bone": "c_ring3_l",
+          "length_min": 2.339377641678505,
+          "length_max": 2.339377641678505
+        },
+        {
+          "bone": "c_thumb1_l",
+          "length_min": 3.8064038080214457,
+          "length_max": 3.8064038080214457
+        },
+        {
+          "bone": "c_thumb2_l",
+          "length_min": 3.397213220621779,
+          "length_max": 3.397213220621779
+        },
+        {
+          "bone": "c_thumb3_l",
+          "length_min": 3.056973934201105,
+          "length_max": 3.056973934201105
+        },
+        {
+          "bone": "arm_stretch_r",
+          "length_min": 12.940580368046147,
+          "length_max": 12.940580368046158
+        },
+        {
+          "bone": "arm_twist_r",
+          "length_min": 1.6402533854220251,
+          "length_max": 1.6402533854220251
+        },
+        {
+          "bone": "forearm_stretch_r",
+          "length_min": 26.581905364990966,
+          "length_max": 26.581905364990973
+        },
+        {
+          "bone": "forearm_twist_r",
+          "length_min": 12.650436401367283,
+          "length_max": 12.650436401367283
+        },
+        {
+          "bone": "hand_r",
+          "length_min": 25.300886154175508,
+          "length_max": 25.300886154175515
+        },
+        {
+          "bone": "c_index1_base_r",
+          "length_min": 3.536933951404285,
+          "length_max": 3.5369339514042917
+        },
+        {
+          "bone": "c_index1_r",
+          "length_min": 5.9351067543051155,
+          "length_max": 5.93510675430512
+        },
+        {
+          "bone": "c_index2_r",
+          "length_min": 2.4989411831267017,
+          "length_max": 2.4989411831267017
+        },
+        {
+          "bone": "c_index3_r",
+          "length_min": 2.631460428308702,
+          "length_max": 2.631460428308702
+        },
+        {
+          "bone": "c_middle1_base_r",
+          "length_min": 3.1000953895416963,
+          "length_max": 3.1000953895416963
+        },
+        {
+          "bone": "c_middle1_r",
+          "length_min": 6.057787418366544,
+          "length_max": 6.057787418366546
+        },
+        {
+          "bone": "c_middle2_r",
+          "length_min": 2.7517063618131097,
+          "length_max": 2.75170636181311
+        },
+        {
+          "bone": "c_middle3_r",
+          "length_min": 2.795824527935696,
+          "length_max": 2.7958245279356966
+        },
+        {
+          "bone": "c_pinky1_base_r",
+          "length_min": 3.4990693521297476,
+          "length_max": 3.4990693521297476
+        },
+        {
+          "bone": "c_pinky1_r",
+          "length_min": 5.377374172214937,
+          "length_max": 5.377374172214937
+        },
+        {
+          "bone": "c_pinky2_r",
+          "length_min": 1.7429813148363489,
+          "length_max": 1.7429813148363495
+        },
+        {
+          "bone": "c_pinky3_r",
+          "length_min": 1.6510722637309527,
+          "length_max": 1.6510722637309527
+        },
+        {
+          "bone": "c_ring1_base_r",
+          "length_min": 3.223146221374724,
+          "length_max": 3.223146221374724
+        },
+        {
+          "bone": "c_ring1_r",
+          "length_min": 5.832527637519682,
+          "length_max": 5.832527637519682
+        },
+        {
+          "bone": "c_ring2_r",
+          "length_min": 2.551277160645596,
+          "length_max": 2.5512771606455966
+        },
+        {
+          "bone": "c_ring3_r",
+          "length_min": 2.339372396475635,
+          "length_max": 2.339372396475635
+        },
+        {
+          "bone": "c_thumb1_r",
+          "length_min": 3.806393177857488,
+          "length_max": 3.8063931778574904
+        },
+        {
+          "bone": "c_thumb2_r",
+          "length_min": 3.3972303867484897,
+          "length_max": 3.3972303867484897
+        },
+        {
+          "bone": "c_thumb3_r",
+          "length_min": 3.0569906234800137,
+          "length_max": 3.0569906234800137
+        }
+      ]
+    },
+    {
+      "asset": "/Game/Characters/Sa/Anm/Loco/Sa_am_Stand_Idle_02",
+      "skeleton": "<Object '/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton' (0x00000ADC3BFA9000) Class 'Skeleton'>",
+      "bones": [
+        {
+          "bone": "Earrring",
+          "length_min": 1.3923323776053256,
+          "length_max": 1.3923323776053256
+        },
+        {
+          "bone": "arm_stretch_l",
+          "length_min": 15.948322296151286,
+          "length_max": 15.948322296151286
+        },
+        {
+          "bone": "arm_twist_l",
+          "length_min": 1.5544634313122907e-05,
+          "length_max": 1.5544634313122907e-05
+        },
+        {
+          "bone": "forearm_stretch_l",
+          "length_min": 30.618696212768945,
+          "length_max": 30.618696212768945
+        },
+        {
+          "bone": "forearm_twist_l",
+          "length_min": 11.700656890872077,
+          "length_max": 11.700656890872077
+        },
+        {
+          "bone": "hand_l",
+          "length_min": 23.401302337647916,
+          "length_max": 23.401302337647916
+        },
+        {
+          "bone": "c_index1_base_l",
+          "length_min": 5.508923727483709,
+          "length_max": 5.508923727483709
+        },
+        {
+          "bone": "c_index1_l",
+          "length_min": 5.411231040954787,
+          "length_max": 5.411231040954787
+        },
+        {
+          "bone": "c_index2_l",
+          "length_min": 3.61721253396269,
+          "length_max": 3.61721253396269
+        },
+        {
+          "bone": "c_index3_l",
+          "length_min": 3.734821796420255,
+          "length_max": 3.734821796420255
+        },
+        {
+          "bone": "c_middle1_base_l",
+          "length_min": 4.492374294649771,
+          "length_max": 4.492374294649771
+        },
+        {
+          "bone": "c_middle1_l",
+          "length_min": 5.8394126892169,
+          "length_max": 5.8394126892169
+        },
+        {
+          "bone": "c_middle2_l",
+          "length_min": 4.7732014656115656,
+          "length_max": 4.7732014656115656
+        },
+        {
+          "bone": "c_middle3_l",
+          "length_min": 4.102496147155885,
+          "length_max": 4.102496147155885
+        },
+        {
+          "bone": "c_pinky1_base_l",
+          "length_min": 3.812684855538658,
+          "length_max": 3.812684855538658
+        },
+        {
+          "bone": "c_pinky1_l",
+          "length_min": 5.327444553376914,
+          "length_max": 5.327444553376914
+        },
+        {
+          "bone": "c_pinky2_l",
+          "length_min": 3.4551010131910265,
+          "length_max": 3.4551010131910265
+        },
+        {
+          "bone": "c_pinky3_l",
+          "length_min": 2.705962657941655,
+          "length_max": 2.705962657941655
+        },
+        {
+          "bone": "c_ring1_base_l",
+          "length_min": 4.004853223943765,
+          "length_max": 4.004853223943765
+        },
+        {
+          "bone": "c_ring1_l",
+          "length_min": 5.5845632553101,
+          "length_max": 5.5845632553101
+        },
+        {
+          "bone": "c_ring2_l",
+          "length_min": 4.698758125305331,
+          "length_max": 4.698758125305331
+        },
+        {
+          "bone": "c_ring3_l",
+          "length_min": 3.7048108577739107,
+          "length_max": 3.7048108577739107
+        },
+        {
+          "bone": "c_thumb1_l",
+          "length_min": 3.8216722353179193,
+          "length_max": 3.8216722353179193
+        },
+        {
+          "bone": "c_thumb2_l",
+          "length_min": 4.329483985901437,
+          "length_max": 4.329483985901437
+        },
+        {
+          "bone": "c_thumb3_l",
+          "length_min": 4.571162223817698,
+          "length_max": 4.571162223817698
+        },
+        {
+          "bone": "arm_stretch_r",
+          "length_min": 15.948322296151286,
+          "length_max": 15.948322296151286
+        },
+        {
+          "bone": "arm_twist_r",
+          "length_min": 1.5544634313122907e-05,
+          "length_max": 1.5544634313122907e-05
+        },
+        {
+          "bone": "forearm_stretch_r",
+          "length_min": 30.618696212768945,
+          "length_max": 30.618696212768945
+        },
+        {
+          "bone": "forearm_twist_r",
+          "length_min": 11.700656890872077,
+          "length_max": 11.700656890872077
+        },
+        {
+          "bone": "hand_r",
+          "length_min": 23.401302337647916,
+          "length_max": 23.401302337647916
+        },
+        {
+          "bone": "c_index1_base_r",
+          "length_min": 5.508923727483709,
+          "length_max": 5.508923727483709
+        },
+        {
+          "bone": "c_index1_r",
+          "length_min": 5.411231040954787,
+          "length_max": 5.411231040954787
+        },
+        {
+          "bone": "c_index2_r",
+          "length_min": 3.6172125339626535,
+          "length_max": 3.6172125339626535
+        },
+        {
+          "bone": "c_index3_r",
+          "length_min": 3.7348217964202575,
+          "length_max": 3.7348217964202575
+        },
+        {
+          "bone": "c_middle1_base_r",
+          "length_min": 4.492374294649771,
+          "length_max": 4.492374294649771
+        },
+        {
+          "bone": "c_middle1_r",
+          "length_min": 5.839412689216897,
+          "length_max": 5.839412689216897
+        },
+        {
+          "bone": "c_middle2_r",
+          "length_min": 4.773201465611621,
+          "length_max": 4.773201465611621
+        },
+        {
+          "bone": "c_middle3_r",
+          "length_min": 4.102496147155883,
+          "length_max": 4.102496147155883
+        },
+        {
+          "bone": "c_pinky1_base_r",
+          "length_min": 3.812684855538658,
+          "length_max": 3.812684855538658
+        },
+        {
+          "bone": "c_pinky1_r",
+          "length_min": 5.327444553376919,
+          "length_max": 5.327444553376919
+        },
+        {
+          "bone": "c_pinky2_r",
+          "length_min": 3.4551010131910265,
+          "length_max": 3.4551010131910265
+        },
+        {
+          "bone": "c_pinky3_r",
+          "length_min": 2.7059626579416554,
+          "length_max": 2.7059626579416554
+        },
+        {
+          "bone": "c_ring1_base_r",
+          "length_min": 4.004853223943764,
+          "length_max": 4.004853223943764
+        },
+        {
+          "bone": "c_ring1_r",
+          "length_min": 5.584563255310077,
+          "length_max": 5.584563255310077
+        },
+        {
+          "bone": "c_ring2_r",
+          "length_min": 4.69875812530533,
+          "length_max": 4.69875812530533
+        },
+        {
+          "bone": "c_ring3_r",
+          "length_min": 3.7048108577739107,
+          "length_max": 3.7048108577739107
+        },
+        {
+          "bone": "c_thumb1_r",
+          "length_min": 3.8216722353179193,
+          "length_max": 3.8216722353179193
+        },
+        {
+          "bone": "c_thumb2_r",
+          "length_min": 4.329483985901437,
+          "length_max": 4.329483985901437
+        },
+        {
+          "bone": "c_thumb3_r",
+          "length_min": 4.571162223817698,
+          "length_max": 4.571162223817698
+        },
+        {
+          "bone": "ik_hand_root",
+          "length_min": 0.0,
+          "length_max": 0.0
+        },
+        {
+          "bone": "ik_hand_gun",
+          "length_min": 113.12178014218652,
+          "length_max": 113.12178014218652
+        },
+        {
+          "bone": "ik_hand_l",
+          "length_min": 100.79858755897183,
+          "length_max": 100.79858755897183
+        },
+        {
+          "bone": "ik_hand_r",
+          "length_min": 6.5936628026820085e-06,
+          "length_max": 6.5936628026820085e-06
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 第一拳被冲刺收步动画打断
 
+> **工具已删**：`-run=VTGRepairMelee` 随连招 v2 删除；文中的蓝图修复（收步动画让位于攻击）仍然有效，组件会同步 `IsAttacking`。
+
 项目：`E:/HaoGameHubb/VertigoGit`。2026-09-10。
 
 ## 已捕获的实际原因

@@ -1,0 +1,1097 @@
+UserConstructionScript / K2Node_FunctionEntry_0 Construction Script
+  OUT then =  None -> 
+CharacterOutline / K2Node_FunctionEntry_0 Character Outline
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+CharacterOutline / K2Node_CallFunction_2 Set Leader Pose Component
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.Outline, 
+  IN NewLeaderBoneComponent =  None -> K2Node_VariableGet_0.Mesh, 
+  IN bForceUpdate = true None -> 
+  IN bInFollowerShouldTickPose = false None -> 
+CharacterOutline / K2Node_VariableGet_1 Get Outline
+  OUT Outline =  None -> K2Node_CallFunction_2.self, 
+  IN self =  None -> 
+CharacterOutline / K2Node_CallFunction_0 Set Leader Pose Component
+  IN execute =  None -> 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN NewLeaderBoneComponent =  None -> 
+  IN bForceUpdate = false None -> 
+  IN bInFollowerShouldTickPose = false None -> 
+CharacterOutline / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_2.NewLeaderBoneComponent, 
+  IN self =  None -> 
+DestroyIfNotOnStage / K2Node_FunctionEntry_0 Destroy if Not on Stage
+  OUT then =  None -> K2Node_IfThenElse_0.execute, 
+DestroyIfNotOnStage / K2Node_CallFunction_3 Get Game Instance
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_1.Object, 
+DestroyIfNotOnStage / K2Node_DynamicCast_1 Cast To BP_VTG_GameInstance
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_IfThenElse_3.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_3.ReturnValue, 
+  OUT AsBP VTG Game Instance =  None -> K2Node_VariableGet_3.self, 
+  OUT bSuccess =  None -> 
+DestroyIfNotOnStage / K2Node_VariableGet_3 Get CurrentStage
+  OUT CurrentStage = None None -> K2Node_PromotableOperator_0.A, 
+  IN self =  None -> K2Node_DynamicCast_1.AsBP VTG Game Instance, 
+DestroyIfNotOnStage / K2Node_PromotableOperator_0 Equal (Name)
+  IN A =  None -> K2Node_VariableGet_3.CurrentStage, 
+  IN B =  None -> K2Node_VariableGet_1.ActiveStage, 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_3.Condition, 
+  IN ErrorTolerance =  None -> 
+DestroyIfNotOnStage / K2Node_IfThenElse_3 Branch
+  IN execute =  None -> K2Node_DynamicCast_1.then, 
+  IN Condition = true None -> K2Node_PromotableOperator_0.ReturnValue, 
+  OUT then =  None -> 
+  OUT else =  None -> 
+DestroyIfNotOnStage / K2Node_CallFunction_1 Destroy Actor
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
+  OUT then =  None -> 
+  IN self =  None -> 
+DestroyIfNotOnStage / K2Node_VariableGet_1 Get ActiveStage
+  OUT ActiveStage = None None -> K2Node_PromotableOperator_0.B, 
+  IN self =  None -> 
+DestroyIfNotOnStage / EdGraphNode_Comment_1 Comment
+DestroyIfNotOnStage / K2Node_CallFunction_2 Is Active Stage
+  IN self =  /Script/Vertigo.Default__VTGLevelStatics -> 
+  IN WorldContextObject =  None -> 
+  IN StageToCheck = None None -> K2Node_VariableGet_4.ActiveStage, 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_0.Condition, 
+DestroyIfNotOnStage / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN Condition = true None -> K2Node_CallFunction_2.ReturnValue, 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_CallFunction_1.execute, 
+DestroyIfNotOnStage / K2Node_VariableGet_4 Get ActiveStage
+  OUT ActiveStage = None None -> K2Node_CallFunction_2.StageToCheck, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_FunctionEntry_0 Detect if In Cutscene
+  OUT then =  None -> K2Node_IfThenElse_0.execute, 
+Detect If in Cutscene / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_CallFunction_0 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_0.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_0.self, 
+Detect If in Cutscene / K2Node_Message_0 Set Is Cutscene
+  IN execute =  None -> K2Node_CallFunction_29.then, 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  IN self =  None -> K2Node_CallFunction_0.ReturnValue, 
+  IN IsCutscene = false None -> K2Node_VariableGet_1.IsCutscene?(NeedsManualDetect), 
+Detect If in Cutscene / K2Node_VariableGet_1 Get IsCutscene?(NeedsManualDetect)
+  OUT IsCutscene?(NeedsManualDetect) = false None -> K2Node_Message_0.IsCutscene, K2Node_IfThenElse_0.Condition, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_CallFunction_29 Cine Turnoff Capsule Collision
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  OUT then =  None -> K2Node_Message_0.execute, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN Condition = true None -> K2Node_VariableGet_1.IsCutscene?(NeedsManualDetect), 
+  OUT then =  None -> K2Node_CallFunction_29.execute, 
+  OUT else =  None -> K2Node_CallFunction_1.execute, 
+Detect If in Cutscene / K2Node_CallFunction_1 Gameplay Turn on Capsule Collision
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_VariableGet_3 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_CallFunction_4.self, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_CallFunction_4 Set Movement Mode
+  IN execute =  None -> K2Node_Message_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_3.CharacterMovement, 
+  IN NewMovementMode = MOVE_None None -> 
+  IN NewCustomMode = 0 None -> 
+Detect If in Cutscene / K2Node_VariableGet_2 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+Detect If in Cutscene / K2Node_CallFunction_3 Set Movement Mode
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_2.CharacterMovement, 
+  IN NewMovementMode = MOVE_Walking None -> 
+  IN NewCustomMode = 0 None -> 
+Set Idle Anim For ABP / K2Node_FunctionEntry_0 Set Idle Anim for ABP
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+Set Idle Anim For ABP / K2Node_VariableGet_2 Get IdleAnim
+  OUT IdleAnim =  None -> K2Node_Message_0.NewIdle, K2Node_CallFunction_0.Object, 
+  IN self =  None -> 
+Set Idle Anim For ABP / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_2.self, 
+  IN self =  None -> 
+Set Idle Anim For ABP / K2Node_CallFunction_2 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_0.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_0.self, K2Node_MacroInstance_0.InputObject, 
+Set Idle Anim For ABP / K2Node_Message_0 Set Base Idle
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_2.ReturnValue, 
+  IN NewIdle =  None -> K2Node_VariableGet_2.IdleAnim, 
+Set Idle Anim For ABP / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_FunctionEntry_0.then, 
+  IN InputObject =  None -> K2Node_CallFunction_2.ReturnValue, 
+  OUT Is Valid =  None -> K2Node_IfThenElse_0.execute, 
+  OUT Is Not Valid =  None -> K2Node_CallFunction_3.execute, 
+Set Idle Anim For ABP / K2Node_CallFunction_3 Print String
+  IN execute =  None -> K2Node_MacroInstance_0.Is Not Valid, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN InString = AnimInstance is NONE None -> 
+  IN bPrintToScreen = true None -> 
+  IN bPrintToLog = true None -> 
+  IN TextColor = (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None -> 
+  IN Duration = 2.000000 None -> 
+  IN Key = None None -> 
+Set Idle Anim For ABP / K2Node_CallFunction_0 Is Valid
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Object =  None -> K2Node_VariableGet_2.IdleAnim, 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_0.Condition, 
+Set Idle Anim For ABP / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  IN Condition = true None -> K2Node_CallFunction_0.ReturnValue, 
+  OUT then =  None -> K2Node_Message_0.execute, 
+  OUT else =  None -> 
+TurnMeshInvisible / K2Node_FunctionEntry_0 Turn Mesh Invisible
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+TurnMeshInvisible / K2Node_CallFunction_0 Set Visibility
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_0.Mesh, 
+  IN bNewVisibility = false None -> 
+  IN bPropagateToChildren = true None -> 
+TurnMeshInvisible / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+TurnMeshVisible / K2Node_FunctionEntry_0 Turn Mesh Visible
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+TurnMeshVisible / K2Node_CallFunction_0 Set Visibility
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_0.Mesh, 
+  IN bNewVisibility = true None -> 
+  IN bPropagateToChildren = true None -> 
+TurnMeshVisible / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_FunctionEntry_0 Start Following Player(Connect Pawn)
+  OUT then =  None -> K2Node_VariableSet_5.execute, 
+  OUT NewTargetCharacter =  None -> K2Node_MacroInstance_0.InputObject, K2Node_VariableSet_1.FollowCharacterTarget, 
+Start Following Player(Connect Pawn) / K2Node_CallFunction_0 Get Player Pawn
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_VariableSet_0.FollowCharacterTarget, 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_1 Set FollowCharacterTarget
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+  IN FollowCharacterTarget =  None -> K2Node_FunctionEntry_0.NewTargetCharacter, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_VariableSet_4.then, K2Node_VariableSet_3.then, 
+  IN InputObject =  None -> K2Node_FunctionEntry_0.NewTargetCharacter, 
+  OUT Is Valid =  None -> K2Node_VariableSet_1.execute, 
+  OUT Is Not Valid =  None -> K2Node_VariableSet_0.execute, 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_0 Set FollowCharacterTarget
+  IN execute =  None -> K2Node_MacroInstance_0.Is Not Valid, 
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+  IN FollowCharacterTarget =  None -> K2Node_CallFunction_0.ReturnValue, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableGet_0 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_VariableSet_2.self, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_2 Set MaxWalkSpeed
+  IN execute =  None -> K2Node_VariableSet_1.then, K2Node_VariableSet_0.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN MaxWalkSpeed = 0.0 None -> K2Node_VariableGet_1.MoveSpeed, 
+  OUT Output_Get = 0.0 None -> 
+  IN self =  None -> K2Node_VariableGet_0.CharacterMovement, 
+Start Following Player(Connect Pawn) / K2Node_VariableGet_1 Get MoveSpeed
+  OUT MoveSpeed = 0.0 None -> K2Node_VariableSet_2.MaxWalkSpeed, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_CallFunction_1 Set Actor Tick Enabled
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN bEnabled = true None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableGet_2 Get MoveSpeedFast?
+  OUT MoveSpeedFast? = false None -> K2Node_IfThenElse_0.Condition, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_4 Set MoveSpeed
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+  IN MoveSpeed = 0.0 None -> K2Node_VariableGet_5.MoveSpeed, 
+  OUT Output_Get = 0.0 None -> 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_VariableSet_5.then, 
+  IN Condition = true None -> K2Node_VariableGet_2.MoveSpeedFast?, 
+  OUT then =  None -> K2Node_VariableSet_3.execute, 
+  OUT else =  None -> K2Node_VariableSet_4.execute, 
+Start Following Player(Connect Pawn) / K2Node_VariableGet_5 Get MoveSpeed
+  OUT MoveSpeed = 0.0 None -> K2Node_VariableSet_4.MoveSpeed, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_3 Set MoveSpeed
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+  IN MoveSpeed = 0.0 None -> K2Node_PromotableOperator_0.ReturnValue, 
+  OUT Output_Get = 0.0 None -> 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_VariableGet_4 Get MoveSpeed
+  OUT MoveSpeed = 0.0 None -> K2Node_PromotableOperator_0.A, 
+  IN self =  None -> 
+Start Following Player(Connect Pawn) / K2Node_PromotableOperator_0 float * float
+  IN A =  None -> K2Node_VariableGet_4.MoveSpeed, 
+  IN B = 2.000000 None -> 
+  OUT ReturnValue =  None -> K2Node_VariableSet_3.MoveSpeed, 
+Start Following Player(Connect Pawn) / K2Node_VariableSet_5 Set IsFollowing?
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> K2Node_IfThenElse_0.execute, 
+  IN IsFollowing? = true None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> 
+ MoveTowardTarget / K2Node_FunctionEntry_0  Move Toward Target
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+  OUT MoveTarget =  None -> K2Node_CallFunction_2.self, K2Node_MacroInstance_0.InputObject, 
+ MoveTowardTarget / K2Node_CallFunction_0 Add Movement Input
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  OUT then =  None -> K2Node_CallFunction_12.execute, 
+  IN self =  None -> 
+  IN WorldDirection = 0, 0, 0 None -> K2Node_CallFunction_5.ReturnValue, 
+  IN ScaleValue = 1.000000 None -> 
+  IN bForce = false None -> 
+ MoveTowardTarget / K2Node_CallFunction_2 Get Actor Location
+  IN self =  None -> K2Node_FunctionEntry_0.MoveTarget, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_PromotableOperator_1.A, K2Node_CallFunction_6.Target, 
+ MoveTowardTarget / K2Node_CallFunction_1 Get Actor Location
+  IN self =  None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_PromotableOperator_1.B, K2Node_CallFunction_6.Start, 
+ MoveTowardTarget / K2Node_PromotableOperator_1 vector - vector
+  IN A =  None -> K2Node_CallFunction_2.ReturnValue, 
+  IN B =  None -> K2Node_CallFunction_1.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_3.InVec, 
+ MoveTowardTarget / K2Node_CallFunction_3 Break Vector
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN InVec = 0, 0, 0 None -> K2Node_PromotableOperator_1.ReturnValue, 
+  OUT X = 0.0 None -> K2Node_CallFunction_4.X, 
+  OUT Y = 0.0 None -> K2Node_CallFunction_4.Y, 
+  OUT Z = 0.0 None -> 
+ MoveTowardTarget / K2Node_CallFunction_4 Make Vector
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN X = 0.0 None -> K2Node_CallFunction_3.X, 
+  IN Y = 0.0 None -> K2Node_CallFunction_3.Y, 
+  IN Z = 0.0 None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_5.A, 
+ MoveTowardTarget / K2Node_CallFunction_5 Normalize
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = 0, 0, 0 None -> K2Node_CallFunction_4.ReturnValue, 
+  IN Tolerance = 0.000100 None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_0.WorldDirection, 
+ MoveTowardTarget / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_FunctionEntry_0.then, 
+  IN InputObject =  None -> K2Node_FunctionEntry_0.MoveTarget, 
+  OUT Is Valid =  None -> K2Node_CallFunction_0.execute, 
+  OUT Is Not Valid =  None -> 
+ MoveTowardTarget / K2Node_CallFunction_6 Find Look at Rotation
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN Start = 0, 0, 0 None -> K2Node_CallFunction_1.ReturnValue, 
+  IN Target = 0, 0, 0 None -> K2Node_CallFunction_2.ReturnValue, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_7.InRot, 
+ MoveTowardTarget / K2Node_CallFunction_7 Break Rotator
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN InRot = 0, 0, 0 None -> K2Node_CallFunction_6.ReturnValue, 
+  OUT Roll = 0.0 None -> 
+  OUT Pitch = 0.0 None -> 
+  OUT Yaw = 0.0 None -> K2Node_PromotableOperator_2.A, 
+ MoveTowardTarget / K2Node_PromotableOperator_2 float + float
+  IN A =  None -> K2Node_CallFunction_7.Yaw, 
+  IN B =  None -> K2Node_VariableGet_0.FacingYawOffsetForFollow, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_8.Yaw, 
+ MoveTowardTarget / K2Node_VariableGet_0 Get FacingYawOffsetForFollow
+  OUT FacingYawOffsetForFollow = 0.0 None -> K2Node_PromotableOperator_2.B, 
+  IN self =  None -> 
+ MoveTowardTarget / K2Node_CallFunction_8 Make Rotator
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN Roll = 0.0 None -> 
+  IN Pitch = 0.0 None -> 
+  IN Yaw = 0.0 None -> K2Node_PromotableOperator_2.ReturnValue, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_9.Target, 
+ MoveTowardTarget / K2Node_CallFunction_9 RInterp To
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN Current = 0, 0, 0 None -> K2Node_CallFunction_10.ReturnValue, 
+  IN Target = 0, 0, 0 None -> K2Node_CallFunction_8.ReturnValue, 
+  IN DeltaTime = 0.0 None -> K2Node_CallFunction_11.ReturnValue, 
+  IN InterpSpeed = 5.000000 None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_12.NewRotation, 
+ MoveTowardTarget / K2Node_CallFunction_10 Get Actor Rotation
+  IN self =  None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_9.Current, 
+ MoveTowardTarget / K2Node_CallFunction_11 Get World Delta Seconds
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_9.DeltaTime, 
+ MoveTowardTarget / K2Node_CallFunction_12 Set Actor Rotation
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN NewRotation = 0, 0, 0 None -> K2Node_CallFunction_9.ReturnValue, 
+  IN bTeleportPhysics = false None -> 
+  OUT ReturnValue = false None -> 
+Go to Location / K2Node_FunctionEntry_0 Go To Location
+  OUT then =  None -> K2Node_MacroInstance_0.exec, 
+  OUT GoToLocationTarget =  None -> K2Node_MacroInstance_0.InputObject, K2Node_VariableSet_0.GoToLocationTarget, 
+Go to Location / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_FunctionEntry_0.then, 
+  IN InputObject =  None -> K2Node_FunctionEntry_0.GoToLocationTarget, 
+  OUT Is Valid =  None -> K2Node_VariableSet_0.execute, 
+  OUT Is Not Valid =  None -> K2Node_CallFunction_0.execute, 
+Go to Location / K2Node_VariableGet_0 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_VariableSet_2.self, 
+  IN self =  None -> 
+Go to Location / K2Node_VariableSet_2 Set MaxWalkSpeed
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN MaxWalkSpeed = 0.0 None -> K2Node_VariableGet_1.MoveSpeed, 
+  OUT Output_Get = 0.0 None -> 
+  IN self =  None -> K2Node_VariableGet_0.CharacterMovement, 
+Go to Location / K2Node_VariableGet_1 Get MoveSpeed
+  OUT MoveSpeed = 0.0 None -> K2Node_VariableSet_2.MaxWalkSpeed, 
+  IN self =  None -> 
+Go to Location / K2Node_VariableSet_0 Set GoToLocationTarget
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+  IN GoToLocationTarget =  None -> K2Node_FunctionEntry_0.GoToLocationTarget, 
+  OUT Output_Get =  None -> K2Node_CallFunction_4.MoveTarget, 
+  IN self =  None -> 
+Go to Location / K2Node_CallFunction_1 Set Actor Tick Enabled
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  IN self =  None -> 
+  IN bEnabled = true None -> 
+Go to Location / K2Node_CallFunction_0 Print String
+  IN execute =  None -> K2Node_MacroInstance_0.Is Not Valid, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN InString = Location Target Invalid None -> 
+  IN bPrintToScreen = true None -> 
+  IN bPrintToLog = true None -> 
+  IN TextColor = (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None -> 
+  IN Duration = 2.000000 None -> 
+  IN Key = None None -> 
+Go to Location / K2Node_CallFunction_4  Move Toward Target
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN MoveTarget =  None -> K2Node_VariableSet_0.Output_Get, 
+StopMoving / K2Node_FunctionEntry_0 Stop Moving
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+StopMoving / K2Node_VariableSet_0 Set GoToLocationTarget
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+  IN GoToLocationTarget =  None -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+StopMoving / K2Node_VariableSet_1 Set FollowCharacterTarget
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN FollowCharacterTarget =  None -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+StopMoving / K2Node_CallFunction_1 Set Actor Tick Enabled
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN bEnabled = false None -> 
+StopMoving / K2Node_VariableSet_2 Set IsFollowing?
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  IN IsFollowing? = false None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> 
+TurnOffCollisionForAllAnimMode / K2Node_FunctionEntry_0 Turn Off Collision for All Anim Mode
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+TurnOffCollisionForAllAnimMode / K2Node_VariableGet_0 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_CallFunction_0.self, K2Node_CallFunction_1.self, 
+  IN self =  None -> 
+TurnOffCollisionForAllAnimMode / K2Node_CallFunction_0 Set Movement Mode
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN self =  None -> K2Node_VariableGet_0.CharacterMovement, 
+  IN NewMovementMode = MOVE_None None -> 
+  IN NewCustomMode = 0 None -> 
+TurnOffCollisionForAllAnimMode / K2Node_CallFunction_1 Stop Movement Immediately
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+  IN self =  None -> K2Node_VariableGet_0.CharacterMovement, 
+TurnOffCollisionForAllAnimMode / K2Node_CallFunction_2 Set Actor Enable Collision
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  None -> 
+  IN bNewActorEnableCollision = false None -> 
+TurnOffCollisionForAllAnimMode / K2Node_VariableGet_1 Get CapsuleComponent
+  OUT CapsuleComponent =  None -> K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+TurnOffCollisionForAllAnimMode / K2Node_CallFunction_3 Set Collision Enabled
+  IN execute =  None -> K2Node_CallFunction_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.CapsuleComponent, 
+  IN NewType = NoCollision None -> 
+TurnBackOnCollision / K2Node_FunctionEntry_0 Turn Back on Collision
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+TurnBackOnCollision / K2Node_CallFunction_0 Set Movement Mode
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+  IN self =  None -> K2Node_VariableGet_0.CharacterMovement, 
+  IN NewMovementMode = MOVE_Walking None -> 
+  IN NewCustomMode = 0 None -> 
+TurnBackOnCollision / K2Node_CallFunction_2 Set Actor Enable Collision
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  None -> 
+  IN bNewActorEnableCollision = true None -> 
+TurnBackOnCollision / K2Node_VariableGet_0 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+TurnBackOnCollision / K2Node_VariableGet_1 Get CapsuleComponent
+  OUT CapsuleComponent =  None -> K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+TurnBackOnCollision / K2Node_CallFunction_3 Set Collision Enabled
+  IN execute =  None -> K2Node_CallFunction_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.CapsuleComponent, 
+  IN NewType = QueryOnly None -> 
+GetMovementFacingRotation / K2Node_FunctionEntry_0 Get Movement Facing Rotation
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+  OUT DesiredWorldRotation =  None -> K2Node_CallFunction_0.DesiredWorldRotation, 
+GetMovementFacingRotation / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN TargetRelativeRotation = 0, 0, 0 None -> K2Node_CallFunction_0.ReturnValue, 
+GetMovementFacingRotation / K2Node_CallFunction_0 Movement Facing Rotation
+  IN self =  /Script/Vertigo.Default__VTGMovementFacing -> 
+  IN Character =  None -> K2Node_Self_0.self, 
+  IN DesiredWorldRotation = 0, 0, 0 None -> K2Node_FunctionEntry_0.DesiredWorldRotation, 
+  IN FacingYawOffset = 0.0 None -> K2Node_VariableGet_0.FacingYawOffsetForFollow, 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_FunctionResult_0.TargetRelativeRotation, 
+GetMovementFacingRotation / K2Node_Self_0 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_0.Character, 
+GetMovementFacingRotation / K2Node_VariableGet_0 Get FacingYawOffsetForFollow
+  OUT FacingYawOffsetForFollow = 0.0 None -> K2Node_CallFunction_0.FacingYawOffset, 
+  IN self =  None -> 
+EventGraph / K2Node_Event_0 Event BeginPlay
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_27.execute, 
+EventGraph / K2Node_CallFunction_0 Character Outline
+  IN execute =  None -> K2Node_CallFunction_27.then, 
+  OUT then =  None -> K2Node_CallFunction_11.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_9 Set Interaction Enabled
+  IN execute =  None -> K2Node_CallFunction_10.then, 
+  OUT then =  None -> K2Node_VariableSet_6.execute, 
+  IN self =  None -> K2Node_VariableGet_7.AC_ActorInteractionComponent, 
+  IN IsInteractionEnabled = true None -> 
+EventGraph / K2Node_VariableGet_7 Get AC_ActorInteractionComponent
+  OUT AC_ActorInteractionComponent =  None -> K2Node_CallFunction_9.self, K2Node_CallFunction_10.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_2 Get Cube(CollideWithISX)
+  OUT Cube(CollideWithISX) =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_ComponentBoundEvent_0 On Interact Server (AC_ActorInteractionComponent)
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_IfThenElse_3.execute, 
+  OUT InventoryComponent =  None -> 
+  OUT InteractionComponent =  None -> 
+EventGraph / K2Node_CallFunction_28 Begin Dialogue
+  IN execute =  None -> K2Node_CallFunction_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN Dialogue =  None -> 
+  IN PlayParams = (StartFromID="",Priority=-1) None -> 
+  IN PlayParams_StartFromID = None None -> 
+  IN PlayParams_Priority = -1 None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_2 Get Actor Of Class
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
+  OUT then =  None -> K2Node_CallFunction_28.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/ThirdPerson/Blueprints/BackUp/BP_Player_May.BP_Player_May_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_6.self, 
+EventGraph / K2Node_VariableGet_6 Get Narrative
+  OUT Narrative =  None -> 
+  IN self =  None -> K2Node_CallFunction_2.ReturnValue, 
+EventGraph / K2Node_CallFunction_16 Get Actor Of Class
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_10.self, 
+EventGraph / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> 
+  IN Condition = true None -> K2Node_VariableGet_9.SaLevel?, 
+  OUT then =  None -> K2Node_CallFunction_16.execute, 
+  OUT else =  None -> K2Node_CallFunction_2.execute, 
+EventGraph / K2Node_CallFunction_10 Show Widget
+  IN execute =  None -> K2Node_CallFunction_19.then, 
+  OUT then =  None -> K2Node_CallFunction_9.execute, 
+  IN self =  None -> K2Node_VariableGet_7.AC_ActorInteractionComponent, 
+  IN bNewVisibility = true None -> 
+EventGraph / K2Node_CallFunction_4 Set Timer by Event
+  IN execute =  None -> K2Node_IfThenElse_6.else, 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Delegate =  None -> K2Node_CustomEvent_0.OutputDelegate, 
+  IN Time = 0.700000 None -> 
+  IN bLooping = true None -> 
+  IN InitialStartDelay = 0.000000 None -> 
+  IN InitialStartDelayVariance = 0.000000 None -> 
+  OUT ReturnValue =  None -> 
+EventGraph / K2Node_CustomEvent_0 Set AC Interact
+  OUT OutputDelegate =  None -> K2Node_CallFunction_4.Delegate, 
+  OUT then =  None -> K2Node_IfThenElse_1.execute, 
+EventGraph / K2Node_CallFunction_31 Begin Dialogue
+  IN execute =  None -> K2Node_Message_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_Message_0.NarrativeShared, 
+  IN Dialogue =  None -> K2Node_VariableGet_3.Dialogue, 
+  IN PlayParams = (StartFromID="",Priority=-1) None -> 
+  IN PlayParams_StartFromID = None None -> K2Node_VariableGet_0.Play Params Start from ID, 
+  IN PlayParams_Priority = -1 None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_DynamicCast_0 Cast To PC_Game_VTG
+  IN execute =  None -> K2Node_IfThenElse_3.then, 
+  OUT then =  None -> K2Node_Message_0.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_5.ReturnValue, 
+  OUT AsPC Game VTG =  None -> K2Node_Message_0.self, 
+  OUT bSuccess =  None -> 
+EventGraph / K2Node_CallFunction_5 Get Player Controller
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_0.Object, 
+EventGraph / K2Node_VariableGet_9 Get SaLevel?
+  OUT SaLevel? = false None -> K2Node_IfThenElse_0.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_10 Get Narrative
+  OUT Narrative =  None -> 
+  IN self =  None -> K2Node_CallFunction_16.ReturnValue, 
+EventGraph / K2Node_VariableGet_0 Get Play Params Start from ID
+  OUT Play Params Start from ID = None None -> K2Node_CallFunction_31.PlayParams_StartFromID, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_3 Get Dialogue
+  OUT Dialogue =  None -> K2Node_CallFunction_31.Dialogue, 
+  IN self =  None -> 
+EventGraph / K2Node_Message_0 Get Shared Component Narrative
+  IN execute =  None -> K2Node_DynamicCast_0.then, 
+  OUT then =  None -> K2Node_CallFunction_31.execute, 
+  IN self =  None -> K2Node_DynamicCast_0.AsPC Game VTG, 
+  OUT NarrativeShared =  None -> K2Node_CallFunction_31.self, 
+EventGraph / EdGraphNode_Comment_1 Comment
+EventGraph / K2Node_CallFunction_27 Detect if In Cutscene
+  IN execute =  None -> K2Node_Event_0.then, 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_7 Destroy if Not on Stage
+  IN execute =  None -> K2Node_CallFunction_29.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_4 Get IsCutscene?(NeedsManualDetect)
+  OUT IsCutscene?(NeedsManualDetect) = false None -> K2Node_IfThenElse_1.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_1 Branch
+  IN execute =  None -> K2Node_CustomEvent_0.then, 
+  IN Condition = true None -> K2Node_VariableGet_4.IsCutscene?(NeedsManualDetect), 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_IfThenElse_2.execute, 
+EventGraph / K2Node_IfThenElse_2 Branch
+  IN execute =  None -> K2Node_IfThenElse_1.else, 
+  IN Condition = true None -> K2Node_VariableGet_5.CanInteract?, 
+  OUT then =  None -> K2Node_CallFunction_24.execute, 
+  OUT else =  None -> K2Node_CallFunction_23.execute, 
+EventGraph / K2Node_VariableGet_5 Get CanInteract?
+  OUT CanInteract? = false None -> K2Node_IfThenElse_2.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_11 Set Idle Anim for ABP
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_12.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_12 Delay
+  IN execute =  None -> K2Node_CallFunction_11.then, 
+  OUT then =  None -> K2Node_CallFunction_14.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.400000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_IfThenElse_7 Branch
+  IN execute =  None -> K2Node_MacroInstance_1.Is Valid, 
+  IN Condition = true None -> K2Node_PromotableOperator_1.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_17.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_CallFunction_18 Get Distance To
+  IN self =  None -> 
+  IN OtherActor =  None -> K2Node_VariableGet_12.FollowCharacterTarget, 
+  OUT ReturnValue = 0.0 None -> K2Node_PromotableOperator_1.A, 
+EventGraph / K2Node_VariableGet_12 Get FollowCharacterTarget
+  OUT FollowCharacterTarget =  None -> K2Node_CallFunction_18.OtherActor, 
+  IN self =  None -> 
+EventGraph / K2Node_PromotableOperator_1 float > float
+  IN A =  None -> K2Node_CallFunction_18.ReturnValue, 
+  IN B =  None -> K2Node_VariableGet_14.FollowDistance, 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_7.Condition, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_CallFunction_17  Move Toward Target
+  IN execute =  None -> K2Node_IfThenElse_7.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN MoveTarget =  None -> K2Node_VariableGet_15.FollowCharacterTarget, 
+EventGraph / K2Node_VariableGet_13 Get FollowCharacterTarget
+  OUT FollowCharacterTarget =  None -> K2Node_MacroInstance_1.InputObject, 
+  IN self =  None -> 
+EventGraph / K2Node_MacroInstance_1 Is Valid
+  IN exec =  None -> K2Node_MacroInstance_0.Is Not Valid, 
+  IN InputObject =  None -> K2Node_VariableGet_13.FollowCharacterTarget, 
+  OUT Is Valid =  None -> K2Node_IfThenElse_7.execute, 
+  OUT Is Not Valid =  None -> 
+EventGraph / K2Node_Event_1 Event Tick
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_Knot_0.InputPin, 
+  OUT DeltaSeconds = 0.0 None -> 
+EventGraph / K2Node_VariableGet_14 Get FollowDistance
+  OUT FollowDistance = 0.0 None -> K2Node_PromotableOperator_1.B, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_15 Get FollowCharacterTarget
+  OUT FollowCharacterTarget =  None -> K2Node_CallFunction_17.MoveTarget, 
+  IN self =  None -> 
+EventGraph / K2Node_MacroInstance_0 Is Valid
+  IN exec =  None -> K2Node_IfThenElse_4.else, 
+  IN InputObject =  None -> K2Node_VariableGet_16.GoToLocationTarget, 
+  OUT Is Valid =  None -> K2Node_IfThenElse_5.execute, 
+  OUT Is Not Valid =  None -> K2Node_MacroInstance_1.exec, 
+EventGraph / K2Node_VariableGet_16 Get GoToLocationTarget
+  OUT GoToLocationTarget =  None -> K2Node_MacroInstance_0.InputObject, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_15 Get Distance To
+  IN self =  None -> 
+  IN OtherActor =  None -> K2Node_VariableGet_17.GoToLocationTarget, 
+  OUT ReturnValue = 0.0 None -> K2Node_PromotableOperator_0.A, 
+EventGraph / K2Node_VariableGet_17 Get GoToLocationTarget
+  OUT GoToLocationTarget =  None -> K2Node_CallFunction_15.OtherActor, 
+  IN self =  None -> 
+EventGraph / K2Node_PromotableOperator_0 float > float
+  IN A =  None -> K2Node_CallFunction_15.ReturnValue, 
+  IN B =  None -> K2Node_VariableGet_19.ArriveDistance, 
+  OUT ReturnValue =  None -> K2Node_IfThenElse_5.Condition, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_IfThenElse_4 Branch
+  IN execute =  None -> K2Node_Knot_0.OutputPin, 
+  IN Condition = true None -> K2Node_VariableGet_8.IsCutscene?(NeedsManualDetect), 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_MacroInstance_0.exec, 
+EventGraph / K2Node_VariableGet_8 Get IsCutscene?(NeedsManualDetect)
+  OUT IsCutscene?(NeedsManualDetect) = false None -> K2Node_IfThenElse_4.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_19 Get ArriveDistance
+  OUT ArriveDistance = 0.0 None -> K2Node_PromotableOperator_0.B, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_5 Branch
+  IN execute =  None -> K2Node_MacroInstance_0.Is Valid, 
+  IN Condition = true None -> K2Node_PromotableOperator_0.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_25.execute, 
+  OUT else =  None -> K2Node_VariableSet_0.execute, 
+EventGraph / K2Node_VariableSet_0 Set GoToLocationTarget
+  IN execute =  None -> K2Node_IfThenElse_5.else, 
+  OUT then =  None -> 
+  IN GoToLocationTarget =  None -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_25 Go To Location
+  IN execute =  None -> K2Node_IfThenElse_5.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN GoToLocationTarget =  None -> K2Node_VariableGet_18.GoToLocationTarget, 
+EventGraph / K2Node_VariableGet_11 Get DialogueUponInteract?
+  OUT DialogueUponInteract? = false None -> K2Node_IfThenElse_3.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_3 Branch
+  IN execute =  None -> K2Node_ComponentBoundEvent_0.then, 
+  IN Condition = true None -> K2Node_VariableGet_11.DialogueUponInteract?, 
+  OUT then =  None -> K2Node_DynamicCast_0.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_VariableGet_18 Get GoToLocationTarget
+  OUT GoToLocationTarget =  None -> K2Node_CallFunction_25.GoToLocationTarget, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_20 Get TurnoffInteraction4ever(For the Level)
+  OUT TurnoffInteraction4ever(For the Level) = false None -> K2Node_IfThenElse_6.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_6 Branch
+  IN execute =  None -> K2Node_CustomEvent_5.then, 
+  IN Condition = true None -> K2Node_VariableGet_20.TurnoffInteraction4ever(For the Level), 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_CallFunction_4.execute, 
+EventGraph / K2Node_CustomEvent_5 Detect if to interact when start?
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_IfThenElse_6.execute, 
+EventGraph / K2Node_CallFunction_14 Detect If To Interact When Start?
+  IN execute =  None -> K2Node_CallFunction_12.then, 
+  OUT then =  None -> K2Node_CallFunction_29.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_1 Set Interaction Enabled
+  IN execute =  None -> K2Node_CallFunction_3.then, 
+  OUT then =  None -> K2Node_VariableSet_4.execute, 
+  IN self =  None -> K2Node_VariableGet_1.AC_ActorInteractionComponent, 
+  IN IsInteractionEnabled = false None -> 
+EventGraph / K2Node_VariableGet_1 Get AC_ActorInteractionComponent
+  OUT AC_ActorInteractionComponent =  None -> K2Node_CallFunction_1.self, K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_3 Show Widget
+  IN execute =  None -> K2Node_CallFunction_26.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN self =  None -> K2Node_VariableGet_1.AC_ActorInteractionComponent, 
+  IN bNewVisibility = false None -> 
+EventGraph / EdGraphNode_Comment_3 Comment
+EventGraph / EdGraphNode_Comment_4 Comment
+EventGraph / EdGraphNode_Comment_6 Comment
+EventGraph / K2Node_CustomEvent_4 TurnOffInteract
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_26.execute, 
+EventGraph / K2Node_CallFunction_23 Turn Off Interact
+  IN execute =  None -> K2Node_IfThenElse_2.else, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_3 TurnOnInteract
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+EventGraph / K2Node_CallFunction_24 Turn on Interact
+  IN execute =  None -> K2Node_IfThenElse_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_26 Set Collision Enabled
+  IN execute =  None -> K2Node_CustomEvent_4.then, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  None -> K2Node_VariableGet_25.Cube(CollideWithISX), 
+  IN NewType = NoCollision None -> 
+EventGraph / K2Node_VariableGet_25 Get Cube(CollideWithISX)
+  OUT Cube(CollideWithISX) =  None -> K2Node_CallFunction_26.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_24 Get Cube(CollideWithISX)
+  OUT Cube(CollideWithISX) =  None -> K2Node_CallFunction_19.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_19 Set Collision Enabled
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_CallFunction_10.execute, 
+  IN self =  None -> K2Node_VariableGet_24.Cube(CollideWithISX), 
+  IN NewType = QueryOnly None -> 
+EventGraph / K2Node_CustomEvent_2 EnableInteract
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+EventGraph / K2Node_VariableSet_3 Set CanInteract?
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_VariableSet_5.execute, 
+  IN CanInteract? = true None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_8 Set AC Interact
+  IN execute =  None -> K2Node_VariableSet_5.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_1 DisableInteract
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+EventGraph / K2Node_VariableSet_2 Set CanInteract?
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+  IN CanInteract? = false None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_6 Set AC Interact
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CustomEvent_6 Cine_TurnoffCapsuleCollision
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_21.execute, 
+EventGraph / K2Node_VariableGet_21 Get CapsuleComponent
+  OUT CapsuleComponent =  None -> K2Node_CallFunction_21.self, K2Node_CallFunction_20.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_21 Set Collision Enabled
+  IN execute =  None -> K2Node_CustomEvent_6.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_21.CapsuleComponent, 
+  IN NewType = NoCollision None -> 
+EventGraph / K2Node_CustomEvent_7 Gameplay_TurnOnCapsuleCollision
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_20.execute, 
+EventGraph / K2Node_CallFunction_20 Set Collision Enabled
+  IN execute =  None -> K2Node_CustomEvent_7.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_21.CapsuleComponent, 
+  IN NewType = QueryAndPhysics None -> 
+EventGraph / EdGraphNode_Comment_36 Comment
+EventGraph / K2Node_CallFunction_29 Delay
+  IN execute =  None -> K2Node_CallFunction_14.then, 
+  OUT then =  None -> K2Node_CallFunction_7.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.2 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_CustomEvent_8 LookAt
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_Message_2.execute, 
+  OUT LookAtTarget =  None -> K2Node_Message_2.LookTarget, 
+EventGraph / K2Node_VariableGet_23 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_30.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_30 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_23.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_2.self, 
+EventGraph / K2Node_Message_2 Set Head Look Target
+  IN execute =  None -> K2Node_CustomEvent_8.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_30.ReturnValue, 
+  IN LookTarget =  None -> K2Node_CustomEvent_8.LookAtTarget, 
+EventGraph / K2Node_CustomEvent_9 StopLook
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_Message_1.execute, 
+EventGraph / K2Node_VariableGet_22 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_13.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_13 Get Anim Instance
+  IN self =  None -> K2Node_VariableGet_22.Mesh, 
+  OUT ReturnValue =  None -> K2Node_Message_1.self, 
+EventGraph / K2Node_Message_1 Set Head Look Target
+  IN execute =  None -> K2Node_CustomEvent_9.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_13.ReturnValue, 
+  IN LookTarget =  None -> 
+EventGraph / EdGraphNode_Comment_2 Comment
+EventGraph / K2Node_VariableGet_26 Get AC_ActorInteractionComponent
+  OUT AC_ActorInteractionComponent =  None -> K2Node_VariableSet_5.self, K2Node_VariableSet_1.self, K2Node_VariableSet_6.self, K2Node_VariableSet_4.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableSet_5 Set ShowInteractionIcon
+  IN execute =  None -> K2Node_VariableSet_3.then, 
+  OUT then =  None -> K2Node_CallFunction_8.execute, 
+  IN ShowInteractionIcon = true None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> K2Node_VariableGet_26.AC_ActorInteractionComponent, 
+EventGraph / K2Node_VariableSet_1 Set ShowInteractionIcon
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> K2Node_CallFunction_6.execute, 
+  IN ShowInteractionIcon = false None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> K2Node_VariableGet_26.AC_ActorInteractionComponent, 
+EventGraph / K2Node_VariableSet_6 Set ShowInteractionIcon
+  IN execute =  None -> K2Node_CallFunction_9.then, 
+  OUT then =  None -> 
+  IN ShowInteractionIcon = true None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> K2Node_VariableGet_26.AC_ActorInteractionComponent, 
+EventGraph / K2Node_VariableSet_4 Set ShowInteractionIcon
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> 
+  IN ShowInteractionIcon = false None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> K2Node_VariableGet_26.AC_ActorInteractionComponent, 
+EventGraph / K2Node_Knot_0 Reroute Node
+  IN InputPin =  None -> K2Node_Event_1.then, 
+  OUT OutputPin =  None -> K2Node_IfThenElse_4.execute, 
+UberGraphFrame = ()
+Outline = None
+AC_ActorInteractionComponent = None
+Cube(CollideWithISX) = None
+Play Params Start from ID = None
+Dialogue = None
+IsCutscene?(NeedsManualDetect) = False
+CanInteract? = False
+ActiveStage = None
+IdleAnim = None
+FollowCharacterTarget = None
+FollowDistance = 250.000000
+MoveSpeed = 200.000000
+GoToLocationTarget = None
+ArriveDistance = 100.000000
+FacingYawOffsetForFollow = -90.000000
+DialogueUponInteract? = False
+TurnoffInteraction4ever(For the Level) = True
+MoveSpeedFast? = False
+IsFollowing? = False
+Mesh = /Script/Engine.SkeletalMeshComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CharacterMesh0'
+CharacterMovement = /Script/Engine.CharacterMovementComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CharMoveComp'
+CapsuleComponent = /Script/Engine.CapsuleComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CollisionCylinder'
+ArrowComponent = /Script/Engine.ArrowComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:Arrow'
+BasedMovement = (BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+ReplicatedBasedMovement = (BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+AnimRootMotionTranslationScale = 1.000000
+BaseTranslationOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+BaseRotationOffset = (X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+ReplicatedServerLastTransformUpdateTimeStamp = 0.000000
+ReplayLastTransformUpdateTimeStamp = 0.000000
+ReplicatedMovementMode = 0
+ReplicatedGravityDirection = (X=0.000000,Y=0.000000,Z=0.000000)
+bInBaseReplication = False
+CrouchedEyeHeight = 32.000000
+bIsCrouched = False
+bProxyIsJumpForceApplied = False
+bPressedJump = False
+bClientUpdating = False
+bClientWasFalling = False
+bClientResimulateRootMotion = False
+bClientResimulateRootMotionSources = False
+bSimGravityDisabled = False
+bClientCheckEncroachmentOnNetUpdate = True
+bServerMoveIgnoreRootMotion = False
+bWasJumping = False
+JumpKeyHoldTime = 0.000000
+JumpForceTimeRemaining = 0.000000
+ProxyJumpForceStartedTime = 0.000000
+JumpMaxHoldTime = 0.000000
+JumpMaxCount = 1
+JumpCurrentCount = 0
+JumpCurrentCountPreJump = 0
+OnReachedJumpApex = ()
+LandedDelegate = ()
+MovementModeChangedDelegate = ()
+OnCharacterMovementUpdated = ()
+SavedRootMotion = (bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+ClientRootMotionParams = (bHasRootMotion=False,BlendWeight=0.000000,RootMotionTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)))
+RootMotionRepMoves = 
+RepRootMotion = (bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+bUseControllerRotationPitch = False
+bUseControllerRotationYaw = True
+bUseControllerRotationRoll = False
+bCanAffectNavigationGeneration = False
+bIsLocalViewTarget = False
+BaseEyeHeight = 64.000000
+AutoPossessPlayer = Disabled
+AutoPossessAI = PlacedInWorld
+RemoteViewPitch = 0
+AIControllerClass = /Script/CoreUObject.Class'/Script/AIModule.AIController'
+PlayerState = None
+LastHitBy = None
+Controller = None
+PreviousController = None
+ReceiveControllerChangedDelegate = ()
+ReceiveRestartedDelegate = ()
+ControlInputVector = (X=0.000000,Y=0.000000,Z=0.000000)
+LastControlInputVector = (X=0.000000,Y=0.000000,Z=0.000000)
+OverrideInputComponentClass = None
+PrimaryActorTick = (TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=False,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary = False
+bOnlyRelevantToOwner = False
+bAlwaysRelevant = False
+bReplicateMovement = True
+bCallPreReplication = True
+bCallPreReplicationForReplay = True
+bHidden = False
+bTearOff = False
+bForceNetAddressable = False
+bIsInEditingLevelInstance = False
+bIsMainWorldOnly = False
+bExchangedRoles = False
+bNetLoadOnClient = True
+bNetUseOwnerRelevancy = False
+bRelevantForNetworkReplays = True
+bRelevantForLevelBounds = True
+bReplayRewindable = False
+bAllowTickBeforeBeginPlay = False
+bAutoDestroyWhenFinished = False
+bCanBeDamaged = True
+bBlockInput = False
+bCollideWhenPlacing = True
+bFindCameraComponentWhenViewTarget = True
+bGenerateOverlapEventsDuringLevelStreaming = True
+bIgnoresOriginShifting = False
+bEnableAutoLODGeneration = True
+bIsEditorOnlyActor = False
+bActorSeamlessTraveled = False
+bReplicates = True
+bCanBeInCluster = False
+bAllowReceiveTickEventOnDedicatedServer = True
+bReplicateUsingRegisteredSubObjectList = False
+bActorEnableCollision = True
+bActorIsBeingDestroyed = False
+bAsyncPhysicsTickEnabled = False
+UpdateOverlapsMethodDuringLevelStreaming = UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming = OnlyUpdateMovable
+InitialLifeSpan = 0.000000
+CustomTimeDilation = 1.000000
+RemoteRole = ROLE_SimulatedProxy
+RayTracingGroupId = -1
+GridPlacement = None
+RuntimeGrid = None
+AttachmentReplication = (AttachParent=None,LocationOffset=(X=0.000000,Y=0.000000,Z=0.000000),RelativeScale3D=(X=0.000000,Y=0.000000,Z=0.000000),RotationOffset=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),AttachSocket="",AttachComponent=None)
+ReplicatedMovement = (LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner = None
+NetDriverName = GameNetDriver
+Role = ROLE_Authority
+NetDormancy = DORM_Awake
+SpawnCollisionHandlingMethod = AdjustIfPossibleButDontSpawnIfColliding
+AutoReceiveInput = Disabled
+InputPriority = 0
+InputComponent = None
+NetCullDistanceSquared = 225000000.000000
+NetTag = 0
+NetUpdateFrequency = 100.000000
+MinNetUpdateFrequency = 2.000000
+NetPriority = 3.000000
+PhysicsReplicationMode = Default
+Instigator = None
+Children = 
+RootComponent = /Script/Engine.CapsuleComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CollisionCylinder'
+PivotOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer = None
+Layers = 
+ParentComponentActor = None
+ParentComponent = None
+ActorGuid = 00000000000000000000000000000000
+ActorInstanceGuid = 00000000000000000000000000000000
+ContentBundleGuid = 00000000000000000000000000000000
+DataLayers = 
+DataLayerAssets = 
+GroupActor = None
+SpriteScale = 1.000000
+HiddenEditorViews = 0
+ActorLabel = 
+FolderPath = None
+FolderGuid = 00000000000000000000000000000000
+bHiddenEd = False
+bIsEditorPreviewActor = False
+bHiddenEdLayer = False
+bHiddenEdLevel = False
+bLockLocation = False
+bActorLabelEditable = True
+bEditable = True
+bListedInSceneOutliner = True
+bOptimizeBPComponentData = False
+bCanPlayFromHere = False
+bIsSpatiallyLoaded = True
+bHiddenEdTemporary = False
+bForceExternalActorLevelReferenceForPIE = False
+Tags = 
+OnTakeAnyDamage = ()
+OnTakePointDamage = ()
+OnTakeRadialDamage = ()
+OnActorBeginOverlap = ()
+OnActorEndOverlap = ()
+OnBeginCursorOver = ()
+OnEndCursorOver = ()
+OnClicked = ()
+OnReleased = ()
+OnInputTouchBegin = ()
+OnInputTouchEnd = ()
+OnInputTouchEnter = ()
+OnInputTouchLeave = ()
+OnActorHit = ()
+OnDestroyed = ()
+OnEndPlay = ()
+InstanceComponents = 
+BlueprintCreatedComponents = 

@@ -1,0 +1,19 @@
+{
+  "event": "/Game/Narrative/Events/CharacterStatus/NE_PP_SaHeadache.NE_PP_SaHeadache",
+  "effect": "/Game/Narrative/Events/CharacterStatus/PP_Sa_Headache.PP_Sa_Headache",
+  "event_defaults": {
+    "Blend Weight Intensity": 1.0,
+    "HeadacheDuration": 5.0,
+    "HeadacheAudioVolume": 0.65,
+    "HeadacheEnvelopeInfluence": 0.12
+  },
+  "material": "/Game/VTG/Materials/PostProcess/Headache/M_PP_Headache.M_PP_Headache",
+  "sound": "/Game/SFX/Character/SFX_SaHeadache1.SFX_SaHeadache1",
+  "base_level_instances": [
+    {
+      "actor": "/Game/ThirdPerson/Maps/BaseLevel.BaseLevel:PersistentLevel.PP_Sa_Headache_C_1",
+      "pp_count": 1,
+      "audio_count": 1
+    }
+  ]
+}

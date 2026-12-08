@@ -1,0 +1,542 @@
+OBJECT /Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C
+SKM_CoreC_M_Base_Eyes=None
+StaticMesh3=None
+StaticMesh2=None
+StaticMesh1=None
+Hair=None
+Outline=None
+MeleeHitVFX=/Script/Engine.ParticleSystem'/Game/Resource/MonsterAi_Kit/BloodFX/P_Blood.P_Blood'
+MeleeHitSound=/Script/Engine.SoundWave'/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/MonoVersions/Wavs/punch_general_body_impact_02.punch_general_body_impact_02'
+RightHandSocket=hand_rSocket
+LeftHandSocket=hand_lSocket
+RightFootSocket=foot_rSocket
+Sa_Hit VFX Niagara=None
+EnemyIdentity=None
+Arrow1=None
+HealthBar=None
+StartDialog=None
+TextOverHead=None
+ChildActor=None
+Widget_ScanMark=None
+MeleeCollisionComponent=None
+AIBehaviorsComponent=None
+Timeline_Rotation__Direction_B1D82E3C419EF289277A9A962E94063B=Forward
+Timeline_Rotation=None
+TurnRateGamepad=50.000000
+BehaviorTree=/Script/AIModule.BehaviorTree'/Game/AI/AIBehaviorSystem/Blueprint/AI/BT_Main.BT_Main'
+CurrentHealth=100.000000
+CanBeAssassinated=True
+Is in Dialogue=False
+Row Name=None
+Dialogue Actors=
+WhistleBlower?=False
+CanDialog?=False
+ScanMarkFade=60.000000
+InDark?=False
+Sight Radius In Dark=0.000000
+Range Attack Damage  In Dark=20.000000
+On EnemyDeath=()
+UsePointDamage?=False
+UniversalHitAnim?=False
+Uni Hit Montage to Play=/Script/Engine.AnimMontage'/Game/AI/AIBehaviorSystem/Demo/Animation/AM_HitReact_Front.AM_HitReact_Front'
+UniversalHitVFX?=True
+UniHitVFX_Emitter=/Script/Engine.ParticleSystem'/Game/Resource/MonsterAi_Kit/BloodFX/P_Blood.P_Blood'
+Uni Hit Sound=/Script/Engine.SoundCue'/Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Cues/punch_general_body_impact_03_Cue.punch_general_body_impact_03_Cue'
+Uni Hit VFX Scale=(X=2.000000,Y=2.000000,Z=2.000000)
+LaunchDirecion=(X=0.000000,Y=0.000000,Z=0.000000)
+UniHitVFX_Niagara=/Script/Niagara.NiagaraSystem'/Game/Resource/VFX/Basic_VFX/Niagara/NS_Basic_Impact_Dark.NS_Basic_Impact_Dark'
+Dead?=False
+ActieStage=None
+Universal Exists?=False
+As WBP Enemy Health Bar=None
+MeshToFlash=
+EnemyDisplayName=NSLOCTEXT("", "ABC8A0C3442A665AEACCE69717E084E9", "Nara")
+Mesh=/Script/Engine.SkeletalMeshComponent'/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C:CharacterMesh0'
+CharacterMovement=/Script/Engine.CharacterMovementComponent'/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C:CharMoveComp'
+CapsuleComponent=/Script/Engine.CapsuleComponent'/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C:CollisionCylinder'
+ArrowComponent=/Script/Engine.ArrowComponent'/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C:Arrow'
+BasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+ReplicatedBasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+AnimRootMotionTranslationScale=1.000000
+BaseTranslationOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+BaseRotationOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+ReplicatedServerLastTransformUpdateTimeStamp=0.000000
+ReplayLastTransformUpdateTimeStamp=0.000000
+ReplicatedMovementMode=0
+ReplicatedGravityDirection=(X=0.000000,Y=0.000000,Z=0.000000)
+bInBaseReplication=False
+CrouchedEyeHeight=32.000000
+bIsCrouched=False
+bPressedJump=False
+bSimGravityDisabled=False
+JumpMaxHoldTime=0.000000
+JumpMaxCount=1
+JumpCurrentCount=0
+JumpCurrentCountPreJump=0
+OnReachedJumpApex=()
+LandedDelegate=()
+MovementModeChangedDelegate=()
+OnCharacterMovementUpdated=()
+RepRootMotion=(bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+bUseControllerRotationPitch=False
+bUseControllerRotationYaw=False
+bUseControllerRotationRoll=False
+bCanAffectNavigationGeneration=False
+BaseEyeHeight=64.000000
+AutoPossessPlayer=Disabled
+AutoPossessAI=PlacedInWorldOrSpawned
+RemoteViewPitch=0
+AIControllerClass=/Script/Engine.BlueprintGeneratedClass'/Game/AI/AIBehaviorSystem/Blueprint/AI/BP_EnmAIController.BP_EnmAIController_C'
+PlayerState=None
+Controller=None
+ReceiveControllerChangedDelegate=()
+ReceiveRestartedDelegate=()
+OverrideInputComponentClass=None
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=False
+bReplicateMovement=True
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=False
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=True
+bBlockInput=False
+bCollideWhenPlacing=True
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=True
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=True
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AdjustIfPossibleButDontSpawnIfColliding
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=3.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=/Script/Engine.CapsuleComponent'/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.Default__BP_Enm_StreetGoon2Nara_C:CollisionCylinder'
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=MyPawn_C-1
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=True
+bEditable=True
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=("Enemies")
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH UserConstructionScript
+K2Node_FunctionEntry_0 | Construction Script | 
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_CallParentFunction_0 | Parent: Construction Script | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  then OUT  None
+  self IN  None
+
+GRAPH EventGraph
+K2Node_Event_0 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_Event_1 | Event ActorBeginOverlap | This node is disabled and will not be called.
+Drag off pins to build functionality.
+  OutputDelegate OUT  None
+  then OUT  None
+  OtherActor OUT  None
+K2Node_Event_2 | Event Tick | This node is disabled and will not be called.
+Drag off pins to build functionality.
+  OutputDelegate OUT  None
+  then OUT  None
+  DeltaSeconds OUT 0.0 None
+EdGraphNode_Comment_10 | On Collision Enabled | On Collision Enabled
+K2Node_VariableGet_8 | Get MeleeCollisionComponent | 
+  MeleeCollisionComponent OUT  None -> K2Node_CallFunction_58.self -> K2Node_CallFunction_59.self
+  self IN  None
+K2Node_CallFunction_58 | Server Spawn Hit VFX And Sound Target is BP Collision Component RELIABLE Replicated To Server (if owning client) | Played on player
+  execute IN  None -> K2Node_ComponentBoundEvent_6.then
+  then OUT  None -> K2Node_CallFunction_59.execute
+  self IN  None -> K2Node_VariableGet_8.MeleeCollisionComponent
+  HitResult IN  None -> K2Node_ComponentBoundEvent_6.HitResult
+  EmitterTemplate IN  None
+  Sound IN  None -> K2Node_VariableGet_12.MeleeHitSound
+  VFX Scale IN 0.600000,0.600000,0.600000 None
+  Niagara IN  /Game/Resource/VFX/Basic_VFX/Niagara/NS_Basic_Impact_Dark.NS_Basic_Impact_Dark
+K2Node_CallFunction_59 | Apply Damage to Actor Target is BP Collision Component RELIABLE Replicated To Server (if owning client) | 
+  execute IN  None -> K2Node_CallFunction_58.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_8.MeleeCollisionComponent
+  Hit IN  None -> K2Node_ComponentBoundEvent_6.HitResult
+  BaseDamage IN 0.0 None -> K2Node_VariableGet_10.MeleeAttackDamage
+K2Node_VariableGet_9 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_VariableGet_10.self
+  self IN  None
+K2Node_VariableGet_10 | Get MeleeAttackDamage | 
+  MeleeAttackDamage OUT 0.0 None -> K2Node_CallFunction_59.BaseDamage
+  self IN  None -> K2Node_VariableGet_9.AIBehaviorsComponent
+K2Node_ComponentBoundEvent_6 | On Hit (MeleeCollisionComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_58.execute
+  HitResult OUT  None -> K2Node_CallFunction_59.Hit -> K2Node_CallFunction_58.HitResult
+EdGraphNode_Comment_4 | On Collision Hit | On Collision Hit
+K2Node_VariableGet_12 | Get MeleeHitSound | 
+  MeleeHitSound OUT  None -> K2Node_CallFunction_58.Sound
+  self IN  None
+K2Node_CallFunction_7 | Set Leader Pose Component Target is Skinned Mesh Component | 
+  execute IN  None -> K2Node_CallParentFunction_0.then
+  then OUT  None -> K2Node_VariableSet_0.execute
+  self IN  None -> K2Node_VariableGet_18.Outline
+  NewLeaderBoneComponent IN  None -> K2Node_VariableGet_6.Mesh
+  bForceUpdate IN false None
+  bInFollowerShouldTickPose IN false None
+K2Node_VariableGet_18 | Get Outline | 
+  Outline OUT  None -> K2Node_CallFunction_7.self
+  self IN  None
+K2Node_VariableGet_6 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_7.NewLeaderBoneComponent
+  self IN  None
+K2Node_SwitchEnum_0 | Switch on E_CollisionPart | 
+  execute IN  None -> K2Node_ComponentBoundEvent_5.then
+  Selection IN NewEnumerator8 None -> K2Node_ComponentBoundEvent_5.CollisionPart
+  NotEqual_ByteByte IN  /Script/Engine.Default__KismetMathLibrary
+  NewEnumerator8 OUT  None
+  NewEnumerator0 OUT  None
+  NewEnumerator2 OUT  None -> K2Node_CallFunction_1.execute
+  NewEnumerator3 OUT  None -> K2Node_Knot_0.InputPin
+  NewEnumerator4 OUT  None -> K2Node_Knot_5.InputPin
+  NewEnumerator5 OUT  None
+K2Node_VariableGet_3 | Get MeleeCollisionComponent | 
+  MeleeCollisionComponent OUT  None -> K2Node_CallFunction_1.self -> K2Node_CallFunction_10.self -> K2Node_CallFunction_11.self
+  self IN  None
+K2Node_CallFunction_1 | Set Collisions Target is BP Collision Component | 
+  execute IN  None -> K2Node_SwitchEnum_0.NewEnumerator2
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_3.MeleeCollisionComponent
+  CollComps IN  None -> K2Node_MakeArray_2.Array
+K2Node_MakeArray_2 | Make Array | 
+  Array OUT  None -> K2Node_CallFunction_1.CollComps
+  [0] IN  None -> K2Node_MakeStruct_1.F_CollisionComponent
+K2Node_MakeStruct_1 | Make F_CollisionComponent | 
+  F_CollisionComponent OUT  None -> K2Node_MakeArray_2.[0]
+  Component_2_3941386A40A6BCBCE45808A34CB04791 IN  None -> K2Node_Knot_1.OutputPin
+  Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF IN  None -> K2Node_MakeArray_3.Array
+K2Node_ComponentBoundEvent_5 | On Collision Enabled (MeleeCollisionComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_SwitchEnum_0.execute
+  CollisionPart OUT NewEnumerator8 None -> K2Node_SwitchEnum_0.Selection
+K2Node_VariableGet_0 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_2.self -> K2Node_CallFunction_12.self -> K2Node_Knot_1.InputPin -> K2Node_CallFunction_0.self -> K2Node_MakeStruct_0.Component_2_3941386A40A6BCBCE45808A34CB04791
+  self IN  None
+K2Node_CallFunction_2 | Get Socket Bone Name Target is Skinned Mesh Component | 
+  self IN  None -> K2Node_VariableGet_0.Mesh
+  InSocketName IN None None -> K2Node_VariableGet_1.RightHandSocket
+  ReturnValue OUT None None -> K2Node_MakeArray_3.[0]
+K2Node_MakeArray_3 | Make Array | 
+  Array OUT  None -> K2Node_MakeStruct_1.Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF
+  [0] IN None None -> K2Node_CallFunction_2.ReturnValue
+K2Node_CallFunction_10 | Set Collisions Target is BP Collision Component | 
+  execute IN  None -> K2Node_Knot_0.OutputPin
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_3.MeleeCollisionComponent
+  CollComps IN  None -> K2Node_MakeArray_10.Array
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_SwitchEnum_0.NewEnumerator3
+  OutputPin OUT  None -> K2Node_CallFunction_10.execute
+K2Node_MakeArray_10 | Make Array | 
+  Array OUT  None -> K2Node_CallFunction_10.CollComps
+  [0] IN  None -> K2Node_MakeStruct_5.F_CollisionComponent
+K2Node_MakeStruct_5 | Make F_CollisionComponent | 
+  F_CollisionComponent OUT  None -> K2Node_MakeArray_10.[0]
+  Component_2_3941386A40A6BCBCE45808A34CB04791 IN  None -> K2Node_Knot_1.OutputPin
+  Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF IN  None -> K2Node_MakeArray_11.Array
+K2Node_MakeArray_11 | Make Array | 
+  Array OUT  None -> K2Node_MakeStruct_5.Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF
+  [0] IN None None -> K2Node_CallFunction_12.ReturnValue
+K2Node_CallFunction_12 | Get Socket Bone Name Target is Skinned Mesh Component | 
+  self IN  None -> K2Node_VariableGet_0.Mesh
+  InSocketName IN None None -> K2Node_VariableGet_2.LeftHandSocket
+  ReturnValue OUT None None -> K2Node_MakeArray_11.[0]
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableGet_0.Mesh
+  OutputPin OUT  None -> K2Node_MakeStruct_1.Component_2_3941386A40A6BCBCE45808A34CB04791 -> K2Node_MakeStruct_5.Component_2_3941386A40A6BCBCE45808A34CB04791
+K2Node_VariableGet_1 | Get RightHandSocket | 
+  RightHandSocket OUT None None -> K2Node_CallFunction_2.InSocketName
+  self IN  None
+K2Node_VariableGet_2 | Get LeftHandSocket | 
+  LeftHandSocket OUT None None -> K2Node_CallFunction_12.InSocketName
+  self IN  None
+K2Node_CallFunction_11 | Set Collisions Target is BP Collision Component | 
+  execute IN  None -> K2Node_Knot_4.OutputPin
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_3.MeleeCollisionComponent
+  CollComps IN  None -> K2Node_MakeArray_0.Array
+K2Node_MakeArray_0 | Make Array | 
+  Array OUT  None -> K2Node_CallFunction_11.CollComps
+  [0] IN  None -> K2Node_MakeStruct_0.F_CollisionComponent
+K2Node_MakeStruct_0 | Make F_CollisionComponent | 
+  F_CollisionComponent OUT  None -> K2Node_MakeArray_0.[0]
+  Component_2_3941386A40A6BCBCE45808A34CB04791 IN  None -> K2Node_VariableGet_0.Mesh
+  Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF IN  None -> K2Node_MakeArray_1.Array
+K2Node_MakeArray_1 | Make Array | 
+  Array OUT  None -> K2Node_MakeStruct_0.Sockets_6_12180EF74F4BA7D53FD5AC84FDE6E1BF
+  [0] IN None None -> K2Node_CallFunction_0.ReturnValue
+K2Node_CallFunction_0 | Get Socket Bone Name Target is Skinned Mesh Component | 
+  self IN  None -> K2Node_VariableGet_0.Mesh
+  InSocketName IN None None -> K2Node_VariableGet_20.RightFootSocket
+  ReturnValue OUT None None -> K2Node_MakeArray_1.[0]
+K2Node_VariableGet_20 | Get RightFootSocket | 
+  RightFootSocket OUT None None -> K2Node_CallFunction_0.InSocketName
+  self IN  None
+K2Node_Knot_4 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_5.OutputPin
+  OutputPin OUT  None -> K2Node_CallFunction_11.execute
+K2Node_Knot_5 | Reroute Node | 
+  InputPin IN  None -> K2Node_SwitchEnum_0.NewEnumerator4
+  OutputPin OUT  None -> K2Node_Knot_4.InputPin
+EdGraphNode_Comment_0 | Only works for the specific Rig | Only works for the specific Rig
+K2Node_VariableSet_0 | Set UsePointDamage? | 
+  execute IN  None -> K2Node_CallFunction_7.then
+  then OUT  None -> K2Node_VariableSet_1.execute
+  UsePointDamage? IN false None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableSet_1 | Set UniversalHitAnim? | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None -> K2Node_VariableSet_2.execute
+  UniversalHitAnim? IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableSet_2 | Set Uni Hit Montage to Play | 
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None -> K2Node_VariableSet_3.execute
+  Uni Hit Montage to Play IN  /Game/AI/AIBehaviorSystem/Demo/Animation/AM_HitReact_Front.AM_HitReact_Front
+  Output_Get OUT  None
+  self IN  None
+K2Node_VariableSet_3 | Set UniHitVFX_Niagara | 
+  execute IN  None -> K2Node_VariableSet_2.then
+  then OUT  None -> K2Node_AddDelegate_1.execute
+  UniHitVFX_Niagara IN  /Game/Resource/VFX/Basic_VFX/Niagara/NS_Basic_Impact_Dark.NS_Basic_Impact_Dark
+  Output_Get OUT  None
+  self IN  None
+K2Node_Event_3 | Event Dead?(for Cutsence) | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_4.execute
+K2Node_CallFunction_4 | Get Actor Of Class | 
+  execute IN  None -> K2Node_Event_3.then
+  then OUT  None -> K2Node_CallFunction_5.execute
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  /Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C
+  ReturnValue OUT  None -> K2Node_CallFunction_5.self
+K2Node_CallFunction_5 | Play After Fight Sequence Target is BPLM L2Street Bar Fight | 
+  execute IN  None -> K2Node_CallFunction_4.then
+  then OUT  None
+  self IN  None -> K2Node_CallFunction_4.ReturnValue
+K2Node_CallParentFunction_0 | Parent: BeginPlay | 
+  execute IN  None -> K2Node_Event_0.then
+  then OUT  None -> K2Node_CallFunction_7.execute
+  self IN  None
+K2Node_ComponentBoundEvent_0 | On Found Target (AIBehaviorsComponent) | 
+  OutputDelegate OUT  None
+  then OUT  None
+K2Node_CustomEvent_0 | OnTakeAnyDamage_Event Custom Event | 
+  OutputDelegate OUT  None -> K2Node_AddDelegate_1.Delegate
+  then OUT  None -> K2Node_CallFunction_15.execute
+  DamagedActor OUT  None
+  Damage OUT  None
+  DamageType OUT  None
+  InstigatedBy OUT  None
+  DamageCauser OUT  None
+K2Node_CallFunction_15 | Play Sound at Location | 
+  execute IN  None -> K2Node_CustomEvent_0.then
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Pains/Pain_Medium_001_Cue.Pain_Medium_001_Cue
+  Location IN 0, 0, 0 None -> K2Node_CallFunction_16.ReturnValue
+  Rotation IN 0, 0, 0 None
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  AttenuationSettings IN  /Game/SFX/Sound/Attenuation/SA_General.SA_General
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  InitialParams IN  None
+K2Node_VariableGet_14 | Get Arrow1 | 
+  Arrow1 OUT  None -> K2Node_CallFunction_16.self
+  self IN  None
+K2Node_CallFunction_16 | Get World Location Target is Scene Component | 
+  self IN  None -> K2Node_VariableGet_14.Arrow1
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_15.Location
+K2Node_AddDelegate_1 | Bind Event to On Take Any Damage | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_AddDelegate_2.execute
+  self IN  None
+  Delegate IN  None -> K2Node_CustomEvent_0.OutputDelegate
+K2Node_VariableGet_11 | Get AIBehaviorsComponent | 
+  AIBehaviorsComponent OUT  None -> K2Node_AddDelegate_2.self
+  self IN  None
+K2Node_AddDelegate_2 | Bind Event to On Melee Attack | 
+  execute IN  None -> K2Node_AddDelegate_1.then
+  then OUT  None -> K2Node_CallArrayFunction_2.execute
+  self IN  None -> K2Node_VariableGet_11.AIBehaviorsComponent
+  Delegate IN  None -> K2Node_CustomEvent_3.OutputDelegate
+K2Node_CustomEvent_3 | OnAttack Custom Event | 
+  OutputDelegate OUT  None -> K2Node_AddDelegate_2.Delegate
+  then OUT  None -> K2Node_CallFunction_6.execute
+K2Node_CallFunction_6 | Play Sound at Location | 
+  execute IN  None -> K2Node_CustomEvent_3.then
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Attacks/Attacking_Small_005_Cue.Attacking_Small_005_Cue
+  Location IN 0, 0, 0 None -> K2Node_CallFunction_8.ReturnValue
+  Rotation IN 0, 0, 0 None
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  AttenuationSettings IN  /Game/SFX/Sound/Attenuation/SA_General.SA_General
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  InitialParams IN  None
+K2Node_VariableGet_5 | Get Arrow1 | 
+  Arrow1 OUT  None -> K2Node_CallFunction_8.self
+  self IN  None
+K2Node_CallFunction_8 | Get World Location Target is Scene Component | 
+  self IN  None -> K2Node_VariableGet_5.Arrow1
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_6.Location
+K2Node_CallFunction_13 | Play Sound at Location | 
+  execute IN  None
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/Bryce_Garland_VO_Pack/Wordless/Hums__Whistles/Whistling_Admire_002_Cue.Whistling_Admire_002_Cue
+  Location IN 0, 0, 0 None -> K2Node_CallFunction_14.ReturnValue
+  Rotation IN 0, 0, 0 None
+  VolumeMultiplier IN 3.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  AttenuationSettings IN  /Game/SFX/Sound/Attenuation/SA_General.SA_General
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  InitialParams IN  None
+K2Node_VariableGet_13 | Get Arrow1 | 
+  Arrow1 OUT  None -> K2Node_CallFunction_14.self
+  self IN  None
+K2Node_CallFunction_14 | Get World Location Target is Scene Component | 
+  self IN  None -> K2Node_VariableGet_13.Arrow1
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_13.Location
+K2Node_VariableGet_4 | Get MeshToFlash | 
+  MeshToFlash OUT  None -> K2Node_CallArrayFunction_2.TargetArray -> K2Node_Knot_2.InputPin
+  self IN  None
+K2Node_CallArrayFunction_2 | Add | 
+  execute IN  None -> K2Node_AddDelegate_2.then
+  then OUT  None -> K2Node_CallArrayFunction_3.execute
+  self IN  /Script/Engine.Default__KismetArrayLibrary
+  TargetArray IN  None -> K2Node_VariableGet_4.MeshToFlash
+  NewItem IN  None -> K2Node_VariableGet_15.StaticMesh2
+  ReturnValue OUT 0 None
+K2Node_VariableGet_7 | Get Hair | 
+  Hair OUT  None -> K2Node_CallArrayFunction_3.NewItem
+  self IN  None
+K2Node_VariableGet_15 | Get StaticMesh2 | 
+  StaticMesh2 OUT  None -> K2Node_CallArrayFunction_2.NewItem
+  self IN  None
+K2Node_CallArrayFunction_3 | Add | 
+  execute IN  None -> K2Node_CallArrayFunction_2.then
+  then OUT  None -> K2Node_CallArrayFunction_1.execute
+  self IN  /Script/Engine.Default__KismetArrayLibrary
+  TargetArray IN  None -> K2Node_Knot_2.OutputPin
+  NewItem IN  None -> K2Node_VariableGet_7.Hair
+  ReturnValue OUT 0 None
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None -> K2Node_VariableGet_4.MeshToFlash
+  OutputPin OUT  None -> K2Node_CallArrayFunction_3.TargetArray -> K2Node_Knot_3.InputPin
+K2Node_CallArrayFunction_1 | Add | 
+  execute IN  None -> K2Node_CallArrayFunction_3.then
+  then OUT  None -> K2Node_CallArrayFunction_4.execute
+  self IN  /Script/Engine.Default__KismetArrayLibrary
+  TargetArray IN  None -> K2Node_Knot_3.OutputPin
+  NewItem IN  None -> K2Node_VariableGet_16.StaticMesh1
+  ReturnValue OUT 0 None
+K2Node_CallArrayFunction_4 | Add | 
+  execute IN  None -> K2Node_CallArrayFunction_1.then
+  then OUT  None
+  self IN  /Script/Engine.Default__KismetArrayLibrary
+  TargetArray IN  None -> K2Node_Knot_6.OutputPin
+  NewItem IN  None -> K2Node_VariableGet_17.StaticMesh3
+  ReturnValue OUT 0 None
+K2Node_Knot_3 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_2.OutputPin
+  OutputPin OUT  None -> K2Node_CallArrayFunction_1.TargetArray -> K2Node_Knot_6.InputPin
+K2Node_Knot_6 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_3.OutputPin
+  OutputPin OUT  None -> K2Node_CallArrayFunction_4.TargetArray
+K2Node_VariableGet_16 | Get StaticMesh1 | 
+  StaticMesh1 OUT  None -> K2Node_CallArrayFunction_1.NewItem
+  self IN  None
+K2Node_VariableGet_17 | Get StaticMesh3 | 
+  StaticMesh3 OUT  None -> K2Node_CallArrayFunction_4.NewItem
+  self IN  None

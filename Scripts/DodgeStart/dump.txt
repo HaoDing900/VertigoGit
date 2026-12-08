@@ -1,0 +1,29 @@
+-- ANM_Sa_Dodge_F2_Montage len 1.111 rate 1.40
+   0.010 dur 0.000 AnimNotify_PlaySound VTG_DodgeCloth
+   0.044 dur 0.458 VTGDodgeInvincibleNotify Dodge I-Frames
+   0.083 dur 1.028 VTGActionWindowNotify Buffer 预输入
+   0.520 dur 0.591 VTGActionWindowNotify Attack Cancel 攻击接管
+   0.556 dur 0.555 VTGActionWindowNotify Move Cancel 恢复移动
+   0.591 dur 0.520 VTGActionWindowNotify Dodge Cancel 闪避接管
+-- ANM_Sa_Dodge_B_Montage len 1.167 rate 1.54
+   0.010 dur 0.000 AnimNotify_PlaySound VTG_DodgeCloth
+   0.037 dur 0.464 VTGDodgeInvincibleNotify Dodge I-Frames
+   0.124 dur 0.000 AnimNotify_PlaySound PlaySound
+   0.128 dur 1.039 VTGActionWindowNotify Buffer 预输入
+   0.558 dur 0.609 VTGActionWindowNotify Attack Cancel 攻击接管
+   0.620 dur 0.546 VTGActionWindowNotify Move Cancel 恢复移动
+   0.667 dur 0.500 VTGActionWindowNotify Dodge Cancel 闪避接管
+-- ANM_Sa_Dodge_L_Montage len 0.788 rate 1.40
+   0.080 dur 0.000 AnimNotify_PlaySound PlaySound
+   0.084 dur 0.418 VTGDodgeInvincibleNotify Dodge I-Frames
+   0.084 dur 0.704 VTGActionWindowNotify Buffer 预输入
+   0.502 dur 0.286 VTGActionWindowNotify Attack Cancel 攻击接管
+   0.502 dur 0.286 VTGActionWindowNotify Move Cancel 恢复移动
+   0.591 dur 0.197 VTGActionWindowNotify Dodge Cancel 闪避接管
+-- ANM_Sa_Dodge_R_Montage len 0.788 rate 1.40
+   0.079 dur 0.000 AnimNotify_PlaySound PlaySound
+   0.083 dur 0.418 VTGDodgeInvincibleNotify Dodge I-Frames
+   0.083 dur 0.705 VTGActionWindowNotify Buffer 预输入
+   0.501 dur 0.287 VTGActionWindowNotify Attack Cancel 攻击接管
+   0.501 dur 0.287 VTGActionWindowNotify Move Cancel 恢复移动
+   0.591 dur 0.197 VTGActionWindowNotify Dodge Cancel 闪避接管

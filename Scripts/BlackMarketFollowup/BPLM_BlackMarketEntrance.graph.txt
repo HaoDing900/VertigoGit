@@ -1,0 +1,665 @@
+OBJECT /Game/LevelNSequence/In_Level/L4BlackMarket/L4BlackMarketEntrance/BPLM_BlackMarketEntrance.Default__BPLM_BlackMarketEntrance_C
+L4_HasReadMissionBriefMail?=False
+L4_HasInitializedMail=False
+L4_LS_SeMeetIPHA=/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L4BlackMarket/L4BlackMarketEntrance/LS_L4_Entrance_MeetIPHAP.LS_L4_Entrance_MeetIPHAP'
+Philip Drone=None
+CurrentStage=None
+L4_PreMeetDialogueFinished=False
+ISXColi_Uni_GoToMarketStreet=None
+Gate_BarrierToMarketA=None
+Gate_BarrierToMarketB=None
+NPC_JunkieVendor=None
+PhilipProjection=None
+VTGLevelEntrySequence=None
+Billboard=None
+DefaultSceneRoot=None
+GeneralLevelPhase=NewEnumerator0
+Player Controller=None
+Player Pawn=None
+Player Cinematic=None
+Transition Material=/Script/Engine.Material'/Game/2DArt/ScreenTransition/Masked/askedTransition_s_2black.askedTransition_s_2black'
+GameInstance=None
+ActiveCameraPoint=None
+PreviousViewTarget=None
+bCameraLocked=False
+bHasCameraLockUsedInputLock=False
+TempFoundCameraPoint=None
+bTempFoundCameraPoint=False
+bCameraLockSearchActive=False
+FadeWBP_Time Before Kill=2.000000
+WBP_Transition Type=NewEnumerator0
+WBP_Transition Type for Kill=NewEnumerator0
+Narrative=None
+bBusy=False
+CurrentPriority=0
+TriggerPriorities=()
+PendingTrigger=None
+bForceStopped=False
+CurrentSequencePlayer=None
+NoteComp=None
+PendingNoteAsset=None
+PendingNoteID=None
+AudioManagerRef=None
+bKeepMailReadingDuringStoryNote=True
+bOverrideStageForTesting=False
+TestStage=None
+ExcludedProgressVariables=()
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=False
+bReplicateMovement=False
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=False
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=True
+bBlockInput=False
+bCollideWhenPlacing=False
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=False
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=False
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AlwaysSpawn
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=1.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=None
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=True
+bEditable=True
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH UserConstructionScript
+K2Node_FunctionEntry_0 | Construction Script | 
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_CallParentFunction_0 | Parent: Construction Script | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  then OUT  None
+  self IN  None
+
+GRAPH EventGraph
+K2Node_Event_0 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_CallParentFunction_0 | Parent: BeginPlay | 
+  execute IN  None -> K2Node_Event_0.then
+  then OUT  None
+  self IN  None
+K2Node_Event_3 | Event On Stage Begin | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_3.execute
+  Stage OUT None None -> K2Node_SwitchName_0.Selection -> K2Node_VariableSet_3.CurrentStage
+K2Node_SwitchName_0 | Switch on Name | 
+  Default OUT  None
+  execute IN  None -> K2Node_VariableSet_3.then
+  Selection IN None None -> K2Node_Event_3.Stage
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L4BlackMarketEntrance OUT  None -> K2Node_CallFunction_5.execute
+K2Node_CustomEvent_0 | Initialize L4BlackMarketEntrance Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_41.execute
+K2Node_Event_4 | Event Receive Smart Trigger Call From BPI Level Manager | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_SwitchName_1.execute
+  Incoming ID OUT None None -> K2Node_SwitchName_1.Selection
+K2Node_SwitchName_1 | Switch on Name | 
+  Default OUT  None
+  execute IN  None -> K2Node_Event_4.then
+  Selection IN None None -> K2Node_Event_4.Incoming ID
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L4_MailNotice OUT  None -> K2Node_CallFunction_4.execute
+  L4_IPHAPDistantArgue OUT  None -> K2Node_CallFunction_10.execute
+  L4_ForceReadMailIfHavent OUT  None -> K2Node_CallFunction_1.execute
+  L4MeetIPHAPSeq OUT  None -> K2Node_CallFunction_12.execute
+  Uni_GoToMarket OUT  None -> K2Node_CallFunction_24.execute
+K2Node_VariableGet_0 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_0.self
+  self IN  None
+K2Node_CallFunction_0 | Force Read Mail Target is BP Player Sa | 
+  execute IN  None -> K2Node_IfThenElse_1.else
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_0.Player Pawn
+  MailID IN L4_PoliceTerminal None
+K2Node_CustomEvent_1 | L4_ForceReadMailIfHavent Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_IfThenElse_1.execute
+K2Node_CallFunction_1 | L4 Force Read Mail if Havent Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_1.L4_ForceReadMailIfHavent
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_1 | Get L4_HasReadMissionBriefMail? | 
+  L4_HasReadMissionBriefMail? OUT false None -> K2Node_IfThenElse_1.Condition
+  self IN  None
+K2Node_IfThenElse_1 | Branch | 
+  execute IN  None -> K2Node_CustomEvent_1.then
+  Condition IN true None -> K2Node_VariableGet_1.L4_HasReadMissionBriefMail?
+  then OUT  None
+  else OUT  None -> K2Node_CallFunction_0.execute
+K2Node_CustomEvent_2 | L4_MailInitialize Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_30.execute
+K2Node_CallFunction_4 | L4 Mail Initialize Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_1.L4_MailNotice
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_5 | Initialize L4Black Market Entrance Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_0.L4BlackMarketEntrance
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_6 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_MacroInstance_0.InputObject -> K2Node_CallFunction_9.self
+  self IN  None
+K2Node_MacroInstance_0 | Is Valid | 
+  exec IN  None -> K2Node_IfThenElse_4.then
+  InputObject IN  None -> K2Node_VariableGet_6.Player Pawn
+  Is Valid OUT  None -> K2Node_CallFunction_9.execute
+  Is Not Valid OUT  None -> K2Node_CallFunction_7.execute
+K2Node_CallFunction_7 | Print String | 
+  execute IN  None -> K2Node_MacroInstance_0.Is Not Valid
+  then OUT  None
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  InString IN Pawn Not Valid None
+  bPrintToScreen IN true None
+  bPrintToLog IN true None
+  TextColor IN (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None
+  Duration IN 2.000000 None
+  Key IN None None
+K2Node_CallFunction_8 | Delay | 
+  execute IN  None -> K2Node_IfThenElse_3.then
+  then OUT  None -> K2Node_CallFunction_2.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_9 | Set Mail Data Target is BP Player Sa | 
+  execute IN  None -> K2Node_MacroInstance_0.Is Valid
+  then OUT  None -> K2Node_CallFunction_6.execute
+  self IN  None -> K2Node_VariableGet_6.Player Pawn
+  MailID IN L4_PoliceTerminal None
+  NewMail? IN true None
+K2Node_CustomEvent_3 | L4_IPHAPDistantArgue Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_31.execute
+K2Node_VariableGet_3 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_4.self
+  self IN  None
+K2Node_VariableGet_4 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_2.self
+  self IN  None -> K2Node_VariableGet_3.Player Pawn
+K2Node_CallFunction_2 | Begin Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_CallFunction_8.then
+  then OUT  None -> K2Node_CallFunction_28.execute
+  self IN  None -> K2Node_VariableGet_4.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L4BlackMarket/Entrance/L4_Entrance_BlackMarket_SaThoughts.L4_Entrance_BlackMarket_SaThoughts_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L4_Entrance_BlackMarket_SaThoughts_DialogueNode_NPC_1 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_VariableGet_5 | Get HintLayerRef | 
+  HintLayerRef OUT  None -> K2Node_CallFunction_6.self
+  self IN  None -> K2Node_VariableGet_2.Player Pawn
+K2Node_CallFunction_6 | Show Hint Target is WBP Hint Layer | 
+  execute IN  None -> K2Node_CallFunction_9.then
+  then OUT  None -> K2Node_VariableSet_1.execute
+  self IN  None -> K2Node_VariableGet_5.HintLayerRef
+  ActionName IN OpenTerminal None
+  HintDescription IN  None
+  HintNewMail? IN true None
+K2Node_VariableGet_2 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_5.self -> K2Node_VariableSet_5.self
+  self IN  None
+K2Node_VariableSet_1 | Set L4_HasInitializedMail | 
+  execute IN  None -> K2Node_CallFunction_6.then
+  then OUT  None -> K2Node_VariableSet_5.execute
+  L4_HasInitializedMail IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableGet_15 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_20.self
+  self IN  None
+K2Node_CallFunction_20 | Begin Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_VariableSet_2.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_15.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L4BlackMarket/Entrance/L4_Entrance_BlackMarket_Freemove.L4_Entrance_BlackMarket_Freemove_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L4_Entrance_BlackMarket_Freemove_DialogueNode_NPC_1 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CallFunction_10 | L4 IPHAPDistant Argue Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_1.L4_IPHAPDistantArgue
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_11 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableSet_2.self
+  self IN  None
+K2Node_VariableSet_2 | Set NoRunning!SlowDownWalk | 
+  execute IN  None -> K2Node_IfThenElse_5.then
+  then OUT  None -> K2Node_CallFunction_20.execute
+  NoRunning!SlowDownWalk IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_VariableGet_11.Player Pawn
+K2Node_CustomEvent_4 | L4MeetIPHAPSeq Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_33.execute
+K2Node_CallFunction_12 | L4Meet IPHAPSeq Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_1.L4MeetIPHAPSeq
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_14 | Get L4_LS_SeMeetIPHA | 
+  L4_LS_SeMeetIPHA OUT  None -> K2Node_CallFunction_17.LevelSequence
+  self IN  None
+K2Node_CallFunction_17 | Create Level Sequence Player | 
+  execute IN  None -> K2Node_CallFunction_26.then -> K2Node_CallFunction_32.then
+  then OUT  None -> K2Node_CallFunction_34.execute
+  self IN  /Script/LevelSequence.Default__LevelSequencePlayer
+  WorldContextObject IN  None
+  LevelSequence IN  None -> K2Node_VariableGet_14.L4_LS_SeMeetIPHA
+  Settings IN  None
+  OutActor OUT  None
+  ReturnValue OUT  None -> K2Node_CallFunction_18.self -> K2Node_Knot_10.InputPin
+K2Node_CallFunction_18 | Play Target is Movie Scene Sequence Player | 
+  execute IN  None -> K2Node_CallFunction_42.then
+  then OUT  None -> K2Node_AssignDelegate_0.execute
+  self IN  None -> K2Node_CallFunction_17.ReturnValue
+K2Node_CustomEvent_5 | L4_OnFinished_MeetIphaSeq Custom Event | 
+  OutputDelegate OUT  None -> K2Node_Knot_9.InputPin
+  then OUT  None -> K2Node_CallFunction_37.execute
+K2Node_AssignDelegate_0 | Bind Event to On Finished | 
+  execute IN  None -> K2Node_CallFunction_18.then
+  then OUT  None
+  self IN  None -> K2Node_Knot_10.OutputPin
+  Delegate IN  None -> K2Node_Knot_9.OutputPin
+K2Node_CallFunction_22 | Delay | 
+  execute IN  None -> K2Node_CallFunction_37.then
+  then OUT  None -> K2Node_CallFunction_21.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.400000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableGet_8 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_21.self -> K2Node_CallFunction_3.self
+  self IN  None
+K2Node_CallFunction_21 | Begin Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_CallFunction_22.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_8.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L4BlackMarket/Entrance/L4_Entrance_BlackMarket_Still.L4_Entrance_BlackMarket_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L4_Entrance_BlackMarket_Still_DialogueNode_NPC_9 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CustomEvent_6 | L4_FinalActionDialogueBeforeGoingToMarket Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_23.execute
+K2Node_CallFunction_3 | Begin Dialogue Target is Narrative Component | Include Unlock Map Transfer
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_8.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L4BlackMarket/Entrance/L4_Entrance_BlackMarket_Freemove.L4_Entrance_BlackMarket_Freemove_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L4_Entrance_BlackMarket_Freemove_DialogueNode_NPC_13 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CallFunction_19 | Delay | 
+  execute IN  None -> K2Node_CallFunction_23.then
+  then OUT  None -> K2Node_VariableSet_0.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 2.000000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_13 | Start Following Player(Connect Pawn) Target is BP Still NPC | 
+  execute IN  None -> K2Node_CustomEvent_7.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_13.Philip Drone
+  NewTargetCharacter IN  None -> K2Node_VariableGet_10.Player Pawn
+K2Node_VariableGet_10 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_13.NewTargetCharacter
+  self IN  None
+K2Node_CustomEvent_7 | L4_PhilipFollows Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_13.execute
+K2Node_CallFunction_16 | Open Level with Stage | 
+  execute IN  None -> K2Node_CallFunction_11.then
+  then OUT  None
+  self IN  /Script/Vertigo.Default__VTGLevelStatics
+  WorldContextObject IN  None
+  LevelName IN BlackMarketStreet None
+  Stage IN L4MarketStage_BeforeAdult None
+  bAbsolute IN true None
+  Options IN  None
+K2Node_VariableGet_9 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableSet_0.self
+  self IN  None
+K2Node_VariableSet_0 | Set NoRunning!SlowDownWalk | 
+  execute IN  None -> K2Node_CallFunction_19.then
+  then OUT  None -> K2Node_CallFunction_3.execute
+  NoRunning!SlowDownWalk IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_VariableGet_9.Player Pawn
+K2Node_CallFunction_23 | L4 Philip Follows Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_CustomEvent_6.then
+  then OUT  None -> K2Node_CallFunction_19.execute
+  self IN  None
+K2Node_CustomEvent_8 | LEAVE_Go To MarketStreet Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_Knot_6.InputPin
+K2Node_CallFunction_24 | LEAVE Go to Market Street Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_SwitchName_1.Uni_GoToMarket
+  then OUT  None
+  self IN  None
+K2Node_VariableSet_3 | Set CurrentStage | 
+  execute IN  None -> K2Node_Event_3.then
+  then OUT  None -> K2Node_SwitchName_0.execute
+  CurrentStage IN None None -> K2Node_Event_3.Stage
+  Output_Get OUT None None
+  self IN  None
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None
+  Condition IN true None -> K2Node_PromotableOperator_0.ReturnValue
+  then OUT  None
+  else OUT  None
+K2Node_VariableGet_12 | Get CurrentStage | 
+  CurrentStage OUT None None -> K2Node_PromotableOperator_0.A
+  self IN  None
+K2Node_PromotableOperator_0 | Equal (Name) | 
+  A IN  None -> K2Node_VariableGet_12.CurrentStage
+  B IN L4BlackMarketEntrance None
+  ReturnValue OUT  None -> K2Node_IfThenElse_0.Condition
+  ErrorTolerance IN  None
+K2Node_VariableGet_13 | Get Philip Drone | 
+  Philip Drone OUT  None -> K2Node_CallFunction_13.self
+  self IN  None
+K2Node_VariableGet_16 | Get L4_PreMeetDialogueFinished | 
+  L4_PreMeetDialogueFinished OUT false None -> K2Node_IfThenElse_2.Condition
+  self IN  None
+K2Node_IfThenElse_2 | Branch | 
+  execute IN  None -> K2Node_IfThenElse_6.then
+  Condition IN true None -> K2Node_VariableGet_16.L4_PreMeetDialogueFinished
+  then OUT  None -> K2Node_CallFunction_32.execute
+  else OUT  None -> K2Node_CallFunction_26.execute
+K2Node_CallFunction_26 | Delay | 
+  execute IN  None -> K2Node_IfThenElse_2.else
+  then OUT  None -> K2Node_CallFunction_17.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableGet_18 | Get ISXColi_Uni_GoToMarketStreet | 
+  ISXColi_Uni_GoToMarketStreet OUT  None -> K2Node_CallFunction_28.self
+  self IN  None
+K2Node_CallFunction_28 | Disable Interact Target is BP 0ISXInteractive Collision | Lock Map Transfer before Story Complete
+  execute IN  None -> K2Node_CallFunction_2.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_18.ISXColi_Uni_GoToMarketStreet
+K2Node_VariableSet_5 | Set EndSequenceWhenNDialogueFinishes? | 
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None
+  EndSequenceWhenNDialogueFinishes? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_VariableGet_2.Player Pawn
+K2Node_VariableGet_7 | Get Gate_BarrierToMarketA | 
+  Gate_BarrierToMarketA OUT  None -> K2Node_CallFunction_27.self
+  self IN  None
+K2Node_Knot_3 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_14.then
+  OutputPin OUT  None -> K2Node_CallFunction_11.execute
+K2Node_CallFunction_11 | Delay | 
+  execute IN  None -> K2Node_Knot_3.OutputPin
+  then OUT  None -> K2Node_CallFunction_16.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.800000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_15 |  Open Target is AC Gate Control | 
+  execute IN  None -> K2Node_Knot_6.OutputPin
+  then OUT  None -> K2Node_CallFunction_14.execute
+  self IN  None -> K2Node_CallFunction_27.ReturnValue
+K2Node_VariableGet_17 | Get Gate_BarrierToMarketB | 
+  Gate_BarrierToMarketB OUT  None -> K2Node_CallFunction_25.self
+  self IN  None
+K2Node_CallFunction_14 |  Open Target is AC Gate Control | 
+  execute IN  None -> K2Node_CallFunction_15.then
+  then OUT  None -> K2Node_Knot_3.InputPin
+  self IN  None -> K2Node_CallFunction_25.ReturnValue
+K2Node_Knot_6 | Reroute Node | 
+  InputPin IN  None -> K2Node_CustomEvent_8.then
+  OutputPin OUT  None -> K2Node_CallFunction_15.execute
+K2Node_CallFunction_27 | Get Component by Class Target is Actor | 
+  self IN  None -> K2Node_VariableGet_7.Gate_BarrierToMarketA
+  ComponentClass IN  /Game/EnvArt/AC_GateControl.AC_GateControl_C
+  ReturnValue OUT  None -> K2Node_CallFunction_15.self
+K2Node_CallFunction_25 | Get Component by Class Target is Actor | 
+  self IN  None -> K2Node_VariableGet_17.Gate_BarrierToMarketB
+  ComponentClass IN  /Game/EnvArt/AC_GateControl.AC_GateControl_C
+  ReturnValue OUT  None -> K2Node_CallFunction_14.self
+K2Node_Knot_9 | Reroute Node | 
+  InputPin IN  None -> K2Node_CustomEvent_5.OutputDelegate
+  OutputPin OUT  None -> K2Node_AssignDelegate_0.Delegate
+K2Node_CallFunction_32 | Print String | 
+  execute IN  None -> K2Node_IfThenElse_2.then
+  then OUT  None -> K2Node_CallFunction_17.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  InString IN BkgDialogue Finished None
+  bPrintToScreen IN true None
+  bPrintToLog IN true None
+  TextColor IN (R=0.000000,G=0.660000,B=1.000000,A=1.000000) None
+  Duration IN 2.000000 None
+  Key IN None None
+K2Node_Knot_10 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_17.ReturnValue
+  OutputPin OUT  None -> K2Node_AssignDelegate_0.self
+EdGraphNode_Comment_14 | L4 | L4
+K2Node_CallFunction_29 | Enter Saved Story Event Target is VTGLevel Manager Base | VTG saved story: BlackMarket.Intro
+  execute IN  None -> K2Node_CallFunction_41.then
+  then OUT  None -> K2Node_IfThenElse_3.execute
+  self IN  None
+  EventId IN BlackMarket.Intro None
+  ReturnValue OUT false None -> K2Node_IfThenElse_3.Condition
+K2Node_IfThenElse_3 | Branch | VTG saved story: BlackMarket.Intro
+  execute IN  None -> K2Node_CallFunction_29.then
+  Condition IN true None -> K2Node_CallFunction_29.ReturnValue
+  then OUT  None -> K2Node_CallFunction_8.execute
+  else OUT  None
+K2Node_CallFunction_30 | Enter Saved Story Event Target is VTGLevel Manager Base | VTG saved story: BlackMarket.MailNotice
+  execute IN  None -> K2Node_CustomEvent_2.then
+  then OUT  None -> K2Node_IfThenElse_4.execute
+  self IN  None
+  EventId IN BlackMarket.MailNotice None
+  ReturnValue OUT false None -> K2Node_IfThenElse_4.Condition
+K2Node_IfThenElse_4 | Branch | VTG saved story: BlackMarket.MailNotice
+  execute IN  None -> K2Node_CallFunction_30.then
+  Condition IN true None -> K2Node_CallFunction_30.ReturnValue
+  then OUT  None -> K2Node_MacroInstance_0.exec
+  else OUT  None
+K2Node_CallFunction_31 | Enter Saved Story Event Target is VTGLevel Manager Base | VTG saved story: BlackMarket.DistantArgue
+  execute IN  None -> K2Node_CustomEvent_3.then
+  then OUT  None -> K2Node_IfThenElse_5.execute
+  self IN  None
+  EventId IN BlackMarket.DistantArgue None
+  ReturnValue OUT false None -> K2Node_IfThenElse_5.Condition
+K2Node_IfThenElse_5 | Branch | VTG saved story: BlackMarket.DistantArgue
+  execute IN  None -> K2Node_CallFunction_31.then
+  Condition IN true None -> K2Node_CallFunction_31.ReturnValue
+  then OUT  None -> K2Node_VariableSet_2.execute
+  else OUT  None
+K2Node_CallFunction_33 | Enter Saved Story Event Target is VTGLevel Manager Base | VTG saved story: BlackMarket.MeetSequence
+  execute IN  None -> K2Node_CustomEvent_4.then
+  then OUT  None -> K2Node_IfThenElse_6.execute
+  self IN  None
+  EventId IN BlackMarket.MeetSequence None
+  ReturnValue OUT false None -> K2Node_IfThenElse_6.Condition
+K2Node_IfThenElse_6 | Branch | VTG saved story: BlackMarket.MeetSequence
+  execute IN  None -> K2Node_CallFunction_33.then
+  Condition IN true None -> K2Node_CallFunction_33.ReturnValue
+  then OUT  None -> K2Node_IfThenElse_2.execute
+  else OUT  None
+K2Node_VariableGet_19 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_34.self
+  self IN  None
+K2Node_CallFunction_34 | Try Exit Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_CallFunction_17.then
+  then OUT  None -> K2Node_CallFunction_36.execute
+  self IN  None -> K2Node_VariableGet_19.Narrative
+K2Node_VariableGet_23 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_22.self -> K2Node_CallFunction_37.self
+  self IN  None
+K2Node_CallFunction_35 | Get Anim Instance Target is Skeletal Mesh Component | 
+  self IN  None -> K2Node_VariableGet_22.Mesh
+  ReturnValue OUT  None -> K2Node_CallFunction_36.self
+K2Node_VariableGet_22 | Get Mesh | 
+  Mesh OUT  None -> K2Node_CallFunction_35.self
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+K2Node_CallFunction_36 | Montage Stop Target is Anim Instance | 
+  execute IN  None -> K2Node_CallFunction_34.then
+  then OUT  None -> K2Node_CallFunction_42.execute
+  self IN  None -> K2Node_CallFunction_35.ReturnValue
+  InBlendOutTime IN 0.0 None
+  Montage IN  None
+K2Node_CallFunction_37 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CustomEvent_5.then
+  then OUT  None -> K2Node_CallFunction_22.execute
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewLocation IN 4372.566254,950.228688,248.325063 None
+  NewRotation IN 0.000000,23.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_VariableGet_21 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_38.self
+  self IN  None
+K2Node_CallFunction_38 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CustomEvent_9.then
+  then OUT  None -> K2Node_CallFunction_39.execute
+  self IN  None -> K2Node_VariableGet_21.Player Pawn
+  NewLocation IN -1195.833752,1008.877469,248.325063 None
+  NewRotation IN 0, 0, 0 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_VariableGet_24 | Get PhilipProjection | 
+  PhilipProjection OUT  None -> K2Node_CallFunction_39.self
+  self IN  None
+K2Node_CallFunction_39 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_38.then
+  then OUT  None -> K2Node_CallFunction_40.execute
+  self IN  None -> K2Node_VariableGet_24.PhilipProjection
+  NewLocation IN 4580.211647,1053.905199,247.259640 None
+  NewRotation IN 0.000000,191.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_VariableGet_25 | Get Philip Drone | 
+  Philip Drone OUT  None -> K2Node_CallFunction_40.self -> K2Node_CallFunction_43.self
+  self IN  None
+K2Node_CallFunction_40 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_39.then
+  then OUT  None -> K2Node_CallFunction_43.execute
+  self IN  None -> K2Node_VariableGet_25.Philip Drone
+  NewLocation IN 4541.856445,1028.215942,247.455536 None
+  NewRotation IN 0.000000,145.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CustomEvent_9 | L4EntranceCharacterLocationAtStart Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_38.execute
+K2Node_CallFunction_41 | L4Entrance Character Location at Start Target is BPLM Black Market Entrance | 
+  execute IN  None -> K2Node_CustomEvent_0.then
+  then OUT  None -> K2Node_CallFunction_29.execute
+  self IN  None
+K2Node_VariableGet_26 | Get PhilipProjection | 
+  PhilipProjection OUT  None -> K2Node_CallFunction_42.self
+  self IN  None
+K2Node_CallFunction_42 | Destroy Actor Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_36.then
+  then OUT  None -> K2Node_CallFunction_18.execute
+  self IN  None -> K2Node_VariableGet_26.PhilipProjection
+K2Node_CallFunction_43 | Set Actor Hidden In Game Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_40.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_25.Philip Drone
+  bNewHidden IN true None
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None
+  OutputPin OUT  None
+EdGraphNode_Comment_0 | TEST | TEST
+EdGraphNode_Comment_1 | LEAVE | LEAVE

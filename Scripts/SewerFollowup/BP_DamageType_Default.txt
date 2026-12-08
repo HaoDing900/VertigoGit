@@ -1,0 +1,91 @@
+
+OBJECT /Game/AI/BossAIToolkit/Blueprints/DamageTypes/BP_DamageType_Default.Default__BP_DamageType_Default_C
+bCausedByWorld=False
+bScaleMomentumByMass=True
+bRadialDamageVelChange=False
+DamageImpulse=800.000000
+DestructibleImpulse=800.000000
+DestructibleDamageSpreadScale=1.000000
+DamageFalloff=1.000000
+
+GRAPH ProcessDamage
+K2Node_FunctionEntry_0 | Process Damage | 
+  then OUT  None -> K2Node_MacroInstance_1.exec
+  DamagedActor OUT  None -> K2Node_MacroInstance_1.InputObject
+  Damage OUT 0.0 None -> K2Node_Knot_3.InputPin
+  Blocked OUT false None -> K2Node_CallFunction_0.A
+  DamageCauser OUT  None -> K2Node_Knot_4.InputPin
+K2Node_FunctionResult_0 | Return Node | 
+  execute IN  None -> K2Node_Message_2.then -> K2Node_Knot_0.OutputPin
+  NewDamage IN 0.0 None -> K2Node_Select_0.ReturnValue
+K2Node_Select_0 | Select | 
+  Option 0 IN 0.0 None -> K2Node_Knot_3.OutputPin
+  Option 1 IN 0.0 None
+  Index IN false None -> K2Node_VariableGet_0.Blocked
+  ReturnValue OUT  None -> K2Node_FunctionResult_0.NewDamage
+K2Node_Message_1 | Get Status Effect Info Target is BI Ability | 
+  execute IN  None -> K2Node_IfThenElse_0.then
+  then OUT  None -> K2Node_Message_2.execute
+  self IN  None -> K2Node_VariableGet_6.DamageCauser
+  Duration OUT 0.0 None
+  Damage OUT 0.0 None
+  CrowdControl OUT NewEnumerator0 None -> K2Node_Message_2.ControlType
+  CC_Duration OUT 0.0 None -> K2Node_Message_2.Duration
+  LaunchStrength OUT 0.0 None -> K2Node_Message_2.LaunchStrength
+K2Node_VariableGet_3 | Get DamagedActor | 
+  DamagedActor OUT  None -> K2Node_Message_2.self
+K2Node_VariableGet_6 | Get DamageCauser | 
+  DamageCauser OUT  None -> K2Node_Message_1.self
+K2Node_VariableGet_5 | Get DamageCauser | 
+  DamageCauser OUT  None -> K2Node_CallFunction_1.self
+K2Node_CallFunction_1 | Get Actor Location Target is Actor | 
+  self IN  None -> K2Node_VariableGet_5.DamageCauser
+  ReturnValue OUT 0, 0, 0 None -> K2Node_Message_2.SourceLocation
+K2Node_Message_2 | Receive Crowd Control Target is BI Crowd Control | 
+  execute IN  None -> K2Node_Message_1.then
+  then OUT  None -> K2Node_FunctionResult_0.execute
+  self IN  None -> K2Node_VariableGet_3.DamagedActor
+  ControlType IN NewEnumerator0 None -> K2Node_Message_1.CrowdControl
+  SourceLocation IN 0, 0, 0 None -> K2Node_CallFunction_1.ReturnValue
+  Duration IN 0.0 None -> K2Node_Message_1.CC_Duration
+  LaunchStrength IN 1.000000 None -> K2Node_Message_1.LaunchStrength
+  ForceApply IN false None
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_MacroInstance_0.Is Valid
+  Condition IN true None -> K2Node_CallFunction_0.ReturnValue
+  then OUT  None -> K2Node_Message_1.execute
+  else OUT  None -> K2Node_Knot_1.InputPin
+K2Node_CallFunction_0 | NOT Boolean | 
+  self IN  /Script/Engine.Default__KismetMathLibrary
+  A IN false None -> K2Node_FunctionEntry_0.Blocked
+  ReturnValue OUT false None -> K2Node_IfThenElse_0.Condition
+K2Node_VariableGet_0 | Get Blocked | 
+  Blocked OUT false None -> K2Node_Select_0.Index
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_IfThenElse_0.else -> K2Node_Knot_5.OutputPin
+  OutputPin OUT  None -> K2Node_Knot_0.InputPin
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_1.OutputPin
+  OutputPin OUT  None -> K2Node_FunctionResult_0.execute
+K2Node_Knot_3 | Reroute Node | 
+  InputPin IN  None -> K2Node_FunctionEntry_0.Damage
+  OutputPin OUT  None -> K2Node_Select_0.Option 0
+K2Node_MacroInstance_1 | Is Valid | 
+  exec IN  None -> K2Node_FunctionEntry_0.then
+  InputObject IN  None -> K2Node_FunctionEntry_0.DamagedActor
+  Is Valid OUT  None -> K2Node_MacroInstance_0.exec
+  Is Not Valid OUT  None -> K2Node_Knot_2.InputPin
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None -> K2Node_MacroInstance_1.Is Not Valid
+  OutputPin OUT  None -> K2Node_Knot_5.InputPin
+K2Node_MacroInstance_0 | Is Valid | 
+  exec IN  None -> K2Node_MacroInstance_1.Is Valid
+  InputObject IN  None -> K2Node_Knot_4.OutputPin
+  Is Valid OUT  None -> K2Node_IfThenElse_0.execute
+  Is Not Valid OUT  None -> K2Node_Knot_5.InputPin
+K2Node_Knot_4 | Reroute Node | 
+  InputPin IN  None -> K2Node_FunctionEntry_0.DamageCauser
+  OutputPin OUT  None -> K2Node_MacroInstance_0.InputObject
+K2Node_Knot_5 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_2.OutputPin -> K2Node_MacroInstance_0.Is Not Valid
+  OutputPin OUT  None -> K2Node_Knot_1.InputPin

@@ -1,0 +1,12 @@
+Dialogue assets=35
+Nodes=2249
+Bound events=349
+START only=348
+FINISH only=1
+Bound bStarted consumers=2
+Audit=PASS
+Default is START. Only NPC_70 is allowed to opt in to FINISH. No asset was modified by this audit.
+
+FINISH ONLY: /Game/Narrative/Dialogues/Levels/L3SaApartment_Day1/L3_SaApartmentD1.L3_SaApartmentD1 | L3_SaApartmentD1_DialogueNode_NPC_70 | OnDialogueNode Started/Finished Playing - L3_SaApartmentD1_DialogueNode_NPC_70
+bStarted consumer: /Game/Narrative/Dialogues/Levels/L3SaApartment_Day1/L3_SaApartmentD1.L3_SaApartmentD1 | L3_SaApartmentD1_DialogueNode_NPC_70 | timing=FINISH
+bStarted consumer: /Game/Narrative/Dialogues/Levels/L3SaApartment_Day1/L3_AptAlley_Day1.L3_AptAlley_Day1 | L3SaApartment_Day1_DialogueNode_NPC_5 | timing=START

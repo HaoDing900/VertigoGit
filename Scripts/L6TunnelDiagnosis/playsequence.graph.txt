@@ -1,0 +1,191 @@
+K2Node_CustomEvent_0
+CustomFunctionName="Blend_DelayKillOldSeq"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_2 0380247342BA9C1B32AD44BEF0916526,
+  Player_To_Kill OUT  -> K2Node_CallFunction_0 3735E3254017675CC46940AF07265631,
+  Actor_To_Kill OUT  -> K2Node_CallFunction_1 8F0AB5754ABE0E039756F5971058E329,
+K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Stop")
+  execute IN  -> K2Node_CallFunction_2 7F890E15407214FFD8D892B039368812,
+  then OUT  -> K2Node_CallFunction_1 B0D3443E4D2E946F7A0C51A9C4D5CEDC,
+  self IN  -> K2Node_CustomEvent_0 4D5EB8D94202DEB64CB144ACB7CE7AD0,
+K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_DestroyActor")
+  execute IN  -> K2Node_CallFunction_0 C4D0A36E4BF3B27BD7E17788C78874BB,
+  then OUT  -> 
+  self IN  -> K2Node_CustomEvent_0 751BA6A5411003DBC23B4C94163435E0,
+K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CustomEvent_0 08332EF145911F4320CD9EBE02C0481C,
+  then OUT  -> K2Node_CallFunction_0 9232719440F03F25E67D6EA7650ED31A,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.2 -> K2Node_VariableGet_0 136FA90541BAA5DE61F6EAA7E1DCC110,
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="Blend_Time",MemberGuid=33FF9FF34A9640328644F7AA910E1351,bSelfContext=True)
+  Blend_Time OUT 0.0 -> K2Node_CallFunction_2 4CC2C7334E63A7726DF6998D974D7E86,
+  self IN  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  then OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000001,
+  Pawn OUT  -> 
+  Controller OUT  -> 
+  NarrativeComponent OUT  -> 
+K2Node_FunctionResult_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  execute IN  -> K2Node_CallFunction_100 AAAA0000000000000000000000000002,
+K2Node_VariableGet_2
+VariableReference=(MemberScope="ExecuteEvent",MemberName="NarrativeComponent")
+  NarrativeComponent OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000003,
+K2Node_CallFunction_100
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="PlayDialogueLevelSequence")
+NodeComment="N seq will restore every setting by default"
+  execute IN  -> K2Node_FunctionEntry_0 BD347FD14CA224ADB4E63284F4D157DF,
+  then OUT  -> K2Node_FunctionResult_0 A46D1BCF420A366672AA8D9EBFEB8D6F,
+  self IN  -> K2Node_VariableGet_2 4AFF6C63487B8E0F81C88D9CF692F6CD,
+  LevelSequence IN  -> K2Node_VariableGet_100 BBBB0000000000000000000000000001,
+  bEndLineWhenFinished IN true -> K2Node_VariableGet_0 FBEAD30F428D5A7CDA9ED287B2688106,
+  bStopWhenLineEnds IN false -> K2Node_VariableGet_4 F6B7D29C4AC4C0C901D38F99AF28C674,
+  PlayRate IN 1.000000 -> K2Node_VariableGet_101 CCCC0000000000000000000000000001,
+  LoopCount IN 0 -> K2Node_VariableGet_102 DDDD0000000000000000000000000001,
+  bRestoreState IN true -> 
+  bHideHud IN true -> K2Node_VariableGet_3 D1EBC77044D4120C839451B95B3C8813,
+  MaxWaitSeconds IN 30.000000 -> 
+  bSuspendMontagesDuringSequence IN false -> K2Node_VariableGet_1 7293F45F4E2E7BB13CE83D889F0216B3,
+  ReturnValue OUT  -> 
+K2Node_VariableGet_100
+VariableReference=(MemberName="Level Sequence",MemberGuid=867D4B734016D9D8AE847885EC8BF7B2,bSelfContext=True)
+  Level Sequence OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000004,
+  self IN  -> 
+K2Node_VariableGet_101
+VariableReference=(MemberName="Play Rate",MemberGuid=D95240BE4172BDF5AD4A778BD9C8070C,bSelfContext=True)
+  Play Rate OUT 0.0 -> K2Node_CallFunction_100 AAAA0000000000000000000000000006,
+  self IN  -> 
+K2Node_VariableGet_102
+VariableReference=(MemberName=" Loop Count(-1 for infinite)",MemberGuid=8B1B8B0948AEEE4EF2E2549E65FBC733,bSelfContext=True)
+   Loop Count(-1 for infinite) OUT 0 -> K2Node_CallFunction_100 AAAA0000000000000000000000000007,
+  self IN  -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="End Line when Finished",MemberGuid=9A7CEEDE4BA0F83E1216A0988768E241,bSelfContext=True)
+  End Line when Finished OUT false -> K2Node_CallFunction_100 AAAA0000000000000000000000000005,
+  self IN  -> 
+K2Node_VariableGet_3
+VariableReference=(MemberName="Hide Action Hud",MemberGuid=E40361644A33FA00BABFF3825CBFA3D9,bSelfContext=True)
+  Hide Action Hud OUT false -> K2Node_CallFunction_100 AAAA0000000000000000000000000009,
+  self IN  -> 
+K2Node_VariableGet_4
+VariableReference=(MemberName="Stop when Line Ends",MemberGuid=1942FE1A4786E95E58D6578C1D2F09E0,bSelfContext=True)
+  Stop when Line Ends OUT false -> K2Node_CallFunction_100 8693E46545DEF4A8FEBC92B12C000C30,
+  self IN  -> 
+K2Node_VariableGet_1
+VariableReference=(MemberName="Suspend Montages During Sequence",MemberGuid=2E79D1224A76C8E1B88211A33AEDFC5A,bSelfContext=True)
+  Suspend Montages During Sequence OUT false -> K2Node_CallFunction_100 DC029A1C4D60F516848887AB55F20BA9,
+  self IN  -> 
+K2Node_CustomEvent_0
+CustomFunctionName="Blend_DelayKillOldSeq"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_2 0380247342BA9C1B32AD44BEF0916526,
+  Player_To_Kill OUT  -> K2Node_CallFunction_0 3735E3254017675CC46940AF07265631,
+  Actor_To_Kill OUT  -> K2Node_CallFunction_1 8F0AB5754ABE0E039756F5971058E329,
+K2Node_CallFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Stop")
+  execute IN  -> K2Node_ExecutionSequence_0 129B899D454035FADCCAF1ADA4716CC4,
+  then OUT  -> K2Node_CallFunction_1 B0D3443E4D2E946F7A0C51A9C4D5CEDC,
+  self IN  -> K2Node_CustomEvent_0 4D5EB8D94202DEB64CB144ACB7CE7AD0,
+K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_DestroyActor")
+  execute IN  -> K2Node_CallFunction_0 C4D0A36E4BF3B27BD7E17788C78874BB,
+  then OUT  -> 
+  self IN  -> K2Node_CustomEvent_0 751BA6A5411003DBC23B4C94163435E0,
+K2Node_CallFunction_2
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CustomEvent_0 08332EF145911F4320CD9EBE02C0481C,
+  then OUT  -> K2Node_ExecutionSequence_0 7CD9C50E486E0B9D480940A9BCA08035,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.2 -> K2Node_VariableGet_0 136FA90541BAA5DE61F6EAA7E1DCC110,
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="Blend_Time",MemberGuid=33FF9FF34A9640328644F7AA910E1351,bSelfContext=True)
+  Blend_Time OUT 0.0 -> K2Node_CallFunction_2 4CC2C7334E63A7726DF6998D974D7E86,
+  self IN  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then OUT  -> 
+  EntryPoint OUT 0 -> 
+K2Node_ExecutionSequence_0
+  execute IN  -> K2Node_CallFunction_2 7F890E15407214FFD8D892B039368812,
+  then_0 OUT  -> K2Node_CallFunction_0 9232719440F03F25E67D6EA7650ED31A,
+  then_1 OUT  -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 FD4A334548D746B8100A288C770A7584,
+  Player_To_Kill OUT  -> K2Node_SetVariableOnPersistentFrame_0 AEE2567845D0264D866A4D86226FF7E5,
+  Actor_To_Kill OUT  -> K2Node_SetVariableOnPersistentFrame_0 CBFBEA8542520F657ECF22B44D3C728A,
+K2Node_SetVariableOnPersistentFrame_0
+  execute IN  -> K2Node_FunctionEntry_0 3DD806554411123E85778BBFD930863A,
+  then OUT  -> K2Node_CallFunction_0 F2D731F546D47069DBD28190DBAAAC50,
+  K2Node_CustomEvent_Player_To_Kill IN  -> K2Node_FunctionEntry_0 B564098C4552DB2C4A587AA7AA65813B,
+  K2Node_CustomEvent_Actor_To_Kill IN  -> K2Node_FunctionEntry_0 933992844DACAC4F21FBF697C3BD323B,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_1PlayLevelSequence",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 29BD0C404FBF8583D5F68C83AF4BA898,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  then OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000001,
+  Pawn OUT  -> 
+  Controller OUT  -> 
+  NarrativeComponent OUT  -> 
+K2Node_FunctionResult_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  execute IN  -> K2Node_CallFunction_100 AAAA0000000000000000000000000002,
+K2Node_VariableGet_2
+VariableReference=(MemberScope="ExecuteEvent",MemberName="NarrativeComponent")
+  NarrativeComponent OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000003,
+K2Node_CallFunction_100
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="PlayDialogueLevelSequence")
+NodeComment="N seq will restore every setting by default"
+  execute IN  -> K2Node_FunctionEntry_0 BD347FD14CA224ADB4E63284F4D157DF,
+  then OUT  -> K2Node_FunctionResult_0 A46D1BCF420A366672AA8D9EBFEB8D6F,
+  self IN  -> K2Node_VariableGet_2 4AFF6C63487B8E0F81C88D9CF692F6CD,
+  LevelSequence IN  -> K2Node_VariableGet_100 BBBB0000000000000000000000000001,
+  bEndLineWhenFinished IN true -> K2Node_VariableGet_0 FBEAD30F428D5A7CDA9ED287B2688106,
+  bStopWhenLineEnds IN false -> K2Node_VariableGet_4 F6B7D29C4AC4C0C901D38F99AF28C674,
+  PlayRate IN 1.000000 -> K2Node_VariableGet_101 CCCC0000000000000000000000000001,
+  LoopCount IN 0 -> K2Node_VariableGet_102 DDDD0000000000000000000000000001,
+  bRestoreState IN true -> 
+  bHideHud IN true -> K2Node_VariableGet_3 D1EBC77044D4120C839451B95B3C8813,
+  MaxWaitSeconds IN 30.000000 -> 
+  bSuspendMontagesDuringSequence IN false -> K2Node_VariableGet_1 7293F45F4E2E7BB13CE83D889F0216B3,
+  ReturnValue OUT  -> 
+K2Node_VariableGet_100
+VariableReference=(MemberName="Level Sequence",MemberGuid=867D4B734016D9D8AE847885EC8BF7B2,bSelfContext=True)
+  Level Sequence OUT  -> K2Node_CallFunction_100 AAAA0000000000000000000000000004,
+  self IN  -> 
+K2Node_VariableGet_101
+VariableReference=(MemberName="Play Rate",MemberGuid=D95240BE4172BDF5AD4A778BD9C8070C,bSelfContext=True)
+  Play Rate OUT 0.0 -> K2Node_CallFunction_100 AAAA0000000000000000000000000006,
+  self IN  -> 
+K2Node_VariableGet_102
+VariableReference=(MemberName=" Loop Count(-1 for infinite)",MemberGuid=8B1B8B0948AEEE4EF2E2549E65FBC733,bSelfContext=True)
+   Loop Count(-1 for infinite) OUT 0 -> K2Node_CallFunction_100 AAAA0000000000000000000000000007,
+  self IN  -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="End Line when Finished",MemberGuid=9A7CEEDE4BA0F83E1216A0988768E241,bSelfContext=True)
+  End Line when Finished OUT false -> K2Node_CallFunction_100 AAAA0000000000000000000000000005,
+  self IN  -> 
+K2Node_VariableGet_3
+VariableReference=(MemberName="Hide Action Hud",MemberGuid=E40361644A33FA00BABFF3825CBFA3D9,bSelfContext=True)
+  Hide Action Hud OUT false -> K2Node_CallFunction_100 AAAA0000000000000000000000000009,
+  self IN  -> 
+K2Node_VariableGet_4
+VariableReference=(MemberName="Stop when Line Ends",MemberGuid=1942FE1A4786E95E58D6578C1D2F09E0,bSelfContext=True)
+  Stop when Line Ends OUT false -> K2Node_CallFunction_100 8693E46545DEF4A8FEBC92B12C000C30,
+  self IN  -> 
+K2Node_VariableGet_1
+VariableReference=(MemberName="Suspend Montages During Sequence",MemberGuid=2E79D1224A76C8E1B88211A33AEDFC5A,bSelfContext=True)
+  Suspend Montages During Sequence OUT false -> K2Node_CallFunction_100 DC029A1C4D60F516848887AB55F20BA9,
+  self IN  -> 

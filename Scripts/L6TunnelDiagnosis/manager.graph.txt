@@ -1,0 +1,486 @@
+K2Node_CallFunction_0
+FunctionReference=(MemberName="Initialize L6ClinicToFactory",MemberGuid=5500147D4C11168B59278BB7767AD1BC,bSelfContext=True)
+  execute IN  -> K2Node_SwitchName_0 7F0324B24D177F90C4EACAA390C14727,
+  then OUT  -> K2Node_CallFunction_8 26D093A94621A075B2F5349D6D331FB4,
+  self IN  -> 
+K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DoNotShowPlayerForCineStage",MemberGuid=53D820884A537CB1F6740D87C8288813)
+  execute IN  -> K2Node_CallFunction_5 E882FB084C649BD412FE99828FFD9EAA,
+  then OUT  -> K2Node_CallFunction_7 61E3711F42F902AE4BB1CF9A3527C5C2,
+  self IN  -> K2Node_VariableGet_0 545D05D4453C14503F7E689E66F32BE1,
+K2Node_CallFunction_10
+FunctionReference=(MemberName="L6_Dialogue",MemberGuid=CFE3D47E484BD992B61A08ABD2F3A2CA,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_11 71259D3141768DA7DA273EAC85B0B499,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CallFunction_7 31D68F814EE638AF107E6383AAA786AE,
+  then OUT  -> K2Node_CallFunction_10 05E9ACB245966135EBA1ED8A28793956,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 2.000000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+  execute IN  -> K2Node_VariableSet_0 4EFC00684C201917FC033DB0B42D20B0,
+  then OUT  -> K2Node_CallFunction_17 01F7318B4E8F408A29139AABFF019466,
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+K2Node_CallFunction_15
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+  execute IN  -> K2Node_VariableSet_1 124ADEB045BEEDDF87A06CA9DC03A534,
+  then OUT  -> 
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+K2Node_CallFunction_17
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Cine_TurnoffCapsuleCollision",MemberGuid=378F89724E119B3BA90586BE1A8796F0)
+  execute IN  -> K2Node_CallFunction_14 3A8120ED44DF89C1506C3BAE121E3DBD,
+  then OUT  -> K2Node_CallFunction_18 5BD0B9674E9F8DDEEA82FF8EBE6513B3,
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+K2Node_CallFunction_18
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CallFunction_17 936B992142FDA37B65B5C9BB2E2912D2,
+  then OUT  -> K2Node_CallFunction_4 45031D2642BC66FE9AFEA699B142E87B,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.2 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_CallFunction_2
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_3 A645F1784557B5FC671B0EA197A3E0F0,
+  then OUT  -> K2Node_VariableSet_0 9FCDB82941E7959534370D87070097DB,
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+  NewLocation IN 306.360053,1607.648576,411.621184 -> 
+  NewRotation IN 0.000000,178.000000,0.000000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_3
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_CustomEvent_1 D8E52115450300093D66F2B1BCD0A171,
+  then OUT  -> K2Node_CallFunction_2 45031D2642BC66FE9AFEA699B142E87B,
+  self IN  -> K2Node_VariableGet_1 D92D828845CE1997E15F2EBFCB9F4A94,
+  NewLocation IN 180.000000,1357.000000,-110.000000 -> 
+  NewRotation IN 0.000000,180.000000,0.000000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_4
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_18 D40F04A841B46ED0A6C48EA3D176B7E6,
+  then OUT  -> 
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+  NewLocation IN 290.000000,1477.000000,309.304654 -> 
+  NewRotation IN 0.000000,0.000000,-22.500000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_5
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute IN  -> K2Node_CustomEvent_0 3CE7DA7B4F390FE650B4F4944011A6EF,
+  then OUT  -> K2Node_CallFunction_1 ADFFB25248E602E8111EB4AEC5B1B13F,
+  self IN  -> 
+  CameraID IN L6_VanSide -> 
+K2Node_CallFunction_6
+FunctionReference=(MemberName="L6_NPR",MemberGuid=0CEC69D3466886AFFC31E39190D5883A,bSelfContext=True)
+  execute IN  -> K2Node_CallParentFunction_2 94F34D364CD4F4EF6E088287C63B4290,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_7
+FunctionReference=(MemberName="L6_CharacterPosition",MemberGuid=011E506B46788FBCF69EDFA858F81EAC,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_1 C8A7EFAF4573B70C9C3578BDBAAB0504,
+  then OUT  -> K2Node_CallFunction_11 9216D88749CCA536E4CB10AB0493773B,
+  self IN  -> 
+K2Node_CallFunction_8
+FunctionReference=(MemberName="L6_CharacterPosition",MemberGuid=011E506B46788FBCF69EDFA858F81EAC,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_0 37F490E3493D268B8A04FB945DCEBCE4,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute IN  -> K2Node_CustomEvent_3 12BB6095472975F6E74801B37CA10210,
+  then OUT  -> 
+  self IN  -> K2Node_VariableGet_4 18A6105F4F0E5EE08F4BB29929595373,
+  Dialogue IN /Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory_C -> 
+  PlayParams IN (StartFromID=\ -> 
+  PlayParams_StartFromID IN L6Tunnel_ClinicToFactory_CarDialogueStart -> 
+  PlayParams_Priority IN -1 -> 
+  ReturnValue OUT false -> 
+K2Node_CallMaterialParameterCollectionFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+NodeComment="NPR"
+  execute IN  -> K2Node_CallMaterialParameterCollectionFunction_1 D8F2A6604CC5B27905E75DA921EFEC2E,
+  then OUT  -> 
+  self IN /Script/Engine.Default__KismetMaterialLibrary -> 
+  WorldContextObject IN  -> 
+  Collection IN /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  ParameterName IN ShadowIntensity(-1Dark+1Light)Df2 -> 
+  ParameterValue IN 2.500000 -> 
+K2Node_CallMaterialParameterCollectionFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+NodeComment="NPR"
+  execute IN  -> K2Node_CustomEvent_2 2D346CE44CAF77CC01DD58B39EDE495A,
+  then OUT  -> K2Node_CallMaterialParameterCollectionFunction_0 08B66CCF44C6BCD5B8E65C89E61EF8BB,
+  self IN /Script/Engine.Default__KismetMaterialLibrary -> 
+  WorldContextObject IN  -> 
+  Collection IN /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  ParameterName IN NPRBrightnessOverall(Viswindow230 -> 
+  ParameterValue IN 14.000000 -> 
+K2Node_CallParentFunction_2
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+  execute IN  -> K2Node_Event_4 4DD2990C40EB5F675C7EACB5C42A388F,
+  then OUT  -> K2Node_CallFunction_6 00994B50467A19FA5BEB3CAD715E8A90,
+  self IN  -> 
+K2Node_CustomEvent_0
+CustomFunctionName="Initialize L6ClinicToFactory"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_5 884AC0F44AADF0AFEB5C469D9546AC25,
+K2Node_CustomEvent_1
+CustomFunctionName="L6_CharacterPosition"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_3 45031D2642BC66FE9AFEA699B142E87B,
+K2Node_CustomEvent_2
+CustomFunctionName="L6_NPR"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallMaterialParameterCollectionFunction_1 08B66CCF44C6BCD5B8E65C89E61EF8BB,
+K2Node_CustomEvent_3
+CustomFunctionName="L6_Dialogue"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_9 870EB2D44F49B23F393D8F9AAECECD5C,
+K2Node_Event_3
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="OnStageBegin")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_SwitchName_0 F95080A84D9F1664040495B5C91213FD,
+  Stage OUT None -> K2Node_SwitchName_0 03BDB1274C68E5AB55FA91AC4E28589F,
+K2Node_Event_4
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallParentFunction_2 5F101FA54D74BBC34AC8929449A2FDAB,
+K2Node_SwitchName_0
+  execute IN  -> K2Node_Event_3 47A684BE43E07728742D479584063D6D,
+  Selection IN None -> K2Node_Event_3 9B54A3F94361F8CAA9221695E6EA61CC,
+  NotEqual_NameName IN /Script/Engine.Default__KismetMathLibrary -> 
+  L6ClinicToFactory OUT  -> K2Node_CallFunction_0 5570DB6D45D0A077709EE391BDA689CE,
+K2Node_VariableGet_0
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  Player Pawn OUT  -> K2Node_CallFunction_1 E31DD26F4177225B34C87E91B0159369,
+  self IN  -> 
+K2Node_VariableGet_1
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  Player Pawn OUT  -> K2Node_CallFunction_3 DB9754C54BBDFBAF31356CADB2F6DE9C,
+  self IN  -> 
+K2Node_VariableGet_2
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+  Player Cinematic OUT  -> K2Node_CallFunction_2 DB9754C54BBDFBAF31356CADB2F6DE9C,K2Node_VariableSet_0 5F19791C4DE6C1948341899E0B88A251,K2Node_CallFunction_14 D4C83A5544467383DF07428701ECF109,
+  self IN  -> 
+K2Node_VariableGet_3
+VariableReference=(MemberName="IPHA Drone",MemberGuid=C732166941A07B5918F637B479C5E6F1,bSelfContext=True)
+  IPHA Drone OUT  -> K2Node_CallFunction_4 DB9754C54BBDFBAF31356CADB2F6DE9C,K2Node_CallFunction_15 8C0DCEAF414733CBFBD527A23C692235,K2Node_VariableSet_1 B44A9F924C3662D658C67492CCAD3931,K2Node_CallFunction_17 1AE9097C48B92D9B675802BAF5FA7D50,
+  self IN  -> 
+K2Node_VariableGet_4
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  Narrative OUT  -> K2Node_CallFunction_9 EFA988874F241E99E6FF709EA0448AB4,
+  self IN  -> 
+K2Node_VariableSet_0
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  execute IN  -> K2Node_CallFunction_2 A645F1784557B5FC671B0EA197A3E0F0,
+  then OUT  -> K2Node_CallFunction_14 4287D5D74682E4BC524FA8B5815249C5,
+  IdleAnim IN /Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle.ANM_Sa_L6_SaTunnel_SitIdle -> 
+  Output_Get OUT  -> 
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+K2Node_VariableSet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  execute IN  -> 
+  then OUT  -> K2Node_CallFunction_15 E8B38EBF4C333090FCE56E8D9C0514C9,
+  IdleAnim IN /Game/Characters/Drone_IPHA/ANM/Pose/Pose_IPHADrone_Ball.Pose_IPHADrone_Ball -> 
+  Output_Get OUT  -> 
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+K2Node_MakeStruct_0
+  DialoguePlayParams OUT  -> 
+  StartFromID IN  -> 
+  Priority IN  -> 
+K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="UserConstructionScript",MemberGuid=9ED01EE445AB25E36EAAF9A04AA1921A)
+  execute IN  -> K2Node_FunctionEntry_0 1DBB7E6640BEA3B08B8598ACAC1C4839,
+  then OUT  -> 
+  self IN  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then OUT  -> K2Node_CallParentFunction_0 4ECAE4284EAFDF1D932CC09DAB467E14,
+K2Node_Event_3
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="OnStageBegin")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_SwitchName_0 F95080A84D9F1664040495B5C91213FD,
+  Stage OUT None -> K2Node_SwitchName_0 03BDB1274C68E5AB55FA91AC4E28589F,
+K2Node_SwitchName_0
+  execute IN  -> K2Node_Event_3 47A684BE43E07728742D479584063D6D,
+  Selection IN None -> K2Node_Event_3 9B54A3F94361F8CAA9221695E6EA61CC,
+  NotEqual_NameName IN /Script/Engine.Default__KismetMathLibrary -> 
+  L6ClinicToFactory OUT  -> K2Node_CallFunction_0 5570DB6D45D0A077709EE391BDA689CE,
+K2Node_CustomEvent_0
+CustomFunctionName="Initialize L6ClinicToFactory"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_5 884AC0F44AADF0AFEB5C469D9546AC25,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="Initialize L6ClinicToFactory",MemberGuid=5500147D4C11168B59278BB7767AD1BC,bSelfContext=True)
+  execute IN  -> K2Node_SwitchName_0 7F0324B24D177F90C4EACAA390C14727,
+  then OUT  -> K2Node_CallFunction_8 26D093A94621A075B2F5349D6D331FB4,
+  self IN  -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  Player Pawn OUT  -> K2Node_CallFunction_1 E31DD26F4177225B34C87E91B0159369,
+  self IN  -> 
+K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="DoNotShowPlayerForCineStage",MemberGuid=53D820884A537CB1F6740D87C8288813)
+  execute IN  -> K2Node_CallFunction_5 E882FB084C649BD412FE99828FFD9EAA,
+  then OUT  -> K2Node_CallFunction_7 61E3711F42F902AE4BB1CF9A3527C5C2,
+  self IN  -> K2Node_VariableGet_0 545D05D4453C14503F7E689E66F32BE1,
+K2Node_CustomEvent_1
+CustomFunctionName="L6_CharacterPosition"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_3 45031D2642BC66FE9AFEA699B142E87B,
+K2Node_VariableGet_1
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  Player Pawn OUT  -> K2Node_CallFunction_3 DB9754C54BBDFBAF31356CADB2F6DE9C,
+  self IN  -> 
+K2Node_VariableGet_2
+VariableReference=(MemberName="Player Cinematic",MemberGuid=197D660A42C5193D6939A0BA5E325C7D,bSelfContext=True)
+  Player Cinematic OUT  -> K2Node_CallFunction_2 DB9754C54BBDFBAF31356CADB2F6DE9C,K2Node_VariableSet_0 5F19791C4DE6C1948341899E0B88A251,K2Node_CallFunction_14 D4C83A5544467383DF07428701ECF109,
+  self IN  -> 
+K2Node_VariableGet_3
+VariableReference=(MemberName="IPHA Drone",MemberGuid=C732166941A07B5918F637B479C5E6F1,bSelfContext=True)
+  IPHA Drone OUT  -> K2Node_CallFunction_4 DB9754C54BBDFBAF31356CADB2F6DE9C,K2Node_CallFunction_17 1AE9097C48B92D9B675802BAF5FA7D50,
+  self IN  -> 
+K2Node_CallFunction_3
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_CustomEvent_1 D8E52115450300093D66F2B1BCD0A171,
+  then OUT  -> K2Node_CallFunction_2 45031D2642BC66FE9AFEA699B142E87B,
+  self IN  -> K2Node_VariableGet_1 D92D828845CE1997E15F2EBFCB9F4A94,
+  NewLocation IN 180.000000,1357.000000,-110.000000 -> 
+  NewRotation IN 0.000000,180.000000,0.000000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_4
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_ExecutionSequence_0 4F5EB9224617710FDCA59C8D09D8C6A3,
+  then OUT  -> 
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+  NewLocation IN 290.000000,1477.000000,309.304654 -> 
+  NewRotation IN 0.000000,0.000000,-22.500000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_2
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_3 A645F1784557B5FC671B0EA197A3E0F0,
+  then OUT  -> K2Node_VariableSet_0 9FCDB82941E7959534370D87070097DB,
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+  NewLocation IN 306.360053,1607.648576,411.621184 -> 
+  NewRotation IN 0.000000,178.000000,0.000000 -> 
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+K2Node_CallFunction_5
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute IN  -> K2Node_CustomEvent_0 3CE7DA7B4F390FE650B4F4944011A6EF,
+  then OUT  -> K2Node_CallFunction_1 ADFFB25248E602E8111EB4AEC5B1B13F,
+  self IN  -> 
+  CameraID IN L6_VanSide -> 
+K2Node_Event_4
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallParentFunction_2 5F101FA54D74BBC34AC8929449A2FDAB,
+K2Node_CallParentFunction_2
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+  execute IN  -> K2Node_Event_4 4DD2990C40EB5F675C7EACB5C42A388F,
+  then OUT  -> K2Node_CallFunction_6 00994B50467A19FA5BEB3CAD715E8A90,
+  self IN  -> 
+K2Node_CallMaterialParameterCollectionFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+NodeComment="NPR"
+  execute IN  -> K2Node_CustomEvent_2 2D346CE44CAF77CC01DD58B39EDE495A,
+  then OUT  -> K2Node_CallMaterialParameterCollectionFunction_0 08B66CCF44C6BCD5B8E65C89E61EF8BB,
+  self IN /Script/Engine.Default__KismetMaterialLibrary -> 
+  WorldContextObject IN  -> 
+  Collection IN /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  ParameterName IN NPRBrightnessOverall(Viswindow230 -> 
+  ParameterValue IN 14.000000 -> 
+K2Node_CallMaterialParameterCollectionFunction_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="SetScalarParameterValue")
+NodeComment="NPR"
+  execute IN  -> K2Node_CallMaterialParameterCollectionFunction_1 D8F2A6604CC5B27905E75DA921EFEC2E,
+  then OUT  -> 
+  self IN /Script/Engine.Default__KismetMaterialLibrary -> 
+  WorldContextObject IN  -> 
+  Collection IN /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  ParameterName IN ShadowIntensity(-1Dark+1Light)Df2 -> 
+  ParameterValue IN 2.500000 -> 
+K2Node_CustomEvent_2
+CustomFunctionName="L6_NPR"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallMaterialParameterCollectionFunction_1 08B66CCF44C6BCD5B8E65C89E61EF8BB,
+K2Node_CallFunction_6
+FunctionReference=(MemberName="L6_NPR",MemberGuid=0CEC69D3466886AFFC31E39190D5883A,bSelfContext=True)
+  execute IN  -> K2Node_CallParentFunction_2 94F34D364CD4F4EF6E088287C63B4290,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_7
+FunctionReference=(MemberName="L6_CharacterPosition",MemberGuid=011E506B46788FBCF69EDFA858F81EAC,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_1 C8A7EFAF4573B70C9C3578BDBAAB0504,
+  then OUT  -> K2Node_CallFunction_11 9216D88749CCA536E4CB10AB0493773B,
+  self IN  -> 
+K2Node_CallFunction_8
+FunctionReference=(MemberName="L6_CharacterPosition",MemberGuid=011E506B46788FBCF69EDFA858F81EAC,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_0 37F490E3493D268B8A04FB945DCEBCE4,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CustomEvent_3
+CustomFunctionName="L6_Dialogue"
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_CallFunction_9 870EB2D44F49B23F393D8F9AAECECD5C,
+K2Node_VariableGet_4
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  Narrative OUT  -> K2Node_CallFunction_9 EFA988874F241E99E6FF709EA0448AB4,
+  self IN  -> 
+K2Node_CallFunction_9
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute IN  -> K2Node_CustomEvent_3 12BB6095472975F6E74801B37CA10210,
+  then OUT  -> 
+  self IN  -> K2Node_VariableGet_4 18A6105F4F0E5EE08F4BB29929595373,
+  Dialogue IN /Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory_C -> 
+  PlayParams IN () -> K2Node_MakeStruct_0 6CC5B2384A556EF522718C876D7EB2F4,
+  ReturnValue OUT false -> 
+K2Node_CallFunction_10
+FunctionReference=(MemberName="L6_Dialogue",MemberGuid=CFE3D47E484BD992B61A08ABD2F3A2CA,bSelfContext=True)
+  execute IN  -> K2Node_ExecutionSequence_1 BB16503F4F291CE682CCD685092A00E3,
+  then OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CallFunction_7 31D68F814EE638AF107E6383AAA786AE,
+  then OUT  -> K2Node_ExecutionSequence_1 D6E3A8A54AC628058EA88681172DC6AB,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 2.000000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_VariableSet_0
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  execute IN  -> K2Node_CallFunction_2 A645F1784557B5FC671B0EA197A3E0F0,
+  then OUT  -> K2Node_CallFunction_14 4287D5D74682E4BC524FA8B5815249C5,
+  IdleAnim IN /Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle.ANM_Sa_L6_SaTunnel_SitIdle -> 
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+  execute IN  -> K2Node_VariableSet_0 4EFC00684C201917FC033DB0B42D20B0,
+  then OUT  -> K2Node_CallFunction_17 01F7318B4E8F408A29139AABFF019466,
+  self IN  -> K2Node_VariableGet_2 4AC42C3B4B24B2420AD8FBA39B01D81E,
+K2Node_CallFunction_15
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Set Idle Anim For ABP",MemberGuid=8F2FCCD2449C436C97FA038AB3F3AFD1)
+  execute IN  -> 
+  then OUT  -> 
+  self IN  -> 
+K2Node_VariableSet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  execute IN  -> 
+  then OUT  -> 
+  IdleAnim IN /Game/Characters/Drone_IPHA/ANM/Pose/Pose_IPHADrone_Ball.Pose_IPHADrone_Ball -> 
+  Output_Get OUT  -> 
+  self IN  -> 
+K2Node_CallFunction_17
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="Cine_TurnoffCapsuleCollision",MemberGuid=378F89724E119B3BA90586BE1A8796F0)
+  execute IN  -> K2Node_CallFunction_14 3A8120ED44DF89C1506C3BAE121E3DBD,
+  then OUT  -> K2Node_CallFunction_18 5BD0B9674E9F8DDEEA82FF8EBE6513B3,
+  self IN  -> K2Node_VariableGet_3 1A83E2A64AB8FFB5598163AEAC87B866,
+K2Node_CallFunction_18
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_CallFunction_17 936B992142FDA37B65B5C9BB2E2912D2,
+  then OUT  -> K2Node_ExecutionSequence_0 EF22CC8946F1E6402D3AD18175826A05,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.2 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then OUT  -> 
+  EntryPoint OUT 0 -> 
+K2Node_MakeStruct_0
+  DialoguePlayParams OUT  -> K2Node_CallFunction_9 4DE0BBC7470186827DDB61BF945400B6,
+  StartFromID IN L6Tunnel_ClinicToFactory_CarDialogueStart -> 
+  Priority IN -1 -> 
+K2Node_ExecutionSequence_0
+  execute IN  -> K2Node_CallFunction_18 D40F04A841B46ED0A6C48EA3D176B7E6,
+  then_0 OUT  -> K2Node_CallFunction_4 45031D2642BC66FE9AFEA699B142E87B,
+  then_1 OUT  -> 
+K2Node_ExecutionSequence_1
+  execute IN  -> K2Node_CallFunction_11 71259D3141768DA7DA273EAC85B0B499,
+  then_0 OUT  -> K2Node_CallFunction_10 05E9ACB245966135EBA1ED8A28793956,
+  then_1 OUT  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="OnStageBegin")
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 CAE0BF774859AB46DD6A67BB4B78C170,
+  Stage OUT None -> K2Node_SetVariableOnPersistentFrame_0 4E5F7D914987A9B086DA5A8F91BD492C,
+K2Node_SetVariableOnPersistentFrame_0
+  execute IN  -> K2Node_FunctionEntry_0 19091B0D481DDF1C42301CB7F97F67CD,
+  then OUT  -> K2Node_CallFunction_0 778F2C704B21CC7BD4F3BCAA7273FE7F,
+  K2Node_Event_Stage IN  -> K2Node_FunctionEntry_0 0ADD556D46918CF279693091348F254E,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 D8D348A44F1A9F6DE7889DAD6408042A,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_CallFunction_0 615BBDF74D2252632B0C009644C7FF30,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 C9D9023840B988789B3AD7B96D6A8727,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_CallFunction_0 BCAA5216487AC28EDE94FB90DD3E6EEC,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 90A63B2A409F6334B7A0C9A6161D9EBF,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  then OUT  -> K2Node_CallFunction_0 710DE1134D190ECCB7875DA5BB53952F,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 711BCD5D4B14B9DB9AE24998E64EE13D,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_CallFunction_0 C349F97A4330794B5DE6A8B82807CB9B,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 D94073DE4B4C384C43CCFCB206D0844B,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_CallFunction_0 C0E6F4044F0C5A9E9A5FC1A122635F8A,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_Tunnel_MarketToFactory",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 C69CE5B84F055859C8A95C9014816550,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then OUT  -> K2Node_CallParentFunction_0 4ECAE4284EAFDF1D932CC09DAB467E14,
+K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="UserConstructionScript",MemberGuid=9ED01EE445AB25E36EAAF9A04AA1921A)
+  execute IN  -> K2Node_FunctionEntry_0 1DBB7E6640BEA3B08B8598ACAC1C4839,
+  then OUT  -> 
+  self IN  -> 

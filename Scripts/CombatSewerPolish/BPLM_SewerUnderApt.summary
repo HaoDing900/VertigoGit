@@ -1,0 +1,2323 @@
+
+GRAPH EventGraph NODE EdGraphNode_Comment_0
+
+GRAPH EventGraph NODE EdGraphNode_Comment_1
+
+GRAPH EventGraph NODE EdGraphNode_Comment_10
+
+GRAPH EventGraph NODE EdGraphNode_Comment_11
+
+GRAPH EventGraph NODE EdGraphNode_Comment_2
+
+GRAPH EventGraph NODE EdGraphNode_Comment_22
+
+GRAPH EventGraph NODE EdGraphNode_Comment_24
+
+GRAPH EventGraph NODE EdGraphNode_Comment_3
+
+GRAPH EventGraph NODE EdGraphNode_Comment_4
+
+GRAPH EventGraph NODE EdGraphNode_Comment_5
+
+GRAPH EventGraph NODE EdGraphNode_Comment_6
+
+GRAPH EventGraph NODE EdGraphNode_Comment_7
+
+GRAPH EventGraph NODE EdGraphNode_Comment_8
+
+GRAPH EventGraph NODE EdGraphNode_Comment_9
+
+GRAPH EventGraph NODE K2Node_AssignDelegate_0
+  execute  -> K2Node_CallFunction_26 D2B78E1746FAAC7D26B23CB2869E8134,
+  then 
+  self  -> K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+GRAPH EventGraph NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="L3_FirstTimeSeeEgg",MemberGuid=21DA5E114E8D7FF129B678B81B9EEEBB,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 C2A2E2924A1E2CA80E73A0996B4371C8,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_18 7F2230574870E200E7878BB5F1296D6C,
+  then 
+  self  -> K2Node_VariableGet_0 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_10
+FunctionReference=(MemberName="L3_RoundDoorSwitch",MemberGuid=53B1B3C34E9DD25928516793CC8C3A9F,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 3718226040574318C4FD16AE39BA70E0,K2Node_SwitchName_1 39CBC1644F0720636ED0B4B3EB8C2C4B,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_IfThenElse_0 68CD0BFE4F9F1C526DF0E48B3FE7D302,
+  then 
+  self  -> K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_12
+FunctionReference=(MemberName="OpenStoryNote",MemberGuid=88DA910341B03F1115438C854948787F,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_28 A754CD2E41AB663D38BA3E8F15056562,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_13
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_73 A765A3E543EB75779E94F5B55E6B7F4C,
+  then  -> K2Node_VariableSet_10 519948AE4B36ED2AE4DE2B8413CB8F3D,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_CallFunction_27 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_23 7670F6A646B90B6C1FD8B98880C7DAB0,
+  self  -> K2Node_VariableGet_10 F220168E42214A7DCEC25B817BD51413,
+
+GRAPH EventGraph NODE K2Node_CallFunction_15
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_29 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_28 AF6C0BF14FCABC113DFFAE9DE4A4CE8B,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_16
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_40 EADECD394A25C3AC29613C9BD08D818B,
+  then  -> VTG_SetStairBaseIdle F4B1D7A24EF7924AA7A56584C8DA3913,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_17
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="ForceReadMail",MemberGuid=B7FF4F4C4FE8D7EE9A705CB108453082)
+  execute 
+  then 
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+GRAPH EventGraph NODE K2Node_CallFunction_18
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_32 EADECD394A25C3AC29613C9BD08D818B,
+  then  -> K2Node_Message_1 649E41DE4B00E85BDC171F88CED0DF4F,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_19
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="ForceReadMail",MemberGuid=B7FF4F4C4FE8D7EE9A705CB108453082)
+  execute  -> K2Node_CallFunction_28 D1FF3AD9405503C3C4BD4394167C79A7,
+  then 
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+GRAPH EventGraph NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="L3BossEncounter",MemberGuid=053E95504B9F6ACC7944DC8485E118C1,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 1CBD662F43DD3253DDE1ABAFFA7824BF,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_20
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_19 91B932884A223DF9C4E11DABD6D26E2C,
+  then 
+  self  -> K2Node_VariableGet_4 397918FA414668866B68ECBA907C74E6,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_21
+FunctionReference=(MemberName="L3_PassThruRoundDoor",MemberGuid=214155274070BEEDE03FAB9532CD0F7C,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 5C697F4C43D6DC1D09945F98D7E21A49,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_22
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_VariableSet_10 5EAFB2AF49B639CD2195EF804B497D73,
+  then  -> K2Node_CallFunction_79 251A88284EAC2184EAE997A59FBFF5BA,
+  self  -> K2Node_VariableGet_14 F220168E42214A7DCEC25B817BD51413,
+
+GRAPH EventGraph NODE K2Node_CallFunction_23
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_14 3333C22644F164E571C3899AC93051BC,
+  then  -> K2Node_Knot_2 BE2701144F2A927D91016CBAD933A9B6,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_24
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_3 58100F0844A89B18F9CB058502B2E748,
+  then  -> K2Node_CallFunction_32 B571D13145759AB533A03A846C023EEC,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_25
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequencePlayer'",MemberName="CreateLevelSequencePlayer")
+  execute  -> K2Node_Knot_0 AAAC0B634AFA3F27389E9FB4B79CA265,
+  then  -> K2Node_CallFunction_26 F02554C94717E249900D8DB34001492A,
+  self  default=/Script/LevelSequence.Default__LevelSequencePlayer
+  LevelSequence  default=/Game/LevelNSequence/In_Level/SewerUnderApt/L3Sewer/LS_L3Sewer_SaGoUpStairs.LS_L3Sewer_SaGoUpStairs
+  ReturnValue  -> K2Node_CallFunction_26 5FE9DB334990818802AB2583F4598BE2,K2Node_AssignDelegate_0 24D7A7B84A0FB5D629802186FAF95A9C,
+
+GRAPH EventGraph NODE K2Node_CallFunction_26
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Play")
+  execute  -> K2Node_CallFunction_25 CF0C4F794B3F6D6254DFFDAF9B0DFE66,
+  then  -> K2Node_AssignDelegate_0 6E1983804B69E546CDCBE1BFE2B8C8AB,
+  self  -> K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+GRAPH EventGraph NODE K2Node_CallFunction_27
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_4 341CB575449AECA22CC04AB53ED9861E,
+  then  -> K2Node_CallFunction_14 C350F5BB40EFCD90B6D379BBAA9A334A,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_28
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_15 B794BBE04308B1A71B5AC2A4B55CFF0E,
+  then  -> K2Node_CallFunction_19 46A84CBA4AF672C239EDCCB6CFC63AA3,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_29
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_9 ECA619AF4E4305C89E275B9C8B7F43EA,
+  then  -> K2Node_CallFunction_15 4377E6F24718B9A548DEA182C94C4864,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="StartBossEncounter")
+  execute  -> K2Node_CustomEvent_1 FF01602A47F8D71122D3589E0AE443AB,
+  then  -> K2Node_CallFunction_52 5C249D4A40AD6D64ECD5F4B95A18C07B,
+  self  -> K2Node_VariableGet_1 F506237B46DF110997F5D3BCE09724FE,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_30
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_31 5B50FF1449130D20186176BF2CD88108,
+  then 
+  self  -> K2Node_VariableGet_20 3AAB182D47635AD6EC70A2A3B9403805,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_31
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_6 8DD2D2F2426A2DCFE7859281404F29F1,
+  then  -> K2Node_CallFunction_30 23839457491B35BBC61D8E82AA91E8DA,
+  self  -> K2Node_VariableGet_22 22F84F0D439343427C35F89FE9FFF087,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_32
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_24 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_18 87C262FD46EA1648C02EFE98A8B79254,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_33
+FunctionReference=(MemberName="L3_SaSitOnStairs",MemberGuid=8BDF07AA4CC03CF4A80DC5A2CFF71DD7,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_17 3394E6D4479A059444F5E39AD84B4E7C,
+  then  -> K2Node_CallFunction_57 4CD63B174545E0AB080DB5A3B6B36A0A,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_34
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_RestoreInput",MemberGuid=8901E17549B6B096A73FFAB082B000CE)
+  execute  -> VTG_CanLeaveReleaseCamera B2FDAF5F40910F633153BEA228ECFA56,
+  then  -> K2Node_CallFunction_56 BAFCF264400CE6E1ABD465ACD1785CFB,
+  self  -> K2Node_VariableGet_17 36028DAA463689A335953F906ED672E1,
+
+GRAPH EventGraph NODE K2Node_CallFunction_35
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="TryExitDialogue")
+  execute  -> K2Node_CustomEvent_30 D936DC5F4F332DF9F247ABBD8A23A3B4,
+  then  -> K2Node_CallFunction_78 D21F9F5C41417A9B18E929A6653351CC,
+  self  -> K2Node_VariableGet_18 DBA6E42D48C8806B5705E1961B926319,
+
+GRAPH EventGraph NODE K2Node_CallFunction_36
+FunctionReference=(MemberName="On Close Note_L3PoliceMail",MemberGuid=40013041419B063757FC64830B54B534,bSelfContext=True)
+  execute  -> K2Node_SwitchName_2 1397AF4E4F0DEBB81FB92CB94D774443,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_37
+FunctionReference=(MemberName="L3SewerInitialize",MemberGuid=52C6F0DB4B73325E6E9049BFDECC5B36,bSelfContext=True)
+  execute  -> K2Node_SwitchName_3 468E21D64544AE51701C10A3DCFDAB26,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_38
+FunctionReference=(MemberName="L3_SaPosition_Entrance",MemberGuid=7BEBF1E44D282E928BD61C865530DDD3,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_7 C11BCFDA43B81D8AF1CF2295DDE322BF,
+  then  -> K2Node_CallFunction_70 2A8757AA4418975DD5457EBA3D64AE09,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_39
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_8 58100F0844A89B18F9CB058502B2E748,
+  then  -> K2Node_CallFunction_40 B571D13145759AB533A03A846C023EEC,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_2 8812FCB74367AE99F7055F85805958C3,
+  then  -> K2Node_CallFunction_53 EA5A4CF046085330736737826BC672BE,
+  self  -> K2Node_VariableGet_3 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_40
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_39 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_16 B3E6DCA34988F5D121D7878A18722365,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_41
+FunctionReference=(MemberName="L3_SaStandUpOnStairs",MemberGuid=304ACCB6416C827E3588EDA7219AF1B1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_78 8EA219524BACC0F2CDE01197B792CE0D,
+  then  -> K2Node_CallFunction_77 7E437DA54E6358F173232EA8AFFE7D26,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_42
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_81 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+  then  -> VTG_CanLeaveReleaseCamera F0AAC17C4190BD63E1EA8E8A40274FA0,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_43
+FunctionReference=(MemberName="LEAVE2",MemberGuid=BF441B1647F6CDC767B2AF83959AE40F,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 07DADA824DEA9A9B71A09FA7ED8A0DDB,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_44
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute  -> K2Node_CallFunction_63 8A6491C84968F4614CFEEE85D117DE39,
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_45
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CallFunction_77 C0F08BB7430C8D9B35C8B3A9EC8009AE,
+  then 
+  self  -> K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_46
+FunctionReference=(MemberName="L3LeaveToAlley",MemberGuid=3C2785DE487E65101CBCEFA776DC0851,bSelfContext=True)
+  execute  -> K2Node_SwitchName_0 468E21D64544AE51701C10A3DCFDAB26,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_47
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="OpenLevelWithStage")
+  execute  -> K2Node_CallFunction_72 EC4BD4234FE34506B710089306199E2E,
+  then 
+  self  default=/Script/Vertigo.Default__VTGLevelStatics
+
+GRAPH EventGraph NODE K2Node_CallFunction_48
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CustomEvent_22 3C5E0B4F4E1349F958AC51A62AA222E4,
+  then  -> K2Node_CallFunction_66 60D1E209470AC34542A85ABA9A7E230A,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_49
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_IfThenElse_0 85A8D25041E318EBD38A80B0D9C3C9AA,
+  then 
+  self  -> K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_50
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_51
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_15 12D3538B4301A00B253916A97A3691F6,
+  then 
+  self  -> K2Node_VariableGet_7 22F84F0D439343427C35F89FE9FFF087,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_52
+FunctionReference=(MemberName="L3_DisableAllISXColiInBossRoom",MemberGuid=1CA2239E422B2639E46999B51C80CDB2,bSelfContext=True)
+  execute  -> K2Node_CallFunction_3 A263F4484D2CB1B088F52D808513FEF2,
+  then  -> K2Node_VariableSet_9 DA0AD05B4FA8803BAD2920873277EBB1,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_53
+FunctionReference=(MemberName="L3_BossRoom_EnableSwitchColi",MemberGuid=1E657B93483E558243F3069CED220E2C,bSelfContext=True)
+  execute  -> K2Node_CallFunction_4 4AAA2D3B44A7435ACD3CF5890D242E1A,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_54
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CustomEvent_5 F952556F4434CC82BD12729AE31AF88A,
+  then  -> K2Node_CallFunction_76 301AB531409E93484079AC80BF6D3D16,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_55
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute  -> K2Node_VariableSet_11 FE4C5F5F484F6E6222E34DA23344F0C2,
+  then  -> K2Node_VariableSet_4 FAE00321418E457E6F6B96AECFCAF149,
+  self 
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_56
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute  -> K2Node_CallFunction_34 733AD55D4DF53EF0FF84DF8A1DF66980,
+  then 
+  self  -> K2Node_VariableGet_24 9D869560490BD33B1B0B94883092E2C6,
+
+GRAPH EventGraph NODE K2Node_CallFunction_57
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_33 4B261200411474272F2ABD89B40B9945,
+  then  -> K2Node_CallFunction_74 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_58
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute 
+  then 
+  self  -> K2Node_VariableGet_28 9D869560490BD33B1B0B94883092E2C6,
+
+GRAPH EventGraph NODE K2Node_CallFunction_59
+FunctionReference=(MemberName="L3_ConstructionSign",MemberGuid=764984284FCFC89B29DBEC85BD7E18AA,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 6EA073C445BED44BF8BCF1A7199BFFD1,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_6
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_CallFunction_64 23E14D984E61BFCCF06382A41266FFAE,
+  then  -> K2Node_CallFunction_73 C001DA364419CEFE1EA1E59F1A922170,
+  self  -> K2Node_VariableGet_8 B5F3E994414C4ACB4BDE26982884FB31,
+
+GRAPH EventGraph NODE K2Node_CallFunction_60
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute 
+  then 
+  self  -> K2Node_VariableGet_21 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_61
+FunctionReference=(MemberName="L3_AfterBossIsDefeated",MemberGuid=D5D8C673473C0CA11466E997BC5E12F7,bSelfContext=True)
+  execute 
+  then  -> K2Node_CallFunction_62 FE28B15641D917A97E56E7BD5C695DCD,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_62
+FunctionReference=(MemberName="L3_SaPosition_InBossRoom",MemberGuid=81AFF8F1455166D027F5239C000CFD77,bSelfContext=True)
+  execute  -> K2Node_CallFunction_61 EC8FDB7C477BD03EB947B5B42C76EA1D,
+  then  -> K2Node_CallFunction_63 C80FC05342A864EC1DF91BB93EF126E4,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_63
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  execute  -> K2Node_CallFunction_62 CC4ED08A4EB8B4D141682CAEC2A52E22,
+  then  -> K2Node_CallFunction_44 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+  self  -> K2Node_VariableGet_26 2AA7BC7F4D5DEAB7F45A58B25A2CEACE,
+
+GRAPH EventGraph NODE K2Node_CallFunction_64
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_3 EA8B6A144161E1EB51974FB5129E5771,
+  then  -> K2Node_CallFunction_6 D8C082964846CF69246506A4039C3355,
+  self 
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_65
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_0 2CC9D49A4AC370642B8E04A876FAD482,
+  then 
+  self  -> K2Node_VariableGet_29 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_66
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CallFunction_48 96A693DC445BC51F30C9D5BEF3DE227B,
+  then 
+  self  -> K2Node_VariableGet_30 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_67
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="RestoreEncounterCheckpointScene")
+  execute  -> K2Node_CustomEvent_20 C64190B6453A638151BD3D8D63BF2EE2,
+  then 
+  self  -> K2Node_VariableGet_31 8B6318C249B92CD638932095561C2B1B,
+
+GRAPH EventGraph NODE K2Node_CallFunction_68
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="RestoreEncounterCheckpointScene")
+  execute  -> K2Node_CustomEvent_21 0DC9024B43E0D5B2928692ADA29477C3,
+  then 
+  self  -> K2Node_VariableGet_32 F87B8C15423B9B0A2160D69C0A4B678C,
+
+GRAPH EventGraph NODE K2Node_CallFunction_7
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_16 7FA0604E4CFAC414AE8EB7BC5AFACD46,
+  then 
+  self  -> K2Node_VariableGet_5 397918FA414668866B68ECBA907C74E6,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_70
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CallFunction_38 1997DBC344AE1C121C1CA5828B4760AD,
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH EventGraph NODE K2Node_CallFunction_71
+FunctionReference=(MemberParent="/Script/UMG.WidgetBlueprintGeneratedClass'/Game/Blueprints/Widget/WBP_HintLayer.WBP_HintLayer_C'",MemberName="Show Hint",MemberGuid=CC0C43C7473499B1311860BC2FA9E6BF)
+  execute  -> K2Node_CallFunction_76 641DC409403197374AA05E900BFACDE7,
+  then 
+  self  -> K2Node_VariableGet_62 BCAF36214B569EE8D2CB3E8840A85E4C,
+
+GRAPH EventGraph NODE K2Node_CallFunction_72
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CustomEvent_14 DC04B503423DC2575DCA57A778FDC457,
+  then  -> K2Node_CallFunction_47 0924FE464C73B0B41C9E8185087AE19A,
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH EventGraph NODE K2Node_CallFunction_73
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CallFunction_6 9A110731412819BBD3ED4399D6B2B3F8,
+  then  -> K2Node_CallFunction_13 40581F264112DBD6D329D89B49049686,
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH EventGraph NODE K2Node_CallFunction_74
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CallFunction_57 97A005B940B329FB0A2908A1AACA9EEC,
+  then 
+  self  -> K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallFunction_76
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="SetMailData",MemberGuid=6F30FC2F4D80A6E2B1A2AF80B8F21210)
+  execute  -> K2Node_CallFunction_54 65CF317E427BEEBF0E2B3A9D40B64DA7,
+  then  -> K2Node_CallFunction_71 64AE213F486B46417FE914950A00F084,
+  self  -> K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+GRAPH EventGraph NODE K2Node_CallFunction_77
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_41 9884869F46DE1F8F5B7E3987E2D8B701,
+  then  -> K2Node_CallFunction_45 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH EventGraph NODE K2Node_CallFunction_78
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_CallFunction_35 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+  then  -> K2Node_CallFunction_41 AC20D08343F7A44316756D9B60E18453,
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_79
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySoundAtLocation")
+  execute  -> K2Node_CallFunction_22 3333C22644F164E571C3899AC93051BC,
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH EventGraph NODE K2Node_CallFunction_8
+FunctionReference=(MemberName="OpenStoryNote",MemberGuid=88DA910341B03F1115438C854948787F,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_29 6B85B8574541B2B170D34B8CD2FEDDBF,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_80
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self  -> K2Node_VariableGet_12 417EB3FD4120E63852F9B3BFF2701FBF,
+  ReturnValue  -> K2Node_CallFunction_79 453540BD424D0B6FBD8B0B88DC7EFCF9, default=0, 0, 0
+
+GRAPH EventGraph NODE K2Node_CallFunction_81
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="TryExitDialogue")
+  execute  -> K2Node_CustomEvent_11 6246E3EF4E9BDBD8AD40F38CB678D142,
+  then  -> K2Node_CallFunction_42 F19B139B4D939A06F5BF5B9E9270DFED,
+  self  -> K2Node_VariableGet_66 DBA6E42D48C8806B5705E1961B926319,
+
+GRAPH EventGraph NODE K2Node_CallFunction_84
+FunctionReference=(MemberName="On Close Note_L3Overdue",MemberGuid=F8E02E774C472BE8B4961A8FDD7112AE,bSelfContext=True)
+  execute  -> K2Node_SwitchName_2 C27387C7411474E25792C39FDCE89E15,
+  then 
+  self 
+
+GRAPH EventGraph NODE K2Node_CallFunction_9
+FunctionReference=(MemberName="L3_OpenRoundDoor",MemberGuid=17D5DA5644DD9D46B72A5080D3DF03A0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_4 F38AA5744DDC51B34E0409B816A5CD01,
+  then 
+  self 
+
+GRAPH EventGraph NODE VTG_CanLeaveReleaseCamera
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReleaseCameraLock",MemberGuid=261D8FB4462052D7BCBCBF96DD32C637)
+  execute  -> K2Node_CallFunction_42 B65CEFD543D087AF0E898686A8944A2C,
+  then  -> K2Node_CallFunction_34 376CF6B14DAD2BF1411102A943145E2D,
+  self 
+
+GRAPH EventGraph NODE VTG_SetStairBaseIdle
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGPlayerAnimationLibrary'",MemberName="SetPlayerBaseIdle")
+  execute  -> K2Node_CallFunction_16 A1B9359B4A08687676B4D086E1572DFA,
+  then 
+  self  default=/Script/Vertigo.Default__VTGPlayerAnimationLibrary
+  ReturnValue  default=false
+
+GRAPH EventGraph NODE K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+  execute  -> K2Node_Event_0 F4CAD4C24575C860C9514385F260AD22,
+  then  -> K2Node_VariableSet_2 5737ADA741499F69E2BC82836E37D2BB,
+  self 
+
+GRAPH EventGraph NODE K2Node_CustomEvent_0
+CustomFunctionName="L3_FirstTimeSeeEgg"
+  then  -> K2Node_CallFunction_65 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_1
+CustomFunctionName="L3BossEncounter"
+  then  -> K2Node_CallFunction_3 6D3C473C43411D7A25AB08AB7E744DD1,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_10
+CustomFunctionName="L3_SaSitOnStairs"
+  then  -> K2Node_VariableSet_5 0B029D5F4401A901EBD11F9DBC812C46,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_11
+CustomFunctionName="L3_CanLeave"
+  then  -> K2Node_CallFunction_81 329646604B1CE5EF8E829E8B30770802,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_12
+CustomFunctionName="L3_SaStandUpOnStairs"
+  then  -> K2Node_VariableSet_0 0B029D5F4401A901EBD11F9DBC812C46,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_13
+CustomFunctionName="LEAVE2"
+  then  -> K2Node_SwitchName_0 6E1AE20F4E29408DC9CB85813F151378,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_14
+CustomFunctionName="L3LeaveToAlley"
+  then  -> K2Node_CallFunction_72 0E8CBFE44BF9FA0E814A1D88902964F0,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_15
+CustomFunctionName="L3_SaPosition_InBossRoom"
+  then  -> K2Node_CallFunction_51 2A3DF4D2409E366BD7D9E39F9F0EC192,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_16
+CustomFunctionName="L3_DisableAllISXColiInBossRoom"
+  then  -> K2Node_CallFunction_7 723E262F41B8922EA19FAD9778E74DDD,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_17
+CustomFunctionName="On Close Note_L3PoliceMail"
+  then  -> K2Node_CallFunction_33 A57FF825476991EB152A509DB486B93A,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_18
+CustomFunctionName="L3_ConstructionSign"
+  then  -> K2Node_CallFunction_1 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_19
+CustomFunctionName="L3_BossRoom_EnableSwitchColi"
+  then  -> K2Node_CallFunction_20 723E262F41B8922EA19FAD9778E74DDD,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_2
+CustomFunctionName="L3_AfterBossIsDefeated"
+  then  -> K2Node_CallFunction_4 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_20
+CustomFunctionName="VTG_ResumeSewerBossFight"
+  then  -> K2Node_CallFunction_67 3978BEC8432828E098AB37A895FBE808,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_21
+CustomFunctionName="VTG_ResumeAfterSewerBossFight"
+  then  -> K2Node_CallFunction_68 F4C4B2EF42355C90249CB9BC53F473E6,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_22
+CustomFunctionName="L3_FreemoveCommentOnEgg"
+  then  -> K2Node_CallFunction_48 2A3D32184CB76BCA235499B04117D9EF,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_28
+CustomFunctionName="OpenNote_L3PoliceMail"
+  then  -> K2Node_CallFunction_12 A721A886461067B0EE23899BCB4106C5,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_29
+CustomFunctionName="OpenNote_L3Overdue"
+  then  -> K2Node_CallFunction_8 A721A886461067B0EE23899BCB4106C5,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_3
+CustomFunctionName="L3_OpenRoundDoor"
+  then  -> K2Node_CallFunction_64 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_30
+CustomFunctionName="On Close Note_L3Overdue"
+  then  -> K2Node_CallFunction_35 329646604B1CE5EF8E829E8B30770802,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_4
+CustomFunctionName="L3_RoundDoorSwitch"
+  then  -> K2Node_CallFunction_9 9D57B8E24E7EC315A5467085F7013F45,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_5
+CustomFunctionName="L3_HintMailOverdue"
+  then  -> K2Node_CallFunction_54 1E8C43CB4E4168E1615CDDA7CFB9C16C,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_6
+CustomFunctionName="L3_SaPosition_Entrance"
+  then  -> K2Node_CallFunction_31 9489C5954F58A6BCA7C0DE82C0DB68F7,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_7
+CustomFunctionName="L3SewerInitialize"
+  then  -> K2Node_CallFunction_38 0C657C8D474756FADA8E1D8E65087185,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_8
+CustomFunctionName="L3_PassThruRoundDoor"
+  then  -> K2Node_VariableSet_11 FAED2239490F1EED6B402F85820203E6,
+
+GRAPH EventGraph NODE K2Node_CustomEvent_9
+CustomFunctionName="OnFinishStairSequence"
+  then  -> K2Node_CallFunction_29 1E43D19242F96F296D933785CA3DB871,
+
+GRAPH EventGraph NODE K2Node_Event_0
+  then  -> K2Node_CallParentFunction_0 4AE58A354F084C5155A85383F2B84294,
+
+GRAPH EventGraph NODE K2Node_Event_1
+  then  -> K2Node_VariableSet_6 BAF062AD43888F9C496E6B9260D5DAAB,
+
+GRAPH EventGraph NODE K2Node_Event_3
+  then  -> K2Node_SwitchName_2 18702A3949E8235E8CA1A98C0775A694,
+
+GRAPH EventGraph NODE K2Node_Event_6
+  then  -> K2Node_SwitchName_1 3224F6994CC2FF3CE6C73EB932F31FA8,
+
+GRAPH EventGraph NODE K2Node_IfThenElse_0
+  execute  -> K2Node_VariableSet_9 3D1762A64271CCC490B0B28806D7A640,
+  then  -> K2Node_CallFunction_5 60D1E209470AC34542A85ABA9A7E230A,
+  else  -> K2Node_CallFunction_11 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH EventGraph NODE K2Node_Knot_0
+  InputPin  -> K2Node_Knot_1 70EFF17D40FCFF4EB92E9E8B07AF30ED,
+  OutputPin  -> K2Node_CallFunction_25 9EAB37984B8CA4AB694CCEAD0135CC40,
+
+GRAPH EventGraph NODE K2Node_Knot_1
+  InputPin  -> K2Node_Knot_2 1E4F7207484308E32BB6E5B9688EA620,
+  OutputPin  -> K2Node_Knot_0 DB56CF424D5E9AF483ADE1A5F46415EB,
+
+GRAPH EventGraph NODE K2Node_Knot_2
+  InputPin  -> K2Node_CallFunction_23 CAAE4F2344960252141AF18B523E5577,
+  OutputPin  -> K2Node_Knot_1 B0F4539144B73A3F53726F98657677B8,
+
+GRAPH EventGraph NODE K2Node_Knot_5
+
+GRAPH EventGraph NODE K2Node_Message_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute  -> K2Node_CallFunction_18 2550B53347AE313492D38280B7018433,
+  then 
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+GRAPH EventGraph NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="GreaterEqual_IntInt")
+  ReturnValue  -> K2Node_IfThenElse_0 E5DD3ED742959ACA6886C982CF5C1556,
+
+GRAPH EventGraph NODE K2Node_SwitchName_0
+  Default 
+  execute  -> K2Node_CustomEvent_13 5628272F4C8B48E75A739BB6315028AD,
+  L3Sewer  -> K2Node_CallFunction_46 6445810B4C3510C38937CD9A357B3456,
+
+GRAPH EventGraph NODE K2Node_SwitchName_1
+  Default 
+  execute  -> K2Node_Event_6 A0B92CC84234B396EE15F0BE4B5773CE,
+  L3_FirstTimeSeeEgg  -> K2Node_CallFunction_0 2D4BFFE045B82F9512A1E3986CC52562,
+  L3BossEncounter  -> K2Node_CallFunction_2 BCAFCE684E25FE30CA19B2AABA163201,
+  L3_RoundDoorSwitch  -> K2Node_CallFunction_10 492CFBFF497547CF8BC29AA2735CA297,
+  L3_PassThruRoundDoor  -> K2Node_CallFunction_21 F80CF659421959A79D3C3FB9F9A6576E,
+  LEAVE2  -> K2Node_CallFunction_43 9BC3922F4BE0CA043E154DB4188E75EA,
+  L3_OpenRoundDoor  -> K2Node_CallFunction_10 492CFBFF497547CF8BC29AA2735CA297,
+  L3_ConstructionSign  -> K2Node_CallFunction_59 9FD7E4594B0158B7F4ECAD89004ECC20,
+
+GRAPH EventGraph NODE K2Node_SwitchName_2
+  execute  -> K2Node_Event_3 819A8A2B49750F3ED8B83B9E6B727C2D,
+  L3ItemDescription 
+  L3PoliceMail  -> K2Node_CallFunction_36 2902EFCA479CDFA2FDE2D98EC4EA7B66,
+  L3Overdue  -> K2Node_CallFunction_84 3C33CB634EAC3C3335FCD88E11DB75ED,
+
+GRAPH EventGraph NODE K2Node_SwitchName_3
+  Default 
+  execute  -> K2Node_VariableSet_6 526EE0104C605766C0CBAD8E59468951,
+  L3Sewer  -> K2Node_CallFunction_37 D09F836F4F4665550A673D9E03B4ADF7,
+
+GRAPH EventGraph NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_1
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_10
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_9 417EB3FD4120E63852F9B3BFF2701FBF,
+
+GRAPH EventGraph NODE K2Node_VariableGet_11
+VariableReference=(MemberName="GameInstance",MemberGuid=C1903F2A43EF6535AFA2CFA8EDC0C591,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_12
+VariableReference=(MemberName="RoundDoor",MemberGuid=88A0A64446184B4078ED9288F981B735,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_13
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_14
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_12 417EB3FD4120E63852F9B3BFF2701FBF,
+
+GRAPH EventGraph NODE K2Node_VariableGet_15
+VariableReference=(MemberName="RoundDoorSwitch",MemberGuid=D93E93D848F1D949D5473FB6AF64298B,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_16
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_17
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_18
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_19
+VariableReference=(MemberName="Stage",MemberGuid=5E3514BF43A445CB62785288CD111D34,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_2
+VariableReference=(MemberName="L3_MonsterEggKillCount",MemberGuid=CFA5B7DA4C17A2D2F770EBBF27511341,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_20
+VariableReference=(MemberName="RoundFence",MemberGuid=2A2B406447BF50B97749F4B09FFDC879,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_21
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_22
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_23
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_24
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+  self  -> K2Node_VariableGet_13 47DFDA6F4432B149D636AC8737414886,
+
+GRAPH EventGraph NODE K2Node_VariableGet_25
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_26
+VariableReference=(MemberName="L3_Boss",MemberGuid=5F2F599E4E9B1C3799F5F1A98C37B988,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_27
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_28
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+  self  -> K2Node_VariableGet_27 47DFDA6F4432B149D636AC8737414886,
+
+GRAPH EventGraph NODE K2Node_VariableGet_29
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_3
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_30
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_31
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_32
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_4
+VariableReference=(MemberName="L3_SwitchColi",MemberGuid=E4CAB4CC4B5447F3CD97FB9718E71F3C,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_43
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_5
+VariableReference=(MemberName="L3_SwitchColi",MemberGuid=E4CAB4CC4B5447F3CD97FB9718E71F3C,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_57
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_6
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_62
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="HintLayerRef",MemberGuid=2D11C8BE4D6216479962FAB55A148512)
+  self  -> K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+GRAPH EventGraph NODE K2Node_VariableGet_66
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_7
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableGet_8
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_15 7BF557814D6FF04EDBF60F9C2ABB01CE,
+
+GRAPH EventGraph NODE K2Node_VariableGet_9
+VariableReference=(MemberName="RoundDoor",MemberGuid=88A0A64446184B4078ED9288F981B735,bSelfContext=True)
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_0
+VariableReference=(MemberName="WBP_Transition Type",MemberGuid=61113CF740300EDE5CA873B7B37054C0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_12 648AE6F94B6247B29491B58D16CF23F7,
+  then  -> K2Node_VariableSet_1 0444A5044F8343756EA8B0A616EE10D2,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_1
+VariableReference=(MemberName="WBP_Transition Type for Kill",MemberGuid=69F4D95343948E5786EACDAF941A72D8,bSelfContext=True)
+  execute  -> K2Node_VariableSet_0 2755551D485F86935C69E2A6B7DE62E8,
+  then  -> K2Node_VariableSet_3 D10F27254793484437AB36B9540D035F,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_10
+VariableReference=(MemberName="L3_CheckpointDoorOpened",MemberGuid=77B3636E4FAEAD0018E979BD01BB07A6,bSelfContext=True)
+  execute  -> K2Node_CallFunction_13 E4B2D843402DF00F7D05D6B602824B8C,
+  then  -> K2Node_CallFunction_22 C350F5BB40EFCD90B6D379BBAA9A334A,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_11
+VariableReference=(MemberName="L3_CheckpointPassedDoor",MemberGuid=A80D0E3B4FE92A673BC1E883867A3681,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_8 215E79284D02F4018E007E97B89055D5,
+  then  -> K2Node_CallFunction_55 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+  execute  -> K2Node_CallParentFunction_0 6FE74D7A45D9D0A217DE1BA6D56D7A7F,
+  then 
+  self  -> K2Node_VariableGet_11 64240F9F4FBFF389BB632EBB1E9E202D,
+
+GRAPH EventGraph NODE K2Node_VariableSet_3
+VariableReference=(MemberName="Transition Material",MemberGuid=2DFBA3FF4736F7156DF054A110075935,bSelfContext=True)
+  execute  -> K2Node_VariableSet_1 CC7C3B8347AA538CD00772BC8B3833CF,
+  then  -> K2Node_CallFunction_24 1E43D19242F96F296D933785CA3DB871,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_4
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative_ReleaseCamWhenEnd?",MemberGuid=2E9D12FC48A354CEAD942DA7A0F2F460)
+  execute  -> K2Node_CallFunction_55 23E14D984E61BFCCF06382A41266FFAE,
+  then  -> K2Node_CallFunction_27 1E43D19242F96F296D933785CA3DB871,
+  self  -> K2Node_VariableGet_16 584DC55545D2E7AF9FF855BE4E10C0CC,
+
+GRAPH EventGraph NODE K2Node_VariableSet_5
+VariableReference=(MemberName="WBP_Transition Type",MemberGuid=61113CF740300EDE5CA873B7B37054C0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_10 5C17ED854931616DD6412683786C9267,
+  then  -> K2Node_VariableSet_7 0444A5044F8343756EA8B0A616EE10D2,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_6
+VariableReference=(MemberName="Stage",MemberGuid=5E3514BF43A445CB62785288CD111D34,bSelfContext=True)
+  execute  -> K2Node_Event_1 79A645F54633A33118BBCC9370A09C71,
+  then  -> K2Node_SwitchName_3 6E1AE20F4E29408DC9CB85813F151378,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_7
+VariableReference=(MemberName="WBP_Transition Type for Kill",MemberGuid=69F4D95343948E5786EACDAF941A72D8,bSelfContext=True)
+  execute  -> K2Node_VariableSet_5 2755551D485F86935C69E2A6B7DE62E8,
+  then  -> K2Node_VariableSet_8 D10F27254793484437AB36B9540D035F,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_8
+VariableReference=(MemberName="Transition Material",MemberGuid=2DFBA3FF4736F7156DF054A110075935,bSelfContext=True)
+  execute  -> K2Node_VariableSet_7 CC7C3B8347AA538CD00772BC8B3833CF,
+  then  -> K2Node_CallFunction_39 1E43D19242F96F296D933785CA3DB871,
+  self 
+
+GRAPH EventGraph NODE K2Node_VariableSet_9
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative_ReleaseCamWhenEnd?",MemberGuid=2E9D12FC48A354CEAD942DA7A0F2F460)
+  execute  -> K2Node_CallFunction_52 D8F1B8F745EEB20F80FE828498A6D381,
+  then  -> K2Node_IfThenElse_0 CB137E8C48C38D28787203B03900C292,
+  self  -> K2Node_VariableGet_25 1233917F4288B646C6C817979B901BCC,
+
+GRAPH EventGraph NODE K2Node_MakeStruct_0
+
+GRAPH EventGraph NODE K2Node_MakeStruct_1
+
+GRAPH EventGraph NODE K2Node_MakeStruct_2
+
+GRAPH EventGraph NODE K2Node_MakeStruct_3
+
+GRAPH EventGraph NODE K2Node_MakeStruct_4
+
+GRAPH EventGraph NODE K2Node_MakeStruct_5
+
+GRAPH EventGraph NODE K2Node_MakeStruct_6
+
+GRAPH EventGraph NODE K2Node_MakeStruct_7
+
+GRAPH EventGraph NODE K2Node_MakeStruct_8
+
+GRAPH L3_After Read Overdue NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="L3_After Read Overdue")
+  then 
+
+GRAPH UserConstructionScript NODE K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="UserConstructionScript",MemberGuid=9ED01EE445AB25E36EAAF9A04AA1921A)
+  execute  -> K2Node_FunctionEntry_0 F27BB87D415224FCD220FB9072CF3741,
+  then 
+  self 
+
+GRAPH UserConstructionScript NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then  -> K2Node_CallParentFunction_0 0E280D0842D052563234DA946E17716D,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Event_0
+  then  -> K2Node_CallParentFunction_0 4AE58A354F084C5155A85383F2B84294,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Event_1
+  then  -> K2Node_VariableSet_6 BAF062AD43888F9C496E6B9260D5DAAB,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_SwitchName_3
+  Default 
+  execute  -> K2Node_VariableSet_6 526EE0104C605766C0CBAD8E59468951,
+  L3Sewer  -> K2Node_CallFunction_37 D09F836F4F4665550A673D9E03B4ADF7,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_6
+VariableReference=(MemberName="Stage",MemberGuid=5E3514BF43A445CB62785288CD111D34,bSelfContext=True)
+  execute  -> K2Node_Event_1 79A645F54633A33118BBCC9370A09C71,
+  then  -> K2Node_SwitchName_3 6E1AE20F4E29408DC9CB85813F151378,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_11
+VariableReference=(MemberName="GameInstance",MemberGuid=C1903F2A43EF6535AFA2CFA8EDC0C591,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReceiveBeginPlay",MemberGuid=3B744D6D4CB74C902A8BC1A5BFB0B867)
+  execute  -> K2Node_Event_0 F4CAD4C24575C860C9514385F260AD22,
+  then  -> K2Node_VariableSet_2 5737ADA741499F69E2BC82836E37D2BB,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_2
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGGameInstanceBase'",MemberName="CurrentStage")
+  execute  -> K2Node_CallParentFunction_0 6FE74D7A45D9D0A217DE1BA6D56D7A7F,
+  then 
+  self  -> K2Node_VariableGet_11 64240F9F4FBFF389BB632EBB1E9E202D,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Event_6
+  then  -> K2Node_SwitchName_1 3224F6994CC2FF3CE6C73EB932F31FA8,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_SwitchName_1
+  Default 
+  execute  -> K2Node_Event_6 A0B92CC84234B396EE15F0BE4B5773CE,
+  L3_FirstTimeSeeEgg  -> K2Node_CallFunction_0 2D4BFFE045B82F9512A1E3986CC52562,
+  L3BossEncounter  -> K2Node_CallFunction_2 BCAFCE684E25FE30CA19B2AABA163201,
+  L3_RoundDoorSwitch  -> K2Node_CallFunction_10 492CFBFF497547CF8BC29AA2735CA297,
+  L3_PassThruRoundDoor  -> K2Node_CallFunction_21 F80CF659421959A79D3C3FB9F9A6576E,
+  LEAVE2  -> K2Node_CallFunction_43 9BC3922F4BE0CA043E154DB4188E75EA,
+  L3_OpenRoundDoor  -> K2Node_CallFunction_10 492CFBFF497547CF8BC29AA2735CA297,
+  L3_ConstructionSign  -> K2Node_CallFunction_59 9FD7E4594B0158B7F4ECAD89004ECC20,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_0
+CustomFunctionName="L3_FirstTimeSeeEgg"
+  then  -> K2Node_CallFunction_65 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="L3_FirstTimeSeeEgg",MemberGuid=21DA5E114E8D7FF129B678B81B9EEEBB,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 C2A2E2924A1E2CA80E73A0996B4371C8,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_29
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_65
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_0 2CC9D49A4AC370642B8E04A876FAD482,
+  then 
+  self  -> K2Node_VariableGet_29 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_1
+CustomFunctionName="L3BossEncounter"
+  then  -> K2Node_CallFunction_3 6D3C473C43411D7A25AB08AB7E744DD1,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_2
+FunctionReference=(MemberName="L3BossEncounter",MemberGuid=053E95504B9F6ACC7944DC8485E118C1,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 1CBD662F43DD3253DDE1ABAFFA7824BF,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_2
+CustomFunctionName="L3_AfterBossIsDefeated"
+  then  -> K2Node_CallFunction_4 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_1
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="StartBossEncounter")
+  execute  -> K2Node_CustomEvent_1 FF01602A47F8D71122D3589E0AE443AB,
+  then  -> K2Node_CallFunction_52 5C249D4A40AD6D64ECD5F4B95A18C07B,
+  self  -> K2Node_VariableGet_1 F506237B46DF110997F5D3BCE09724FE,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_2
+VariableReference=(MemberName="L3_MonsterEggKillCount",MemberGuid=CFA5B7DA4C17A2D2F770EBBF27511341,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_PromotableOperator_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="GreaterEqual_IntInt")
+  ReturnValue 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_IfThenElse_0
+  execute  -> K2Node_VariableSet_9 3D1762A64271CCC490B0B28806D7A640,
+  then  -> K2Node_CallFunction_5 60D1E209470AC34542A85ABA9A7E230A,
+  else  -> K2Node_CallFunction_11 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_6
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_5
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_IfThenElse_0 85A8D25041E318EBD38A80B0D9C3C9AA,
+  then 
+  self  -> K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_11
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_IfThenElse_0 68CD0BFE4F9F1C526DF0E48B3FE7D302,
+  then 
+  self  -> K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_5
+VariableReference=(MemberName="L3_SwitchColi",MemberGuid=E4CAB4CC4B5447F3CD97FB9718E71F3C,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_20
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_19 91B932884A223DF9C4E11DABD6D26E2C,
+  then 
+  self  -> K2Node_VariableGet_4 397918FA414668866B68ECBA907C74E6,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_7
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_16 7FA0604E4CFAC414AE8EB7BC5AFACD46,
+  then 
+  self  -> K2Node_VariableGet_5 397918FA414668866B68ECBA907C74E6,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_4
+VariableReference=(MemberName="L3_SwitchColi",MemberGuid=E4CAB4CC4B5447F3CD97FB9718E71F3C,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_3
+CustomFunctionName="L3_OpenRoundDoor"
+  then  -> K2Node_CallFunction_64 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_9
+FunctionReference=(MemberName="L3_OpenRoundDoor",MemberGuid=17D5DA5644DD9D46B72A5080D3DF03A0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_4 F38AA5744DDC51B34E0409B816A5CD01,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_4
+CustomFunctionName="L3_RoundDoorSwitch"
+  then  -> K2Node_CallFunction_9 9D57B8E24E7EC315A5467085F7013F45,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_10
+FunctionReference=(MemberName="L3_RoundDoorSwitch",MemberGuid=53B1B3C34E9DD25928516793CC8C3A9F,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 3718226040574318C4FD16AE39BA70E0,K2Node_SwitchName_1 39CBC1644F0720636ED0B4B3EB8C2C4B,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_21
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_60
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_15
+VariableReference=(MemberName="RoundDoorSwitch",MemberGuid=D93E93D848F1D949D5473FB6AF64298B,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_6
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_CallFunction_64 23E14D984E61BFCCF06382A41266FFAE,
+  then  -> K2Node_CallFunction_73 C001DA364419CEFE1EA1E59F1A922170,
+  self  -> K2Node_VariableGet_8 B5F3E994414C4ACB4BDE26982884FB31,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_8
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_15 7BF557814D6FF04EDBF60F9C2ABB01CE,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_13
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_73 A765A3E543EB75779E94F5B55E6B7F4C,
+  then  -> K2Node_ExecutionSequence_6 6B7EEAE8488C9ACE7C52D5971FC92CAE,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_12
+VariableReference=(MemberName="RoundDoor",MemberGuid=88A0A64446184B4078ED9288F981B735,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_22
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_VariableSet_10 5EAFB2AF49B639CD2195EF804B497D73,
+  then  -> K2Node_CallFunction_79 251A88284EAC2184EAE997A59FBFF5BA,
+  self  -> K2Node_VariableGet_14 F220168E42214A7DCEC25B817BD51413,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_14
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_12 417EB3FD4120E63852F9B3BFF2701FBF,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_15
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_29 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_28 AF6C0BF14FCABC113DFFAE9DE4A4CE8B,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_16
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_40 EADECD394A25C3AC29613C9BD08D818B,
+  then  -> VTG_SetStairBaseIdle F4B1D7A24EF7924AA7A56584C8DA3913,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_23
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_19
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="ForceReadMail",MemberGuid=B7FF4F4C4FE8D7EE9A705CB108453082)
+  execute  -> K2Node_ExecutionSequence_4 B163754E4B0E355E1842C19C465AED11,
+  then 
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_18
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_32 EADECD394A25C3AC29613C9BD08D818B,
+  then  -> K2Node_DynamicCast_0 0F2998124B1251863BC9E7A6CB332176,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Message_1
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_17
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="ForceReadMail",MemberGuid=B7FF4F4C4FE8D7EE9A705CB108453082)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_17
+CustomFunctionName="On Close Note_L3PoliceMail"
+  then  -> K2Node_CallFunction_33 A57FF825476991EB152A509DB486B93A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_12
+FunctionReference=(MemberName="OpenStoryNote",MemberGuid=88DA910341B03F1115438C854948787F,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_28 A754CD2E41AB663D38BA3E8F15056562,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_28
+CustomFunctionName="OpenNote_L3PoliceMail"
+  then  -> K2Node_CallFunction_12 A721A886461067B0EE23899BCB4106C5,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_8
+FunctionReference=(MemberName="OpenStoryNote",MemberGuid=88DA910341B03F1115438C854948787F,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_29 6B85B8574541B2B170D34B8CD2FEDDBF,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_29
+CustomFunctionName="OpenNote_L3Overdue"
+  then  -> K2Node_CallFunction_8 A721A886461067B0EE23899BCB4106C5,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_30
+CustomFunctionName="On Close Note_L3Overdue"
+  then  -> K2Node_CallFunction_35 329646604B1CE5EF8E829E8B30770802,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_57
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_62
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="HintLayerRef",MemberGuid=2D11C8BE4D6216479962FAB55A148512)
+  self  -> K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_71
+FunctionReference=(MemberParent="/Script/UMG.WidgetBlueprintGeneratedClass'/Game/Blueprints/Widget/WBP_HintLayer.WBP_HintLayer_C'",MemberName="Show Hint",MemberGuid=CC0C43C7473499B1311860BC2FA9E6BF)
+  execute  -> K2Node_CallFunction_76 641DC409403197374AA05E900BFACDE7,
+  then 
+  self  -> K2Node_VariableGet_62 BCAF36214B569EE8D2CB3E8840A85E4C,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_76
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="SetMailData",MemberGuid=6F30FC2F4D80A6E2B1A2AF80B8F21210)
+  execute  -> K2Node_ExecutionSequence_1 545178B94D51DBA4748973A23DB99760,
+  then  -> K2Node_CallFunction_71 64AE213F486B46417FE914950A00F084,
+  self  -> K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_43
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_74
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_ExecutionSequence_0 91E4A0C645206AD9F3741498888DEE2C,
+  then 
+  self  -> K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_45
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_ExecutionSequence_5 8549D59A4A521286980AB1A4DD2D35FD,
+  then 
+  self  -> K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_22
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_77
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_41 9884869F46DE1F8F5B7E3987E2D8B701,
+  then  -> K2Node_ExecutionSequence_5 9D9F8FFA4D89D1A86FDFB18A5AAA72C8,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_78
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_CallFunction_35 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+  then  -> K2Node_CallFunction_41 AC20D08343F7A44316756D9B60E18453,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_18
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_35
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="TryExitDialogue")
+  execute  -> K2Node_CustomEvent_30 D936DC5F4F332DF9F247ABBD8A23A3B4,
+  then  -> K2Node_CallFunction_78 D21F9F5C41417A9B18E929A6653351CC,
+  self  -> K2Node_VariableGet_18 DBA6E42D48C8806B5705E1961B926319,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_24
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_36
+FunctionReference=(MemberName="On Close Note_L3PoliceMail",MemberGuid=40013041419B063757FC64830B54B534,bSelfContext=True)
+  execute  -> K2Node_SwitchName_2 1397AF4E4F0DEBB81FB92CB94D774443,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_84
+FunctionReference=(MemberName="On Close Note_L3Overdue",MemberGuid=F8E02E774C472BE8B4961A8FDD7112AE,bSelfContext=True)
+  execute  -> K2Node_SwitchName_2 C27387C7411474E25792C39FDCE89E15,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_SwitchName_2
+  execute  -> K2Node_Event_3 819A8A2B49750F3ED8B83B9E6B727C2D,
+  L3ItemDescription 
+  L3PoliceMail  -> K2Node_CallFunction_36 2902EFCA479CDFA2FDE2D98EC4EA7B66,
+  L3Overdue  -> K2Node_CallFunction_84 3C33CB634EAC3C3335FCD88E11DB75ED,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_5
+CustomFunctionName="L3_HintMailOverdue"
+  then  -> K2Node_CallFunction_54 1E8C43CB4E4168E1615CDDA7CFB9C16C,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_8
+CustomFunctionName="L3_PassThruRoundDoor"
+  then  -> K2Node_VariableSet_11 FAED2239490F1EED6B402F85820203E6,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_21
+FunctionReference=(MemberName="L3_PassThruRoundDoor",MemberGuid=214155274070BEEDE03FAB9532CD0F7C,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 5C697F4C43D6DC1D09945F98D7E21A49,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_9
+VariableReference=(MemberName="RoundDoor",MemberGuid=88A0A64446184B4078ED9288F981B735,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_14
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="PlayAnimation")
+  execute  -> K2Node_CallFunction_27 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_23 7670F6A646B90B6C1FD8B98880C7DAB0,
+  self  -> K2Node_VariableGet_10 F220168E42214A7DCEC25B817BD51413,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_10
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshActor'",MemberName="SkeletalMeshComponent")
+  self  -> K2Node_VariableGet_9 417EB3FD4120E63852F9B3BFF2701FBF,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_1
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_23
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_14 3333C22644F164E571C3899AC93051BC,
+  then  -> K2Node_CallFunction_25 9EAB37984B8CA4AB694CCEAD0135CC40,
+  self  -> K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_27
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_4 341CB575449AECA22CC04AB53ED9861E,
+  then  -> K2Node_CallFunction_14 C350F5BB40EFCD90B6D379BBAA9A334A,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_25
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequencePlayer'",MemberName="CreateLevelSequencePlayer")
+  execute  -> K2Node_CallFunction_23 CAAE4F2344960252141AF18B523E5577,
+  then  -> K2Node_CallFunction_26 F02554C94717E249900D8DB34001492A,
+  self  default=/Script/LevelSequence.Default__LevelSequencePlayer
+  LevelSequence  default=/Game/LevelNSequence/In_Level/SewerUnderApt/L3Sewer/LS_L3Sewer_SaGoUpStairs.LS_L3Sewer_SaGoUpStairs
+  ReturnValue  -> K2Node_CallFunction_26 5FE9DB334990818802AB2583F4598BE2,K2Node_AssignDelegate_0 24D7A7B84A0FB5D629802186FAF95A9C,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Knot_0
+  InputPin 
+  OutputPin 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Knot_1
+  InputPin 
+  OutputPin 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_26
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/MovieScene.MovieSceneSequencePlayer'",MemberName="Play")
+  execute  -> K2Node_CallFunction_25 CF0C4F794B3F6D6254DFFDAF9B0DFE66,
+  then  -> K2Node_AssignDelegate_0 6E1983804B69E546CDCBE1BFE2B8C8AB,
+  self  -> K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_9
+CustomFunctionName="OnFinishStairSequence"
+  then  -> K2Node_CallFunction_29 1E43D19242F96F296D933785CA3DB871,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_AssignDelegate_0
+  execute  -> K2Node_CallFunction_26 D2B78E1746FAAC7D26B23CB2869E8134,
+  then 
+  self  -> K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_29
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_9 ECA619AF4E4305C89E275B9C8B7F43EA,
+  then  -> K2Node_CallFunction_15 4377E6F24718B9A548DEA182C94C4864,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_28
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_15 B794BBE04308B1A71B5AC2A4B55CFF0E,
+  then  -> K2Node_ExecutionSequence_4 D3CA614E419B191DA5B760B93CEFEEC9,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_4
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative_ReleaseCamWhenEnd?",MemberGuid=2E9D12FC48A354CEAD942DA7A0F2F460)
+  execute  -> K2Node_CallFunction_55 23E14D984E61BFCCF06382A41266FFAE,
+  then  -> K2Node_CallFunction_27 1E43D19242F96F296D933785CA3DB871,
+  self  -> K2Node_VariableGet_16 584DC55545D2E7AF9FF855BE4E10C0CC,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_16
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Knot_2
+  InputPin 
+  OutputPin 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_39
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_8 58100F0844A89B18F9CB058502B2E748,
+  then  -> K2Node_CallFunction_40 B571D13145759AB533A03A846C023EEC,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_10
+CustomFunctionName="L3_SaSitOnStairs"
+  then  -> K2Node_VariableSet_5 0B029D5F4401A901EBD11F9DBC812C46,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_40
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_39 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_16 B3E6DCA34988F5D121D7878A18722365,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_33
+FunctionReference=(MemberName="L3_SaSitOnStairs",MemberGuid=8BDF07AA4CC03CF4A80DC5A2CFF71DD7,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_17 3394E6D4479A059444F5E39AD84B4E7C,
+  then  -> K2Node_CallFunction_57 4CD63B174545E0AB080DB5A3B6B36A0A,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_11
+CustomFunctionName="L3_CanLeave"
+  then  -> K2Node_CallFunction_81 329646604B1CE5EF8E829E8B30770802,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_17
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_34
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_RestoreInput",MemberGuid=8901E17549B6B096A73FFAB082B000CE)
+  execute  -> VTG_CanLeaveReleaseCamera B2FDAF5F40910F633153BEA228ECFA56,
+  then  -> K2Node_CallFunction_56 BAFCF264400CE6E1ABD465ACD1785CFB,
+  self  -> K2Node_VariableGet_17 36028DAA463689A335953F906ED672E1,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_66
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_81
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="TryExitDialogue")
+  execute  -> K2Node_CustomEvent_11 6246E3EF4E9BDBD8AD40F38CB678D142,
+  then  -> K2Node_CallFunction_42 F19B139B4D939A06F5BF5B9E9270DFED,
+  self  -> K2Node_VariableGet_66 DBA6E42D48C8806B5705E1961B926319,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_32
+FunctionReference=(MemberName="LockCameraByID",MemberGuid=0A2B274C4F34DBC3CA6B6F85A49B85C1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_24 C23CC70E455756D22B178E8FF4F6CA86,
+  then  -> K2Node_CallFunction_18 87C262FD46EA1648C02EFE98A8B79254,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_12
+CustomFunctionName="L3_SaStandUpOnStairs"
+  then  -> K2Node_VariableSet_0 0B029D5F4401A901EBD11F9DBC812C46,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_24
+FunctionReference=(MemberName="ScreenTransition_Short",MemberGuid=1957B88847AA3BC6E75D1F937D62C684,bSelfContext=True)
+  execute  -> K2Node_VariableSet_3 58100F0844A89B18F9CB058502B2E748,
+  then  -> K2Node_CallFunction_32 B571D13145759AB533A03A846C023EEC,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_41
+FunctionReference=(MemberName="L3_SaStandUpOnStairs",MemberGuid=304ACCB6416C827E3588EDA7219AF1B1,bSelfContext=True)
+  execute  -> K2Node_CallFunction_78 8EA219524BACC0F2CDE01197B792CE0D,
+  then  -> K2Node_CallFunction_77 7E437DA54E6358F173232EA8AFFE7D26,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_42
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_81 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+  then  -> K2Node_ExecutionSequence_3 21C7D61E4BA022B31B1963A2CC924E84,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_13
+CustomFunctionName="LEAVE2"
+  then  -> K2Node_SwitchName_0 6E1AE20F4E29408DC9CB85813F151378,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_43
+FunctionReference=(MemberName="LEAVE2",MemberGuid=BF441B1647F6CDC767B2AF83959AE40F,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 07DADA824DEA9A9B71A09FA7ED8A0DDB,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_2
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_SwitchName_0
+  Default 
+  execute  -> K2Node_CustomEvent_13 5628272F4C8B48E75A739BB6315028AD,
+  L3Sewer  -> K2Node_CallFunction_46 6445810B4C3510C38937CD9A357B3456,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_19
+VariableReference=(MemberName="Stage",MemberGuid=5E3514BF43A445CB62785288CD111D34,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_14
+CustomFunctionName="L3LeaveToAlley"
+  then  -> K2Node_CallFunction_72 0E8CBFE44BF9FA0E814A1D88902964F0,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_46
+FunctionReference=(MemberName="L3LeaveToAlley",MemberGuid=3C2785DE487E65101CBCEFA776DC0851,bSelfContext=True)
+  execute  -> K2Node_SwitchName_0 468E21D64544AE51701C10A3DCFDAB26,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_47
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelStatics'",MemberName="OpenLevelWithStage")
+  execute  -> K2Node_CallFunction_72 EC4BD4234FE34506B710089306199E2E,
+  then 
+  self  default=/Script/Vertigo.Default__VTGLevelStatics
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_3
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_48
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CustomEvent_22 3C5E0B4F4E1349F958AC51A62AA222E4,
+  then  -> K2Node_ExecutionSequence_2 0A9A5AC2429B86F45BE2D6B2577888CB,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_6
+CustomFunctionName="L3_SaPosition_Entrance"
+  then  -> K2Node_CallFunction_31 9489C5954F58A6BCA7C0DE82C0DB68F7,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_22
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_31
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_6 8DD2D2F2426A2DCFE7859281404F29F1,
+  then  -> K2Node_CallFunction_30 23839457491B35BBC61D8E82AA91E8DA,
+  self  -> K2Node_VariableGet_22 22F84F0D439343427C35F89FE9FFF087,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_7
+CustomFunctionName="L3SewerInitialize"
+  then  -> K2Node_CallFunction_38 0C657C8D474756FADA8E1D8E65087185,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_37
+FunctionReference=(MemberName="L3SewerInitialize",MemberGuid=52C6F0DB4B73325E6E9049BFDECC5B36,bSelfContext=True)
+  execute  -> K2Node_SwitchName_3 468E21D64544AE51701C10A3DCFDAB26,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_38
+FunctionReference=(MemberName="L3_SaPosition_Entrance",MemberGuid=7BEBF1E44D282E928BD61C865530DDD3,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_7 C11BCFDA43B81D8AF1CF2295DDE322BF,
+  then  -> K2Node_CallFunction_70 2A8757AA4418975DD5457EBA3D64AE09,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_55
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute  -> K2Node_VariableSet_11 FE4C5F5F484F6E6222E34DA23344F0C2,
+  then  -> K2Node_VariableSet_4 FAE00321418E457E6F6B96AECFCAF149,
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_49
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_50
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_15
+CustomFunctionName="L3_SaPosition_InBossRoom"
+  then  -> K2Node_CallFunction_51 2A3DF4D2409E366BD7D9E39F9F0EC192,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_7
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_51
+FunctionReference=(MemberName="K2_SetActorLocationAndRotation",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_15 12D3538B4301A00B253916A97A3691F6,
+  then 
+  self  -> K2Node_VariableGet_7 22F84F0D439343427C35F89FE9FFF087,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_16
+CustomFunctionName="L3_DisableAllISXColiInBossRoom"
+  then  -> K2Node_CallFunction_7 723E262F41B8922EA19FAD9778E74DDD,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_52
+FunctionReference=(MemberName="L3_DisableAllISXColiInBossRoom",MemberGuid=1CA2239E422B2639E46999B51C80CDB2,bSelfContext=True)
+  execute  -> K2Node_CallFunction_3 A263F4484D2CB1B088F52D808513FEF2,
+  then  -> K2Node_VariableSet_9 DA0AD05B4FA8803BAD2920873277EBB1,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_19
+CustomFunctionName="L3_BossRoom_EnableSwitchColi"
+  then  -> K2Node_CallFunction_20 723E262F41B8922EA19FAD9778E74DDD,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_53
+FunctionReference=(MemberName="L3_BossRoom_EnableSwitchColi",MemberGuid=1E657B93483E558243F3069CED220E2C,bSelfContext=True)
+  execute  -> K2Node_CallFunction_4 4AAA2D3B44A7435ACD3CF5890D242E1A,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_64
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute  -> K2Node_CustomEvent_3 EA8B6A144161E1EB51974FB5129E5771,
+  then  -> K2Node_CallFunction_6 D8C082964846CF69246506A4039C3355,
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_0
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Knot_5
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_4
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_5
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_27
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_58
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_28
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_13
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_56
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.CharacterMovementComponent'",MemberName="SetMovementMode")
+  execute  -> K2Node_CallFunction_34 733AD55D4DF53EF0FF84DF8A1DF66980,
+  then 
+  self  -> K2Node_VariableGet_24 9D869560490BD33B1B0B94883092E2C6,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_24
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="CharacterMovement")
+  self  -> K2Node_VariableGet_13 47DFDA6F4432B149D636AC8737414886,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Event_3
+  then  -> K2Node_SwitchName_2 18702A3949E8235E8CA1A98C0775A694,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE VTG_CanLeaveReleaseCamera
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="ReleaseCameraLock",MemberGuid=261D8FB4462052D7BCBCBF96DD32C637)
+  execute  -> K2Node_ExecutionSequence_3 9AE8CEAD4A50DF48292278914824AAB5,
+  then  -> K2Node_CallFunction_34 376CF6B14DAD2BF1411102A943145E2D,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_54
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CustomEvent_5 F952556F4434CC82BD12729AE31AF88A,
+  then  -> K2Node_ExecutionSequence_1 57B2A168446470971C12F3A1AE685E7A,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_57
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute  -> K2Node_CallFunction_33 4B261200411474272F2ABD89B40B9945,
+  then  -> K2Node_ExecutionSequence_0 BD7B66DC4F99C2E0039848A85B2B3F72,
+  self  default=/Script/Engine.Default__KismetSystemLibrary
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_5
+VariableReference=(MemberName="WBP_Transition Type",MemberGuid=61113CF740300EDE5CA873B7B37054C0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_10 5C17ED854931616DD6412683786C9267,
+  then  -> K2Node_VariableSet_7 0444A5044F8343756EA8B0A616EE10D2,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_7
+VariableReference=(MemberName="WBP_Transition Type for Kill",MemberGuid=69F4D95343948E5786EACDAF941A72D8,bSelfContext=True)
+  execute  -> K2Node_VariableSet_5 2755551D485F86935C69E2A6B7DE62E8,
+  then  -> K2Node_VariableSet_8 D10F27254793484437AB36B9540D035F,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_8
+VariableReference=(MemberName="Transition Material",MemberGuid=2DFBA3FF4736F7156DF054A110075935,bSelfContext=True)
+  execute  -> K2Node_VariableSet_7 CC7C3B8347AA538CD00772BC8B3833CF,
+  then  -> K2Node_CallFunction_39 1E43D19242F96F296D933785CA3DB871,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_0
+VariableReference=(MemberName="WBP_Transition Type",MemberGuid=61113CF740300EDE5CA873B7B37054C0,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_12 648AE6F94B6247B29491B58D16CF23F7,
+  then  -> K2Node_VariableSet_1 0444A5044F8343756EA8B0A616EE10D2,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_1
+VariableReference=(MemberName="WBP_Transition Type for Kill",MemberGuid=69F4D95343948E5786EACDAF941A72D8,bSelfContext=True)
+  execute  -> K2Node_VariableSet_0 2755551D485F86935C69E2A6B7DE62E8,
+  then  -> K2Node_VariableSet_3 D10F27254793484437AB36B9540D035F,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_3
+VariableReference=(MemberName="Transition Material",MemberGuid=2DFBA3FF4736F7156DF054A110075935,bSelfContext=True)
+  execute  -> K2Node_VariableSet_1 CC7C3B8347AA538CD00772BC8B3833CF,
+  then  -> K2Node_CallFunction_24 1E43D19242F96F296D933785CA3DB871,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE VTG_SetStairBaseIdle
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGPlayerAnimationLibrary'",MemberName="SetPlayerBaseIdle")
+  execute  -> K2Node_CallFunction_16 A1B9359B4A08687676B4D086E1572DFA,
+  then 
+  self  default=/Script/Vertigo.Default__VTGPlayerAnimationLibrary
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_20
+VariableReference=(MemberName="RoundFence",MemberGuid=2A2B406447BF50B97749F4B09FFDC879,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_30
+FunctionReference=(MemberName="K2_SetActorLocation",bSelfContext=True)
+  execute  -> K2Node_CallFunction_31 5B50FF1449130D20186176BF2CD88108,
+  then 
+  self  -> K2Node_VariableGet_20 3AAB182D47635AD6EC70A2A3B9403805,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_18
+CustomFunctionName="L3_ConstructionSign"
+  then  -> K2Node_CallFunction_1 60D1E209470AC34542A85ABA9A7E230A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_59
+FunctionReference=(MemberName="L3_ConstructionSign",MemberGuid=764984284FCFC89B29DBEC85BD7E18AA,bSelfContext=True)
+  execute  -> K2Node_SwitchName_1 6EA073C445BED44BF8BCF1A7199BFFD1,
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_6
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_0
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_1
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_18 7F2230574870E200E7878BB5F1296D6C,
+  then 
+  self  -> K2Node_VariableGet_0 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_25
+VariableReference=(MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_9
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Narrative_ReleaseCamWhenEnd?",MemberGuid=2E9D12FC48A354CEAD942DA7A0F2F460)
+  execute  -> K2Node_CallFunction_52 D8F1B8F745EEB20F80FE828498A6D381,
+  then  -> K2Node_IfThenElse_0 CB137E8C48C38D28787203B03900C292,
+  self  -> K2Node_VariableGet_25 1233917F4288B646C6C817979B901BCC,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_61
+FunctionReference=(MemberName="L3_AfterBossIsDefeated",MemberGuid=D5D8C673473C0CA11466E997BC5E12F7,bSelfContext=True)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_62
+FunctionReference=(MemberName="L3_SaPosition_InBossRoom",MemberGuid=81AFF8F1455166D027F5239C000CFD77,bSelfContext=True)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_26
+VariableReference=(MemberName="L3_Boss",MemberGuid=5F2F599E4E9B1C3799F5F1A98C37B988,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_63
+FunctionReference=(MemberName="K2_DestroyActor",bSelfContext=True)
+  execute 
+  then 
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_44
+FunctionReference=(MemberName="SetPlayerStoryCombatLock",bSelfContext=True)
+  execute 
+  then 
+  self 
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_7
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_30
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_66
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_ExecutionSequence_2 B5F51C0A4D895EED836A34AC0232FBC1,
+  then 
+  self  -> K2Node_VariableGet_30 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_8
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_9
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_10
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE EdGraphNode_Comment_11
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_3
+VariableReference=(MemberName="Narrative",MemberGuid=93CA5C1F4735D61C5AC99AAEEB57D1DF,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_4
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeComponent'",MemberName="BeginDialogue")
+  execute  -> K2Node_CustomEvent_2 8812FCB74367AE99F7055F85805958C3,
+  then  -> K2Node_CallFunction_53 EA5A4CF046085330736737826BC672BE,
+  self  -> K2Node_VariableGet_3 5066D65C4434D1324BDDD9A1BC9FCAE2,
+  ReturnValue  default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_20
+CustomFunctionName="VTG_ResumeSewerBossFight"
+  then  -> K2Node_CallFunction_67 3978BEC8432828E098AB37A895FBE808,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_21
+CustomFunctionName="VTG_ResumeAfterSewerBossFight"
+  then  -> K2Node_CallFunction_68 F4C4B2EF42355C90249CB9BC53F473E6,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_67
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="RestoreEncounterCheckpointScene")
+  execute  -> K2Node_CustomEvent_20 C64190B6453A638151BD3D8D63BF2EE2,
+  then 
+  self  -> K2Node_VariableGet_31 8B6318C249B92CD638932095561C2B1B,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_31
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_68
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGSewerEncounterComponent'",MemberName="RestoreEncounterCheckpointScene")
+  execute  -> K2Node_CustomEvent_21 0DC9024B43E0D5B2928692ADA29477C3,
+  then 
+  self  -> K2Node_VariableGet_32 F87B8C15423B9B0A2160D69C0A4B678C,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_32
+VariableReference=(MemberName="SewerEncounter",bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_10
+VariableReference=(MemberName="L3_CheckpointDoorOpened",MemberGuid=77B3636E4FAEAD0018E979BD01BB07A6,bSelfContext=True)
+  execute  -> K2Node_ExecutionSequence_6 657AF3D74FB19D43DF5E91955C27CB28,
+  then  -> K2Node_CallFunction_22 C350F5BB40EFCD90B6D379BBAA9A334A,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableSet_11
+VariableReference=(MemberName="L3_CheckpointPassedDoor",MemberGuid=A80D0E3B4FE92A673BC1E883867A3681,bSelfContext=True)
+  execute  -> K2Node_CustomEvent_8 215E79284D02F4018E007E97B89055D5,
+  then  -> K2Node_CallFunction_55 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CustomEvent_22
+CustomFunctionName="L3_FreemoveCommentOnEgg"
+  then  -> K2Node_CallFunction_48 2A3D32184CB76BCA235499B04117D9EF,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_70
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CallFunction_38 1997DBC344AE1C121C1CA5828B4760AD,
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_72
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CustomEvent_14 DC04B503423DC2575DCA57A778FDC457,
+  then  -> K2Node_CallFunction_47 0924FE464C73B0B41C9E8185087AE19A,
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_73
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySound2D")
+  execute  -> K2Node_CallFunction_6 9A110731412819BBD3ED4399D6B2B3F8,
+  then  -> K2Node_CallFunction_13 40581F264112DBD6D329D89B49049686,
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_79
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="PlaySoundAtLocation")
+  execute  -> K2Node_CallFunction_22 3333C22644F164E571C3899AC93051BC,
+  then 
+  self  default=/Script/Engine.Default__GameplayStatics
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_80
+FunctionReference=(MemberName="K2_GetActorLocation",bSelfContext=True)
+  self  -> K2Node_VariableGet_12 417EB3FD4120E63852F9B3BFF2701FBF,
+  ReturnValue  -> K2Node_CallFunction_79 453540BD424D0B6FBD8B0B88DC7EFCF9, default=0, 0, 0
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_0
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_1
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_2
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_3
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_VariableGet_33
+VariableReference=(MemberName="Stage",MemberGuid=5E3514BF43A445CB62785288CD111D34,bSelfContext=True)
+  self 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_69
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="GreaterEqual_IntInt")
+  self  default=/Script/Engine.Default__KismetMathLibrary
+  ReturnValue  -> K2Node_IfThenElse_0 E5DD3ED742959ACA6886C982CF5C1556, default=false
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_4
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_Self_0
+  self  -> K2Node_CreateDelegate_0 5B078EC74C191BB784F67DA0FBDFE13A,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CreateDelegate_0
+  self  -> K2Node_Self_0 172F70EB415AF018A8D895AA69DD6675,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_5
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_6
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_MakeStruct_7
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_DynamicCast_0
+  execute  -> K2Node_CallFunction_18 2550B53347AE313492D38280B7018433,
+  then  -> K2Node_CallFunction_75 CEA36C024A1604254E70A8B31FF5D0EA,
+  CastFailed 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_CallFunction_75
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  execute  -> K2Node_DynamicCast_0 C44458C8409B97971B86F19A92F94198,
+  then 
+  self  -> K2Node_DynamicCast_0 057DE55E45523584EA49189806E39624,
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_0
+  execute  -> K2Node_CallFunction_57 97A005B940B329FB0A2908A1AACA9EEC,
+  then_0  -> K2Node_CallFunction_74 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_1
+  execute  -> K2Node_CallFunction_54 65CF317E427BEEBF0E2B3A9D40B64DA7,
+  then_0  -> K2Node_CallFunction_76 301AB531409E93484079AC80BF6D3D16,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_2
+  execute  -> K2Node_CallFunction_48 96A693DC445BC51F30C9D5BEF3DE227B,
+  then_0  -> K2Node_CallFunction_66 60D1E209470AC34542A85ABA9A7E230A,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_3
+  execute  -> K2Node_CallFunction_42 B65CEFD543D087AF0E898686A8944A2C,
+  then_0  -> VTG_CanLeaveReleaseCamera F0AAC17C4190BD63E1EA8E8A40274FA0,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_4
+  execute  -> K2Node_CallFunction_28 D1FF3AD9405503C3C4BD4394167C79A7,
+  then_0  -> K2Node_CallFunction_19 46A84CBA4AF672C239EDCCB6CFC63AA3,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_5
+  execute  -> K2Node_CallFunction_77 C0F08BB7430C8D9B35C8B3A9EC8009AE,
+  then_0  -> K2Node_CallFunction_45 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+  then_1 
+
+GRAPH ExecuteUbergraph_BPLM_SewerUnderApt NODE K2Node_ExecutionSequence_6
+  execute  -> K2Node_CallFunction_13 E4B2D843402DF00F7D05D6B602824B8C,
+  then_0  -> K2Node_VariableSet_10 519948AE4B36ED2AE4DE2B8413CB8F3D,
+  then_1 
+
+GRAPH L3_FreemoveCommentOnEgg NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 AD6858344B13871527B72F844EC01018,
+
+GRAPH L3_FreemoveCommentOnEgg NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 9D9ACDAD43A6CC3F63BC2B9BFD471475,
+  then 
+  self 
+
+GRAPH VTG_ResumeAfterSewerBossFight NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 83B3AE274C86D14FD955109B5D56B462,
+
+GRAPH VTG_ResumeAfterSewerBossFight NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 063D595945BAF7F4F0CDECB26594B132,
+  then 
+  self 
+
+GRAPH VTG_ResumeSewerBossFight NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 315E11C8498712E823BD788BAE16458F,
+
+GRAPH VTG_ResumeSewerBossFight NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 28E81B804C031ADA00BBAEAB8E87B75B,
+  then 
+  self 
+
+GRAPH L3_FirstTimeSeeEgg NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 F4A39FB54BA1BDA1C3C60790035FF0DC,
+
+GRAPH L3_FirstTimeSeeEgg NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 0941A5D7475AF231332E27AF97DA98F4,
+  then 
+  self 
+
+GRAPH ReceiveBeginPlay NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+  then  -> K2Node_CallFunction_0 3C0880CB40628D879BB402A62CBD24CE,
+
+GRAPH ReceiveBeginPlay NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 47559FC84ECFEC3F496F4CB7054C0C4F,
+  then 
+  self 
+
+GRAPH L3BossEncounter NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 8750D429463C83C34F0D168497D24AAA,
+
+GRAPH L3BossEncounter NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 82E34D3A4E464E3B51C6E094D8497A3C,
+  then 
+  self 
+
+GRAPH OnStageBegin NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="OnStageBegin")
+  then  -> K2Node_SetVariableOnPersistentFrame_0 1963AAA340AA1C46F0E289B0196246E9,
+
+GRAPH OnStageBegin NODE K2Node_SetVariableOnPersistentFrame_0
+  execute  -> K2Node_FunctionEntry_0 504806F748470AD8FDBE9F846851B2CB,
+  then  -> K2Node_CallFunction_0 3E84F1B54CC989A98F5C4DAB91E34864,
+
+GRAPH OnStageBegin NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_SetVariableOnPersistentFrame_0 5204FFFD4B4C5BA79C715FA0AD28FC37,
+  then 
+  self 
+
+GRAPH L3_ConstructionSign NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 93E2995D4229AF980CB164BC32385464,
+
+GRAPH L3_ConstructionSign NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 5A0A8AD540458581239A0B81ABE5DAA4,
+  then 
+  self 
+
+GRAPH  OnStoryNoteFinished NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName=" OnStoryNoteFinished",MemberGuid=AD8169794B03B2DCEE0C6892F00C7488)
+  then  -> K2Node_SetVariableOnPersistentFrame_0 F651BA454B0624D07A16DFABF6DDEBEA,
+
+GRAPH  OnStoryNoteFinished NODE K2Node_SetVariableOnPersistentFrame_0
+  execute  -> K2Node_FunctionEntry_0 2CB1708F49BAF2FE10ADC59A0A6261C8,
+  then  -> K2Node_CallFunction_0 7B69D3664B2BD7183C77A5A851CA17BC,
+
+GRAPH  OnStoryNoteFinished NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_SetVariableOnPersistentFrame_0 5199DF8448F577F6BEA19F829C62B2FA,
+  then 
+  self 
+
+GRAPH L3_AfterBossIsDefeated NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 31E8E5BC492123B4065D58BF19194287,
+
+GRAPH L3_AfterBossIsDefeated NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 38F792AF43EF53693331DFAD003C7373,
+  then 
+  self 
+
+GRAPH L3_BossRoom_EnableSwitchColi NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 C93E34AE4AED425C36D6CA91E4323B02,
+
+GRAPH L3_BossRoom_EnableSwitchColi NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 674D6A874646D5C65394E6B2B3880B64,
+  then 
+  self 
+
+GRAPH L3_DisableAllISXColiInBossRoom NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 DF15D85941CB8DA48833188F0593E1F5,
+
+GRAPH L3_DisableAllISXColiInBossRoom NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 539C09C74901F3FE36224DA0A3AC0FCB,
+  then 
+  self 
+
+GRAPH L3_SaPosition_InBossRoom NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 B0DBEE3E4B491B57806E3A87BA65E3BE,
+
+GRAPH L3_SaPosition_InBossRoom NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 06A7944042694851ED0EAFAA562A3D87,
+  then 
+  self 
+
+GRAPH L3SewerInitialize NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 47F5F6E945C8A7C9C3ACBBB54C02BD36,
+
+GRAPH L3SewerInitialize NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 89189F554A16EB78BDF1389933E5D582,
+  then 
+  self 
+
+GRAPH L3_SaPosition_Entrance NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 31CA28334B75F0558DB5ECACC7C94234,
+
+GRAPH L3_SaPosition_Entrance NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 75E76CCD4A7E15586D535D892ECB1B63,
+  then 
+  self 
+
+GRAPH L3LeaveToAlley NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 345447864AA66905530916B636A3D290,
+
+GRAPH L3LeaveToAlley NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 A645C0D840AEAB57894C05A1B225F517,
+  then 
+  self 
+
+GRAPH LEAVE2 NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 EF1A598D4A98172EE6E0598A548479E0,
+
+GRAPH LEAVE2 NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 08F647364C709C926994CE97548A5EF3,
+  then 
+  self 
+
+GRAPH L3_SaStandUpOnStairs NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 6F575298415E52359536E49C36B323A9,
+
+GRAPH L3_SaStandUpOnStairs NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 C270A13A425A86FDF3B254B75E5297C9,
+  then 
+  self 
+
+GRAPH L3_CanLeave NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 2A6DCF1B4310B3DBEDA8EFB0820A7CA1,
+
+GRAPH L3_CanLeave NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 5534A6BD4510ED2F2B573B985C489ACA,
+  then 
+  self 
+
+GRAPH L3_SaSitOnStairs NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 DA952D114DE4160DEE105581D98B1F34,
+
+GRAPH L3_SaSitOnStairs NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 44F1E9714EAA647633ADFF98DE1DF611,
+  then 
+  self 
+
+GRAPH OnFinishStairSequence NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 424A2B754B9A9B6080A7EF92960AEDC4,
+
+GRAPH OnFinishStairSequence NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 7711E77C4D8B9B9C35B9F9B23E5CF6E7,
+  then 
+  self 
+
+GRAPH L3_PassThruRoundDoor NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 20DFE995489F817F2274669A5362D169,
+
+GRAPH L3_PassThruRoundDoor NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 6A24920644D2F1849C3ADB85A914DD7E,
+  then 
+  self 
+
+GRAPH L3_HintMailOverdue NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 EE1B28224D747BAC5652C5B89DC10D19,
+
+GRAPH L3_HintMailOverdue NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 D72F7727424DA744DC91AB941313DF36,
+  then 
+  self 
+
+GRAPH On Close Note_L3Overdue NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 0A07E46A4AFFF6D18AF8C8AAE5746237,
+
+GRAPH On Close Note_L3Overdue NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 D1E406A8486E7E12582DF98468D4D20D,
+  then 
+  self 
+
+GRAPH OpenNote_L3Overdue NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 717851D74885F2D9668A08815873B691,
+
+GRAPH OpenNote_L3Overdue NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 92CC6F4340D5EBD4F26A75B4ABA08B62,
+  then 
+  self 
+
+GRAPH OpenNote_L3PoliceMail NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 8AD2B1FA44A65D81A6F6A7A33B9C3C94,
+
+GRAPH OpenNote_L3PoliceMail NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 61F4A8B548E14208C394B898588DB471,
+  then 
+  self 
+
+GRAPH On Close Note_L3PoliceMail NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 804B2991401761374E58E7934D265563,
+
+GRAPH On Close Note_L3PoliceMail NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 2F2CDB5345B1FC8CE0B7F187B0738EFE,
+  then 
+  self 
+
+GRAPH Receive Smart Trigger Call NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPI_LevelManager.BPI_LevelManager_C'",MemberName="Receive Smart Trigger Call",MemberGuid=2778A2D048BBD9D7F7AA4EB2D6830794)
+  then  -> K2Node_SetVariableOnPersistentFrame_0 BF0B9F404DEEDEC97EB1D3A426B63FA2,
+
+GRAPH Receive Smart Trigger Call NODE K2Node_SetVariableOnPersistentFrame_0
+  execute  -> K2Node_FunctionEntry_0 DEB083C849A838F4AFC373A6EEB6819B,
+  then  -> K2Node_CallFunction_0 49DCADB548658FF40485338FB88E7DAF,
+
+GRAPH Receive Smart Trigger Call NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_SetVariableOnPersistentFrame_0 DFE0FF8F4C5F69AB1174C1AF328CE79E,
+  then 
+  self 
+
+GRAPH L3_RoundDoorSwitch NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 F213FDEB4AA4342F4206BABB58A5B91A,
+
+GRAPH L3_RoundDoorSwitch NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 07322034489245972EF15B85A328080E,
+  then 
+  self 
+
+GRAPH L3_OpenRoundDoor NODE K2Node_FunctionEntry_0
+  then  -> K2Node_CallFunction_0 5AD10AB44F9678FD11C7A08935EC5B0B,
+
+GRAPH L3_OpenRoundDoor NODE K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_BPLM_SewerUnderApt",bSelfContext=True)
+  execute  -> K2Node_FunctionEntry_0 B63EAF8947373205AC7285861DDEB612,
+  then 
+  self 
+
+GRAPH UserConstructionScript_MERGED NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+  then  -> K2Node_CallParentFunction_0 0E280D0842D052563234DA946E17716D,
+
+GRAPH UserConstructionScript_MERGED NODE K2Node_CallParentFunction_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="UserConstructionScript",MemberGuid=9ED01EE445AB25E36EAAF9A04AA1921A)
+  execute  -> K2Node_FunctionEntry_0 F27BB87D415224FCD220FB9072CF3741,
+  then 
+  self 
+
+GRAPH L3_After Read Overdue_MERGED NODE K2Node_FunctionEntry_0
+FunctionReference=(MemberName="L3_After Read Overdue")
+  then 

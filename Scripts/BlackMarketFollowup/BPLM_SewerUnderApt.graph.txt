@@ -1,0 +1,1070 @@
+OBJECT /Game/LevelNSequence/In_Level/SewerUnderApt/BPLM_SewerUnderApt.Default__BPLM_SewerUnderApt_C
+SewerEncounter=None
+Stage=None
+L3_Boss=None
+L3_BossTrigger=None
+L3_MonsterEggKillCount=0
+L3_BossEncounterStarted=False
+L3_BossDefeated=False
+L3_CountedEggIds=
+L3_SwitchColi=None
+RoundDoorSwitch=None
+RoundDoor=None
+RoundFence=None
+L3_CheckpointDoorOpened=False
+L3_CheckpointPassedDoor=False
+VTGLevelEntrySequence=None
+Billboard=None
+DefaultSceneRoot=None
+GeneralLevelPhase=NewEnumerator0
+Player Controller=None
+Player Pawn=None
+Player Cinematic=None
+Transition Material=/Script/Engine.Material'/Game/2DArt/ScreenTransition/Masked/askedTransition_s_2black.askedTransition_s_2black'
+GameInstance=None
+ActiveCameraPoint=None
+PreviousViewTarget=None
+bCameraLocked=False
+bHasCameraLockUsedInputLock=False
+TempFoundCameraPoint=None
+bTempFoundCameraPoint=False
+bCameraLockSearchActive=False
+FadeWBP_Time Before Kill=2.000000
+WBP_Transition Type=NewEnumerator0
+WBP_Transition Type for Kill=NewEnumerator0
+Narrative=None
+bBusy=False
+CurrentPriority=0
+TriggerPriorities=()
+PendingTrigger=None
+bForceStopped=False
+CurrentSequencePlayer=None
+NoteComp=None
+PendingNoteAsset=None
+PendingNoteID=None
+AudioManagerRef=None
+bKeepMailReadingDuringStoryNote=True
+bOverrideStageForTesting=False
+TestStage=None
+ExcludedProgressVariables=()
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=False
+bReplicateMovement=False
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=False
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=True
+bBlockInput=False
+bCollideWhenPlacing=False
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=False
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=False
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AlwaysSpawn
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=1.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=None
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=True
+bEditable=True
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH UserConstructionScript
+K2Node_FunctionEntry_0 | Construction Script | 
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_CallParentFunction_0 | Parent: Construction Script | 
+  execute IN  None -> K2Node_FunctionEntry_0.then
+  then OUT  None
+  self IN  None
+
+GRAPH L3_After Read Overdue
+K2Node_FunctionEntry_0 | L3 After Read Overdue | 
+  then OUT  None
+
+GRAPH EventGraph
+K2Node_Event_0 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallParentFunction_0.execute
+K2Node_Event_1 | Event On Stage Begin | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_6.execute
+  Stage OUT None None -> K2Node_VariableSet_6.Stage
+K2Node_SwitchName_3 | Switch on Name | 
+  Default OUT  None
+  execute IN  None -> K2Node_VariableSet_6.then
+  Selection IN None None -> K2Node_VariableSet_6.Output_Get
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L3Sewer OUT  None -> K2Node_CallFunction_37.execute
+K2Node_VariableSet_6 | Set Stage | 
+  execute IN  None -> K2Node_Event_1.then
+  then OUT  None -> K2Node_SwitchName_3.execute
+  Stage IN None None -> K2Node_Event_1.Stage
+  Output_Get OUT None None -> K2Node_SwitchName_3.Selection
+  self IN  None
+K2Node_VariableGet_11 | Get GameInstance | 
+  GameInstance OUT  None -> K2Node_VariableSet_2.self
+  self IN  None
+K2Node_CallParentFunction_0 | Parent: BeginPlay | The Child's Event Begin play overides the Parent, so Add This
+  execute IN  None -> K2Node_Event_0.then
+  then OUT  None -> K2Node_VariableSet_2.execute
+  self IN  None
+K2Node_VariableSet_2 | Set CurrentStage | 
+  execute IN  None -> K2Node_CallParentFunction_0.then
+  then OUT  None
+  CurrentStage IN L3Sewer None
+  Output_Get OUT None None
+  self IN  None -> K2Node_VariableGet_11.GameInstance
+K2Node_Event_6 | Event Receive Smart Trigger Call From BPI Level Manager | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_SwitchName_1.execute
+  Incoming ID OUT None None -> K2Node_SwitchName_1.Selection
+K2Node_SwitchName_1 | Switch on Name | 
+  Default OUT  None
+  execute IN  None -> K2Node_Event_6.then
+  Selection IN None None -> K2Node_Event_6.Incoming ID
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L3_FirstTimeSeeEgg OUT  None -> K2Node_CallFunction_0.execute
+  L3BossEncounter OUT  None -> K2Node_CallFunction_2.execute
+  L3_RoundDoorSwitch OUT  None -> K2Node_CallFunction_10.execute
+  L3_PassThruRoundDoor OUT  None -> K2Node_CallFunction_21.execute
+  LEAVE2 OUT  None -> K2Node_CallFunction_43.execute
+  L3_OpenRoundDoor OUT  None -> K2Node_CallFunction_10.execute
+  L3_ConstructionSign OUT  None -> K2Node_CallFunction_59.execute
+K2Node_CustomEvent_0 | L3_FirstTimeSeeEgg Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_65.execute
+K2Node_CallFunction_0 | L3 First Time See Egg Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.L3_FirstTimeSeeEgg
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_29 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_65.self
+  self IN  None
+K2Node_CallFunction_65 | Begin Dialogue Target is Narrative Component | Comment On Sea Monster Egg
+  execute IN  None -> K2Node_CustomEvent_0.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_29.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Still.L3Sewer_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Still_DialogueNode_NPC_12 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CustomEvent_1 | L3BossEncounter Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_3.execute
+K2Node_CallFunction_2 | L3Boss Encounter Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.L3BossEncounter
+  then OUT  None
+  self IN  None
+K2Node_CustomEvent_2 | L3_AfterBossIsDefeated Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_4.execute
+K2Node_VariableGet_1 | Get SewerEncounter | L3 encounter gate and player egg kill count
+  SewerEncounter OUT  None -> K2Node_CallFunction_3.self -> VTG_WaitBossIntro_K2Node_CallFunction_5.self -> VTG_WaitBossIntro_K2Node_CallFunction_11.self
+  self IN  None
+K2Node_CallFunction_3 | Start Boss Encounter Target is VTGSewer Encounter Component | L3 encounter gate and player egg kill count
+  execute IN  None -> K2Node_CustomEvent_1.then
+  then OUT  None -> K2Node_CallFunction_52.execute
+  self IN  None -> K2Node_VariableGet_1.SewerEncounter
+  bWaitForIntroDialogue IN true None
+  ReturnValue OUT false None
+K2Node_VariableGet_2 | Get L3_MonsterEggKillCount | 
+  L3_MonsterEggKillCount OUT 0 None -> K2Node_PromotableOperator_0.A
+  self IN  None
+K2Node_PromotableOperator_0 | integer >= integer | 
+  A IN  None -> K2Node_VariableGet_2.L3_MonsterEggKillCount
+  B IN 4 None
+  ReturnValue OUT  None -> K2Node_IfThenElse_0.Condition
+  ErrorTolerance IN  None
+K2Node_IfThenElse_0 | Branch | 
+  execute IN  None -> K2Node_VariableSet_9.then
+  Condition IN true None -> K2Node_PromotableOperator_0.ReturnValue
+  then OUT  None -> K2Node_CallFunction_5.execute
+  else OUT  None -> K2Node_CallFunction_11.execute
+K2Node_VariableGet_6 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_5.self -> K2Node_CallFunction_11.self -> VTG_WaitBossIntro_K2Node_CallFunction_5.Narrative -> VTG_WaitBossIntro_K2Node_CallFunction_11.Narrative
+  self IN  None
+K2Node_CallFunction_5 | Begin Dialogue Target is Narrative Component | Comment After Boss About Egg
+  execute IN  None -> K2Node_IfThenElse_0.then
+  then OUT  None -> VTG_WaitBossIntro_K2Node_CallFunction_5.execute
+  self IN  None -> K2Node_VariableGet_6.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Still.L3Sewer_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Still_DialogueNode_NPC_20 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None -> VTG_WaitBossIntro_K2Node_CallFunction_5.bDialogueStarted
+K2Node_CallFunction_11 | Begin Dialogue Target is Narrative Component | Comment On The Eggs
+  execute IN  None -> K2Node_IfThenElse_0.else
+  then OUT  None -> VTG_WaitBossIntro_K2Node_CallFunction_11.execute
+  self IN  None -> K2Node_VariableGet_6.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Still.L3Sewer_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Still_DialogueNode_NPC_19 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None -> VTG_WaitBossIntro_K2Node_CallFunction_11.bDialogueStarted
+K2Node_VariableGet_5 | Get L3_SwitchColi | 
+  L3_SwitchColi OUT  None -> K2Node_CallFunction_7.self
+  self IN  None
+K2Node_CallFunction_20 | Set Actor Location Target is Actor | Interactable
+  execute IN  None -> K2Node_CustomEvent_19.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_4.L3_SwitchColi
+  NewLocation IN 620.597948,16201.361817,-692.829100 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CallFunction_7 | Set Actor Location Target is Actor | Not Interactable
+  execute IN  None -> K2Node_CustomEvent_16.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_5.L3_SwitchColi
+  NewLocation IN 620.597948,16201.361817,-136.747789 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_VariableGet_4 | Get L3_SwitchColi | 
+  L3_SwitchColi OUT  None -> K2Node_CallFunction_20.self
+  self IN  None
+K2Node_CustomEvent_3 | L3_OpenRoundDoor Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_64.execute
+K2Node_CallFunction_9 | L3 Open Round Door Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CustomEvent_4.then
+  then OUT  None
+  self IN  None
+K2Node_CustomEvent_4 | L3_RoundDoorSwitch Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_9.execute
+K2Node_CallFunction_10 | L3 Round Door Switch Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.L3_RoundDoorSwitch -> K2Node_SwitchName_1.L3_OpenRoundDoor
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_21 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_60.self
+  self IN  None
+K2Node_CallFunction_60 | Begin Dialogue Target is Narrative Component | RoundDoorOpen
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_21.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Still.L3Sewer_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Still_DialogueNode_NPC_22 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_VariableGet_15 | Get RoundDoorSwitch | 
+  RoundDoorSwitch OUT  None -> K2Node_VariableGet_8.self
+  self IN  None
+K2Node_CallFunction_6 | Play Animation Target is Skeletal Mesh Component | 
+  execute IN  None -> K2Node_CallFunction_64.then
+  then OUT  None -> K2Node_CallFunction_73.execute
+  self IN  None -> K2Node_VariableGet_8.SkeletalMeshComponent
+  NewAnimToPlay IN  /Game/Blueprints/Actors/Prop/Switch/IndSwitch1_rigged_Anim.IndSwitch1_rigged_Anim
+  bLooping IN false None
+K2Node_VariableGet_8 | Get SkeletalMeshComponent | 
+  SkeletalMeshComponent OUT  None -> K2Node_CallFunction_6.self
+  self IN  None -> K2Node_VariableGet_15.RoundDoorSwitch
+K2Node_CallFunction_13 | Delay | 
+  execute IN  None -> K2Node_CallFunction_73.then
+  then OUT  None -> K2Node_VariableSet_10.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.000000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableGet_12 | Get RoundDoor | 
+  RoundDoor OUT  None -> K2Node_VariableGet_14.self -> K2Node_CallFunction_80.self
+  self IN  None
+K2Node_CallFunction_22 | Play Animation Target is Skeletal Mesh Component | 
+  execute IN  None -> K2Node_VariableSet_10.then
+  then OUT  None -> K2Node_CallFunction_79.execute
+  self IN  None -> K2Node_VariableGet_14.SkeletalMeshComponent
+  NewAnimToPlay IN  /Game/EnvArt/Door/RoundVaultDoor1/RoundDoor_anim_open.RoundDoor_anim_open
+  bLooping IN false None
+K2Node_VariableGet_14 | Get SkeletalMeshComponent | 
+  SkeletalMeshComponent OUT  None -> K2Node_CallFunction_22.self
+  self IN  None -> K2Node_VariableGet_12.RoundDoor
+K2Node_CallFunction_15 | Set Actor Location And Rotation Target is Actor | On Stairs Reading Police Mail
+  execute IN  None -> K2Node_CallFunction_29.then
+  then OUT  None -> K2Node_CallFunction_28.execute
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewLocation IN 440.740319,18518.653237,-470.464923 None
+  NewRotation IN 0.000000,60.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CallFunction_16 | Set Actor Location And Rotation Target is Actor | Sit On Stairs Worrying. Restore Movement In OverdueHint
+  execute IN  None -> K2Node_CallFunction_40.then
+  then OUT  None -> VTG_SetStairBaseIdle.execute
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewLocation IN 184.957982,19074.520681,-248.358112 None
+  NewRotation IN 3.000000,258.000000,359.400000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_VariableGet_23 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_15.self -> K2Node_CallFunction_19.self -> K2Node_CallFunction_16.self -> K2Node_CallFunction_18.self -> K2Node_CallFunction_23.self -> K2Node_Message_1.self -> K2Node_CallFunction_17.self -> VTG_SetStairBaseIdle.Player
+  self IN  None
+K2Node_CallFunction_19 | Force Read Mail Target is BP Player Sa | 
+  execute IN  None -> K2Node_CallFunction_28.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  MailID IN L3_Sewer_PoliceMail None
+K2Node_CallFunction_18 | Set Actor Location And Rotation Target is Actor | Sa Reading Overdue Mail
+  execute IN  None -> K2Node_CallFunction_32.then
+  then OUT  None -> K2Node_Message_1.execute
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewLocation IN 286.708723,19158.191753,-213.994970 None
+  NewRotation IN 0.000000,109.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_Message_1 | Set Base Idle Target is BPI Cine Anm Interface | 
+  execute IN  None -> K2Node_CallFunction_18.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewIdle IN  /Game/Characters/Sa/Anm/Loco/Sa_am_Stand_Idle_02.Sa_am_Stand_Idle_02
+K2Node_CallFunction_17 | Force Read Mail Target is BP Player Sa | 
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  MailID IN L3_Sewer_Overdue None
+K2Node_CustomEvent_17 | On Close Note_L3PoliceMail Custom Event | After read Police Mail, Sa sit on stairs worrying
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_33.execute
+K2Node_CallFunction_12 | Open Story Note Target is BPLM | 
+  execute IN  None -> K2Node_CustomEvent_28.then
+  then OUT  None
+  self IN  None
+  NoteAsset IN  /Game/LevelNSequence/In_Level/L3Apartment/PDA_L3_Apt_PoliceMail.PDA_L3_Apt_PoliceMail
+  NoteID IN L3PoliceMail None
+  ForceReadAll IN false None
+  AddToList IN false None
+K2Node_CustomEvent_28 | OpenNote_L3PoliceMail Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_12.execute
+K2Node_CallFunction_8 | Open Story Note Target is BPLM | 
+  execute IN  None -> K2Node_CustomEvent_29.then
+  then OUT  None
+  self IN  None
+  NoteAsset IN  /Game/LevelNSequence/In_Level/L3Apartment/PDA_L3_Apt_Overdue.PDA_L3_Apt_Overdue
+  NoteID IN L3Overdue None
+  ForceReadAll IN false None
+  AddToList IN false None
+K2Node_CustomEvent_29 | OpenNote_L3Overdue Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_8.execute
+K2Node_CustomEvent_30 | On Close Note_L3Overdue Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_35.execute
+K2Node_VariableGet_57 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_62.self -> K2Node_CallFunction_76.self
+  self IN  None
+K2Node_VariableGet_62 | Get HintLayerRef | 
+  HintLayerRef OUT  None -> K2Node_CallFunction_71.self
+  self IN  None -> K2Node_VariableGet_57.Player Pawn
+K2Node_CallFunction_71 | Show Hint Target is WBP Hint Layer | 
+  execute IN  None -> K2Node_CallFunction_76.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_62.HintLayerRef
+  ActionName IN OpenTerminal None
+  HintDescription IN   None
+  HintNewMail? IN true None
+K2Node_CallFunction_76 | Set Mail Data Target is BP Player Sa | 
+  execute IN  None -> K2Node_CallFunction_54.then
+  then OUT  None -> K2Node_CallFunction_71.execute
+  self IN  None -> K2Node_VariableGet_57.Player Pawn
+  MailID IN L3_Sewer_Overdue None
+  NewMail? IN true None
+K2Node_VariableGet_43 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_74.self -> K2Node_CallFunction_45.self
+  self IN  None
+K2Node_CallFunction_74 | Begin Dialogue Target is Narrative Component | After Read Police Mail. Hint Mail Overdue
+  execute IN  None -> K2Node_CallFunction_57.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_43.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3SaApartment_Day1/L3_SaApartmentD1.L3_SaApartmentD1_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3_SaApartmentD1_AfterReadPoliceNote None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CallFunction_45 | Begin Dialogue Target is Narrative Component | After Read Overdue
+  execute IN  None -> K2Node_CallFunction_77.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_43.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3SaApartment_Day1/L3_SaApartmentD1.L3_SaApartmentD1_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3_SaApartmentD1_AfterReadOvberdue None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+EdGraphNode_Comment_22 | Mail | Mail
+K2Node_CallFunction_77 | Delay | 
+  execute IN  None -> K2Node_CallFunction_41.then
+  then OUT  None -> K2Node_CallFunction_45.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.000000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_78 | Screen Transition Short Target is BPLM | 
+  execute IN  None -> K2Node_CallFunction_35.then
+  then OUT  None -> K2Node_CallFunction_41.execute
+  self IN  None
+K2Node_VariableGet_18 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_35.self
+  self IN  None
+K2Node_CallFunction_35 | Try Exit Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_CustomEvent_30.then
+  then OUT  None -> K2Node_CallFunction_78.execute
+  self IN  None -> K2Node_VariableGet_18.Narrative
+EdGraphNode_Comment_24 | Police And Overdue | Police And Overdue
+K2Node_CallFunction_36 | On Close Note L3Police Mail Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_2.L3PoliceMail
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_84 | On Close Note L3Overdue Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_2.L3Overdue
+  then OUT  None
+  self IN  None
+K2Node_SwitchName_2 | Switch on Name | On Note closed Events
+  execute IN  None -> K2Node_Event_3.then
+  Selection IN None None -> K2Node_Event_3.NoteID
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L3ItemDescription OUT  None
+  L3PoliceMail OUT  None -> K2Node_CallFunction_36.execute
+  L3Overdue OUT  None -> K2Node_CallFunction_84.execute
+K2Node_CustomEvent_5 | L3_HintMailOverdue Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_54.execute
+K2Node_CustomEvent_8 | L3_PassThruRoundDoor Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_11.execute
+K2Node_CallFunction_21 | L3 Pass Thru Round Door Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.L3_PassThruRoundDoor
+  then OUT  None
+  self IN  None
+K2Node_VariableGet_9 | Get RoundDoor | 
+  RoundDoor OUT  None -> K2Node_VariableGet_10.self
+  self IN  None
+K2Node_CallFunction_14 | Play Animation Target is Skeletal Mesh Component | 
+  execute IN  None -> K2Node_CallFunction_27.then
+  then OUT  None -> K2Node_CallFunction_23.execute
+  self IN  None -> K2Node_VariableGet_10.SkeletalMeshComponent
+  NewAnimToPlay IN  /Game/EnvArt/Door/RoundVaultDoor1/Anm_RoundDoor_Closed.Anm_RoundDoor_Closed
+  bLooping IN false None
+K2Node_VariableGet_10 | Get SkeletalMeshComponent | 
+  SkeletalMeshComponent OUT  None -> K2Node_CallFunction_14.self
+  self IN  None -> K2Node_VariableGet_9.RoundDoor
+EdGraphNode_Comment_1 | Sa After Pass thru the Round Gate | Sa After Pass thru the Round Gate
+K2Node_CallFunction_23 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_14.then
+  then OUT  None -> K2Node_Knot_2.InputPin
+  self IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewLocation IN 429.181560,17699.195886,-605.674586 None
+  NewRotation IN 0.000000,92.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CallFunction_27 | Screen Transition Short Target is BPLM | 
+  execute IN  None -> K2Node_VariableSet_4.then
+  then OUT  None -> K2Node_CallFunction_14.execute
+  self IN  None
+K2Node_CallFunction_25 | Create Level Sequence Player | 
+  execute IN  None -> K2Node_Knot_0.OutputPin
+  then OUT  None -> K2Node_CallFunction_26.execute
+  self IN  /Script/LevelSequence.Default__LevelSequencePlayer
+  WorldContextObject IN  None
+  LevelSequence IN  /Game/LevelNSequence/In_Level/SewerUnderApt/L3Sewer/LS_L3Sewer_SaGoUpStairs.LS_L3Sewer_SaGoUpStairs
+  Settings IN  None
+  OutActor OUT  None
+  ReturnValue OUT  None -> K2Node_CallFunction_26.self -> K2Node_AssignDelegate_0.self
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_1.OutputPin
+  OutputPin OUT  None -> K2Node_CallFunction_25.execute
+K2Node_Knot_1 | Reroute Node | 
+  InputPin IN  None -> K2Node_Knot_2.OutputPin
+  OutputPin OUT  None -> K2Node_Knot_0.InputPin
+K2Node_CallFunction_26 | Play Target is Movie Scene Sequence Player | LockInput. DisableMovement
+  execute IN  None -> K2Node_CallFunction_25.then
+  then OUT  None -> K2Node_AssignDelegate_0.execute
+  self IN  None -> K2Node_CallFunction_25.ReturnValue
+K2Node_CustomEvent_9 | OnFinishStairSequence Custom Event | 
+  OutputDelegate OUT  None -> K2Node_AssignDelegate_0.Delegate
+  then OUT  None -> K2Node_CallFunction_29.execute
+K2Node_AssignDelegate_0 | Bind Event to On Finished | 
+  execute IN  None -> K2Node_CallFunction_26.then
+  then OUT  None
+  self IN  None -> K2Node_CallFunction_25.ReturnValue
+  Delegate IN  None -> K2Node_CustomEvent_9.OutputDelegate
+K2Node_CallFunction_29 | Screen Transition Short Target is BPLM | 
+  execute IN  None -> K2Node_CustomEvent_9.then
+  then OUT  None -> K2Node_CallFunction_15.execute
+  self IN  None
+K2Node_CallFunction_28 | Delay | 
+  execute IN  None -> K2Node_CallFunction_15.then
+  then OUT  None -> K2Node_CallFunction_19.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableSet_4 | Set Narrative_ReleaseCamWhenEnd? | Prevent Cam Quit
+  execute IN  None -> K2Node_CallFunction_55.then
+  then OUT  None -> K2Node_CallFunction_27.execute
+  Narrative_ReleaseCamWhenEnd? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_VariableGet_16.Player Pawn
+K2Node_VariableGet_16 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableSet_4.self
+  self IN  None
+K2Node_Knot_2 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallFunction_23.then
+  OutputPin OUT  None -> K2Node_Knot_1.InputPin
+K2Node_CallFunction_39 | Screen Transition Short Target is BPLM | 
+  execute IN  None -> K2Node_VariableSet_8.then
+  then OUT  None -> K2Node_CallFunction_40.execute
+  self IN  None
+K2Node_CustomEvent_10 | L3_SaSitOnStairs Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_5.execute
+K2Node_CallFunction_40 | Lock Camera by ID Target is BPLM | 
+  execute IN  None -> K2Node_CallFunction_39.then
+  then OUT  None -> K2Node_CallFunction_16.execute
+  self IN  None
+  CameraID IN L3StairSaSit1 None
+K2Node_CallFunction_33 | L3 Sa Sit on Stairs Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CustomEvent_17.then
+  then OUT  None -> K2Node_CallFunction_57.execute
+  self IN  None
+K2Node_CustomEvent_11 | L3_CanLeave Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_81.execute
+K2Node_VariableGet_17 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_34.self
+  self IN  None
+K2Node_CallFunction_34 | Sa Restore Input Target is BP Player Sa | 
+  execute IN  None -> VTG_CanLeaveReleaseCamera.then
+  then OUT  None -> K2Node_CallFunction_56.execute
+  self IN  None -> K2Node_VariableGet_17.Player Pawn
+K2Node_VariableGet_66 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_81.self
+  self IN  None
+K2Node_CallFunction_81 | Try Exit Dialogue Target is Narrative Component | 
+  execute IN  None -> K2Node_CustomEvent_11.then
+  then OUT  None -> K2Node_CallFunction_42.execute
+  self IN  None -> K2Node_VariableGet_66.Narrative
+K2Node_CallFunction_32 | Lock Camera by ID Target is BPLM | 
+  execute IN  None -> K2Node_CallFunction_24.then
+  then OUT  None -> K2Node_CallFunction_18.execute
+  self IN  None
+  CameraID IN L3StairSaSit2 None
+K2Node_CustomEvent_12 | L3_SaStandUpOnStairs Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_VariableSet_0.execute
+K2Node_CallFunction_24 | Screen Transition Short Target is BPLM | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_CallFunction_32.execute
+  self IN  None
+K2Node_CallFunction_41 | L3 Sa Stand Up on Stairs Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CallFunction_78.then
+  then OUT  None -> K2Node_CallFunction_77.execute
+  self IN  None
+K2Node_CallFunction_42 | Delay | 
+  execute IN  None -> K2Node_CallFunction_81.then
+  then OUT  None -> VTG_CanLeaveReleaseCamera.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CustomEvent_13 | LEAVE2 Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_SwitchName_0.execute
+K2Node_CallFunction_43 | LEAVE2 Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.LEAVE2
+  then OUT  None
+  self IN  None
+EdGraphNode_Comment_2 | L3 | L3
+K2Node_SwitchName_0 | Switch on Name | 
+  Default OUT  None
+  execute IN  None -> K2Node_CustomEvent_13.then
+  Selection IN None None -> K2Node_VariableGet_19.Stage
+  NotEqual_NameName IN  /Script/Engine.Default__KismetMathLibrary
+  L3Sewer OUT  None -> K2Node_CallFunction_46.execute
+K2Node_VariableGet_19 | Get Stage | 
+  Stage OUT None None -> K2Node_SwitchName_0.Selection
+  self IN  None
+K2Node_CustomEvent_14 | L3LeaveToAlley Custom Event | Leave
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_72.execute
+K2Node_CallFunction_46 | L3Leave to Alley Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_0.L3Sewer
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_47 | Open Level with Stage | 
+  execute IN  None -> K2Node_CallFunction_72.then
+  then OUT  None
+  self IN  /Script/Vertigo.Default__VTGLevelStatics
+  WorldContextObject IN  None
+  LevelName IN Sa_AptDownAlley None
+  Stage IN L3Day1 None
+  bAbsolute IN true None
+  Options IN  None
+EdGraphNode_Comment_3 | Boss LockCam | Boss LockCam
+K2Node_CallFunction_48 | Delay | 
+  execute IN  None -> K2Node_CustomEvent_22.then
+  then OUT  None -> K2Node_CallFunction_66.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CustomEvent_6 | L3_SaPosition_Entrance Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_31.execute
+K2Node_VariableGet_22 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_31.self
+  self IN  None
+K2Node_CallFunction_31 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CustomEvent_6.then
+  then OUT  None -> K2Node_CallFunction_30.execute
+  self IN  None -> K2Node_VariableGet_22.Player Pawn
+  NewLocation IN 753.750308,6633.399518,21.502550 None
+  NewRotation IN 0.000000,181.000000,0.000000 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CustomEvent_7 | L3SewerInitialize Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_38.execute
+K2Node_CallFunction_37 | L3Sewer Initialize Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_3.L3Sewer
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_38 | L3 Sa Position Entrance Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CustomEvent_7.then
+  then OUT  None -> K2Node_CallFunction_70.execute
+  self IN  None
+K2Node_CallFunction_55 | Set Player Story Combat Lock Target is VTGLevel Manager Base | 
+  execute IN  None -> K2Node_VariableSet_11.then
+  then OUT  None -> K2Node_VariableSet_4.execute
+  self IN  None
+  Enabled IN true None
+  ReturnValue OUT false None
+K2Node_CallFunction_49 | Set Actor Location Target is Actor | Interactable
+  execute IN  None
+  then OUT  None
+  self IN  None
+  NewLocation IN 450.996256,16689.491630,-590.609932 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CallFunction_50 | Set Actor Location Target is Actor | NotInteractable
+  execute IN  None
+  then OUT  None
+  self IN  None
+  NewLocation IN 450.996259,16689.491630,-15.036730 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CustomEvent_15 | L3_SaPosition_InBossRoom Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_51.execute
+K2Node_VariableGet_7 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_CallFunction_51.self
+  self IN  None
+K2Node_CallFunction_51 | Set Actor Location And Rotation Target is Actor | 
+  execute IN  None -> K2Node_CustomEvent_15.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_7.Player Pawn
+  NewLocation IN 365.502858,14573.969159,-675.303536 None
+  NewRotation IN 0, 0, 0 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CustomEvent_16 | L3_DisableAllISXColiInBossRoom Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_7.execute
+K2Node_CallFunction_52 | L3 Disable All ISXColi in Boss Room Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CallFunction_3.then
+  then OUT  None -> K2Node_VariableSet_9.execute
+  self IN  None
+K2Node_CustomEvent_19 | L3_BossRoom_EnableSwitchColi Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_20.execute
+K2Node_CallFunction_53 | L3 Boss Room Enable Switch Coli Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CallFunction_4.then
+  then OUT  None
+  self IN  None
+K2Node_CallFunction_64 | Set Player Story Combat Lock Target is VTGLevel Manager Base | 
+  execute IN  None -> K2Node_CustomEvent_3.then
+  then OUT  None -> K2Node_CallFunction_6.execute
+  self IN  None
+  Enabled IN true None
+  ReturnValue OUT false None
+EdGraphNode_Comment_0 | Unused ISX | Unused ISX
+K2Node_Knot_5 | Reroute Node | 
+  InputPin IN  None
+  OutputPin OUT  None
+EdGraphNode_Comment_4 | TEST | TEST
+EdGraphNode_Comment_5 | TEST | TEST
+K2Node_VariableGet_27 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_28.self
+  self IN  None
+K2Node_CallFunction_58 | Set Movement Mode Target is Character Movement Component | Restore Movement
+  execute IN  None
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_28.CharacterMovement
+  NewMovementMode IN MOVE_Walking None
+  NewCustomMode IN 0 None
+K2Node_VariableGet_28 | Get CharacterMovement | 
+  CharacterMovement OUT  None -> K2Node_CallFunction_58.self
+  self IN  None -> K2Node_VariableGet_27.Player Pawn
+K2Node_VariableGet_13 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableGet_24.self
+  self IN  None
+K2Node_CallFunction_56 | Set Movement Mode Target is Character Movement Component | Restore Movement
+  execute IN  None -> K2Node_CallFunction_34.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_24.CharacterMovement
+  NewMovementMode IN MOVE_Walking None
+  NewCustomMode IN 0 None
+K2Node_VariableGet_24 | Get CharacterMovement | 
+  CharacterMovement OUT  None -> K2Node_CallFunction_56.self
+  self IN  None -> K2Node_VariableGet_13.Player Pawn
+K2Node_Event_3 | Event  on Story Note Finished | Parent BPLM Note-close callback. Route NoteID to this level's story continuation.
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_SwitchName_2.execute
+  NoteID OUT None None -> K2Node_SwitchName_2.Selection
+VTG_CanLeaveReleaseCamera | Release Camera Lock Target is BPLM | Release the BPLM camera's input lock, cinematic flag and collision override before returning gameplay.
+  execute IN  None -> K2Node_CallFunction_42.then
+  then OUT  None -> K2Node_CallFunction_34.execute
+  self IN  None
+K2Node_CallFunction_54 | Delay | 
+  execute IN  None -> K2Node_CustomEvent_5.then
+  then OUT  None -> K2Node_CallFunction_76.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 1.000000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_CallFunction_57 | Delay | 
+  execute IN  None -> K2Node_CallFunction_33.then
+  then OUT  None -> K2Node_CallFunction_74.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.500000 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+K2Node_VariableSet_5 | Set WBP_Transition Type | 
+  execute IN  None -> K2Node_CustomEvent_10.then
+  then OUT  None -> K2Node_VariableSet_7.execute
+  WBP_Transition Type IN NewEnumerator1 None
+  Output_Get OUT NewEnumerator0 None
+  self IN  None
+K2Node_VariableSet_7 | Set WBP_Transition Type for Kill | 
+  execute IN  None -> K2Node_VariableSet_5.then
+  then OUT  None -> K2Node_VariableSet_8.execute
+  WBP_Transition Type for Kill IN NewEnumerator1 None
+  Output_Get OUT NewEnumerator0 None
+  self IN  None
+K2Node_VariableSet_8 | Set Transition Material | 
+  execute IN  None -> K2Node_VariableSet_7.then
+  then OUT  None -> K2Node_CallFunction_39.execute
+  Transition Material IN  /Game/2DArt/ScreenTransition/Masked/MaskedTransition_m_4black.MaskedTransition_m_4black
+  Output_Get OUT  None
+  self IN  None
+K2Node_VariableSet_0 | Set WBP_Transition Type | 
+  execute IN  None -> K2Node_CustomEvent_12.then
+  then OUT  None -> K2Node_VariableSet_1.execute
+  WBP_Transition Type IN NewEnumerator0 None
+  Output_Get OUT NewEnumerator0 None
+  self IN  None
+K2Node_VariableSet_1 | Set WBP_Transition Type for Kill | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None -> K2Node_VariableSet_3.execute
+  WBP_Transition Type for Kill IN NewEnumerator0 None
+  Output_Get OUT NewEnumerator0 None
+  self IN  None
+K2Node_VariableSet_3 | Set Transition Material | 
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None -> K2Node_CallFunction_24.execute
+  Transition Material IN  /Game/2DArt/ScreenTransition/Masked/askedTransition_s_2black.askedTransition_s_2black
+  Output_Get OUT  None
+  self IN  None
+VTG_SetStairBaseIdle | Set Player Base Idle | Instant is opt-in: interrupt the previous terminal montage and evaluate the new idle immediately. False preserves ordinary montage/blend behavior.
+  execute IN  None -> K2Node_CallFunction_16.then
+  then OUT  None
+  self IN  /Script/Vertigo.Default__VTGPlayerAnimationLibrary
+  Player IN  None -> K2Node_VariableGet_23.Player Pawn
+  NewIdle IN  /Game/LevelNSequence/In_Level/L3Apartment/ANM/am_LSANM_L3_Sa_SitChairLowerHead.am_LSANM_L3_Sa_SitChairLowerHead
+  Instant IN true None
+  ReturnValue OUT false None
+K2Node_VariableGet_20 | Get RoundFence | 
+  RoundFence OUT  None -> K2Node_CallFunction_30.self
+  self IN  None
+K2Node_CallFunction_30 | Set Actor Location Target is Actor | Set Fence 
+  execute IN  None -> K2Node_CallFunction_31.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_20.RoundFence
+  NewLocation IN 431.340695,12980.735886,-749.559192 None
+  bSweep IN false None
+  SweepHitResult OUT  None
+  bTeleport IN false None
+  ReturnValue OUT false None
+K2Node_CustomEvent_18 | L3_ConstructionSign Custom Event | L3 Interest Point_Construction Sign
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_1.execute
+K2Node_CallFunction_59 | L3 Construction Sign Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_SwitchName_1.L3_ConstructionSign
+  then OUT  None
+  self IN  None
+EdGraphNode_Comment_6 | Collision | Collision
+K2Node_VariableGet_0 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_1.self
+  self IN  None
+K2Node_CallFunction_1 | Begin Dialogue Target is Narrative Component | RoundDoorOpen
+  execute IN  None -> K2Node_CustomEvent_18.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_0.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Still.L3Sewer_Still_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Still_DialogueNode_NPC_28 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_VariableGet_25 | Get Player Pawn | 
+  Player Pawn OUT  None -> K2Node_VariableSet_9.self
+  self IN  None
+K2Node_VariableSet_9 | Set Narrative_ReleaseCamWhenEnd? | 
+  execute IN  None -> K2Node_CallFunction_52.then
+  then OUT  None -> K2Node_IfThenElse_0.execute
+  Narrative_ReleaseCamWhenEnd? IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_VariableGet_25.Player Pawn
+K2Node_CallFunction_61 | L3 After Boss Is Defeated Target is BPLM Sewer Under Apt | 
+  execute IN  None
+  then OUT  None -> K2Node_CallFunction_62.execute
+  self IN  None
+K2Node_CallFunction_62 | L3 Sa Position in Boss Room Target is BPLM Sewer Under Apt | 
+  execute IN  None -> K2Node_CallFunction_61.then
+  then OUT  None -> K2Node_CallFunction_63.execute
+  self IN  None
+K2Node_VariableGet_26 | Get L3_Boss | 
+  L3_Boss OUT  None -> K2Node_CallFunction_63.self
+  self IN  None
+K2Node_CallFunction_63 | Destroy Actor Target is Actor | 
+  execute IN  None -> K2Node_CallFunction_62.then
+  then OUT  None -> K2Node_CallFunction_44.execute
+  self IN  None -> K2Node_VariableGet_26.L3_Boss
+K2Node_CallFunction_44 | Set Player Story Combat Lock Target is VTGLevel Manager Base | 
+  execute IN  None -> K2Node_CallFunction_63.then
+  then OUT  None
+  self IN  None
+  Enabled IN true None
+  ReturnValue OUT false None
+EdGraphNode_Comment_7 | TEST | TEST
+K2Node_VariableGet_30 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_66.self
+  self IN  None
+K2Node_CallFunction_66 | Begin Dialogue Target is Narrative Component | Freemove Comment
+  execute IN  None -> K2Node_CallFunction_48.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_30.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Freemove.L3Sewer_Freemove_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Freemove_Comment None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+EdGraphNode_Comment_8 | LEAVE | LEAVE
+EdGraphNode_Comment_9 | Position | Position
+EdGraphNode_Comment_10 | EnemyRelated | EnemyRelated
+EdGraphNode_Comment_11 | Door | Door
+K2Node_VariableGet_3 | Get Narrative | 
+  Narrative OUT  None -> K2Node_CallFunction_4.self
+  self IN  None
+K2Node_CallFunction_4 | Begin Dialogue Target is Narrative Component | Freemove Comment
+  execute IN  None -> K2Node_CustomEvent_2.then
+  then OUT  None -> K2Node_CallFunction_53.execute
+  self IN  None -> K2Node_VariableGet_3.Narrative
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/L3Sewer/L3Sewer_Freemove.L3Sewer_Freemove_C
+  PlayParams IN (StartFromID="",Priority=-1) None
+  PlayParams_StartFromID IN L3Sewer_Freemove_DialogueNode_NPC_4 None
+  PlayParams_Priority IN -1 None
+  ReturnValue OUT false None
+K2Node_CustomEvent_20 | VTG_ResumeSewerBossFight Custom Event | VTG alley trigger lifecycle
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_67.execute
+K2Node_CustomEvent_21 | VTG_ResumeAfterSewerBossFight Custom Event | VTG alley trigger lifecycle
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_68.execute
+K2Node_CallFunction_67 | Restore Encounter Checkpoint Scene Target is VTGSewer Encounter Component | VTG alley trigger lifecycle
+  execute IN  None -> K2Node_CustomEvent_20.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_31.SewerEncounter
+K2Node_VariableGet_31 | Get SewerEncounter | VTG alley trigger lifecycle
+  SewerEncounter OUT  None -> K2Node_CallFunction_67.self
+  self IN  None
+K2Node_CallFunction_68 | Restore Encounter Checkpoint Scene Target is VTGSewer Encounter Component | VTG alley trigger lifecycle
+  execute IN  None -> K2Node_CustomEvent_21.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_32.SewerEncounter
+K2Node_VariableGet_32 | Get SewerEncounter | VTG alley trigger lifecycle
+  SewerEncounter OUT  None -> K2Node_CallFunction_68.self
+  self IN  None
+K2Node_VariableSet_10 | Set L3_CheckpointDoorOpened | VTG alley trigger lifecycle
+  execute IN  None -> K2Node_CallFunction_13.then
+  then OUT  None -> K2Node_CallFunction_22.execute
+  L3_CheckpointDoorOpened IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableSet_11 | Set L3_CheckpointPassedDoor | VTG alley trigger lifecycle
+  execute IN  None -> K2Node_CustomEvent_8.then
+  then OUT  None -> K2Node_CallFunction_55.execute
+  L3_CheckpointPassedDoor IN true None
+  Output_Get OUT false None
+  self IN  None
+K2Node_CustomEvent_22 | L3_FreemoveCommentOnEgg Custom Event | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallFunction_48.execute
+K2Node_CallFunction_70 | Play Sound 2D | 
+  execute IN  None -> K2Node_CallFunction_38.then
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/Doors_SciFi/Wavs/Door_Scifi_Small_03_Close_Wav.Door_Scifi_Small_03_Close_Wav
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.700000 None
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  bIsUISound IN true None
+K2Node_CallFunction_72 | Play Sound 2D | 
+  execute IN  None -> K2Node_CustomEvent_14.then
+  then OUT  None -> K2Node_CallFunction_47.execute
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/Doors_SciFi/Wavs/Door_Scifi_Small_03_Open_Wav.Door_Scifi_Small_03_Open_Wav
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  bIsUISound IN true None
+K2Node_CallFunction_73 | Play Sound 2D | 
+  execute IN  None -> K2Node_CallFunction_6.then
+  then OUT  None -> K2Node_CallFunction_13.execute
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/PuzzleButtons/cues/Lever_Designed_4Thick.Lever_Designed_4Thick
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  bIsUISound IN true None
+K2Node_CallFunction_79 | Play Sound at Location | 
+  execute IN  None -> K2Node_CallFunction_22.then
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  Sound IN  /Game/SFX/0InLevel/Sewer/445099__lezaarth__vault-2.445099__lezaarth__vault-2
+  Location IN 0, 0, 0 None -> K2Node_CallFunction_80.ReturnValue
+  Rotation IN 0, 0, 0 None
+  VolumeMultiplier IN 1.000000 None
+  PitchMultiplier IN 1.000000 None
+  StartTime IN 0.000000 None
+  AttenuationSettings IN  /Game/SFX/Sound/Attenuation/SA_General.SA_General
+  ConcurrencySettings IN  None
+  OwningActor IN  None
+  InitialParams IN  None
+K2Node_CallFunction_80 | Get Actor Location Target is Actor | 
+  self IN  None -> K2Node_VariableGet_12.RoundDoor
+  ReturnValue OUT 0, 0, 0 None -> K2Node_CallFunction_79.Location
+VTG_WaitBossIntro_K2Node_CallFunction_5 | Wait for Boss Intro Dialogue Target is VTGSewer Encounter Component | 
+  execute IN  None -> K2Node_CallFunction_5.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_1.SewerEncounter
+  Narrative IN  None -> K2Node_VariableGet_6.Narrative
+  bDialogueStarted IN false None -> K2Node_CallFunction_5.ReturnValue
+VTG_WaitBossIntro_K2Node_CallFunction_11 | Wait for Boss Intro Dialogue Target is VTGSewer Encounter Component | 
+  execute IN  None -> K2Node_CallFunction_11.then
+  then OUT  None
+  self IN  None -> K2Node_VariableGet_1.SewerEncounter
+  Narrative IN  None -> K2Node_VariableGet_6.Narrative
+  bDialogueStarted IN false None -> K2Node_CallFunction_11.ReturnValue

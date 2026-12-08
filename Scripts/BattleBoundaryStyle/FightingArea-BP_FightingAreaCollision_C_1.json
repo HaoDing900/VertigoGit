@@ -1,0 +1,74 @@
+{
+  "actor": "/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1",
+  "label": "BP_FightingAreaCollision",
+  "transform": "<Struct 'Transform' (0x000002B5344D4690) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794100, y: 2140.897591, z: 158.314511}, scale3d: {x: 0.912754, y: 0.959524, z: 0.959524}}>",
+  "components": [
+    {
+      "name": "DefaultSceneRoot",
+      "class": "SceneComponent",
+      "relative": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794100, y: 2140.897591, z: 158.314511}, scale3d: {x: 0.912754, y: 0.959524, z: 0.959524}}>",
+      "world": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794100, y: 2140.897591, z: 158.314511}, scale3d: {x: 0.912754, y: 0.959524, z: 0.959524}}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57811060) {x: -352.794100, y: 2140.897591, z: 158.314511}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57811078) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57811090) {x: 0.912754, y: 0.959524, z: 0.959524}>"
+    },
+    {
+      "name": "BillboardComponent_1",
+      "class": "BillboardComponent",
+      "relative": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 0.000000, y: 0.000000, z: 0.000000}, scale3d: {x: 0.500000, y: 0.500000, z: 0.500000}}>",
+      "world": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794100, y: 2140.897591, z: 158.314511}, scale3d: {x: 0.500000, y: 0.500000, z: 0.500000}}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57E5CC60) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57E5CC78) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57E5CC90) {x: 0.500000, y: 0.500000, z: 0.500000}>"
+    },
+    {
+      "name": "Box",
+      "class": "BoxComponent",
+      "relative": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -13.909649, y: -666.245042, z: 250.000001}, scale3d: {x: 22.284103, y: 1.000000, z: 11.435830}}>",
+      "world": "<Struct 'Transform' (0x000002B57E8388D0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -365.490183, y: 1501.619380, z: 398.195551}, scale3d: {x: 20.339897, y: 0.959524, z: 10.972955}}>",
+      "box_extent": "<Struct 'Vector' (0x0000066F57E5D848) {x: 32.000000, y: 32.000000, z: 32.000000}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57E5D360) {x: -13.909649, y: -666.245042, z: 250.000001}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57E5D378) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57E5D390) {x: 22.284103, y: 1.000000, z: 11.435830}>"
+    },
+    {
+      "name": "B_SquareZoneRed_Decal",
+      "class": "ChildActorComponent",
+      "relative": "<Struct 'Transform' (0x000002B5344D43C0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 0.000000, y: 0.000000, z: 0.000000}, scale3d: {x: 6.481453, y: 6.481453, z: 6.481453}}>",
+      "world": "<Struct 'Transform' (0x000002B5344D43C0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794100, y: 2140.897591, z: 158.314511}, scale3d: {x: 5.915970, y: 6.219111, z: 6.219111}}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F60D0BE60) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F60D0BE78) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F60D0BE90) {x: 6.481453, y: 6.481453, z: 6.481453}>"
+    },
+    {
+      "name": "Box1",
+      "class": "BoxComponent",
+      "relative": "<Struct 'Transform' (0x000002B5344D43C0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -651.774954, y: -0.000022, z: 167.858120}, scale3d: {x: 0.242302, y: 20.210110, z: 6.705059}}>",
+      "world": "<Struct 'Transform' (0x000002B5344D43C0) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -947.704063, y: 2140.897570, z: 319.378432}, scale3d: {x: 0.221162, y: 19.392088, z: 6.433666}}>",
+      "box_extent": "<Struct 'Vector' (0x0000066F57832948) {x: 32.000000, y: 32.000000, z: 32.000000}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57832460) {x: -651.774954, y: -0.000022, z: 167.858120}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57832478) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57832490) {x: 0.242302, y: 20.210110, z: 6.705059}>"
+    },
+    {
+      "name": "Box2",
+      "class": "BoxComponent",
+      "relative": "<Struct 'Transform' (0x000002B5344D4450) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 666.378123, y: -0.000002, z: 212.536326}, scale3d: {x: 0.565291, y: 20.736504, z: 8.539865}}>",
+      "world": "<Struct 'Transform' (0x000002B5344D4450) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 255.444959, y: 2140.897590, z: 362.248250}, scale3d: {x: 0.515971, y: 19.897176, z: 8.194207}}>",
+      "box_extent": "<Struct 'Vector' (0x0000066F57833048) {x: 32.000000, y: 32.000000, z: 32.000000}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57832B60) {x: 666.378123, y: -0.000002, z: 212.536326}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57832B78) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57832B90) {x: 0.565291, y: 20.736504, z: 8.539865}>"
+    },
+    {
+      "name": "Box3",
+      "class": "BoxComponent",
+      "relative": "<Struct 'Transform' (0x000002B5344D4570) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -0.000002, y: 123.364020, z: 559.292345}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>",
+      "world": "<Struct 'Transform' (0x000002B5344D4570) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -352.794102, y: 2259.268348, z: 694.969025}, scale3d: {x: 0.912754, y: 0.959524, z: 0.959524}}>",
+      "box_extent": "<Struct 'Vector' (0x0000066F57833748) {x: 32.000000, y: 32.000000, z: 32.000000}>",
+      "relative_location": "<Struct 'Vector' (0x0000066F57833260) {x: -0.000002, y: 123.364020, z: 559.292345}>",
+      "relative_rotation": "<Struct 'Rotator' (0x0000066F57833278) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "relative_scale3d": "<Struct 'Vector' (0x0000066F57833290) {x: 1.000000, y: 1.000000, z: 1.000000}>"
+    }
+  ]
+}

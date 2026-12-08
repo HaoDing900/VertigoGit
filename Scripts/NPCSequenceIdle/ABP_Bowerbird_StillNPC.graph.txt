@@ -1,0 +1,347 @@
+AnimGraphNode_Root_0
+  Result IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_Slot_5 25B1C4844EC420CB542996A968E2C82E,
+AnimGraphNode_StateMachine_1
+  Sequence IN None -> K2Node_VariableGet_1 BB9780154A49179AACEB5C934E697EA6,
+  Pose OUT  -> AnimGraphNode_StateResult_0 2737312A4F56777F541E1BBD1E72D386,
+  Result IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_SequencePlayer_1 8733DD6E464142618344098F0FD76829,
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  Base Idle Anm OUT  -> AnimGraphNode_SequencePlayer_1 B22CF8364341D38C448E17AEB3A206F3,
+  self IN  -> 
+  In IN  -> AnimStateEntryNode_0 741434AA4877C28879B14793A1EE7B4B,
+  Out OUT  -> 
+  Entry OUT  -> AnimStateNode_0 3879D4344155E567FCB2D180A4196A89,
+NodeComment="BaseIdleAnm"
+  Pose OUT  -> AnimGraphNode_SaveCachedPose_0 FB232D9B441C4C00C2727B82376E8718,
+AnimGraphNode_BlendListByBool_0
+  BlendPose_0 IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_Slot_10 567153BC4E32AA034D979DA6AAA67544,
+  BlendPose_1 IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_UseCachedPose_5 A13C9E3B47383130A4DDD9AC5F9E68B4,
+  BlendTime_0 IN 0.100000 -> 
+  BlendTime_1 IN 0.100000 -> 
+  bActiveValue IN False -> K2Node_VariableGet_1 6378E8A54BD5941DBA24718F4CAB6DE6,
+  Pose OUT  -> AnimGraphNode_Slot_5 7C73254D48E919A2D552E68DD58542D7,
+AnimGraphNode_LayeredBoneBlend_1
+NodeComment="spine_02,make sure bone name correct"
+  BasePose IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_UseCachedPose_3 8E82D1C54C16BC56E736668903395666,
+  BlendPoses_0 IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_Slot_4 25B1C4844EC420CB542996A968E2C82E,
+  BlendWeights_0 IN 1.000000 -> 
+  Pose OUT  -> AnimGraphNode_SaveCachedPose_2 A34848F34C25CC4A3F6A3688AE993B90,
+AnimGraphNode_SaveCachedPose_0
+NodeComment="Cache1"
+  Pose IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_StateMachine_1 9BD1BBD7443F82BD504A5E8A1438967A,
+AnimGraphNode_SaveCachedPose_2
+NodeComment="Cache 2. Different From BasePose Cache"
+  Pose IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_LayeredBoneBlend_1 982637BC46C1804FAAE67483B97CA347,
+AnimGraphNode_Slot_1
+  Source IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_UseCachedPose_4 8E82D1C54C16BC56E736668903395666,
+  Pose OUT  -> AnimGraphNode_Slot_4 7C73254D48E919A2D552E68DD58542D7,
+AnimGraphNode_Slot_10
+  Source IN (LinkID=-1,SourceLinkID=-1) -> 
+  Pose OUT  -> AnimGraphNode_BlendListByBool_0 2F3A456F44072D5C844672A378A6DC41,
+AnimGraphNode_Slot_4
+  Source IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_Slot_1 52EAF88E47FEA4FAF6C53C8BC89ED26B,
+  Pose OUT  -> AnimGraphNode_LayeredBoneBlend_1 42F4B6944119498363BF76AAA263121A,
+AnimGraphNode_Slot_5
+  Source IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_BlendListByBool_0 E096283C43B0F173735729BA00116EF1,
+  Pose OUT  -> AnimGraphNode_Root_0 5E67DC9C48712C9C8273EF838BCCC0D5,
+AnimGraphNode_UseCachedPose_3
+NodeComment="c1"
+  Pose OUT  -> AnimGraphNode_LayeredBoneBlend_1 03C062A54210E08BADCF498B6EB080AD,
+AnimGraphNode_UseCachedPose_4
+NodeComment="c1"
+  Pose OUT  -> AnimGraphNode_Slot_1 FF0F101E4FD6AF97C233A7A202C76C61,
+AnimGraphNode_UseCachedPose_5
+NodeComment="2c"
+  Pose OUT  -> AnimGraphNode_BlendListByBool_0 D44F669F4E82B1D4FB336B82DE3DD195,
+K2Node_VariableGet_1
+VariableReference=(MemberName="Is Cutscene",MemberGuid=2801FF224ADE5D55F488638EBF57E54E,bSelfContext=True)
+  Is Cutscene OUT false -> AnimGraphNode_BlendListByBool_0 EE4B7CEC42B1996A3409E6A9CD3B3C1F,
+  self IN  -> 
+K2Node_Event_0
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintUpdateAnimation")
+NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+  OutputDelegate OUT  -> 
+  then OUT  -> 
+  DeltaTimeX OUT 0.0 -> 
+K2Node_CallFunction_0
+FunctionReference=(MemberName="TryGetPawnOwner",bSelfContext=True)
+NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+  self IN  -> 
+  ReturnValue OUT  -> 
+K2Node_CallFunction_1
+FunctionReference=(MemberName="TryGetPawnOwner",bSelfContext=True)
+  self IN  -> 
+  ReturnValue OUT  -> K2Node_DynamicCast_1 554A44E641E089F3F436E99FC91F7ECF,
+K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="CharacterOutline",MemberGuid=ADBA8E8349B0EBBCFE60B6B80EB50F97)
+  execute IN  -> K2Node_DynamicCast_1 012FE55148E9B5335A32A79825E2AA42,
+  then OUT  -> K2Node_VariableSet_1 F3F14C2E4E77F10D92F624B65185ACB9,
+  self IN  -> K2Node_DynamicCast_1 E52B56844B1AC1797F8FB0A168A89A12,
+K2Node_DynamicCast_1
+  execute IN  -> K2Node_Event_3 B643FF7443D4587C1AF3FE8398AD9905,
+  then OUT  -> K2Node_CallFunction_3 D95F484F47431ED8133504B366EB183E,
+  CastFailed OUT  -> 
+  Object IN  -> K2Node_CallFunction_1 30482D704C302F941093BFAE4436C5C5,
+  AsBP Bowerbird Still OUT  -> K2Node_VariableGet_1 DDF8D32D4264CB471186B4AE5AD11F27,K2Node_CallFunction_3 FF6B417B42D34E66DF960A942097B0EF,
+  bSuccess OUT  -> 
+K2Node_Event_3
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintInitializeAnimation")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_DynamicCast_1 1F946D7B4316FB8870591AAE59E8E70C,
+K2Node_Event_6
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_VariableSet_0 0F3DDBAE44D4C276A6C4A39C7BFFB139,
+  NewIdle OUT  -> K2Node_VariableSet_0 E008A55746100EC88D52C9BAD376DC2E,
+K2Node_Event_9
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_VariableSet_3 ED36C7C04AC6B945858A63B5A6B04763,
+  IsCutscene OUT false -> K2Node_VariableSet_3 08042D3C4E3038D0AF7516A4376065CE,
+K2Node_VariableGet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  IdleAnim OUT  -> K2Node_VariableSet_1 9C9E4F7F479AAC49D979E5964681E0A8,
+  self IN  -> K2Node_DynamicCast_1 E52B56844B1AC1797F8FB0A168A89A12,
+K2Node_VariableSet_0
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  execute IN  -> K2Node_Event_6 27C83EBD40DAF1CE454C698DCE14AE50,
+  then OUT  -> 
+  Base Idle Anm IN  -> K2Node_Event_6 01650C334DA13BB05DC515AACABA38CC,
+  Output_Get OUT  -> 
+  self IN  -> 
+K2Node_VariableSet_1
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_3 E8EFE8DA4FD43C4E1527489727D4D903,
+  then OUT  -> 
+  Base Idle Anm IN  -> K2Node_VariableGet_1 99DB1E37405922193EB193907798D23C,
+  Output_Get OUT  -> 
+  self IN  -> 
+K2Node_VariableSet_3
+VariableReference=(MemberName="Is Cutscene",MemberGuid=2801FF224ADE5D55F488638EBF57E54E,bSelfContext=True)
+  execute IN  -> K2Node_Event_9 C8E51AD248951C88F40772B9EBC2EE8B,
+  then OUT  -> 
+  Is Cutscene IN false -> K2Node_Event_9 2411567943807CE9B0A728B9240C61E1,
+  Output_Get OUT false -> 
+  self IN  -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_FunctionResult_0 A1AA29A145EC1E89A20BE0A05B3902B4,
+K2Node_FunctionResult_0
+  execute IN  -> K2Node_FunctionEntry_0 A369EB534AEE51D7F27E14A50E09B8B3,
+  AnimGraph IN  -> 
+K2Node_VariableSet_0
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  execute IN  -> K2Node_Event_6 27C83EBD40DAF1CE454C698DCE14AE50,
+  then OUT  -> 
+  Base Idle Anm IN  -> K2Node_Event_6 01650C334DA13BB05DC515AACABA38CC,
+  self IN  -> 
+K2Node_VariableSet_3
+VariableReference=(MemberName="Is Cutscene",MemberGuid=2801FF224ADE5D55F488638EBF57E54E,bSelfContext=True)
+  execute IN  -> K2Node_Event_9 C8E51AD248951C88F40772B9EBC2EE8B,
+  then OUT  -> 
+  Is Cutscene IN false -> K2Node_Event_9 2411567943807CE9B0A728B9240C61E1,
+  self IN  -> 
+K2Node_Event_3
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintInitializeAnimation")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_DynamicCast_1 1F946D7B4316FB8870591AAE59E8E70C,
+K2Node_CallFunction_1
+FunctionReference=(MemberName="TryGetPawnOwner",bSelfContext=True)
+  self IN  -> 
+  ReturnValue OUT  -> K2Node_DynamicCast_1 554A44E641E089F3F436E99FC91F7ECF,
+K2Node_VariableGet_1
+VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="IdleAnim",MemberGuid=44FAF3AD45BA8E689AB15FAC4C2A9D4A)
+  IdleAnim OUT  -> K2Node_VariableSet_1 9C9E4F7F479AAC49D979E5964681E0A8,
+  self IN  -> K2Node_DynamicCast_1 E52B56844B1AC1797F8FB0A168A89A12,
+K2Node_VariableSet_1
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  execute IN  -> K2Node_CallFunction_3 E8EFE8DA4FD43C4E1527489727D4D903,
+  then OUT  -> 
+  Base Idle Anm IN  -> K2Node_VariableGet_1 99DB1E37405922193EB193907798D23C,
+  self IN  -> 
+K2Node_CallFunction_3
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BP_StillNPC.BP_StillNPC_C'",MemberName="CharacterOutline",MemberGuid=ADBA8E8349B0EBBCFE60B6B80EB50F97)
+  execute IN  -> K2Node_DynamicCast_1 012FE55148E9B5335A32A79825E2AA42,
+  then OUT  -> K2Node_VariableSet_1 F3F14C2E4E77F10D92F624B65185ACB9,
+  self IN  -> K2Node_DynamicCast_1 E52B56844B1AC1797F8FB0A168A89A12,
+K2Node_DynamicCast_1
+  execute IN  -> K2Node_Event_3 B643FF7443D4587C1AF3FE8398AD9905,
+  then OUT  -> K2Node_CallFunction_3 D95F484F47431ED8133504B366EB183E,
+  CastFailed OUT  -> 
+  Object IN  -> K2Node_CallFunction_1 30482D704C302F941093BFAE4436C5C5,
+  AsBP Bowerbird Still OUT  -> K2Node_VariableGet_1 DDF8D32D4264CB471186B4AE5AD11F27,K2Node_CallFunction_3 FF6B417B42D34E66DF960A942097B0EF,
+  bSuccess OUT  -> 
+K2Node_Event_6
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_VariableSet_0 0F3DDBAE44D4C276A6C4A39C7BFFB139,
+  NewIdle OUT  -> K2Node_VariableSet_0 E008A55746100EC88D52C9BAD376DC2E,
+K2Node_Event_9
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_VariableSet_3 ED36C7C04AC6B945858A63B5A6B04763,
+  IsCutscene OUT false -> K2Node_VariableSet_3 08042D3C4E3038D0AF7516A4376065CE,
+AnimGraphNode_Root_0
+  Result IN (LinkID=-1,SourceLinkID=-1) -> 
+AnimGraphNode_Slot_5
+  Source IN (LinkID=-1,SourceLinkID=-1) -> 
+  Pose OUT  -> 
+AnimGraphNode_StateMachine_1
+  Entry OUT  -> AnimStateNode_0 3879D4344155E567FCB2D180A4196A89,
+  Result IN (LinkID=-1,SourceLinkID=-1) -> AnimGraphNode_SequencePlayer_1 8733DD6E464142618344098F0FD76829,
+  Sequence IN None -> K2Node_VariableGet_1 BB9780154A49179AACEB5C934E697EA6,
+  Pose OUT  -> AnimGraphNode_StateResult_0 2737312A4F56777F541E1BBD1E72D386,
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  Base Idle Anm OUT  -> AnimGraphNode_SequencePlayer_1 B22CF8364341D38C448E17AEB3A206F3,
+  self IN  -> 
+  In IN  -> AnimStateEntryNode_0 741434AA4877C28879B14793A1EE7B4B,
+  Out OUT  -> 
+NodeComment="BaseIdleAnm"
+  Pose OUT  -> 
+AnimGraphNode_SaveCachedPose_0
+NodeComment="Cache1"
+  Pose IN (LinkID=-1,SourceLinkID=-1) -> 
+AnimGraphNode_UseCachedPose_4
+NodeComment="c1"
+  Pose OUT  -> 
+AnimGraphNode_Slot_1
+  Source IN (LinkID=-1,SourceLinkID=-1) -> 
+  Pose OUT  -> 
+AnimGraphNode_Slot_4
+  Source IN (LinkID=-1,SourceLinkID=-1) -> 
+  Pose OUT  -> 
+AnimGraphNode_LayeredBoneBlend_1
+NodeComment="spine_02,make sure bone name correct"
+  BasePose IN (LinkID=-1,SourceLinkID=-1) -> 
+  BlendPoses_0 IN (LinkID=-1,SourceLinkID=-1) -> 
+  BlendWeights_0 IN 1.000000 -> 
+  Pose OUT  -> 
+AnimGraphNode_UseCachedPose_3
+NodeComment="c1"
+  Pose OUT  -> 
+AnimGraphNode_SaveCachedPose_2
+NodeComment="Cache 2. Different From BasePose Cache"
+  Pose IN (LinkID=-1,SourceLinkID=-1) -> 
+AnimGraphNode_BlendListByBool_0
+  BlendPose_0 IN (LinkID=-1,SourceLinkID=-1) -> 
+  BlendPose_1 IN (LinkID=-1,SourceLinkID=-1) -> 
+  BlendTime_0 IN 0.100000 -> 
+  BlendTime_1 IN 0.100000 -> 
+  bActiveValue IN False -> 
+  Pose OUT  -> 
+AnimGraphNode_UseCachedPose_5
+NodeComment="2c"
+  Pose OUT  -> 
+K2Node_VariableGet_0
+VariableReference=(MemberName="Is Cutscene",MemberGuid=2801FF224ADE5D55F488638EBF57E54E,bSelfContext=True)
+  Is Cutscene OUT false -> 
+  self IN  -> 
+AnimGraphNode_Slot_10
+  Source IN (LinkID=-1,SourceLinkID=-1) -> 
+  Pose OUT  -> 
+AnimGraphNode_StateResult_0
+  Result IN (LinkID=-1,SourceLinkID=-1) -> 
+AnimGraphNode_SequencePlayer_1
+  Sequence IN None -> 
+  Pose OUT  -> 
+K2Node_VariableGet_2
+VariableReference=(MemberName="Base Idle Anm",MemberGuid=44001E644CCEFEFDA2D4D8895F63D0B3,bSelfContext=True)
+  Base Idle Anm OUT  -> 
+  self IN  -> 
+K2Node_Event_0
+EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  OutputDelegate OUT  -> 
+  then OUT  -> 
+  LookTarget OUT  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then OUT  -> 
+  EntryPoint OUT 0 -> 
+K2Node_CustomEvent_0
+CustomFunctionName="EvaluateGraphExposedInputs_ExecuteUbergraph_ABP_Bowerbird_StillNPC_AnimGraphNode_BlendListByBool_BFA2905E4788F57E35BB2FB3A4B1BED0"
+  OutputDelegate OUT  -> 
+  then OUT  -> 
+K2Node_StructMemberSet_0
+VariableReference=(MemberName="AnimGraphNode_BlendListByBool",bSelfContext=True)
+  execute IN  -> 
+  then OUT  -> 
+  bActiveValue IN  -> 
+  BlendPose IN  -> 
+  BlendTime IN  -> 
+  TransitionType IN  -> 
+  BlendType IN  -> 
+  bResetChildOnActivation IN  -> 
+  CustomBlendCurve IN  -> 
+  BlendProfile IN  -> 
+K2Node_StructMemberSet_1
+VariableReference=(MemberName="__AnimBlueprintMutables",bSelfContext=True)
+  execute IN  -> 
+  then OUT  -> 
+  __BoolProperty IN  -> 
+K2Node_CustomEvent_1
+CustomFunctionName="EvaluateGraphExposedInputs_ExecuteUbergraph_ABP_Bowerbird_StillNPC_AnimGraphNode_SequencePlayer_9192533B4F1A6C047AF9A7A717C6F6F9"
+  OutputDelegate OUT  -> 
+  then OUT  -> 
+K2Node_StructMemberSet_2
+VariableReference=(MemberName="AnimGraphNode_SequencePlayer",bSelfContext=True)
+  execute IN  -> 
+  then OUT  -> 
+  Sequence IN /Game/Characters/Sa/Anm/Loco/ANM_Sa_Stand_Idle_10_HipLeftHand.ANM_Sa_Stand_Idle_10_HipLeftHand -> 
+K2Node_StructMemberSet_3
+VariableReference=(MemberName="__AnimBlueprintMutables",bSelfContext=True)
+  execute IN  -> 
+  then OUT  -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetIsCutscene",MemberGuid=03AE67694CC68323C8CD5AB357AC6346)
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 2764B94F400A0AE789961BB89B097381,
+  IsCutscene OUT false -> K2Node_SetVariableOnPersistentFrame_0 6A3B20EE44CA48DD16D604B8BB02F5E0,
+K2Node_SetVariableOnPersistentFrame_0
+  execute IN  -> K2Node_FunctionEntry_0 B487F8834BDD80050E203787069D989E,
+  then OUT  -> K2Node_CallFunction_0 2892B6AA431127AD5DE517AC0C299453,
+  K2Node_Event_IsCutscene IN  -> K2Node_FunctionEntry_0 48CDB5984BDD9AE6F9FC1C91D82E59B3,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_ABP_Bowerbird_StillNPC",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 BB86F68448C173C6629909ACF7E48835,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetBaseIdle",MemberGuid=6F3C3546412408B9C5C32AB438ACACA3)
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 A9A91F3045477E5FF9A16EB9A99ADC43,
+  NewIdle OUT  -> K2Node_SetVariableOnPersistentFrame_0 8D19A5D7448CFD5C8DB6C88B2A1DAEA4,
+K2Node_SetVariableOnPersistentFrame_0
+  execute IN  -> K2Node_FunctionEntry_0 491CBF03430B306B802DA380BAAE5E18,
+  then OUT  -> K2Node_CallFunction_0 36E5A0E04B4720B3452AB7A3282145D5,
+  K2Node_Event_NewIdle IN  -> K2Node_FunctionEntry_0 1C259DF84801111D56BD2B8430217B62,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_ABP_Bowerbird_StillNPC",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 DA78305548FE66B99DD5008AE60AB834,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintInitializeAnimation")
+  then OUT  -> K2Node_CallFunction_0 000E49FC4A9D267D5DD9DDAC040018EE,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_ABP_Bowerbird_StillNPC",bSelfContext=True)
+  execute IN  -> K2Node_FunctionEntry_0 0DCF09E041E4E93461696D94683133DA,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'",MemberName="SetHeadLookTarget",MemberGuid=5BE6F03F49F925CE0422A5841ABDEAF0)
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 EADEF74B466D352D6349D598381F3497,
+  LookTarget OUT  -> K2Node_SetVariableOnPersistentFrame_0 A5A933FA4A4C728B8ACD2495ECBE8461,
+K2Node_SetVariableOnPersistentFrame_0
+  execute IN  -> K2Node_FunctionEntry_0 C79699264644086CFCEE4E9E63BF4B32,
+  then OUT  -> K2Node_CallFunction_0 4FBB253943FE83C9F08C4B9F25816CFC,
+  K2Node_Event_LookTarget IN  -> K2Node_FunctionEntry_0 A3E6CA784272DD295CD301817655AA85,
+K2Node_CallFunction_0
+FunctionReference=(MemberName="ExecuteUbergraph_ABP_Bowerbird_StillNPC",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 5D1EBCA34ED06BA1136D779605F42B24,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 
+K2Node_FunctionEntry_0
+  then OUT  -> K2Node_FunctionResult_0 A1AA29A145EC1E89A20BE0A05B3902B4,
+K2Node_FunctionResult_0
+  execute IN  -> K2Node_FunctionEntry_0 A369EB534AEE51D7F27E14A50E09B8B3,
+  AnimGraph IN  -> 

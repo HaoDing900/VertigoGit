@@ -1,0 +1,238 @@
+UserConstructionScript / K2Node_FunctionEntry_0 Construction Script
+  OUT then =  None -> K2Node_CallParentFunction_0.execute, 
+UserConstructionScript / K2Node_CallParentFunction_0 Parent: Construction Script
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_Event_0 Event BeginPlay
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallParentFunction_0.execute, 
+EventGraph / K2Node_CallParentFunction_0 Parent: BeginPlay
+  IN execute =  None -> K2Node_Event_0.then, 
+  OUT then =  None -> K2Node_CallFunction_6.execute, 
+  IN self =  None -> 
+EventGraph / K2Node_Event_1 Event ActorBeginOverlap
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT OtherActor =  None -> 
+EventGraph / K2Node_Event_2 Event Tick
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT DeltaSeconds = 0.0 None -> 
+EventGraph / K2Node_CallFunction_6 Wake All Rigid Bodies
+  IN execute =  None -> K2Node_CallParentFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  IN self =  None -> K2Node_VariableGet_0.Mesh, 
+EventGraph / K2Node_VariableGet_0 Get Mesh
+  OUT Mesh =  None -> K2Node_CallFunction_6.self, 
+  IN self =  None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_CallFunction_0 Delay
+  IN execute =  None -> K2Node_CallFunction_6.then, 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.500000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_VariableGet_1 Get CharacterMovement
+  OUT CharacterMovement =  None -> K2Node_CallFunction_1.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_1 Set Movement Mode
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.CharacterMovement, 
+  IN NewMovementMode = MOVE_None None -> 
+  IN NewCustomMode = 0 None -> 
+UberGraphFrame = ()
+Sphere = None
+UberGraphFrame = ()
+Outline = None
+AC_ActorInteractionComponent = None
+Cube(CollideWithISX) = None
+Play Params Start from ID = None
+Dialogue = None
+IsCutscene?(NeedsManualDetect) = False
+CanInteract? = False
+ActiveStage = None
+IdleAnim = None
+FollowCharacterTarget = None
+FollowDistance = 250.000000
+MoveSpeed = 200.000000
+GoToLocationTarget = None
+ArriveDistance = 100.000000
+FacingYawOffsetForFollow = -90.000000
+DialogueUponInteract? = False
+TurnoffInteraction4ever(For the Level) = True
+MoveSpeedFast? = False
+IsFollowing? = False
+Mesh = /Script/Engine.SkeletalMeshComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CharacterMesh0'
+CharacterMovement = /Script/Engine.CharacterMovementComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CharMoveComp'
+CapsuleComponent = /Script/Engine.CapsuleComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CollisionCylinder'
+ArrowComponent = /Script/Engine.ArrowComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:Arrow'
+BasedMovement = (BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+ReplicatedBasedMovement = (BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+AnimRootMotionTranslationScale = 1.000000
+BaseTranslationOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+BaseRotationOffset = (X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+ReplicatedServerLastTransformUpdateTimeStamp = 0.000000
+ReplayLastTransformUpdateTimeStamp = 0.000000
+ReplicatedMovementMode = 0
+ReplicatedGravityDirection = (X=0.000000,Y=0.000000,Z=0.000000)
+bInBaseReplication = False
+CrouchedEyeHeight = 32.000000
+bIsCrouched = False
+bProxyIsJumpForceApplied = False
+bPressedJump = False
+bClientUpdating = False
+bClientWasFalling = False
+bClientResimulateRootMotion = False
+bClientResimulateRootMotionSources = False
+bSimGravityDisabled = False
+bClientCheckEncroachmentOnNetUpdate = True
+bServerMoveIgnoreRootMotion = False
+bWasJumping = False
+JumpKeyHoldTime = 0.000000
+JumpForceTimeRemaining = 0.000000
+ProxyJumpForceStartedTime = 0.000000
+JumpMaxHoldTime = 0.000000
+JumpMaxCount = 1
+JumpCurrentCount = 0
+JumpCurrentCountPreJump = 0
+OnReachedJumpApex = ()
+LandedDelegate = ()
+MovementModeChangedDelegate = ()
+OnCharacterMovementUpdated = ()
+SavedRootMotion = (bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+ClientRootMotionParams = (bHasRootMotion=False,BlendWeight=0.000000,RootMotionTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)))
+RootMotionRepMoves = 
+RepRootMotion = (bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+bUseControllerRotationPitch = False
+bUseControllerRotationYaw = False
+bUseControllerRotationRoll = False
+bCanAffectNavigationGeneration = False
+bIsLocalViewTarget = False
+BaseEyeHeight = 64.000000
+AutoPossessPlayer = Disabled
+AutoPossessAI = PlacedInWorld
+RemoteViewPitch = 0
+AIControllerClass = /Script/CoreUObject.Class'/Script/AIModule.AIController'
+PlayerState = None
+LastHitBy = None
+Controller = None
+PreviousController = None
+ReceiveControllerChangedDelegate = ()
+ReceiveRestartedDelegate = ()
+ControlInputVector = (X=0.000000,Y=0.000000,Z=0.000000)
+LastControlInputVector = (X=0.000000,Y=0.000000,Z=0.000000)
+OverrideInputComponentClass = None
+PrimaryActorTick = (TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=False,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary = False
+bOnlyRelevantToOwner = False
+bAlwaysRelevant = False
+bReplicateMovement = True
+bCallPreReplication = True
+bCallPreReplicationForReplay = True
+bHidden = False
+bTearOff = False
+bForceNetAddressable = False
+bIsInEditingLevelInstance = False
+bIsMainWorldOnly = False
+bExchangedRoles = False
+bNetLoadOnClient = True
+bNetUseOwnerRelevancy = False
+bRelevantForNetworkReplays = True
+bRelevantForLevelBounds = True
+bReplayRewindable = False
+bAllowTickBeforeBeginPlay = False
+bAutoDestroyWhenFinished = False
+bCanBeDamaged = True
+bBlockInput = False
+bCollideWhenPlacing = True
+bFindCameraComponentWhenViewTarget = True
+bGenerateOverlapEventsDuringLevelStreaming = True
+bIgnoresOriginShifting = False
+bEnableAutoLODGeneration = True
+bIsEditorOnlyActor = False
+bActorSeamlessTraveled = False
+bReplicates = True
+bCanBeInCluster = False
+bAllowReceiveTickEventOnDedicatedServer = True
+bReplicateUsingRegisteredSubObjectList = False
+bActorEnableCollision = True
+bActorIsBeingDestroyed = False
+bAsyncPhysicsTickEnabled = False
+UpdateOverlapsMethodDuringLevelStreaming = UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming = OnlyUpdateMovable
+InitialLifeSpan = 0.000000
+CustomTimeDilation = 1.000000
+RemoteRole = ROLE_SimulatedProxy
+RayTracingGroupId = -1
+GridPlacement = None
+RuntimeGrid = None
+AttachmentReplication = (AttachParent=None,LocationOffset=(X=0.000000,Y=0.000000,Z=0.000000),RelativeScale3D=(X=0.000000,Y=0.000000,Z=0.000000),RotationOffset=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),AttachSocket="",AttachComponent=None)
+ReplicatedMovement = (LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner = None
+NetDriverName = GameNetDriver
+Role = ROLE_Authority
+NetDormancy = DORM_Awake
+SpawnCollisionHandlingMethod = AdjustIfPossibleButDontSpawnIfColliding
+AutoReceiveInput = Disabled
+InputPriority = 0
+InputComponent = None
+NetCullDistanceSquared = 225000000.000000
+NetTag = 0
+NetUpdateFrequency = 100.000000
+MinNetUpdateFrequency = 2.000000
+NetPriority = 3.000000
+PhysicsReplicationMode = Default
+Instigator = None
+Children = 
+RootComponent = /Script/Engine.CapsuleComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CollisionCylinder'
+PivotOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer = None
+Layers = 
+ParentComponentActor = None
+ParentComponent = None
+ActorGuid = 00000000000000000000000000000000
+ActorInstanceGuid = 00000000000000000000000000000000
+ContentBundleGuid = 00000000000000000000000000000000
+DataLayers = 
+DataLayerAssets = 
+GroupActor = None
+SpriteScale = 1.000000
+HiddenEditorViews = 0
+ActorLabel = BP_StillNPC_Sa
+FolderPath = None
+FolderGuid = 00000000000000000000000000000000
+bHiddenEd = False
+bIsEditorPreviewActor = False
+bHiddenEdLayer = False
+bHiddenEdLevel = False
+bLockLocation = False
+bActorLabelEditable = True
+bEditable = True
+bListedInSceneOutliner = True
+bOptimizeBPComponentData = False
+bCanPlayFromHere = False
+bIsSpatiallyLoaded = True
+bHiddenEdTemporary = False
+bForceExternalActorLevelReferenceForPIE = False
+Tags = ("Sa_Cine","SaC")
+OnTakeAnyDamage = ()
+OnTakePointDamage = ()
+OnTakeRadialDamage = ()
+OnActorBeginOverlap = ()
+OnActorEndOverlap = ()
+OnBeginCursorOver = ()
+OnEndCursorOver = ()
+OnClicked = ()
+OnReleased = ()
+OnInputTouchBegin = ()
+OnInputTouchEnd = ()
+OnInputTouchEnter = ()
+OnInputTouchLeave = ()
+OnActorHit = ()
+OnDestroyed = ()
+OnEndPlay = ()
+InstanceComponents = 
+BlueprintCreatedComponents = 

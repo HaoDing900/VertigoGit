@@ -1,0 +1,226 @@
+  sysUpdate Constants.DirectionalBurst.EmitterState.Loop Delay = 0.0
+  sysUpdate Constants.DirectionalBurst.EmitterState.Loop Duration = 5.0
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Age = 0.0
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Loop Count Limit = 1
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Spawn Count = 5
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Spawn Group = 0
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Spawn Probability = 1.0
+  sysUpdate Constants.DirectionalBurst.SpawnBurst_Instantaneous.Spawn Time = 0.0
+  sysUpdate Constants.DirectionalBurst.SpawnRate.Spawn Probability = 1.0
+  sysUpdate Constants.DirectionalBurst.SpawnRate.SpawnGroup = 0
+  sysUpdate Constants.DirectionalBurst.SpawnRate.SpawnRate = 6.0
+  sysUpdate Constants.DirectionalBurst001.EmitterState.Loop Delay = 0.0
+  sysUpdate Constants.DirectionalBurst001.EmitterState.Loop Duration = 5.0
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Age = 0.0
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Loop Count Limit = 1
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Spawn Count = 5
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Spawn Group = 0
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Spawn Probability = 1.0
+  sysUpdate Constants.DirectionalBurst001.SpawnBurst_Instantaneous.Spawn Time = 0.0
+  sysUpdate Constants.DirectionalBurst001.SpawnRate.Spawn Probability = 1.0
+  sysUpdate Constants.DirectionalBurst001.SpawnRate.SpawnGroup = 0
+  sysUpdate Constants.DirectionalBurst001.SpawnRate.SpawnRate = 6.0
+  sysUpdate Constants.Niji.EmitterState.Loop Delay = 0.0
+  sysUpdate Constants.Niji.EmitterState.Loop Duration = 1.0
+  sysUpdate Constants.Niji.EmitterState.MaxDistance = 5000.0
+  sysUpdate Constants.Niji.EmitterState.MinDistance = 0.0
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Age = 0.0
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Loop Count Limit = 1
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Spawn Count = 1
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Spawn Group = 0
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Spawn Probability = 1.0
+  sysUpdate Constants.Niji.SpawnBurst_Instantaneous.Spawn Time = 0.0
+  sysUpdate Constants.SystemState.Loop Delay = 0.0
+  sysUpdate Constants.SystemState.Loop Duration = 1.0
+emitter DirectionalBurst enabled=1 local=0 sim=0
+  renderer NiagaraSpriteRendererProperties enabled=1 
+  spawn Constants.DirectionalBurst.AddVelocity.Additional Yaw / Pitch / Roll = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.AddVelocity.Constrain To Radius = 0.0
+  spawn Constants.DirectionalBurst.AddVelocity.Default Position = NiagaraPosition
+  spawn Constants.DirectionalBurst.AddVelocity.Origin Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.AddVelocity.Radius Falloff Exponent = 1.0
+  spawn Constants.DirectionalBurst.AddVelocity.Radius Falloff Near / Far = Vector2f
+  spawn Constants.DirectionalBurst.AddVelocity.Random Seed = 0
+  spawn Constants.DirectionalBurst.AddVelocity.Rotation Angle = 0.0
+  spawn Constants.DirectionalBurst.AddVelocity.Rotation Axis = X=1.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.AddVelocity.Rotation Matrix = NiagaraMatrix
+  spawn Constants.DirectionalBurst.AddVelocity.Rotation Quaternion = Quat4f
+  spawn Constants.DirectionalBurst.AddVelocity.Velocity = X=0.000 Y=0.000 Z=50.000
+  spawn Constants.DirectionalBurst.AddVelocity.Velocity Origin = NiagaraPosition
+  spawn Constants.DirectionalBurst.AddVelocity.Velocity Speed Scale = 1.0
+  spawn Constants.DirectionalBurst.AddVelocity.Yaw / Pitch / Roll = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.Drag.Rotational Drag = 1.0
+  spawn Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 2 = 0.0
+  spawn Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 3 = 0.0
+  spawn Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 4 = 0.0
+  spawn Constants.DirectionalBurst.FloatFromCurve.Scale Curve = 1.0
+  spawn Constants.DirectionalBurst.FloatFromCurve002.Scale Curve = 2.0
+  spawn Constants.DirectionalBurst.InitializeParticle.Color = LinearColor
+  spawn Constants.DirectionalBurst.InitializeParticle.Lifetime Max = 0.6
+  spawn Constants.DirectionalBurst.InitializeParticle.Lifetime Min = 0.4
+  spawn Constants.DirectionalBurst.InitializeParticle.Position Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.InitializeParticle.Sprite Size Max = Vector2f
+  spawn Constants.DirectionalBurst.InitializeParticle.Sprite Size Min = Vector2f
+  spawn Constants.DirectionalBurst.RandomRangeFloat.Maximum = 1.0
+  spawn Constants.DirectionalBurst.RandomRangeFloat.Minimum = 0.75
+  spawn Constants.DirectionalBurst.RandomRangeFloat.Random Seed = 0
+  spawn Constants.DirectionalBurst.RandomRangeFloat001.Maximum = 50.0
+  spawn Constants.DirectionalBurst.RandomRangeFloat001.Minimum = 25.0
+  spawn Constants.DirectionalBurst.RandomRangeFloat001.Random Seed = 0
+  spawn Constants.DirectionalBurst.RandomRangeVector001.Maximum = X=0.000 Y=0.000 Z=-400.000
+  spawn Constants.DirectionalBurst.RandomRangeVector001.Minimum = X=0.000 Y=0.000 Z=-450.000
+  spawn Constants.DirectionalBurst.RandomRangeVector001.Random Seed = 0
+  spawn Constants.DirectionalBurst.ScaleColor.Scale RGB = X=1.000 Y=1.000 Z=1.000
+  spawn Constants.DirectionalBurst.ScaleSpriteSize.Initial Sprite Size = Vector2f
+  spawn Constants.DirectionalBurst.ScaleSpriteSize.Uniform Curve Index = 0.0
+  spawn Constants.DirectionalBurst.ScaleSpriteSize.Uniform Curve Scale = 5.0
+  spawn Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Max Scale Factor = Vector2f
+  spawn Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Min Scale Factor = Vector2f
+  spawn Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Velocity Threshold = 1500.0
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Acceleration Limit = 9999.0
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Manually Enable Rotational Solver = NiagaraBool
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Mesh Orientation = Quat4f
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Rotational Force = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Rotational Velocity = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.SolveForcesAndVelocity.Speed Limit = 1000.0
+  spawn Constants.DirectionalBurst.SphereLocation.Non Uniform Scale = X=1.000 Y=1.000 Z=1.000
+  spawn Constants.DirectionalBurst.SphereLocation.Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.SphereLocation.Random Seed = 0
+  spawn Constants.DirectionalBurst.SphereLocation.Spawn Group Mask = 0
+  spawn Constants.DirectionalBurst.SphereLocation.Sphere Orientation Axis = X=1.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst.SphereLocation.Sphere Radius = 5.0
+  spawn Constants.DirectionalBurst.SphereLocation.Surface Only Band Thickness = 0.0
+  update Constants.DirectionalBurst.Drag.Rotational Drag = 1.0
+  update Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 2 = 0.0
+  update Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 3 = 0.0
+  update Constants.DirectionalBurst.DynamicMaterialParameters.Index 0 Param 4 = 0.0
+  update Constants.DirectionalBurst.FloatFromCurve.Scale Curve = 1.0
+  update Constants.DirectionalBurst.FloatFromCurve002.Scale Curve = 2.0
+  update Constants.DirectionalBurst.RandomRangeFloat.Maximum = 1.0
+  update Constants.DirectionalBurst.RandomRangeFloat.Minimum = 0.75
+  update Constants.DirectionalBurst.RandomRangeFloat.Random Seed = 0
+  update Constants.DirectionalBurst.RandomRangeVector001.Maximum = X=0.000 Y=0.000 Z=-400.000
+  update Constants.DirectionalBurst.RandomRangeVector001.Minimum = X=0.000 Y=0.000 Z=-450.000
+  update Constants.DirectionalBurst.RandomRangeVector001.Random Seed = 0
+  update Constants.DirectionalBurst.ScaleColor.Scale RGB = X=1.000 Y=1.000 Z=1.000
+  update Constants.DirectionalBurst.ScaleSpriteSize.Initial Sprite Size = Vector2f
+  update Constants.DirectionalBurst.ScaleSpriteSize.Uniform Curve Index = 0.0
+  update Constants.DirectionalBurst.ScaleSpriteSize.Uniform Curve Scale = 5.0
+  update Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Max Scale Factor = Vector2f
+  update Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Min Scale Factor = Vector2f
+  update Constants.DirectionalBurst.ScaleSpriteSizeBySpeed.Velocity Threshold = 1500.0
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Acceleration Limit = 9999.0
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Manually Enable Rotational Solver = NiagaraBool
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Mesh Orientation = Quat4f
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Rotational Force = X=0.000 Y=0.000 Z=0.000
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Rotational Velocity = X=0.000 Y=0.000 Z=0.000
+  update Constants.DirectionalBurst.SolveForcesAndVelocity.Speed Limit = 1000.0
+emitter DirectionalBurst001 enabled=1 local=0 sim=0
+  renderer NiagaraSpriteRendererProperties enabled=1 
+  spawn Constants.DirectionalBurst001.AddVelocity.Additional Yaw / Pitch / Roll = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.AddVelocity.Constrain To Radius = 0.0
+  spawn Constants.DirectionalBurst001.AddVelocity.Default Position = NiagaraPosition
+  spawn Constants.DirectionalBurst001.AddVelocity.Origin Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.AddVelocity.Radius Falloff Exponent = 1.0
+  spawn Constants.DirectionalBurst001.AddVelocity.Radius Falloff Near / Far = Vector2f
+  spawn Constants.DirectionalBurst001.AddVelocity.Random Seed = 0
+  spawn Constants.DirectionalBurst001.AddVelocity.Rotation Angle = 0.0
+  spawn Constants.DirectionalBurst001.AddVelocity.Rotation Axis = X=1.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.AddVelocity.Rotation Matrix = NiagaraMatrix
+  spawn Constants.DirectionalBurst001.AddVelocity.Rotation Quaternion = Quat4f
+  spawn Constants.DirectionalBurst001.AddVelocity.Velocity Origin = NiagaraPosition
+  spawn Constants.DirectionalBurst001.AddVelocity.Velocity Speed = 25.0
+  spawn Constants.DirectionalBurst001.AddVelocity.Velocity Speed Scale = 1.0
+  spawn Constants.DirectionalBurst001.AddVelocity.Yaw / Pitch / Roll = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.Drag.Rotational Drag = 1.0
+  spawn Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 2 = 0.0
+  spawn Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 3 = 0.0
+  spawn Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 4 = 0.0
+  spawn Constants.DirectionalBurst001.FloatFromCurve.Scale Curve = 1.0
+  spawn Constants.DirectionalBurst001.InitializeParticle.Color = LinearColor
+  spawn Constants.DirectionalBurst001.InitializeParticle.Lifetime Max = 0.6
+  spawn Constants.DirectionalBurst001.InitializeParticle.Lifetime Min = 0.4
+  spawn Constants.DirectionalBurst001.InitializeParticle.Position Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.InitializeParticle.Sprite Size Max = Vector2f
+  spawn Constants.DirectionalBurst001.InitializeParticle.Sprite Size Min = Vector2f
+  spawn Constants.DirectionalBurst001.MakeFloatFromLinearColor.LinearColor = LinearColor
+  spawn Constants.DirectionalBurst001.RandomRangeFloat.Maximum = 1.0
+  spawn Constants.DirectionalBurst001.RandomRangeFloat.Minimum = 0.75
+  spawn Constants.DirectionalBurst001.RandomRangeFloat.Random Seed = 0
+  spawn Constants.DirectionalBurst001.RandomRangeVector.Maximum = X=200.000 Y=50.000 Z=150.000
+  spawn Constants.DirectionalBurst001.RandomRangeVector.Minimum = X=90.000 Y=-50.000 Z=-150.000
+  spawn Constants.DirectionalBurst001.RandomRangeVector.Random Seed = 0
+  spawn Constants.DirectionalBurst001.RandomRangeVector001.Maximum = X=0.000 Y=0.000 Z=-400.000
+  spawn Constants.DirectionalBurst001.RandomRangeVector001.Minimum = X=0.000 Y=0.000 Z=-450.000
+  spawn Constants.DirectionalBurst001.RandomRangeVector001.Random Seed = 0
+  spawn Constants.DirectionalBurst001.ScaleColor.Scale RGB = X=1.000 Y=1.000 Z=1.000
+  spawn Constants.DirectionalBurst001.ScaleSpriteSize.Initial Sprite Size = Vector2f
+  spawn Constants.DirectionalBurst001.ScaleSpriteSize.Uniform Curve Index = 0.0
+  spawn Constants.DirectionalBurst001.ScaleSpriteSize.Uniform Curve Scale = 3.0
+  spawn Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Max Scale Factor = Vector2f
+  spawn Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Min Scale Factor = Vector2f
+  spawn Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Velocity Threshold = 1500.0
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Acceleration Limit = 9999.0
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Manually Enable Rotational Solver = NiagaraBool
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Mesh Orientation = Quat4f
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Rotational Force = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Rotational Velocity = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.SolveForcesAndVelocity.Speed Limit = 1000.0
+  spawn Constants.DirectionalBurst001.SphereLocation.Non Uniform Scale = X=1.000 Y=1.000 Z=1.000
+  spawn Constants.DirectionalBurst001.SphereLocation.Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.SphereLocation.Random Seed = 0
+  spawn Constants.DirectionalBurst001.SphereLocation.Spawn Group Mask = 0
+  spawn Constants.DirectionalBurst001.SphereLocation.Sphere Orientation Axis = X=1.000 Y=0.000 Z=0.000
+  spawn Constants.DirectionalBurst001.SphereLocation.Sphere Radius = 10.0
+  spawn Constants.DirectionalBurst001.SphereLocation.Surface Only Band Thickness = 0.0
+  update Constants.DirectionalBurst001.Drag.Rotational Drag = 1.0
+  update Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 2 = 0.0
+  update Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 3 = 0.0
+  update Constants.DirectionalBurst001.DynamicMaterialParameters.Index 0 Param 4 = 0.0
+  update Constants.DirectionalBurst001.FloatFromCurve.Scale Curve = 1.0
+  update Constants.DirectionalBurst001.MakeFloatFromLinearColor.LinearColor = LinearColor
+  update Constants.DirectionalBurst001.RandomRangeFloat.Maximum = 1.0
+  update Constants.DirectionalBurst001.RandomRangeFloat.Minimum = 0.75
+  update Constants.DirectionalBurst001.RandomRangeFloat.Random Seed = 0
+  update Constants.DirectionalBurst001.RandomRangeVector001.Maximum = X=0.000 Y=0.000 Z=-400.000
+  update Constants.DirectionalBurst001.RandomRangeVector001.Minimum = X=0.000 Y=0.000 Z=-450.000
+  update Constants.DirectionalBurst001.RandomRangeVector001.Random Seed = 0
+  update Constants.DirectionalBurst001.ScaleColor.Scale RGB = X=1.000 Y=1.000 Z=1.000
+  update Constants.DirectionalBurst001.ScaleSpriteSize.Initial Sprite Size = Vector2f
+  update Constants.DirectionalBurst001.ScaleSpriteSize.Uniform Curve Index = 0.0
+  update Constants.DirectionalBurst001.ScaleSpriteSize.Uniform Curve Scale = 3.0
+  update Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Max Scale Factor = Vector2f
+  update Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Min Scale Factor = Vector2f
+  update Constants.DirectionalBurst001.ScaleSpriteSizeBySpeed.Velocity Threshold = 1500.0
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Acceleration Limit = 9999.0
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Manually Enable Rotational Solver = NiagaraBool
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Mesh Orientation = Quat4f
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Rotational Force = X=0.000 Y=0.000 Z=0.000
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Rotational Velocity = X=0.000 Y=0.000 Z=0.000
+  update Constants.DirectionalBurst001.SolveForcesAndVelocity.Speed Limit = 1000.0
+emitter Niji enabled=1 local=1 sim=1
+  renderer NiagaraSpriteRendererProperties enabled=1 
+  spawn Constants.Niji.InitializeParticle.Lifetime Max = 3.0
+  spawn Constants.Niji.InitializeParticle.Lifetime Min = 1.69
+  spawn Constants.Niji.InitializeParticle.Position Offset = X=0.000 Y=0.000 Z=0.000
+  spawn Constants.Niji.InitializeParticle.Sprite Rotation Angle Max = 360.0
+  spawn Constants.Niji.InitializeParticle.Sprite Rotation Angle Min = 0.0
+  spawn Constants.Niji.MakeLinearColor.B = 1.0
+  spawn Constants.Niji.MakeLinearColor.G = 1.0
+  spawn Constants.Niji.MakeLinearColor.R = 1.0
+  spawn Constants.Niji.Multiply_Float001.A = 0.2
+  spawn Constants.Niji.Multiply_Float002.B = 100.0
+  spawn Constants.Niji.RandomRangeFloat.Random Seed = 0
+  spawn Constants.Niji.RandomRangeFloat001.Random Seed = 0
+  spawn Constants.Niji.RandomRangeFloat002.Random Seed = 0
+  spawn Constants.Niji.RandomRangeFloat003.Random Seed = 0
+  update Constants.Niji.DynamicMaterialParameters.Index 0 Param 1 = 0.0
+  update Constants.Niji.DynamicMaterialParameters.Index 0 Param 3 = 0.0
+  update Constants.Niji.DynamicMaterialParameters.Index 0 Param 4 = 0.0
+  update Constants.Niji.FloatFromCurve.Scale Curve = 1.0
+  update Constants.Niji.FloatFromCurve001.Scale Curve = 1.0
+  update Constants.Niji.RandomRangeFloat004.Maximum = 69.0
+  update Constants.Niji.RandomRangeFloat004.Minimum = 0.0
+  update Constants.Niji.RandomRangeFloat004.Random Seed = 0
+  update Constants.Niji.ScaleColor.Scale RGB = X=1.000 Y=1.000 Z=1.000
+  update Constants.Niji.ScaleColor.Scale RGBA = Vector4f

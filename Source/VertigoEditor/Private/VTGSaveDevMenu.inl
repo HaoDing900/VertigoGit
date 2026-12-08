@@ -1,6 +1,7 @@
 #include "VTGSaveDevMenu.h"
 #include "ToolMenus.h"
 #include "HAL/IConsoleManager.h"
+#include "Combat/VTGHitboxDebug.h"
 
 /**
  * The "Vertigo > Save System > Autosave in editor runs" checkbox.
@@ -57,6 +58,73 @@ struct FVTGSaveDevMenuRegression
 				if (Entry.Name == TEXT("Vertigo")) ++Count;
 			check(Count == 1);
 		}
+
+		// The hitbox overlay, same contract: the checkboxes own nothing, the console variables do.
+		{
+			IConsoleVariable* Show = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.ShowHitboxes"));
+			IConsoleVariable* Kinds = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.ShowHitboxes.Kinds"));
+			check(Show && Kinds);
+			check(VTGSaveDevMenu::CanToggleHitboxes());
+			const int32 WasShown = Show->GetInt();
+			const int32 WasKinds = Kinds->GetInt();
+			// Drawn by default: the point of the overlay is to catch a mismatch unasked.
+			check(WasShown == 1);
+			check(WasKinds == 0x1f);
+
+			Show->Set(0, ECVF_SetByConsole);
+			check(!VTGSaveDevMenu::AreHitboxesVisible());
+			VTGSaveDevMenu::SetHitboxesVisible(true);
+			check(Show->GetInt() == 1 && VTGSaveDevMenu::AreHitboxesVisible());
+
+			// Each kind is one bit, and flipping one leaves the others exactly as they were.
+			for (int32 Kind = 0; Kind < 5; ++Kind)
+			{
+				check(VTGSaveDevMenu::IsHitboxKindVisible(Kind));
+				VTGSaveDevMenu::SetHitboxKindVisible(Kind, false);
+				check(!VTGSaveDevMenu::IsHitboxKindVisible(Kind));
+				check(Kinds->GetInt() == (0x1f & ~(1 << Kind)));
+				VTGSaveDevMenu::SetHitboxKindVisible(Kind, true);
+				check(Kinds->GetInt() == 0x1f);
+			}
+			// Nothing is drawn at all while the master switch is off, whatever the mask says.
+			VTGSaveDevMenu::SetHitboxesVisible(false);
+			check(!UVTGHitboxDebug::IsHitboxKindVisible(EVTGHitboxKind::PlayerAttack));
+			VTGSaveDevMenu::SetHitboxesVisible(true);
+			check(UVTGHitboxDebug::IsHitboxKindVisible(EVTGHitboxKind::PlayerAttack));
+
+			// Hue is what tells them apart on screen, so no two kinds may share one.
+			for (int32 A = 0; A < 5; ++A)
+				for (int32 B = A + 1; B < 5; ++B)
+					check(!UVTGHitboxDebug::HitboxKindColour(EVTGHitboxKind(A))
+					           .Equals(UVTGHitboxDebug::HitboxKindColour(EVTGHitboxKind(B)), .05f));
+			// Armed reads as the same colour, darker, so one glance says both what and whether.
+			for (int32 Kind = 0; Kind < 5; ++Kind)
+			{
+				const FLinearColor Live = UVTGHitboxDebug::HitboxKindColour(EVTGHitboxKind(Kind), true);
+				const FLinearColor Armed = UVTGHitboxDebug::HitboxKindColour(EVTGHitboxKind(Kind), false);
+				check(Armed.GetLuminance() < Live.GetLuminance());
+			}
+			// The combat camera is a choice between two, not a checkbox: exactly one is ticked.
+			IConsoleVariable* CameraVar = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.CombatCamera"));
+			check(CameraVar && VTGSaveDevMenu::CanToggleCombatCamera());
+			const int32 WasCamera = CameraVar->GetInt();
+			check(WasCamera == 1);                      // the shipped default: pulled back
+			VTGSaveDevMenu::SetCombatCamera(1);
+			check(CameraVar->GetInt() == 1 && VTGSaveDevMenu::GetCombatCamera() == 1);
+			VTGSaveDevMenu::SetCombatCamera(0);
+			check(CameraVar->GetInt() == 0 && VTGSaveDevMenu::GetCombatCamera() == 0);
+			CameraVar->Set(1, ECVF_SetByConsole);       // and it follows a typed command
+			check(VTGSaveDevMenu::GetCombatCamera() == 1);
+			CameraVar->Set(WasCamera, ECVF_SetByConsole);
+			Show->Set(WasShown, ECVF_SetByConsole);
+			Kinds->Set(WasKinds, ECVF_SetByConsole);
+			UE_LOG(LogTemp, Display,
+			       TEXT("HITBOX MENU PASS: the overlay is on by default with all five kinds, the combat camera "
+			            "starts pulled back and reads back whichever was set, every kind is its own "
+			            "bit and its own hue, armed draws darker than live, and the master switch wins over the "
+			            "mask. The menu holds no state - it reads and writes VTG.ShowHitboxes[.Kinds]."));
+		}
+
 
 		check(Variable->GetInt() == Original);
 		UE_LOG(LogTemp, Display, TEXT("SAVE DEV MENU PASS: the Vertigo main-menu entry exists in its own section and does not stack on re-registration; the checkbox holds no state - it reads and writes VTG.AutoSaveInDevRuns, follows a value typed at the console, and its setter is idempotent. Default left at %d."), Original);

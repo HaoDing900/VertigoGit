@@ -1,0 +1,280 @@
+K2Node_Event_0 [ReceiveBeginPlay] then=->K2Node_CallParentFunction_0 9583C11C43CF8A0B40F6B0BDA84D9B78,
+K2Node_CallParentFunction_0 [ReceiveBeginPlay] execute=->K2Node_Event_0 DD32F401475748E0E192A19337E387EA,; then=->K2Node_VariableSet_0 EF8DD5B04AF5CD2FC2E777896A86E8D1,
+K2Node_Event_1 [OnBeginDamage] then=->K2Node_SpawnActorFromClass_0 03DA0527407364E908F5F4A247539372,; Duration=0.0->K2Node_Knot_0 1861C278461AA71393BA10AF8E4788AB,
+K2Node_SpawnActorFromClass_0 [] execute=->K2Node_Event_1 CE2CBC7F409F8C779455A3AD9B359714,; then=->K2Node_CallArrayFunction_1 E84A244B4E4F4EC58670A880D6077045,; Class=->K2Node_VariableGet_15 BA268E3E40362B70823222AF9323B47D,; ReturnValue=->K2Node_CallArrayFunction_1 71820B554711C8B3B95C919E0AA2AF34,K2Node_Knot_2 4EC361764998E664EAECF290CE604DD0,; SpawnTransform=->K2Node_CallFunction_14 F8EFFA85431EC319998F0FB332654941,; CollisionHandlingOverride=Undefined->; TransformScaleMethod=SelectDefaultAtRuntime->; Owner=->K2Node_Self_0 6B0D9B264F29CD08EBDDFB9541E63CC9,; Instigator=None->K2Node_VariableGet_8 27AE2B7F41B77DA8EB1541862650B667,
+K2Node_VariableGet_3 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_0 D91B6A684C0608446B67F3981A242032,
+K2Node_BreakStruct_0 [] F_BossAbility=->K2Node_VariableGet_3 4824D45E40FFC4F93330CA84C1A7EE7C,; ComponentTag_72_AD90F4E440C602572EFBE0B358BA0ABA=->K2Node_CallFunction_20 642A45F042BDD8580DD51EAD341AA438,; Modifier_68_9F6259774C70A5FB7DE538BB3C951747=->K2Node_CallFunction_0 03490959469638C1BCBC27859C5397FD,; Visuals_81_5964BD6B4A908F26C2F56A918B7FB6A2=->K2Node_BreakStruct_4 1DBAEB044140234F76F185AA13D46D4D,
+K2Node_VariableSet_0 [SpawnSockets] execute=->K2Node_CallParentFunction_0 24011E1447934D1BB7B965AC8237ED97,; then=->K2Node_IfThenElse_0 91F8CCAF45999BC1D261EEBBE956B00E,; SpawnSockets=->K2Node_CallFunction_2 0245F6644114D065C01AD5AE790670D0,
+K2Node_VariableGet_4 [TargetActor] TargetActor=->K2Node_CallFunction_27 20ED27334AE07A3AE9D3D2B1E0C93389,
+K2Node_CallFunction_27 [ForceRotateAI] execute=->K2Node_VariableSet_6 86542ACC41EF7B5DB5631AA718A9EBDF,K2Node_Knot_4 7AC689D146096CD9C6F7D596DF5BC198,; then=->K2Node_VariableSet_1 7139CF2442AB145036CE8499F9E45C89,; LookAtLocation=0, 0, 0->; LookAtActor=->K2Node_VariableGet_4 F4EAC78C4D161E4FF7740DBF1222BD7E,; UseActor=true->
+K2Node_VariableGet_8 [BossRef] BossRef=->K2Node_SpawnActorFromClass_0 53E4F3E74FA18EE6C4A88EA92E014839,
+K2Node_VariableGet_15 [SpawnClass] SpawnClass=->K2Node_SpawnActorFromClass_0 15D191AE40F620DB70E5188034B7A881,
+K2Node_Self_0 [] self=->K2Node_SpawnActorFromClass_0 B75B2E6340520D3B59A1AAAEC55CE0F9,
+K2Node_CallFunction_2 [ParseIntoArray] self=/Script/Engine.Default__KismetStringLibrary->; SourceString=->K2Node_CallFunction_20 32485E2F4124904409E8328A7518F88C,; Delimiter=,->; CullEmptyStrings=true->; ReturnValue=->K2Node_VariableSet_0 FDD239374C79EC3CC44393A2CCD23743,
+K2Node_VariableGet_16 [SocketIndex] SocketIndex=0->K2Node_CommutativeAssociativeBinaryOperator_0 310DE54144DA80B9DEB44FAB3BAFBA93,
+K2Node_VariableSet_3 [SocketIndex] execute=->K2Node_VariableSet_4 25965CA749CB712887860ABEF7A7B42B,K2Node_Knot_6 BAEECC0D4AC10D8A267C22BED0AC675A,; then=->K2Node_MacroInstance_0 E07420074A94C60BC47967BB93FF3682,; SocketIndex=0->K2Node_CallFunction_5 72E23F8443CFEC958D60949A4A152867,; Output_Get=0->
+K2Node_CommutativeAssociativeBinaryOperator_0 [Add_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_VariableGet_16 580779BC4EF79BEC366D6D9C865DDFCB,; B=1->; ReturnValue=0->K2Node_CallFunction_5 9E599C014981B2AE0E2943A2D3715183,
+K2Node_CallFunction_5 [Percent_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_CommutativeAssociativeBinaryOperator_0 C5E6DF5C4D221FC5E596169B33AB7B2C,; B=1->K2Node_CallArrayFunction_0 B4781B5849B2BA77F996568BC1866631,; ReturnValue=0->K2Node_VariableSet_3 9E4089D74BA21E2283D617812AB97399,
+K2Node_VariableGet_17 [SpawnSockets] SpawnSockets=->K2Node_CallArrayFunction_0 3FFCFCEB467126AFE8F0A7A17D336E43,
+K2Node_CallArrayFunction_0 [Array_Length] self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_17 5EA6DF29446BF808EB73C5B71784F678,; ReturnValue=0->K2Node_CallFunction_5 2423A34545A1A348C03299AD1AAB0F6C,
+K2Node_CallFunction_19 [GetComponentByClass] self=->K2Node_Knot_5 326B5BC3410E4F5938D2BEA143CCEB35,; ComponentClass=/Script/Engine.ActorComponent->; ReturnValue=->K2Node_VariableSet_4 DEF9D38F4838B6B4E292A6BC7E2AE0D6,
+K2Node_VariableSet_4 [HomingTargetComponent] execute=->K2Node_MacroInstance_1 6E0D214645E53F7907F388AF88B55A3A,; then=->K2Node_VariableSet_3 6EFAEF9A41438F545FCC5CBACA4EF76B,; HomingTargetComponent=->K2Node_VariableGet_13 812453F24FA05089E674BF8BF834CE83,; self=->K2Node_CallFunction_19 D2F3EAC04779574BBB15BF91ADFEF682,
+K2Node_VariableGet_18 [TargetActor] TargetActor=->K2Node_VariableGet_13 A28EC6B444BA5968BCA3EEAFBE2E2A51,
+K2Node_VariableGet_13 [RootComponent] RootComponent=->K2Node_VariableSet_4 DF6C20924BD245F172AD75A01D65125C,; self=->K2Node_VariableGet_18 87FCDD054260039CF2C7F1AB062FCF90,
+K2Node_CallFunction_20 [Conv_NameToString] self=/Script/Engine.Default__KismetStringLibrary->; InName=None->K2Node_BreakStruct_0 8D07EBF44160D64C061541AA0649987E,; ReturnValue=->K2Node_CallFunction_2 2AC1692648C4BFD0D67630916906EC38,
+K2Node_CallFunction_0 [BreakVector] self=/Script/Engine.Default__KismetMathLibrary->; InVec=0, 0, 0->K2Node_BreakStruct_0 769ADD9343BE941D2DE8A2927B44D70F,; X=0.0->K2Node_CallFunction_8 21346A40407015C3F93943AA765CF0D8,; Y=0.0->; Z=0.0->
+K2Node_VariableSet_1 [SpawnCount] execute=->K2Node_CallFunction_27 CA33F9B643046D81216983875C54E043,; SpawnCount=0->K2Node_CallFunction_8 307D13104C0DE1184531E1A37A9E4FFD,; Output_Get=0->
+K2Node_CallFunction_8 [FTrunc] self=/Script/Engine.Default__KismetMathLibrary->; A=0.0->K2Node_CallFunction_0 968A43B0445F143E670CCA84CD965544,; ReturnValue=0->K2Node_VariableSet_1 92D2B07A4E30B09F54D868B81D906F40,
+K2Node_VariableGet_12 [SpawnCount] SpawnCount=0->K2Node_MacroInstance_0 828A0C9E4454E28C4A2142903FA9509F,
+K2Node_MacroInstance_0 []  =->K2Node_VariableSet_3 897A90C44977D463D0D1058818E4A15A,; Value=->K2Node_VariableGet_12 A69064D7423D20DA1C9881B88836EEED,;   =->K2Node_IfThenElse_5 BA5821FC482F2273551C728BF5F7C2E2,; Result=->K2Node_CallFunction_11 E6AE6C5D4175E341FB305FB229840DA0,
+K2Node_CallFunction_11 [Greater_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_MacroInstance_0 9431C56F4BEF2D57735C97A37BFE9650,; B=0->; ReturnValue=false->K2Node_IfThenElse_5 0974C8324E2E15296F2EE6ADBDD16B8A,
+K2Node_CustomEvent_0 [OnPlayAnimAgain] OutputDelegate=->K2Node_CallFunction_12 8B9B0F184537503611C4E88A9BDB1143,; then=->K2Node_IfThenElse_2 8C3A9A794048800C7CDAF59D38257403,
+K2Node_CallFunction_12 [K2_SetTimerDelegate] execute=->K2Node_VariableSet_5 D9F679D14DF766C07447828C7F0B8986,; then=->K2Node_VariableSet_7 8901DB0A413B3E65C4B2998F5801EE6C,; self=/Script/Engine.Default__KismetSystemLibrary->; Delegate=->K2Node_CustomEvent_0 7B00CBB348B0FBEFEDFBDDBCEDE0E888,; Time=0.0->K2Node_VariableGet_9 87DFF542447B222705CD60BBE36F0141,; bLooping=true->; InitialStartDelay=0.000000->; InitialStartDelayVariance=0.000000->; ReturnValue=->K2Node_VariableSet_7 91A7983E47A1E599FA1795A3F7424396,
+K2Node_IfThenElse_5 [] execute=->K2Node_MacroInstance_0 B267BEB74B4DCD314259E58A47E04D22,; Condition=true->K2Node_CallFunction_11 671981D34935357013F7CD871FB7E0CA,; then=->K2Node_IfThenElse_4 7B90C88944D2603BC4C464ABA51B3B70,; else=->K2Node_CallFunction_17 6D6306B6438E8761BE26DEB67D5F6C1D,
+K2Node_VariableGet_9 [SpawnInterval] SpawnInterval=0.0->K2Node_CallFunction_12 CCA92DBC4738E27F82E8FA82AAA41B34,
+K2Node_VariableGet_10 [BossBehaviorRef] BossBehaviorRef=->K2Node_CallFunction_13 5A69C0594A8E50FF1D1CADA5864F8EEA,
+K2Node_CallFunction_13 [OnPlayAbilityAnim] execute=->K2Node_IfThenElse_1 6849E77B43C56B05A85A2B8179E5FC34,; self=->K2Node_VariableGet_10 454B0962493EC8E22197E58F4BB88EF1,; AnimToPlay=->K2Node_BreakStruct_1 A4823E5A4391B48BB81D4BAD3AE45812,
+K2Node_VariableGet_11 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_2 B919BBD94631180D1E7564B71A70D2A3,
+K2Node_BreakStruct_2 [] F_BossAbility=->K2Node_VariableGet_11 7835D24D42ED8C6EA5D4AD9BA5FAD98B,; Visuals_81_5964BD6B4A908F26C2F56A918B7FB6A2=->K2Node_BreakStruct_1 485A72A146A2FC00129FBE89AF8B249D,
+K2Node_CustomEvent_1 [OnManageSpawn] then=->K2Node_IfThenElse_3 8C3A9A794048800C7CDAF59D38257403,
+K2Node_CallFunction_3 [OnBeginDamage] execute=->K2Node_Knot_1 FD0747C24ED3F7C8DC482E93CB5EC5FF,; Duration=0.0->
+K2Node_VariableGet_14 [RepeatAnimation] RepeatAnimation=false->K2Node_IfThenElse_1 51C2B4BC4A3C99129CD489AFCC5C81FF,
+K2Node_IfThenElse_1 [] execute=->K2Node_IfThenElse_2 4F4E4B554CEE5BE1BE44C58726226AC6,; Condition=true->K2Node_VariableGet_14 58394DE94F3BDCE8D674A1A3A0B64177,; then=->K2Node_CallFunction_13 AA1CC40A452178880DB5AF9B55690687,; else=->K2Node_Knot_1 AAAEE1564C695817D4EFEB9CB06BB8FC,
+K2Node_Knot_1 [] InputPin=->K2Node_IfThenElse_1 4728F42B423FEB2946F2A28FB1F47F95,; OutputPin=->K2Node_CallFunction_3 B7DBD15A48E9C96FA1F6D795C2CBD638,
+K2Node_BreakStruct_1 [] F_BossAbilityVisuals=->K2Node_BreakStruct_2 21B0A4514F4C9BD58E28E293FBAB447F,; AnimMontage_3_3B26B7D846F25A9024EDA285CB478199=->K2Node_CallFunction_13 75FFC0644BD07E6F4DADB297612F9755,
+K2Node_CallFunction_4 [ResetRotation] execute=->K2Node_CallFunction_17 9088864E4F9D7351D7DF8A810AFB865D,
+K2Node_VariableSet_6 [SpawnClass] execute=->K2Node_IfThenElse_0 5F2E629843FD03B8504FC48D2137CBA7,; then=->K2Node_CallFunction_27 979C68064CA5A6BA05DFA3BF2E7D106C,; SpawnClass=->K2Node_BreakStruct_4 D2CBDFFF4A6FEC764A086AB7F4EA8EED,
+K2Node_BreakStruct_4 [] F_BossAbilityVisuals=->K2Node_BreakStruct_0 53854BD4409FB71F675976A23B467734,; SpawnClass_12_4671425042CD20F3CE2355876162A651=->K2Node_VariableSet_6 4369A3754A90050DF31AC8B44A968DA1,K2Node_CallFunction_7 F1D674FA49CC53FEEB0E6F9D28B20F57,
+K2Node_CallFunction_7 [NotEqual_ClassClass] self=/Script/Engine.Default__KismetMathLibrary->; A=->K2Node_BreakStruct_4 D2CBDFFF4A6FEC764A086AB7F4EA8EED,; ReturnValue=false->K2Node_IfThenElse_0 3E6FEF1742B1C04B17AE5D950CCC42EF,
+K2Node_IfThenElse_0 [] execute=->K2Node_VariableSet_0 1C45CCEF47E5915728AA72BEFBBC3FC1,; Condition=true->K2Node_CallFunction_7 54A37CE249803FE5222950AC0865744D,; then=->K2Node_VariableSet_6 69778ADF422735FCC90E5D8C09170153,; else=->K2Node_Knot_3 52D7BF4A47D1A54C580E1C9800DF66CA,
+K2Node_Knot_3 [] InputPin=->K2Node_IfThenElse_0 98B3FB6A4C39F66569A78A84D58919B0,; OutputPin=->K2Node_Knot_4 6FB5EF3943DBFE5C300BA9BC55CC3DAE,
+K2Node_Knot_4 [] InputPin=->K2Node_Knot_3 56FB9A06492A1786F96B678E6CF125AA,; OutputPin=->K2Node_CallFunction_27 979C68064CA5A6BA05DFA3BF2E7D106C,
+K2Node_VariableSet_5 [StartedSpawning] execute=->K2Node_IfThenElse_3 4F4E4B554CEE5BE1BE44C58726226AC6,; then=->K2Node_CallFunction_12 457B7F6849570FFEFAB923B1AFB4D747,; StartedSpawning=true->; Output_Get=false->
+K2Node_VariableGet_2 [StartedSpawning] StartedSpawning=false->K2Node_CallFunction_1 4CA17CFD479E404917BAB3A89676D641,
+K2Node_CallFunction_1 [Not_PreBool] self=/Script/Engine.Default__KismetMathLibrary->; A=false->K2Node_VariableGet_2 95F4BED141C9AE53EE5247807F2298AE,; ReturnValue=false->K2Node_IfThenElse_4 B6B7CE4149552E2979FA01AEBBAFB490,
+K2Node_IfThenElse_4 [] execute=->K2Node_IfThenElse_5 5814BD3D45D0A688C16093BA31A8999B,; Condition=true->K2Node_CallFunction_1 A8AC84CD41C11425E9B34CA71F3A2D77,; then=->K2Node_VariableSet_2 247F847B4ABE82A25B2C2B9165CD14FF,
+K2Node_CallFunction_16 [OnManageSpawn] execute=->K2Node_VariableSet_2 121823D44A64820F0065E2908B7F1640,
+K2Node_CallFunction_17 [K2_ClearAndInvalidateTimerHandle] execute=->K2Node_IfThenElse_5 21111A094B5DD5A5E1CF7F8A0F63A85B,; then=->K2Node_CallFunction_4 F7D19B194934F69ECE070391325EF08C,; self=/Script/Engine.Default__KismetSystemLibrary->; Handle=->K2Node_VariableGet_21 0108CAAF4FCCDCA74CA537A013FE8F97,
+K2Node_VariableSet_7 [SpawnHandle] execute=->K2Node_CallFunction_12 222E1F4C4FE58B5EAAA3BF964B27EA7C,; SpawnHandle=->K2Node_CallFunction_12 7C8B439442711F00E63AF9B80418A07F,
+K2Node_VariableGet_21 [SpawnHandle] SpawnHandle=->K2Node_CallFunction_17 46391C62484AE722DD44EEAF594D6821,
+K2Node_Knot_0 [] InputPin=->K2Node_Event_1 6F198E8A466878F21701F083EE87BDAC,; OutputPin=->K2Node_Select_0 418CEE42470453B1470FBEA9D91C5B4E,
+K2Node_CallFunction_9 [Divide_DoubleDouble] self=/Script/Engine.Default__KismetMathLibrary->; A=0.0->K2Node_Select_0 8F93D00C406637C55E12C28C70AB712B,; B=1.000000->K2Node_CallFunction_10 9EFA9EB24AE17324150924A7DD703E39,; ReturnValue=0.0->K2Node_VariableSet_2 CD2426D647C0EE2904B4BB8ABEFE9543,
+K2Node_CallFunction_10 [Conv_IntToDouble] self=/Script/Engine.Default__KismetMathLibrary->; InInt=0->K2Node_CommutativeAssociativeBinaryOperator_1 2A18662D4D5C75D72C6C448684280CD0,; ReturnValue=0.0->K2Node_CallFunction_9 D20C14AD41AC8BB74E450C9C70857DAE,
+K2Node_VariableSet_2 [SpawnInterval] execute=->K2Node_IfThenElse_4 9C3F5D7C428605C43B8C41838431726E,; then=->K2Node_CallFunction_16 8D571E20445FAAD7CA71D29446FE24BD,; SpawnInterval=0.0->K2Node_CallFunction_9 59EEC36D401170204A3C8583E3E48A14,; Output_Get=0.0->
+K2Node_VariableGet_19 [SpawnCount] SpawnCount=0->K2Node_CommutativeAssociativeBinaryOperator_1 6F567C4942BF1235EC9516A128FD10D7,
+K2Node_VariableGet_22 [RepeatAnimation] RepeatAnimation=false->K2Node_Select_0 6B6F24CF474DE55DBAA84EB7656AC833,
+K2Node_VariableGet_23 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_3 30B9D0C0479FD7269CD7C9ABFCBCD38A,
+K2Node_BreakStruct_3 [] F_BossAbility=->K2Node_VariableGet_23 13BCF902438F445B647B1C87F4A86DD1,; Duration_34_815036DA4DADC4EB735F1FBEEAD1C940=->K2Node_Select_0 720C056343FC532EC75BE78C5C1A10D0,
+K2Node_Select_0 [] Option 0=0.0->K2Node_Knot_0 D9B830D84C7D671C4DA996B20FD19BCF,; Option 1=0.0->K2Node_BreakStruct_3 9A8DAF5445067091D363769308FDB50F,; Index=false->K2Node_VariableGet_22 AB2F782E420841F62D4AB79FACD2717A,; ReturnValue=->K2Node_CallFunction_9 9A701EF3467EDB3369DF02B724BF7ABF,
+K2Node_CallFunction_14 [GetProjectileTransform] ReturnValue=->K2Node_SpawnActorFromClass_0 9D30DB8C42C09D3CCD7781B147740CC9,
+K2Node_CommutativeAssociativeBinaryOperator_1 [Add_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_VariableGet_19 6E4565DA48AA3959B2BE228CD6E87772,; B=1->; ReturnValue=0->K2Node_CallFunction_10 F07C187E425BBF765AD0548E12DCD1DB,
+K2Node_VariableGet_0 [SpawnedProjectiles] SpawnedProjectiles=->K2Node_CallArrayFunction_1 508888034002ACAC9CEFD0A24980C785,
+K2Node_CallArrayFunction_1 [Array_AddUnique] execute=->K2Node_SpawnActorFromClass_0 1C42DBF44D2B3A2BAB524693A4F93437,; then=->K2Node_MacroInstance_1 6280D01D4D8ED4AE94A52EB3312D8AE6,; self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_0 0B7DED0347B721C3807F7F977B5F00A3,; NewItem=->K2Node_SpawnActorFromClass_0 79AA0C5543B07C756B9909A7F9BDCD2F,; ReturnValue=0->
+K2Node_VariableGet_5 [IsActive] IsActive=false->K2Node_IfThenElse_3 E944C68245195E19C1F654BDA50BE18D,
+K2Node_IfThenElse_3 [] execute=->K2Node_CustomEvent_1 81AAAE294BA05CD4C1DD339EFD4B35B3,; Condition=true->K2Node_VariableGet_5 D51678DC490B52B4331539B4F738E1F7,; then=->K2Node_VariableSet_5 C0D6244445129C4602FDC7BFEDC62CA9,
+K2Node_VariableGet_1 [IsActive] IsActive=false->K2Node_IfThenElse_2 E944C68245195E19C1F654BDA50BE18D,
+K2Node_IfThenElse_2 [] execute=->K2Node_CustomEvent_0 477178884E35008015E541A75C4A672A,; Condition=true->K2Node_VariableGet_1 D51678DC490B52B4331539B4F738E1F7,; then=->K2Node_IfThenElse_1 F1131708416639E1F3CF9DA7B3C059C3,; else=->K2Node_CallFunction_6 93E860D24853AA020B57E794F2F77637,
+K2Node_VariableGet_6 [SpawnHandle] SpawnHandle=->K2Node_CallFunction_6 6E524E4D40080F0C0D0F18B617388164,
+K2Node_CallFunction_6 [K2_ClearAndInvalidateTimerHandle] execute=->K2Node_IfThenElse_2 442CDE0E4A558D93ABD39A935A748EA7,; self=/Script/Engine.Default__KismetSystemLibrary->; Handle=->K2Node_VariableGet_6 A9DC1D194B96B8C6257194A7333A41F4,
+K2Node_Knot_2 [] InputPin=->K2Node_SpawnActorFromClass_0 79AA0C5543B07C756B9909A7F9BDCD2F,; OutputPin=->K2Node_Knot_5 5C762BC7478E93F9EE0F8EB90B4AC0D6,
+K2Node_Knot_5 [] InputPin=->K2Node_Knot_2 0A64520B49B1165547C94995C2435E47,; OutputPin=->K2Node_CallFunction_19 8A0D46244F9584B72A32318ED95EE962,K2Node_MacroInstance_1 63A27E1C44A8303172E67D8F2CA20C65,
+K2Node_MacroInstance_1 [] exec=->K2Node_CallArrayFunction_1 51BE8D7649EA31821F52D78B359DD7AD,; InputObject=->K2Node_Knot_5 326B5BC3410E4F5938D2BEA143CCEB35,; Is Valid=->K2Node_VariableSet_4 4098DE7941F3DB0AC29B7CAA47B57E52,; Is Not Valid=->K2Node_Knot_6 3A5D92A346BB47840DA6AFA38FE21626,
+K2Node_Knot_6 [] InputPin=->K2Node_MacroInstance_1 85F607AA4DCD382EBB5355A94BC02876,; OutputPin=->K2Node_VariableSet_3 6EFAEF9A41438F545FCC5CBACA4EF76B,
+K2Node_FunctionEntry_0 [UserConstructionScript] then=->K2Node_CallParentFunction_0 C7F1DE9844F862EEFC80A6A6A521914A,
+K2Node_CallParentFunction_0 [UserConstructionScript] execute=->K2Node_FunctionEntry_0 BF932EBB42BF6BFAA42DACA2C2EFC5E1,
+K2Node_FunctionEntry_0 [GetProjectileTransform] then=->K2Node_FunctionResult_0 1DD2EDB946853CD1C287508F0E836E6D,
+K2Node_FunctionResult_0 [GetProjectileTransform] execute=->K2Node_FunctionEntry_0 BA74DE5245D65A42051AA9887604CBCC,; ReturnValue=->K2Node_CallFunction_118 C9722A5C4768FC32E4079F8A13B0E47B,
+K2Node_CallFunction_159 [FindLookAtRotation] self=/Script/Engine.Default__KismetMathLibrary->; Start=0, 0, 0->K2Node_CallFunction_22 137F0FB34060340FED864598662722D5,; Target=0, 0, 0->K2Node_CallFunction_160 4DF17BF449B84531A3DCDEBE9EA5C0E3,; ReturnValue=0, 0, 0->K2Node_Select_1 117F35A340604ABD512470B89DC6CBA4,
+K2Node_CallFunction_160 [K2_GetActorLocation] self=->K2Node_VariableGet_7 49F5AC9B4F190D05DBE7FFAF7D024A7C,; ReturnValue=0, 0, 0->K2Node_CallFunction_159 01BAEA4A41901AB78D8743AECDC155C8,
+K2Node_VariableGet_7 [TargetActor] TargetActor=->K2Node_CallFunction_160 3B91322F4DAEF1D11C4CCB8776B649BC,
+K2Node_VariableGet_1 [BossRef] BossRef=->K2Node_VariableGet_6 4B9294C44B9843EB365B7EA4B0A93022,
+K2Node_CallFunction_22 [GetSocketLocation] self=->K2Node_VariableGet_6 8BA522224E8FB0782EFD49A5EEFE0ECC,; InSocketName=None->K2Node_CallFunction_21 FCE6CE5E42B4A370C5B76A8C06076DEF,; ReturnValue=0, 0, 0->K2Node_CallFunction_159 9455EBAB41B42A981D1F6D894772E68A,K2Node_CallFunction_118 0165833F4DC71C6225866CA7F1007320,
+K2Node_VariableGet_6 [Mesh] Mesh=->K2Node_CallFunction_22 25B5288540CA42B901233994FE2E4C3F,K2Node_CallFunction_6 149F748F4644DDEF6564AE8FE039C34F,; self=->K2Node_VariableGet_1 E5B1C8A542F7C3937866428B329EB4C3,
+K2Node_VariableGet_5 [SpawnSockets] SpawnSockets=->K2Node_GetArrayItem_0 7E90ECCB4D9351767A7BB1A8EAED1930,
+K2Node_VariableGet_0 [SocketIndex] SocketIndex=0->K2Node_GetArrayItem_0 004B4B3149149356A219FE83923D7B16,
+K2Node_GetArrayItem_0 [] Array=->K2Node_VariableGet_5 F71945C649B7F2B8EEECE18487BBA494,; Dimension 1=0->K2Node_VariableGet_0 4D6D697944B27F9B2EABD590AEE96B69,; Output=->K2Node_CallFunction_21 D4B154634B73859FDD38A1B2B93BC567,
+K2Node_CallFunction_21 [Conv_StringToName] self=/Script/Engine.Default__KismetStringLibrary->; InString=->K2Node_GetArrayItem_0 CF0D90984BACD59B64AD0B87ECD93D3C,; ReturnValue=None->K2Node_CallFunction_22 B69E228D4879376DE73F7E90A808CE2A,K2Node_CallFunction_6 5E67B0184824C2ED294FF1A94A883904,
+K2Node_CallFunction_6 [GetSocketRotation] self=->K2Node_VariableGet_6 8BA522224E8FB0782EFD49A5EEFE0ECC,; InSocketName=None->K2Node_CallFunction_21 FCE6CE5E42B4A370C5B76A8C06076DEF,; ReturnValue=0, 0, 0->K2Node_Select_1 4C8DBFCB4CC6ED7458D98B8FC3A5575E,
+K2Node_VariableGet_20 [UseSocketRotation] UseSocketRotation=false->K2Node_Select_1 078A7D1042490E71B1FFD1A5FE269287,
+K2Node_Select_1 [] Option 0=0, 0, 0->K2Node_CallFunction_159 0D69963A49C57773866E239FA0541A2D,; Option 1=0, 0, 0->K2Node_CallFunction_6 39D4F61D4A0C4D4C121A109D4654EF63,; Index=false->K2Node_VariableGet_20 9B1C7C4344FCDF55667BCA8B0BA2D3BD,; ReturnValue=->K2Node_CallFunction_118 F6C4C06A4B7BE2B4AE036D91F422C028,
+K2Node_CallFunction_118 [MakeTransform] self=/Script/Engine.Default__KismetMathLibrary->; Location=0, 0, 0->K2Node_CallFunction_22 137F0FB34060340FED864598662722D5,; Rotation=0, 0, 0->K2Node_Select_1 58C462304BF97D8F425146A8F67FD9FA,; Scale=1.000000,1.000000,1.000000->; ReturnValue=->K2Node_FunctionResult_0 D22430AF4B797B1932AF11AD7E85E52B,
+K2Node_FunctionEntry_0 [DestroyAbility] then=->K2Node_MacroInstance_0 3D64F19D41B50CE0B73398BFB5CBA68F,
+K2Node_VariableGet_0 [SpawnedProjectiles] SpawnedProjectiles=->K2Node_MacroInstance_0 09D56A604878C73F683AF383CF3C31B6,
+K2Node_MacroInstance_0 [] Exec=->K2Node_FunctionEntry_0 68C3787A4D3785446E14329518AB5324,; Array=->K2Node_VariableGet_0 433435C24C946B836E2BC4A47F2D927A,; LoopBody=->K2Node_MacroInstance_1 C3FEA23F4B40C0E65A382489A79907FE,; Array Element=->K2Node_MacroInstance_1 A170B8694DA64261345FC08D3B0FE535,; Completed=->K2Node_CallFunction_0 7B7773BC4CE79E609DC8C59ADFC35925,
+K2Node_CallFunction_0 [K2_DestroyActor] execute=->K2Node_MacroInstance_0 C2FEFFB6409AE8C1AE6D6DBB83A77842,
+K2Node_MacroInstance_1 [] exec=->K2Node_MacroInstance_0 F3D8F22B41A5FCE432297DB1D3D450C0,; InputObject=->K2Node_MacroInstance_0 1A3931324ABDED57E05E24A62C31F764,; Is Valid=->K2Node_CallFunction_1 EFCEB37849FAC0C0490907B4E38DF86B,
+K2Node_CallFunction_1 [K2_SetTimer] execute=->K2Node_MacroInstance_1 E8640CA443DE033414BA8499B759916F,; then=->K2Node_FunctionResult_0 8308277C4B8A69C40EFDF7ADC5A189B4,; self=/Script/Engine.Default__KismetSystemLibrary->; Object=->K2Node_Self_0 D533BBA547B8432B91AC808A515A351F,; FunctionName=DestroyAbility->; Time=0.500000->; bLooping=false->; InitialStartDelay=0.000000->; InitialStartDelayVariance=0.000000->
+K2Node_Self_0 [] self=->K2Node_CallFunction_1 E34001A443A55C4E3FF43E999709EBD7,
+K2Node_FunctionResult_0 [DestroyAbility] execute=->K2Node_CallFunction_1 66B0C4074D2EE1065B52BB8B8EAD8C5C,
+K2Node_Event_0 [ReceiveBeginPlay] then=->K2Node_CallParentFunction_0 9583C11C43CF8A0B40F6B0BDA84D9B78,
+K2Node_CallParentFunction_0 [ReceiveBeginPlay] execute=->K2Node_Event_0 DD32F401475748E0E192A19337E387EA,; then=->K2Node_VariableSet_0 EF8DD5B04AF5CD2FC2E777896A86E8D1,
+K2Node_Event_1 [OnBeginDamage] then=->K2Node_CallFunction_18 B8F1B08E491E52D8F58DA38D080C40A5,; Duration=0.0->K2Node_Select_0 418CEE42470453B1470FBEA9D91C5B4E,
+K2Node_SpawnActorFromClass_0 [] CollisionHandlingOverride=Undefined->; TransformScaleMethod=SelectDefaultAtRuntime->; Instigator=None->
+K2Node_VariableGet_3 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_0 D91B6A684C0608446B67F3981A242032,
+K2Node_BreakStruct_0 [] F_BossAbility=->K2Node_VariableGet_3 4824D45E40FFC4F93330CA84C1A7EE7C,; ComponentTag_72_AD90F4E440C602572EFBE0B358BA0ABA=->K2Node_CallFunction_20 642A45F042BDD8580DD51EAD341AA438,; Modifier_68_9F6259774C70A5FB7DE538BB3C951747=->K2Node_CallFunction_0 03490959469638C1BCBC27859C5397FD,; Visuals_81_5964BD6B4A908F26C2F56A918B7FB6A2=->K2Node_BreakStruct_4 1DBAEB044140234F76F185AA13D46D4D,
+K2Node_VariableSet_0 [SpawnSockets] execute=->K2Node_CallParentFunction_0 24011E1447934D1BB7B965AC8237ED97,; then=->K2Node_IfThenElse_0 91F8CCAF45999BC1D261EEBBE956B00E,; SpawnSockets=->K2Node_CallFunction_2 0245F6644114D065C01AD5AE790670D0,
+K2Node_VariableGet_4 [TargetActor] TargetActor=->K2Node_CallFunction_27 20ED27334AE07A3AE9D3D2B1E0C93389,
+K2Node_CallFunction_27 [ForceRotateAI] execute=->K2Node_VariableSet_6 86542ACC41EF7B5DB5631AA718A9EBDF,K2Node_IfThenElse_0 98B3FB6A4C39F66569A78A84D58919B0,; then=->K2Node_VariableSet_1 7139CF2442AB145036CE8499F9E45C89,; LookAtLocation=0, 0, 0->; LookAtActor=->K2Node_VariableGet_4 F4EAC78C4D161E4FF7740DBF1222BD7E,; UseActor=true->
+K2Node_VariableGet_8 [BossRef] BossRef=->K2Node_CallFunction_22 5E8AAC6A4617A86396321EB3BC75A001,
+K2Node_VariableGet_15 [SpawnClass] SpawnClass=->K2Node_CallFunction_18 2368B7D846ED013E1928A2A01B6A625C,
+K2Node_Self_0 [] self=->K2Node_CallFunction_18 00A93FF445D4541B960A429974E3D7D6,
+K2Node_CallFunction_2 [ParseIntoArray] self=/Script/Engine.Default__KismetStringLibrary->; SourceString=->K2Node_CallFunction_20 32485E2F4124904409E8328A7518F88C,; Delimiter=,->; CullEmptyStrings=true->; ReturnValue=->K2Node_VariableSet_0 FDD239374C79EC3CC44393A2CCD23743,
+K2Node_VariableGet_16 [SocketIndex] SocketIndex=0->K2Node_CommutativeAssociativeBinaryOperator_0 310DE54144DA80B9DEB44FAB3BAFBA93,
+K2Node_VariableSet_3 [SocketIndex] execute=->K2Node_VariableSet_4 25965CA749CB712887860ABEF7A7B42B,K2Node_IfThenElse_15 756B61EC4AA1FF69C66F5D9CF813CC71,; then=->K2Node_VariableSetRef_1 8D55306341CD4393F27199AA31CE476C,; SocketIndex=0->K2Node_CallFunction_5 72E23F8443CFEC958D60949A4A152867,
+K2Node_CommutativeAssociativeBinaryOperator_0 [Add_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_VariableGet_16 580779BC4EF79BEC366D6D9C865DDFCB,; B=1->; ReturnValue=0->K2Node_CallFunction_5 9E599C014981B2AE0E2943A2D3715183,
+K2Node_CallFunction_5 [Percent_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_CommutativeAssociativeBinaryOperator_0 C5E6DF5C4D221FC5E596169B33AB7B2C,; B=1->K2Node_CallArrayFunction_0 B4781B5849B2BA77F996568BC1866631,; ReturnValue=0->K2Node_VariableSet_3 9E4089D74BA21E2283D617812AB97399,
+K2Node_VariableGet_17 [SpawnSockets] SpawnSockets=->K2Node_CallArrayFunction_0 3FFCFCEB467126AFE8F0A7A17D336E43,
+K2Node_CallArrayFunction_0 [Array_Length] self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_17 5EA6DF29446BF808EB73C5B71784F678,; ReturnValue=0->K2Node_CallFunction_5 2423A34545A1A348C03299AD1AAB0F6C,
+K2Node_CallFunction_19 [GetComponentByClass] self=->K2Node_CallFunction_21 35A71D02428A0D33E27014B7947FE763,; ComponentClass=/Script/Engine.ActorComponent->; ReturnValue=->K2Node_VariableSet_4 DEF9D38F4838B6B4E292A6BC7E2AE0D6,
+K2Node_VariableSet_4 [HomingTargetComponent] execute=->K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,; then=->K2Node_VariableSet_3 6EFAEF9A41438F545FCC5CBACA4EF76B,; HomingTargetComponent=->K2Node_CallFunction_15 33296BB14178A9AC76CC189A81900791,; self=->K2Node_CallFunction_19 D2F3EAC04779574BBB15BF91ADFEF682,
+K2Node_VariableGet_18 [TargetActor] TargetActor=->K2Node_CallFunction_15 5126D5854F99A643388ED7AA84ED7FBD,
+K2Node_VariableGet_13 [RootComponent] 
+K2Node_CallFunction_20 [Conv_NameToString] self=/Script/Engine.Default__KismetStringLibrary->; InName=None->K2Node_BreakStruct_0 8D07EBF44160D64C061541AA0649987E,; ReturnValue=->K2Node_CallFunction_2 2AC1692648C4BFD0D67630916906EC38,
+K2Node_CallFunction_0 [BreakVector] self=/Script/Engine.Default__KismetMathLibrary->; InVec=0, 0, 0->K2Node_BreakStruct_0 769ADD9343BE941D2DE8A2927B44D70F,; X=0.0->K2Node_CallFunction_8 21346A40407015C3F93943AA765CF0D8,; Y=0.0->; Z=0.0->
+K2Node_VariableSet_1 [SpawnCount] execute=->K2Node_CallFunction_27 CA33F9B643046D81216983875C54E043,; SpawnCount=0->K2Node_CallFunction_8 307D13104C0DE1184531E1A37A9E4FFD,
+K2Node_CallFunction_8 [FTrunc] self=/Script/Engine.Default__KismetMathLibrary->; A=0.0->K2Node_CallFunction_0 968A43B0445F143E670CCA84CD965544,; ReturnValue=0->K2Node_VariableSet_1 92D2B07A4E30B09F54D868B81D906F40,
+K2Node_VariableGet_12 [SpawnCount] SpawnCount=0->K2Node_CallFunction_2087 E281B60049FA2EEC8992D28CE0A9204A,K2Node_VariableSetRef_0 FEEFD5EF4DA8780926436DB28DA38333,
+K2Node_MacroInstance_0 [] 
+K2Node_CallFunction_11 [Greater_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_TemporaryVariable_0 0B1A1670403BD03B7AA288B3577BA6CC,; B=0->; ReturnValue=false->K2Node_IfThenElse_5 0974C8324E2E15296F2EE6ADBDD16B8A,
+K2Node_CustomEvent_0 [OnPlayAnimAgain] then=->K2Node_IfThenElse_2 8C3A9A794048800C7CDAF59D38257403,
+K2Node_CallFunction_12 [K2_SetTimerDelegate] execute=->K2Node_VariableSet_5 D9F679D14DF766C07447828C7F0B8986,; then=->K2Node_VariableSet_7 8901DB0A413B3E65C4B2998F5801EE6C,; self=/Script/Engine.Default__KismetSystemLibrary->; Delegate=->K2Node_CreateDelegate_0 6E9ED20B4ED848C3DA597FB472DF5937,; Time=0.0->K2Node_VariableGet_9 87DFF542447B222705CD60BBE36F0141,; bLooping=true->; InitialStartDelay=0.000000->; InitialStartDelayVariance=0.000000->; ReturnValue=->K2Node_VariableSet_7 91A7983E47A1E599FA1795A3F7424396,
+K2Node_IfThenElse_5 [] execute=->K2Node_VariableSetRef_0 DA1C2EA549B1DBAC925E649BCBDA1D8E,; Condition=true->K2Node_CallFunction_11 671981D34935357013F7CD871FB7E0CA,; then=->K2Node_IfThenElse_4 7B90C88944D2603BC4C464ABA51B3B70,; else=->K2Node_CallFunction_17 6D6306B6438E8761BE26DEB67D5F6C1D,
+K2Node_VariableGet_9 [SpawnInterval] SpawnInterval=0.0->K2Node_CallFunction_12 CCA92DBC4738E27F82E8FA82AAA41B34,
+K2Node_VariableGet_10 [BossBehaviorRef] BossBehaviorRef=->K2Node_CallFunction_13 5A69C0594A8E50FF1D1CADA5864F8EEA,
+K2Node_CallFunction_13 [OnPlayAbilityAnim] execute=->K2Node_IfThenElse_1 6849E77B43C56B05A85A2B8179E5FC34,; self=->K2Node_VariableGet_10 454B0962493EC8E22197E58F4BB88EF1,; AnimToPlay=->K2Node_BreakStruct_1 A4823E5A4391B48BB81D4BAD3AE45812,
+K2Node_VariableGet_11 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_2 B919BBD94631180D1E7564B71A70D2A3,
+K2Node_BreakStruct_2 [] F_BossAbility=->K2Node_VariableGet_11 7835D24D42ED8C6EA5D4AD9BA5FAD98B,; Visuals_81_5964BD6B4A908F26C2F56A918B7FB6A2=->K2Node_BreakStruct_1 485A72A146A2FC00129FBE89AF8B249D,
+K2Node_CustomEvent_1 [OnManageSpawn] then=->K2Node_IfThenElse_3 8C3A9A794048800C7CDAF59D38257403,
+K2Node_CallFunction_3 [OnBeginDamage] execute=->K2Node_IfThenElse_1 4728F42B423FEB2946F2A28FB1F47F95,; Duration=0.0->
+K2Node_VariableGet_14 [RepeatAnimation] RepeatAnimation=false->K2Node_IfThenElse_1 51C2B4BC4A3C99129CD489AFCC5C81FF,
+K2Node_IfThenElse_1 [] execute=->K2Node_IfThenElse_2 4F4E4B554CEE5BE1BE44C58726226AC6,; Condition=true->K2Node_VariableGet_14 58394DE94F3BDCE8D674A1A3A0B64177,; then=->K2Node_CallFunction_13 AA1CC40A452178880DB5AF9B55690687,; else=->K2Node_CallFunction_3 B7DBD15A48E9C96FA1F6D795C2CBD638,
+K2Node_Knot_1 [] 
+K2Node_BreakStruct_1 [] F_BossAbilityVisuals=->K2Node_BreakStruct_2 21B0A4514F4C9BD58E28E293FBAB447F,; AnimMontage_3_3B26B7D846F25A9024EDA285CB478199=->K2Node_CallFunction_13 75FFC0644BD07E6F4DADB297612F9755,
+K2Node_CallFunction_4 [ResetRotation] execute=->K2Node_CallFunction_17 9088864E4F9D7351D7DF8A810AFB865D,
+K2Node_VariableSet_6 [SpawnClass] execute=->K2Node_IfThenElse_0 5F2E629843FD03B8504FC48D2137CBA7,; then=->K2Node_CallFunction_27 979C68064CA5A6BA05DFA3BF2E7D106C,; SpawnClass=->K2Node_BreakStruct_4 D2CBDFFF4A6FEC764A086AB7F4EA8EED,
+K2Node_BreakStruct_4 [] F_BossAbilityVisuals=->K2Node_BreakStruct_0 53854BD4409FB71F675976A23B467734,; SpawnClass_12_4671425042CD20F3CE2355876162A651=->K2Node_VariableSet_6 4369A3754A90050DF31AC8B44A968DA1,K2Node_CallFunction_7 F1D674FA49CC53FEEB0E6F9D28B20F57,
+K2Node_CallFunction_7 [NotEqual_ClassClass] self=/Script/Engine.Default__KismetMathLibrary->; A=->K2Node_BreakStruct_4 D2CBDFFF4A6FEC764A086AB7F4EA8EED,; ReturnValue=false->K2Node_IfThenElse_0 3E6FEF1742B1C04B17AE5D950CCC42EF,
+K2Node_IfThenElse_0 [] execute=->K2Node_VariableSet_0 1C45CCEF47E5915728AA72BEFBBC3FC1,; Condition=true->K2Node_CallFunction_7 54A37CE249803FE5222950AC0865744D,; then=->K2Node_VariableSet_6 69778ADF422735FCC90E5D8C09170153,; else=->K2Node_CallFunction_27 979C68064CA5A6BA05DFA3BF2E7D106C,
+K2Node_Knot_3 [] 
+K2Node_Knot_4 [] 
+K2Node_VariableSet_5 [StartedSpawning] execute=->K2Node_IfThenElse_3 4F4E4B554CEE5BE1BE44C58726226AC6,; then=->K2Node_CallFunction_12 457B7F6849570FFEFAB923B1AFB4D747,; StartedSpawning=true->
+K2Node_VariableGet_2 [StartedSpawning] StartedSpawning=false->K2Node_CallFunction_1 4CA17CFD479E404917BAB3A89676D641,
+K2Node_CallFunction_1 [Not_PreBool] self=/Script/Engine.Default__KismetMathLibrary->; A=false->K2Node_VariableGet_2 95F4BED141C9AE53EE5247807F2298AE,; ReturnValue=false->K2Node_IfThenElse_4 B6B7CE4149552E2979FA01AEBBAFB490,
+K2Node_IfThenElse_4 [] execute=->K2Node_IfThenElse_5 5814BD3D45D0A688C16093BA31A8999B,; Condition=true->K2Node_CallFunction_1 A8AC84CD41C11425E9B34CA71F3A2D77,; then=->K2Node_VariableSet_2 247F847B4ABE82A25B2C2B9165CD14FF,
+K2Node_CallFunction_16 [OnManageSpawn] execute=->K2Node_VariableSet_2 121823D44A64820F0065E2908B7F1640,
+K2Node_CallFunction_17 [K2_ClearAndInvalidateTimerHandle] execute=->K2Node_IfThenElse_5 21111A094B5DD5A5E1CF7F8A0F63A85B,; then=->K2Node_CallFunction_4 F7D19B194934F69ECE070391325EF08C,; self=/Script/Engine.Default__KismetSystemLibrary->; Handle=->K2Node_VariableGet_21 0108CAAF4FCCDCA74CA537A013FE8F97,
+K2Node_VariableSet_7 [SpawnHandle] execute=->K2Node_CallFunction_12 222E1F4C4FE58B5EAAA3BF964B27EA7C,; SpawnHandle=->K2Node_CallFunction_12 7C8B439442711F00E63AF9B80418A07F,
+K2Node_VariableGet_21 [SpawnHandle] SpawnHandle=->K2Node_CallFunction_17 46391C62484AE722DD44EEAF594D6821,
+K2Node_Knot_0 [] 
+K2Node_CallFunction_9 [Divide_DoubleDouble] self=/Script/Engine.Default__KismetMathLibrary->; A=0.0->K2Node_Select_0 8F93D00C406637C55E12C28C70AB712B,; B=1.000000->K2Node_CallFunction_10 9EFA9EB24AE17324150924A7DD703E39,; ReturnValue=0.0->K2Node_VariableSet_2 CD2426D647C0EE2904B4BB8ABEFE9543,
+K2Node_CallFunction_10 [Conv_IntToDouble] self=/Script/Engine.Default__KismetMathLibrary->; InInt=0->K2Node_CommutativeAssociativeBinaryOperator_1 2A18662D4D5C75D72C6C448684280CD0,; ReturnValue=0.0->K2Node_CallFunction_9 D20C14AD41AC8BB74E450C9C70857DAE,
+K2Node_VariableSet_2 [SpawnInterval] execute=->K2Node_IfThenElse_4 9C3F5D7C428605C43B8C41838431726E,; then=->K2Node_CallFunction_16 8D571E20445FAAD7CA71D29446FE24BD,; SpawnInterval=0.0->K2Node_CallFunction_9 59EEC36D401170204A3C8583E3E48A14,
+K2Node_VariableGet_19 [SpawnCount] SpawnCount=0->K2Node_CommutativeAssociativeBinaryOperator_1 6F567C4942BF1235EC9516A128FD10D7,
+K2Node_VariableGet_22 [RepeatAnimation] RepeatAnimation=false->K2Node_PureAssignmentStatement_0 A4BBD8D9416CFDC780A9D2BC41F9D52E,
+K2Node_VariableGet_23 [AbilityInfo] AbilityInfo=->K2Node_BreakStruct_3 30B9D0C0479FD7269CD7C9ABFCBCD38A,
+K2Node_BreakStruct_3 [] F_BossAbility=->K2Node_VariableGet_23 13BCF902438F445B647B1C87F4A86DD1,; Duration_34_815036DA4DADC4EB735F1FBEEAD1C940=->K2Node_Select_0 720C056343FC532EC75BE78C5C1A10D0,
+K2Node_Select_0 [] Option 0=0.0->K2Node_Event_1 6F198E8A466878F21701F083EE87BDAC,; Option 1=0.0->K2Node_BreakStruct_3 9A8DAF5445067091D363769308FDB50F,; Index=false->K2Node_PureAssignmentStatement_0 F48B50374B5EF3E4F5A97AA52E915368,; ReturnValue=->K2Node_CallFunction_9 9A701EF3467EDB3369DF02B724BF7ABF,
+K2Node_CallFunction_14 [GetProjectileTransform] ReturnValue=->K2Node_CallFunction_18 CBDD892D4226227883DEEFAC0C849AD7,K2Node_CallFunction_21 5E58C77E4C79295580085EBF96721845,
+K2Node_CommutativeAssociativeBinaryOperator_1 [Add_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_VariableGet_19 6E4565DA48AA3959B2BE228CD6E87772,; B=1->; ReturnValue=0->K2Node_CallFunction_10 F07C187E425BBF765AD0548E12DCD1DB,
+K2Node_VariableGet_0 [SpawnedProjectiles] SpawnedProjectiles=->K2Node_CallArrayFunction_1 508888034002ACAC9CEFD0A24980C785,
+K2Node_CallArrayFunction_1 [Array_AddUnique] execute=->K2Node_CallFunction_21 755BD6B14E04C8C10CC75B834A967FA6,; then=->K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,; self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_0 0B7DED0347B721C3807F7F977B5F00A3,; NewItem=->K2Node_CallFunction_21 35A71D02428A0D33E27014B7947FE763,; ReturnValue=0->
+K2Node_VariableGet_5 [IsActive] IsActive=false->K2Node_IfThenElse_3 E944C68245195E19C1F654BDA50BE18D,
+K2Node_IfThenElse_3 [] execute=->K2Node_CustomEvent_1 81AAAE294BA05CD4C1DD339EFD4B35B3,; Condition=true->K2Node_VariableGet_5 D51678DC490B52B4331539B4F738E1F7,; then=->K2Node_VariableSet_5 C0D6244445129C4602FDC7BFEDC62CA9,
+K2Node_VariableGet_1 [IsActive] IsActive=false->K2Node_IfThenElse_2 E944C68245195E19C1F654BDA50BE18D,
+K2Node_IfThenElse_2 [] execute=->K2Node_CustomEvent_0 477178884E35008015E541A75C4A672A,; Condition=true->K2Node_VariableGet_1 D51678DC490B52B4331539B4F738E1F7,; then=->K2Node_IfThenElse_1 F1131708416639E1F3CF9DA7B3C059C3,; else=->K2Node_CallFunction_6 93E860D24853AA020B57E794F2F77637,
+K2Node_VariableGet_6 [SpawnHandle] SpawnHandle=->K2Node_CallFunction_6 6E524E4D40080F0C0D0F18B617388164,
+K2Node_CallFunction_6 [K2_ClearAndInvalidateTimerHandle] execute=->K2Node_IfThenElse_2 442CDE0E4A558D93ABD39A935A748EA7,; self=/Script/Engine.Default__KismetSystemLibrary->; Handle=->K2Node_VariableGet_6 A9DC1D194B96B8C6257194A7333A41F4,
+K2Node_Knot_2 [] 
+K2Node_Knot_5 [] 
+K2Node_MacroInstance_1 [] 
+K2Node_Knot_6 [] 
+K2Node_FunctionEntry_0 [ExecuteUbergraph] EntryPoint=0->
+K2Node_Tunnel_90 [] 
+K2Node_Tunnel_91 [] 
+K2Node_IfThenElse_15 [] execute=->K2Node_CallArrayFunction_1 51BE8D7649EA31821F52D78B359DD7AD,; Condition=false->K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,; then=->K2Node_VariableSet_4 4098DE7941F3DB0AC29B7CAA47B57E52,; else=->K2Node_VariableSet_3 6EFAEF9A41438F545FCC5CBACA4EF76B,
+K2Node_CallFunction_4347 [IsValid] self=/Script/Engine.Default__KismetSystemLibrary->; Object=->K2Node_CallFunction_21 35A71D02428A0D33E27014B7947FE763,; ReturnValue=false->K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+K2Node_Tunnel_18 [] 
+K2Node_Tunnel_19 [] 
+K2Node_CallFunction_2087 [Subtract_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_VariableGet_12 A69064D7423D20DA1C9881B88836EEED,; B=1->; ReturnValue=0->K2Node_VariableSetRef_1 96ABD4F94A41AA37409252AFF47E8BE2,
+K2Node_MacroInstance_2 [] 
+K2Node_Tunnel_22 [] 
+K2Node_Tunnel_23 [] 
+K2Node_VariableSetRef_0 [] execute=->K2Node_VariableSetRef_1 DA1C2EA549B1DBAC925E649BCBDA1D8E,; then=->K2Node_IfThenElse_5 BA5821FC482F2273551C728BF5F7C2E2,; Target=->K2Node_VariableGet_12 A69064D7423D20DA1C9881B88836EEED,; Value=->K2Node_TemporaryVariable_0 0B1A1670403BD03B7AA288B3577BA6CC,
+K2Node_VariableSetRef_1 [] execute=->K2Node_VariableSet_3 897A90C44977D463D0D1058818E4A15A,; then=->K2Node_VariableSetRef_0 8D55306341CD4393F27199AA31CE476C,; Target=->K2Node_TemporaryVariable_0 0B1A1670403BD03B7AA288B3577BA6CC,; Value=->K2Node_CallFunction_2087 4019DC1847F02FCF4B02CD834960D3EF,
+K2Node_TemporaryVariable_0 [] Variable=->K2Node_VariableSetRef_1 FEEFD5EF4DA8780926436DB28DA38333,K2Node_VariableSetRef_0 96ABD4F94A41AA37409252AFF47E8BE2,K2Node_CallFunction_11 E6AE6C5D4175E341FB305FB229840DA0,
+K2Node_Knot_11 [] 
+K2Node_Knot_10 [] 
+K2Node_Knot_9 [] 
+K2Node_Knot_8 [] 
+K2Node_Knot_7 [] 
+K2Node_TemporaryVariable_1 [] Variable=->K2Node_PureAssignmentStatement_0 27A9E70D47099C3F5106D196ADE2F73E,
+K2Node_PureAssignmentStatement_0 [] Variable=->K2Node_TemporaryVariable_1 A2F9506E450E4145575703BFF780FBC3,; Value=false->K2Node_VariableGet_22 AB2F782E420841F62D4AB79FACD2717A,; ReturnValue=->K2Node_Select_0 6B6F24CF474DE55DBAA84EB7656AC833,
+K2Node_Self_1 [] self=->K2Node_CreateDelegate_0 00E5C54F4EACDBCA460B929EC5FDE983,
+K2Node_CreateDelegate_0 [] self=->K2Node_Self_1 D4A4090343CC2BBFCD7D78AC6D5D399C,; OutputDelegate=->K2Node_CallFunction_12 8B9B0F184537503611C4E88A9BDB1143,
+K2Node_CallFunction_15 [K2_GetRootComponent] self=->K2Node_VariableGet_18 87FCDD054260039CF2C7F1AB062FCF90,; ReturnValue=->K2Node_VariableSet_4 DF6C20924BD245F172AD75A01D65125C,
+K2Node_CallFunction_18 [BeginDeferredActorSpawnFromClass] execute=->K2Node_Event_1 CE2CBC7F409F8C779455A3AD9B359714,; then=->K2Node_CallFunction_22 74FE941E47058174C358BB8115062577,; self=/Script/Engine.Default__GameplayStatics->; ActorClass=->K2Node_VariableGet_15 BA268E3E40362B70823222AF9323B47D,; SpawnTransform=->K2Node_CallFunction_14 F8EFFA85431EC319998F0FB332654941,; CollisionHandlingOverride=Undefined->; Owner=None->K2Node_Self_0 6B0D9B264F29CD08EBDDFB9541E63CC9,; TransformScaleMethod=SelectDefaultAtRuntime->; ReturnValue=->K2Node_CallFunction_21 8D62936D44A3D5279009EDBACBCC3564,K2Node_CallFunction_22 C3ACB9F547FCEEBD32F610A19DBAE09F,
+K2Node_CallFunction_21 [FinishSpawningActor] execute=->K2Node_CallFunction_22 6A6F4D3248FA4A3F43726E8BE4CBEEC8,; then=->K2Node_CallArrayFunction_1 E84A244B4E4F4EC58670A880D6077045,; self=/Script/Engine.Default__GameplayStatics->; Actor=->K2Node_CallFunction_18 2E863D684D74B383961DFC94B6431371,; SpawnTransform=->K2Node_CallFunction_14 F8EFFA85431EC319998F0FB332654941,; TransformScaleMethod=SelectDefaultAtRuntime->; ReturnValue=->K2Node_CallArrayFunction_1 71820B554711C8B3B95C919E0AA2AF34,K2Node_CallFunction_19 8A0D46244F9584B72A32318ED95EE962,K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,
+K2Node_CallFunction_22 [SetObjectPropertyByName] execute=->K2Node_CallFunction_18 2ECA5B0A413A287EB591959F44999265,; then=->K2Node_CallFunction_21 5701D06C43B510A68B99A8A37107A98E,; self=/Script/Engine.Default__KismetSystemLibrary->; Object=->K2Node_CallFunction_18 2E863D684D74B383961DFC94B6431371,; PropertyName=Instigator->; Value=->K2Node_VariableGet_8 27AE2B7F41B77DA8EB1541862650B667,
+K2Node_FunctionEntry_0 [] then=->K2Node_CallFunction_0 0D0388C74860AC2BF6CFEEAB3D6EDE18,
+K2Node_CallFunction_0 [ExecuteUbergraph_BP_Ability_Projectile] execute=->K2Node_FunctionEntry_0 F0DC980E419569B7822761BEFBC8F1BE,; EntryPoint=0->
+K2Node_FunctionEntry_0 [] then=->K2Node_CallFunction_0 59670E2E469B01C1D322FF91F458EA19,
+K2Node_CallFunction_0 [ExecuteUbergraph_BP_Ability_Projectile] execute=->K2Node_FunctionEntry_0 8C0551FD442D2ED85941B793186D7D6C,; EntryPoint=0->
+K2Node_FunctionEntry_0 [OnBeginDamage] then=->K2Node_SetVariableOnPersistentFrame_0 164A125443DE6E4532B2899DFEF0C1FC,; Duration=0.0->K2Node_SetVariableOnPersistentFrame_0 08B740F746CA477325F48AA3BB7F495A,
+K2Node_SetVariableOnPersistentFrame_0 [] execute=->K2Node_FunctionEntry_0 78CC1E604EE62099BC4D138D02D4FB3E,; then=->K2Node_CallFunction_0 7B8013F4486C46BF0F34218EC382542C,; K2Node_Event_Duration=->K2Node_FunctionEntry_0 C4CAC7D0423B436934C892A5589A7EA4,
+K2Node_CallFunction_0 [ExecuteUbergraph_BP_Ability_Projectile] execute=->K2Node_SetVariableOnPersistentFrame_0 DE7319754954AB975F98B188B75D1C5A,; EntryPoint=0->
+K2Node_FunctionEntry_0 [ReceiveBeginPlay] then=->K2Node_CallFunction_0 A9BD38F94A936E2F20DF3EB1911CF08E,
+K2Node_CallFunction_0 [ExecuteUbergraph_BP_Ability_Projectile] execute=->K2Node_FunctionEntry_0 B9D22E4D4792A8ADDFA030A0BAE40ED6,; EntryPoint=0->
+K2Node_FunctionEntry_0 [UserConstructionScript] then=->K2Node_CallParentFunction_0 C7F1DE9844F862EEFC80A6A6A521914A,
+K2Node_CallParentFunction_0 [UserConstructionScript] execute=->K2Node_FunctionEntry_0 BF932EBB42BF6BFAA42DACA2C2EFC5E1,
+K2Node_FunctionEntry_0 [GetProjectileTransform] then=->K2Node_FunctionResult_0 1DD2EDB946853CD1C287508F0E836E6D,
+K2Node_FunctionResult_0 [GetProjectileTransform] execute=->K2Node_FunctionEntry_0 BA74DE5245D65A42051AA9887604CBCC,; ReturnValue=->K2Node_CallFunction_118 C9722A5C4768FC32E4079F8A13B0E47B,
+K2Node_CallFunction_159 [FindLookAtRotation] self=/Script/Engine.Default__KismetMathLibrary->; Start=0, 0, 0->K2Node_CallFunction_22 137F0FB34060340FED864598662722D5,; Target=0, 0, 0->K2Node_CallFunction_160 4DF17BF449B84531A3DCDEBE9EA5C0E3,; ReturnValue=0, 0, 0->K2Node_Select_1 117F35A340604ABD512470B89DC6CBA4,
+K2Node_CallFunction_160 [K2_GetActorLocation] self=->K2Node_VariableGet_7 49F5AC9B4F190D05DBE7FFAF7D024A7C,; ReturnValue=0, 0, 0->K2Node_CallFunction_159 01BAEA4A41901AB78D8743AECDC155C8,
+K2Node_VariableGet_7 [TargetActor] TargetActor=->K2Node_CallFunction_160 3B91322F4DAEF1D11C4CCB8776B649BC,
+K2Node_VariableGet_1 [BossRef] BossRef=->K2Node_VariableGet_6 4B9294C44B9843EB365B7EA4B0A93022,
+K2Node_CallFunction_22 [GetSocketLocation] self=->K2Node_VariableGet_6 8BA522224E8FB0782EFD49A5EEFE0ECC,; InSocketName=None->K2Node_CallFunction_21 FCE6CE5E42B4A370C5B76A8C06076DEF,; ReturnValue=0, 0, 0->K2Node_CallFunction_159 9455EBAB41B42A981D1F6D894772E68A,K2Node_CallFunction_118 0165833F4DC71C6225866CA7F1007320,
+K2Node_VariableGet_6 [Mesh] Mesh=->K2Node_CallFunction_22 25B5288540CA42B901233994FE2E4C3F,K2Node_CallFunction_6 149F748F4644DDEF6564AE8FE039C34F,; self=->K2Node_VariableGet_1 E5B1C8A542F7C3937866428B329EB4C3,
+K2Node_VariableGet_5 [SpawnSockets] SpawnSockets=->K2Node_CallArrayFunction_0 199A18484D1F96AA1777F4996299A3E6,
+K2Node_VariableGet_0 [SocketIndex] SocketIndex=0->K2Node_CallArrayFunction_0 8E91EB3F4B65EF1C00B96EBFE8E6C71D,
+K2Node_GetArrayItem_0 [] Dimension 1=0->
+K2Node_CallFunction_21 [Conv_StringToName] self=/Script/Engine.Default__KismetStringLibrary->; InString=->K2Node_CallArrayFunction_0 330D2563411250C46A68AAAAADD82EC3,; ReturnValue=None->K2Node_CallFunction_22 B69E228D4879376DE73F7E90A808CE2A,K2Node_CallFunction_6 5E67B0184824C2ED294FF1A94A883904,
+K2Node_CallFunction_6 [GetSocketRotation] self=->K2Node_VariableGet_6 8BA522224E8FB0782EFD49A5EEFE0ECC,; InSocketName=None->K2Node_CallFunction_21 FCE6CE5E42B4A370C5B76A8C06076DEF,; ReturnValue=0, 0, 0->K2Node_Select_1 4C8DBFCB4CC6ED7458D98B8FC3A5575E,
+K2Node_VariableGet_20 [UseSocketRotation] UseSocketRotation=false->K2Node_PureAssignmentStatement_0 9A7E5632497DF32BBBB7DD8AC5FEC491,
+K2Node_Select_1 [] Option 0=0, 0, 0->K2Node_CallFunction_159 0D69963A49C57773866E239FA0541A2D,; Option 1=0, 0, 0->K2Node_CallFunction_6 39D4F61D4A0C4D4C121A109D4654EF63,; Index=false->K2Node_PureAssignmentStatement_0 1E2099CE4FF58783AA7C39A7A5D98286,; ReturnValue=->K2Node_CallFunction_118 F6C4C06A4B7BE2B4AE036D91F422C028,
+K2Node_CallFunction_118 [MakeTransform] self=/Script/Engine.Default__KismetMathLibrary->; Location=0, 0, 0->K2Node_CallFunction_22 137F0FB34060340FED864598662722D5,; Rotation=0, 0, 0->K2Node_Select_1 58C462304BF97D8F425146A8F67FD9FA,; Scale=1.000000,1.000000,1.000000->; ReturnValue=->K2Node_FunctionResult_0 D22430AF4B797B1932AF11AD7E85E52B,
+K2Node_CallArrayFunction_0 [Array_Get] self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_5 F71945C649B7F2B8EEECE18487BBA494,; Index=0->K2Node_VariableGet_0 4D6D697944B27F9B2EABD590AEE96B69,; Item=->K2Node_CallFunction_21 D4B154634B73859FDD38A1B2B93BC567,
+K2Node_TemporaryVariable_0 [] Variable=->K2Node_PureAssignmentStatement_0 5BE64A3C42C7EB139405689EC02A3595,
+K2Node_PureAssignmentStatement_0 [] Variable=->K2Node_TemporaryVariable_0 6D1F68C142CF8B34A89059B9CB04245C,; Value=false->K2Node_VariableGet_20 9B1C7C4344FCDF55667BCA8B0BA2D3BD,; ReturnValue=->K2Node_Select_1 078A7D1042490E71B1FFD1A5FE269287,
+K2Node_FunctionEntry_0 [DestroyAbility] then=->K2Node_AssignmentStatement_23 3A21A0A540266D242CD7C7BC9F09451B,
+K2Node_VariableGet_0 [SpawnedProjectiles] SpawnedProjectiles=->K2Node_CallArrayFunction_836 6BE6626C4AA604EABFC6FE98192C94D0,K2Node_CallArrayFunction_0 C4023E8B40A03844483161BA9E5A807E,
+K2Node_MacroInstance_0 [] 
+K2Node_CallFunction_0 [K2_DestroyActor] execute=->K2Node_IfThenElse_7 93B622EB4B814BAFB5D27C9225C49F01,
+K2Node_MacroInstance_1 [] 
+K2Node_CallFunction_1 [K2_SetTimer] execute=->K2Node_IfThenElse_15 E110830C49C6E60151DC0E97F35EE14F,; then=->K2Node_FunctionResult_0 8308277C4B8A69C40EFDF7ADC5A189B4,; self=/Script/Engine.Default__KismetSystemLibrary->; Object=->K2Node_Self_0 D533BBA547B8432B91AC808A515A351F,; FunctionName=DestroyAbility->; Time=0.500000->; bLooping=false->; InitialStartDelay=0.000000->; InitialStartDelayVariance=0.000000->
+K2Node_Self_0 [] self=->K2Node_CallFunction_1 E34001A443A55C4E3FF43E999709EBD7,
+K2Node_FunctionResult_0 [DestroyAbility] execute=->K2Node_CallFunction_1 66B0C4074D2EE1065B52BB8B8EAD8C5C,
+K2Node_Tunnel_0 [] 
+K2Node_Tunnel_1 [] 
+EdGraphNode_Comment_652 [] 
+EdGraphNode_Comment_440 [] 
+EdGraphNode_Comment_438 [] 
+EdGraphNode_Comment_436 [] 
+EdGraphNode_Comment_26 [] 
+K2Node_TemporaryVariable_4 [] Variable=->K2Node_AssignmentStatement_23 5E88F6694DB0384B84648F86609C8CAC,K2Node_CallFunction_563 EE32295E4DDBBB96921C2B948B7AC6F9,K2Node_AssignmentStatement_7 0B98AC1A49079B971D9F78B71E555859,K2Node_CallFunction_36741 EC3BF7F44A21E8A82E01FDBFB53F89C7,K2Node_AssignmentStatement_25 0C1B378E4944F1139110A29683B3F2EC,
+K2Node_AssignmentStatement_23 [] execute=->K2Node_FunctionEntry_0 68C3787A4D3785446E14329518AB5324,; then=->K2Node_AssignmentStatement_24 E41FA8B04D4F1AEF1D2449A168B19448,; Variable=->K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+K2Node_CallFunction_563 [Add_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,; B=1->; ReturnValue=0->K2Node_AssignmentStatement_7 7439AC3543B93677AB580D98A4C1C99D,
+K2Node_AssignmentStatement_7 [] execute=->K2Node_ExecutionSequence_8 C3118ABC4B93043695AF0DAE9C2F48E0,; then=->K2Node_IfThenElse_7 F387C7E841FEA0F6A2910683BC2F911E,; Variable=->K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,; Value=->K2Node_CallFunction_563 572960A041B477113327E891E7B5BF4B,
+K2Node_IfThenElse_7 [] execute=->K2Node_AssignmentStatement_7 31AFCC3946CB6F77343CD4AA4643B1FA,K2Node_AssignmentStatement_24 3E756FE4450D10F6805122831D206CEA,; Condition=true->K2Node_CallFunction_36741 920330EB4107C46DA0B0AC8450D8100D,; then=->K2Node_AssignmentStatement_25 0E3F32CC4DDD170AA6EA55890FADEF0A,; else=->K2Node_CallFunction_0 7B7773BC4CE79E609DC8C59ADFC35925,
+K2Node_ExecutionSequence_8 [] execute=->K2Node_AssignmentStatement_25 61D4286C42115C1869A3CF845BF13F24,; then_0=->K2Node_IfThenElse_15 C75E30554A114B2672E3E681B0C2AA93,; then_1=->K2Node_AssignmentStatement_7 EF2F86344BA74FBBC6866393AE9D22AE,
+K2Node_CallArrayFunction_836 [Array_Length] self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_0 433435C24C946B836E2BC4A47F2D927A,; ReturnValue=0->K2Node_CallFunction_36741 40ABF052447923FC8BDDC59812AA077C,
+K2Node_CallFunction_36741 [Less_IntInt] self=/Script/Engine.Default__KismetMathLibrary->; A=0->K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,; B=0->K2Node_CallArrayFunction_836 0ACBFEF741BA10C0BD7767A0CE315AB5,; ReturnValue=false->K2Node_IfThenElse_7 E6BF61994B0298E6BE4212A1296220EA,
+K2Node_TemporaryVariable_31 [] Variable=->K2Node_AssignmentStatement_24 3A8C28C44D6B3D6761E7AF86184E0E0E,K2Node_AssignmentStatement_25 7E453F284C8A14F1D59CA1A00C74BE37,K2Node_CallArrayFunction_0 97C70B4B407F9E1ED764459DF10BA483,
+EdGraphNode_Comment_434 [] 
+K2Node_AssignmentStatement_24 [] execute=->K2Node_AssignmentStatement_23 026B5E2147A8C2137C96B49539D2DEAE,; then=->K2Node_IfThenElse_7 F387C7E841FEA0F6A2910683BC2F911E,; Variable=->K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,
+K2Node_AssignmentStatement_25 [] execute=->K2Node_IfThenElse_7 B8BB56BE4860A920DE373E8072445F66,; then=->K2Node_ExecutionSequence_8 3AA43D3C4CF80B0B55D12E80EC19A5A0,; Variable=->K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,; Value=->K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+K2Node_GetArrayItem_0 [] Dimension 1=0->
+K2Node_Tunnel_90 [] 
+K2Node_Tunnel_91 [] 
+K2Node_IfThenElse_15 [] execute=->K2Node_ExecutionSequence_8 B4DA64ED4457FA401CCDE4B6D7D524AB,; Condition=false->K2Node_CallFunction_4347 C14F5C2A4B501EC9C899DA999BBF8EE8,; then=->K2Node_CallFunction_1 EFCEB37849FAC0C0490907B4E38DF86B,
+K2Node_CallFunction_4347 [IsValid] self=/Script/Engine.Default__KismetSystemLibrary->; Object=->K2Node_CallArrayFunction_0 A5C89EDF4D971F2A52E4A0A6F95C6B91,; ReturnValue=false->K2Node_IfThenElse_15 61FC0A134C562333A7DF4C87BF400CA9,
+K2Node_CallArrayFunction_0 [Array_Get] self=/Script/Engine.Default__KismetArrayLibrary->; TargetArray=->K2Node_VariableGet_0 433435C24C946B836E2BC4A47F2D927A,; Index=0->K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,; Item=->K2Node_CallFunction_4347 86E8920640B6905863DD438BC9786B25,

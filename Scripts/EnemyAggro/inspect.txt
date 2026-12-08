@@ -1,0 +1,94 @@
+---- BT_Main ----
+[BTComposite_Selector] Selector
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To Idle>
+  [BTComposite_Sequence] Sequence
+    BTTask_Wait: Wait: 5.0s
+  <if BTDecorator_Blackboard: ( aborts both ) | Blackboard: Behavior Is Equal To Patrol>
+  [BTComposite_Sequence] Sequence
+    T_MoveToPatrolPoint_C: T_MoveToPatrolPoint: |  | Acceptance Radius: 75.0
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To Approach>
+  [BTComposite_Sequence] Sequence
+    T_MoveToTarget_C: T_MoveToTarget
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To Roaming>
+  [BTComposite_Sequence] Sequence
+    T_RoamingLocation_C: T_RoamingLocation: |  | Acceptance Radius: 75.0 | Find Location Checks: 100
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To MeleeAttack>
+  [BTComposite_Selector] Selector
+    [BTComposite_Sequence] Sequence
+      T_MoveToTarget_C: T_MoveToTarget
+      T_MeleeAttack_C: T_MeleeAttack
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To RangeAttack>
+  [BTComposite_Selector] Selector
+    (service S_RotateToTarget_C: S_RotateToTarget: tick every 0.00s |  | Turn Speed: 15.000000 | Target Key: Target)
+    <if D_CanRangeAttack_C: ( aborts both ) | D_CanRangeAttack: |  | Target Key: Target | Radius: 30.0 | Target Tag to Attack: Enemies>
+    T_RangeAttack_C: T_RangeAttack: |  | Aiming Delay: 0.5
+    BTTask_Wait: Wait: 2.0+-3.0s
+      (service S_Strafe_C: S_Strafe: tick every 0.00s..5.00s |  | Target Key: Target | Aiming: False)
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To Strafe>
+  [BTComposite_Sequence] Sequence
+    BTTask_Wait: Wait: 10.0s
+      (service S_Strafe_C: S_Strafe: tick every 0.00s..5.00s |  | Target Key: Target | Aiming: False)
+  <if BTDecorator_Blackboard: ( aborts self ) | Blackboard: Behavior Is Equal To Companion>
+  [BTComposite_Sequence] Sequence
+    T_MoveToTarget_C: T_MoveToTarget
+---- hit stop calls in BP_AI_Base ----
+K2Node_CallFunction_36 HitStop+CamShake Duration=0.150000 (from: Branch )
+K2Node_CallFunction_64 HitStop Duration=0.300000 (from: Branch )
+---- /Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter AI component AIBehaviorsComponent_GEN_VARIABLE ----
+  MeleeNextAttackDelay = 0.500000
+  MeleeAttackDistance = 80.000000
+  MeleeAttackTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  StrafeTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=1.000000)
+  ApproachTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  HitBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator13,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12,OnSenseLoseTarget_25_69B7D5134B845CE6ABFFD59F61D5E5BB=NewEnumerator13)
+  MeleeAttackBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator4,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  StrafeBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator10,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator2,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator10)
+  ApproachBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator12,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator1,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12)
+  IdleBehaviorConfig = (OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  InitialBehavior = NewEnumerator4
+  RoamingWaitTime = 4.000000
+  RoamingWaitTimeDeviation = 2.000000
+  UseHitAnimation? = False
+  WalkSpeed = 300.000000
+  JogSpeed = 500.000000
+---- /Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon1Misto AI component AIBehaviorsComponent_GEN_VARIABLE ----
+  MeleeNextAttackDelay = 0.500000
+  MeleeAttackDistance = 80.000000
+  MeleeAttackTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  StrafeTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=1.000000)
+  ApproachTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  HitBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator13,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12,OnSenseLoseTarget_25_69B7D5134B845CE6ABFFD59F61D5E5BB=NewEnumerator13)
+  MeleeAttackBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator4,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  StrafeBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator10,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator2,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator10)
+  ApproachBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator12,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator1,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12)
+  IdleBehaviorConfig = (OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  InitialBehavior = NewEnumerator4
+  RoamingWaitTime = 4.000000
+  RoamingWaitTimeDeviation = 2.000000
+  UseHitAnimation? = False
+  WalkSpeed = 300.000000
+  JogSpeed = 500.000000
+---- /Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara AI component AIBehaviorsComponent_GEN_VARIABLE ----
+  MeleeNextAttackDelay = 0.500000
+  MeleeAttackDistance = 80.000000
+  MeleeAttackTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  StrafeTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=1.000000)
+  ApproachTransition = (DelayTrigger_32_95F10044455582D048D1F491B2BDF0E9=3.000000)
+  HitBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator13,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12,OnSenseLoseTarget_25_69B7D5134B845CE6ABFFD59F61D5E5BB=NewEnumerator13)
+  MeleeAttackBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator4,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator4,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  StrafeBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator10,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator2,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator10)
+  ApproachBehaviorConfig = (BehaviorType_11_95F10044455582D048D1F491B2BDF0E9=NewEnumerator12,MovementSpeedType_9_DC13AF8D4C808DEA73B857B927C25649=NewEnumerator1,OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator12)
+  IdleBehaviorConfig = (OnSenseFoundTarget_24_BB2146224A02E9B1E7719892B6C1471D=NewEnumerator4)
+  InitialBehavior = NewEnumerator4
+  RoamingWaitTime = 4.000000
+  RoamingWaitTimeDeviation = 2.000000
+  UseHitAnimation? = False
+  WalkSpeed = 300.000000
+  JogSpeed = 500.000000
+Human row: (MaxPosture=80.000000,RegenDelay=1.500000,RegenPerSecond=30.000000,Break=Execution,BreakSeconds=2.000000,BreakMontage="/Game/AnimationAsset/UnarmedFight/A_UnarmedFightingAnimationsV1_Hit_2_Montage.A_UnarmedFightingAnimationsV1_Hit_2_Montage",BreakPushDistance=60.000000,BreakPushSeconds=0.300000,BreakCue=(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="PostureBreak"),bShowPostureBar=True,GuardAfterHits=3,GuardHitGap=1.000000,GuardSeconds=0.800000,GuardPostureMultiplier=1.250000,GuardFinisherPostureMultiplier=2.500000,GuardMontage="/Game/AnimationAsset/HitReact/AM_HitBlock.AM_HitBlock",CounterMontage="/Game/AnimationAsset/UnarmedFight/A_UnarmedFightingAnimationsV1_2_IP1_Montage.A_UnarmedFightingAnimationsV1_2_IP1_Montage",GuardCue=(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="GuardBlock"),ArmorCue=(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="CounterArmor"),AttackArmorCue=(),HitFront="/Game/AnimationAsset/HitReact/AM_HitReact_Front.AM_HitReact_Front",HitBack="/Game/AnimationAsset/HitReact/AM_HitReact_Back.AM_HitReact_Back",HitLeft="/Game/AnimationAsset/HitReact/AM_HitReact_Left.AM_HitReact_Left",HitRight="/Game/AnimationAsset/HitReact/AM_HitReact_Right.AM_HitReact_Right")
+cue PostureBreak: (Sound="/Game/SFX/Combat/SFX_Combat_GlassBreakStance.SFX_Combat_GlassBreakStance",Volume=3.000000,Pitch=1.000000,Effect="/Game/Resource/VFX/BloodPack/Burst/Niagara/NS_GlassBurst_StanceBreak.NS_GlassBurst_StanceBreak",EffectScale=1.000000,Offset=(X=0.000000,Y=0.000000,Z=0.000000),OverlaySeconds=0.250000)
+cue GuardBlock: (Volume=1.000000,Pitch=1.000000,Effect="/Game/VFX/SlashTrail_SoftTofu/Niagara/Sa_HitOnBlock.Sa_HitOnBlock",EffectScale=1.000000,Offset=(X=0.000000,Y=0.000000,Z=0.000000),OverlaySeconds=0.250000)
+cue CounterArmor: (Volume=1.000000,Pitch=1.000000,EffectScale=1.000000,Offset=(X=0.000000,Y=0.000000,Z=0.000000),OverlaySeconds=0.250000)
+cue PerfectDodgeFlash: (Sound="/Game/SFX/Ovani/UI4/Signals/Update/Combat_PerfectDodge.Combat_PerfectDodge",Volume=1.000000,Pitch=1.000000,Effect="/Game/VFX/Vefects/Rainbow_Lens_Flare_VFX/VFX/NS_Rainbow_PerfectDodge.NS_Rainbow_PerfectDodge",EffectScale=1.000000,Socket="head_x",Offset=(X=0.000000,Y=0.000000,Z=10.000000),bFollow=True,OverlaySeconds=0.250000)
+cue PerfectDodgeTrail: (Volume=1.000000,Pitch=1.000000,Effect="/Game/VFX/SlashTrail_SoftTofu/Niagara/NS_Trail_PerfectDodge.NS_Trail_PerfectDodge",EffectScale=1.000000,Seconds=0.300000,Socket="spine_03_x",Offset=(X=-20.000000,Y=0.000000,Z=0.000000),bFollow=True,OverlaySeconds=0.250000)
+cue AttackLungeTrail: (Volume=1.000000,Pitch=1.000000,Effect="/Game/VFX/SlashTrail_SoftTofu/Niagara/NS_Trail_PerfectDodge.NS_Trail_PerfectDodge",EffectScale=1.000000,Seconds=0.200000,Socket="spine_03_x",Offset=(X=-20.000000,Y=0.000000,Z=0.000000),bFollow=True,OverlaySeconds=0.250000)

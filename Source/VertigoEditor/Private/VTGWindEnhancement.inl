@@ -75,32 +75,21 @@ void FistOpacity(bool Verify)
 }
 void Apply(bool Verify)
 {
+ // The hammer's own wind was removed: everything a hammer swing throws off is authored on the
+ // montage now (the Trail and Hit VFX bars), so this pass is about her fists only.
  auto* Fist=LoadObject<UNiagaraSystem>(nullptr,FistWindEditor::TargetPath);auto* BP=LoadObject<UBlueprint>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/BP_Player_Sa"));check(Fist && BP);
- const FString HammerPath=TEXT("/Game/VFX/Wind_VFX/VFX/Particles/NS_hammer_Wind");auto* Hammer=LoadObject<UNiagaraSystem>(nullptr,*HammerPath,nullptr,LOAD_NoWarn|LOAD_Quiet);
  if(!Verify)
  {
   Backup(Fist);Backup(BP);Enhance(Fist,false);
-  if(!Hammer)Hammer=CastChecked<UNiagaraSystem>(FModuleManager::LoadModuleChecked<FAssetToolsModule>(TEXT("AssetTools")).Get().DuplicateAsset(TEXT("NS_hammer_Wind"),TEXT("/Game/VFX/Wind_VFX/VFX/Particles"),Fist));
-  Backup(Hammer);Enhance(Hammer,true);
  }
- check(Hammer);
  UVTGFistWindComponent* C=nullptr;for(auto* N:BP->SimpleConstructionScript->GetAllNodes())if(N->GetVariableName()==TEXT("FistWindAndRecovery"))C=Cast<UVTGFistWindComponent>(N->ComponentTemplate);check(C);
  if(!Verify)
  {
-  C->WindScale=1.25f;C->HammerWindSystem=Hammer;C->HammerMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/AnimationAsset/MC_Sample/Demo/Objects/Hammer/SM_Prop_Hammer"));check(C->HammerMesh);
-  C->HammerWindOffset=FVector(0,-20.4,55.62);C->HammerWindRotation=FRotator(0,-90,0);C->HammerWindScale=1.4f;C->HammerMontages.Empty();
-  auto* Map=FindFProperty<FMapProperty>(BP->GeneratedClass,TEXT("WeaponDataMap"));check(Map);FScriptMapHelper Values(Map,Map->ContainerPtrToValuePtr<void>(BP->GeneratedClass->GetDefaultObject()));auto* Struct=CastFieldChecked<FStructProperty>(Map->ValueProp);
-  for(int32 I=0;I<Values.GetMaxIndex();++I)if(Values.IsValidIndex(I))
-  {
-   auto* Key=CastField<FNumericProperty>(Map->KeyProp);if(auto* Enum=CastField<FEnumProperty>(Map->KeyProp))Key=Enum->GetUnderlyingProperty();check(Key);if(Key->GetSignedIntPropertyValue(Values.GetKeyPtr(I))!=1)continue;
-   for(TFieldIterator<FArrayProperty> Prop(Struct->Struct);Prop;++Prop)if(Prop->GetName().StartsWith(TEXT("ComboMontages")))
-   {FScriptArrayHelper A(*Prop,Prop->ContainerPtrToValuePtr<void>(Values.GetValuePtr(I)));auto* Object=CastFieldChecked<FObjectPropertyBase>(Prop->Inner);for(int32 J=0;J<A.Num();++J)C->HammerMontages.Add(CastChecked<UAnimMontage>(Object->GetObjectPropertyValue(A.GetRawPtr(J))));}
-  }
-  check(C->HammerMontages.Num()==3);FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(BP);FCompilerResultsLog Log;FKismetEditorUtilities::CompileBlueprint(BP,EBlueprintCompileOptions::SkipSave,&Log);check(!Log.NumErrors);FistWindEditor::Save(BP);
+  C->WindScale=1.25f;
+  FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(BP);FCompilerResultsLog Log;FKismetEditorUtilities::CompileBlueprint(BP,EBlueprintCompileOptions::SkipSave,&Log);check(!Log.NumErrors);FistWindEditor::Save(BP);
   UE_LOG(LogTemp,Display,TEXT("WIND_ENHANCEMENT_PLAYER errors=%d warnings=%d"),Log.NumErrors,Log.NumWarnings);
  }
- check(C->WindScale==1.25f && C->HammerWindSystem==Hammer && C->HammerMontages.Num()==3);
- for(UAnimMontage* M:C->HammerMontages)for(const auto& E:M->Notifies)if(E.NotifyStateClass)UE_LOG(LogTemp,Display,TEXT("HAMMER_NOTIFY %s %s %.3f..%.3f"),*M->GetName(),*E.NotifyStateClass->GetClass()->GetName(),E.GetTime(),E.GetTime()+E.GetDuration());
+ check(C->WindScale==1.25f);
  UE_LOG(LogTemp,Display,TEXT("WIND_ENHANCEMENT_ASSET_PASS verify=%d"),Verify);
 }
 }

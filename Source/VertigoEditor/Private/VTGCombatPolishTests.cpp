@@ -65,26 +65,7 @@ bool VTGTestCombatPolish(UBlueprint *BP, UBlueprint *BossBP)
     Set(TEXT("CanAttack?"), true);
     Set(TEXT("CanPunch?"), true);
     Set(TEXT("HasWeaponInHand"), false);
-    Run(Player, TEXT("Punch"));
-    auto *First = Anim->GetCurrentActiveMontage();
-    Expect(First != nullptr, TEXT("real first punch starts"));
-    Run(Player, TEXT("Punch"));
-    Expect(Get(TEXT("SaveAttack")), TEXT("early second press enters the existing buffer"));
-    auto *Support = Player->FindComponentByClass<UVTGPlayerPresentationComponent>();
-    check(Support);
-    Support->ConsumeBufferedAttack();
-    Expect(Anim->GetCurrentActiveMontage() == First, TEXT("buffer cannot skip the authored attack window"));
-    // Advance the real animation and dispatch its authored ComboWindow notify.
-    bool Advanced = false;
-    for (int I = 0; I < 180 && !Advanced; ++I)
-    {
-        Player->GetMesh()->TickAnimation(1.f / 120.f, false);
-        Player->GetMesh()->ConditionallyDispatchQueuedAnimEvents();
-        Support->ConsumeBufferedAttack();
-        Advanced = Anim->GetCurrentActiveMontage() != First && Anim->GetCurrentActiveMontage() != nullptr;
-    }
-    Expect(Advanced && !Get(TEXT("SaveAttack")),
-           TEXT("authored montage window consumes an early press and starts the next punch"));
+    // The player's attack buffer moved to UVTGCombatComponent; -run=VTGCombo -Test covers it.
 
     auto *Boss = World->SpawnActor<ACharacter>(BossBP->GeneratedClass, FTransform(FVector(3000, 0, 0)), Spawn);
     check(Boss);

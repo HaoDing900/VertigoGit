@@ -1,0 +1,951 @@
+DialogueNode_NPC_109
+         Begin Object Name="1PlayLevelSequence_C_0" ExportPath="/Game/Narrative/Events/1PlayLevelSequence.1PlayLevelSequence_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_109.1PlayLevelSequence_C_0'"
+            Level Sequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/NLS_L6Tunnel_SaFallAsleep.NLS_L6Tunnel_SaFallAsleep'"
+            Suspend Montages During Sequence=True
+         End Object
+         SpeakerID="Sa"
+         Line=(Duration=LD_WhenSequenceEnds)
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_9'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_109"
+         bIsSkippable=False
+         NodePos=(X=-1696.000000,Y=3184.000000)
+         Events(0)="/Game/Narrative/Events/1PlayLevelSequence.1PlayLevelSequence_C'1PlayLevelSequence_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_109"
+DialogueNode_NPC_26
+         Begin Object Name="1PlayLevelSequence_C_0" ExportPath="/Game/Narrative/Events/1PlayLevelSequence.1PlayLevelSequence_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_26.1PlayLevelSequence_C_0'"
+            Level Sequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/NLS_L6_NoticeFish.NLS_L6_NoticeFish'"
+            Suspend Montages During Sequence=True
+         End Object
+         SpeakerID="Sa"
+         Line=(Duration=LD_WhenSequenceEnds,DurationSecondsOverride=8.000000)
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_28'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_26"
+         bIsSkippable=False
+         NodePos=(X=32.000000,Y=800.000000)
+         Events(0)="/Game/Narrative/Events/1PlayLevelSequence.1PlayLevelSequence_C'1PlayLevelSequence_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_26"
+DialogueNode_NPC_0
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1424.000000,Y=208.000000)
+         ID="L2_Street_NPC_DialogueNode_NPC_0"
+DialogueNode_NPC_2
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_2.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_3'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1472.000000,Y=384.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_2"
+DialogueNode_NPC_3
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_3.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage.ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage'"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "6F447FDC405E977B00B7A7900515C8D9", "…好亮。怎么能把海照得这么亮的。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_07Observe_Doubt_OMouth.Avt_Sa_07Observe_Doubt_OMouth'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_5'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-960.000000,Y=384.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_3"
+DialogueNode_NPC_4
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_2'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1840.000000,Y=384.000000)
+         ID="L6Tunnel_ClinicToFactory_CarDialogueStart"
+DialogueNode_NPC_5
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "841DC64E4113FFD0B18A528158835194", "这灯什么时候换的。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_6'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-448.000000,Y=400.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_5"
+DialogueNode_NPC_6
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "5132F5484E2E3CF5C7DBF8B296866758", "北坞至中游连接段照明系统于2087年完成翻新。原有单元更换为HCU-6标准全光谱照明。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_7'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-112.000000,Y=400.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_6"
+DialogueNode_NPC_7
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "E4C8D5064FA86C84BCF444A56988CD62", "…2087年。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_02LookAway_Talking.Avt_Sa_02LookAway_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_8'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=400.000000,Y=400.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_7"
+DialogueNode_NPC_8
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "AC010A784E8BB770CA07718B50786DE8", " …行。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_10'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=720.000000,Y=400.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_8"
+DialogueNode_NPC_10
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_11'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1152.000000,Y=384.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_10"
+DialogueNode_NPC_11
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "9811B7EB4880A7CDE76DAABC072080A7", "该信息属于公开市政记录。你的注册住址区域有相关公屏播报记录。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_12'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1728.000000,Y=400.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_11"
+DialogueNode_NPC_12
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "811CA7EE425832E0AB4BF3AE594F8DD2", "我知道它是公开的。我只是…当时不在。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_15Doubt_Look.Avt_Sa_15Doubt_Look'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_14'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1552.000000,Y=592.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_12"
+DialogueNode_NPC_14
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "8E8CF1E34D16C5165D7AA1B40551898E", "…"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_15'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1152.000000,Y=592.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_14"
+DialogueNode_NPC_15
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "8781C2E3446BD668B9AC128170CECBA3", "那怎么就这里的灯换了？刚才开过来的地方不是黑灯瞎火的？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_07Observe_Doubt_OMouth.Avt_Sa_07Observe_Doubt_OMouth'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_16'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-800.000000,Y=592.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_15"
+DialogueNode_NPC_16
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "D96109584B8640213C7388BF057FB6FF", "…市政记录中没有相关解释。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_17'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-288.000000,Y=592.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_16"
+DialogueNode_NPC_17
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "C149B12348CC9BB3A1CED89439DD6CB5", "噢。这里靠近中游区。"))
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_1'"
+         PlayerReplies(1)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_0'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=48.000000,Y=592.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_17"
+DialogueNode_NPC_18
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_18.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "757F8E504FF76FF9B4202AAF9C72EEDE", "不能让社会精英走夜路，是吧？我懂的。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_23_HappyTalking_Friendly.Avt_Sa_23_HappyTalking_Friendly'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_20'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=800.000000,Y=544.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_18"
+DialogueNode_NPC_19
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_19.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "270E29CD457E4990C2ED4DABEF9DA637", "只用翻修中游爷们看得见的地方。不是吗？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_09Observing_CunningSmile.Avt_Sa_09Observing_CunningSmile'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_20'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=800.000000,Y=704.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_19"
+DialogueNode_NPC_20
+         SpeakerID="IPHA-Drone"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_21'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1376.000000,Y=608.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_20"
+DialogueNode_NPC_21
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "E9717E534E9AC478CD5AA9BBC9CA1563", "这是你的主观推测。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_22'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1712.000000,Y=608.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_21"
+DialogueNode_NPC_22
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_23'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1552.000000,Y=800.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_22"
+DialogueNode_NPC_23
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F7D74D314D189F653E093A8D745F46FF", "那监控区域有翻新吗？那些个教会区的走私犯以后也得绕路吧…"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_24'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1120.000000,Y=816.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_23"
+DialogueNode_NPC_24
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "5261C0B647236AAC744F9FAFEF069F98", "…算了。这和我有什么关系。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_20AtALoss.Avt_Sa_20AtALoss'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_25'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-608.000000,Y=832.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_24"
+DialogueNode_NPC_25
+         SpeakerID="IPHA-Drone"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_26'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-288.000000,Y=832.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_25"
+DialogueNode_NPC_28
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_28.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         Begin Object Name="NE_PlayMontage_Start_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_28.NE_PlayMontage_Start_C_0'"
+            TargetMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle_LyingDown_Montage.ANM_Sa_L6_SaTunnel_SitIdle_LyingDown_Montage'"
+            TargetIdentity="SaC"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "DA39EB564DE0A1F3033BFEB44C457DA7", "…好肥的鱼。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_29'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_28"
+         NodePos=(X=432.000000,Y=816.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         Events(1)="/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start_C'NE_PlayMontage_Start_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_28"
+DialogueNode_NPC_29
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_29.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide3"
+         End Object
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "3B95C4BE479E98ECA6A11A98205A2B7C", "红斑蜡鲉。北坞水域常见种。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_30'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_29"
+         NodePos=(X=1296.000000,Y=816.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_29"
+DialogueNode_NPC_30
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "D4FCAA0D4137A1382FA7DD8FD6A61A74", "…大渊城还能有这么肥的鱼？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_07Observe_Doubt_OMouth.Avt_Sa_07Observe_Doubt_OMouth'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_31'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=2080.000000,Y=848.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_30"
+DialogueNode_NPC_31
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "25030F274313BF839A8F56882A9AB9D8", "该个体体型处于正常范围。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_32'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=2512.000000,Y=832.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_31"
+DialogueNode_NPC_32
+         SpeakerID="Sa"
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_2'"
+         PlayerReplies(1)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_3'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_32"
+         NodePos=(X=-1504.000000,Y=1024.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_32"
+DialogueNode_NPC_33
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_33.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage.ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage'"
+         End Object
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_33.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "18AF2B3C48AA9E3FE9111F8A479E0058", "不知道它和我哪个更重金属超标一点。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_34'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-736.000000,Y=976.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         Events(1)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_33"
+DialogueNode_NPC_34
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "8A65F30946B51AF14F2859B09620FF10", "该比较缺少共同计量标准。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_35'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_34"
+         NodePos=(X=-144.000000,Y=1008.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_34"
+DialogueNode_NPC_35
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F93B49604D4306F6F8D5C2A120A05414", "且需指明元素。不同类的重金属积累路径与靶器官各不相同。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_36'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=192.000000,Y=1008.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_35"
+DialogueNode_NPC_36
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "AFA99F9046A84884EB54A1B3F646D560", "…我们要不聊点别的？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_31WordlessConfusion.Avt_Sa_31WordlessConfusion'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_37'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=704.000000,Y=1040.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_36"
+DialogueNode_NPC_37
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A1055D0441D839F10BB56F811A8F0485", "大概是你。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_38'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1040.000000,Y=1040.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_37"
+DialogueNode_NPC_38
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "D6D463DB4EA807C5FFDC98BB37CFF2A6", "根据观测数据和路径构建，大概率是你更“超标一点”。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_39'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1360.000000,Y=1040.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_38"
+DialogueNode_NPC_39
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "8850EBFF4850FF8FA21CE3B027BE16B0", "…淦。我只是想开个玩笑。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_26AwkwardWince.Avt_Sa_26AwkwardWince'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_57'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1872.000000,Y=1056.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_39"
+DialogueNode_NPC_40
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_40.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage.ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage'"
+         End Object
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_40.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "E2862DBB4FEE4FB33BBB8797EF0BC4F4", " 好艳的颜色。看着有毒。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_46'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-736.000000,Y=1168.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         Events(1)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_40"
+DialogueNode_NPC_46
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "EED136774EE0799367CDBE84D4984121", "红斑为季节性婚姻色，与毒性无关。这是出于求偶展示。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_47'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-176.000000,Y=1152.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_46"
+DialogueNode_NPC_47
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_48'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=368.000000,Y=1216.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_47"
+DialogueNode_NPC_48
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F17B48CE420ED8B1763F3E8E28E59863", "这红得东一块西一块儿的。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_15Doubt_Look.Avt_Sa_15Doubt_Look'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_49'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=752.000000,Y=1200.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_48"
+DialogueNode_NPC_49
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "4C29AE4F411C43B4A7F911BAF66E7CBB", "它不能刷得更均匀点？这样怎么求到偶？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_08Observe_Talking.Avt_Sa_08Observe_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_50'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1136.000000,Y=1200.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_49"
+DialogueNode_NPC_50
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "D44AD0D94DEA43A3B59F7F9A4CD91600", "显色由腹侧向背侧推进，当前个体处于显色中期。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_51'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1552.000000,Y=1200.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_50"
+DialogueNode_NPC_51
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "92DCC9714E6065A4D4112088A7BFA6BC", "什么意思？"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_52'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-768.000000,Y=1360.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_51"
+DialogueNode_NPC_52
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F7F2E860441699981ADC1480849F670E", "均匀显色需七至九日。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_53'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-432.000000,Y=1360.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_52"
+DialogueNode_NPC_53
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A6F5B2864D389690E17B6C89048DBE2B", "所以现在是半成品。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_15Doubt_Look.Avt_Sa_15Doubt_Look'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_54'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-80.000000,Y=1376.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_53"
+DialogueNode_NPC_54
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "244F8A3847B92E31FC7A8ABBD5432CF9", "是。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_55'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=240.000000,Y=1360.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_54"
+DialogueNode_NPC_55
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "ABADFA2E409B7AEB98905BB4C761E958", "…那它这几天怎么办。就这么挂着？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_26AwkwardWince.Avt_Sa_26AwkwardWince'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_56'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=592.000000,Y=1360.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_55"
+DialogueNode_NPC_56
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "529EF657454E84C157564FBE8CD7F8B1", "你可以这么理解。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_57'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1696.000000,Y=1344.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_56"
+DialogueNode_NPC_57
+         Begin Object Name="NE_BlankForPause_C_0" ExportPath="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_57.NE_BlankForPause_C_0'"
+         End Object
+         Begin Object Name="NE_PlayMontage_Start_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_57.NE_PlayMontage_Start_C_0'"
+            TargetMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle_LyingDown_Montage.ANM_Sa_L6_SaTunnel_SitIdle_LyingDown_Montage'"
+            TargetIdentity="SaC"
+         End Object
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_58'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_57"
+         NodePos=(X=2336.000000,Y=1120.000000)
+         Events(0)="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'NE_BlankForPause_C_0'"
+         Events(1)="/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start_C'NE_PlayMontage_Start_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_57"
+DialogueNode_NPC_58
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_58.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_LS_Sa_L6_SaTunnel_PointUp1_Montage.ANM_LS_Sa_L6_SaTunnel_PointUp1_Montage'"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "091F766649A2756C24D19F9F7A2F44CD", "…所以，这体型算正常范围？它吃什么能长成这么圆？城市垃圾？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_07Observe_Doubt_OMouth.Avt_Sa_07Observe_Doubt_OMouth'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_60'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1616.000000,Y=1552.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_58"
+DialogueNode_NPC_60
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "EF029D124359501E9B734D959C2FDFE4", "该区域每七日执行一次清洁作业，本季度未记录排放异常。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_61'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=240.000000,Y=1168.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_60"
+DialogueNode_NPC_61
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "74D2AFE740DAE505C1DBBD81A622E040", "那它——"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_26AwkwardWince.Avt_Sa_26AwkwardWince'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_62'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-608.000000,Y=1568.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_61"
+DialogueNode_NPC_62
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "EB5B4A8D459924C5017F4E8F463C8FE1", "红斑蜡鲉的体腔膨大属于物种特征，与营养摄入无关。"))
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_4'"
+         PlayerReplies(1)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_5'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-224.000000,Y=1568.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_62"
+DialogueNode_NPC_64
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_64.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "6EA41FB240994432A3D70F84E5EB238D", "所以你的意思是它天生长这样。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_15Doubt_Look.Avt_Sa_15Doubt_Look'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_66'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=800.000000,Y=1488.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_64"
+DialogueNode_NPC_65
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_65.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "CCFB0DEE466B997828A67DA076D67523", "真的吗？我不信。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_09Observing_CunningSmile.Avt_Sa_09Observing_CunningSmile'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_67'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=800.000000,Y=1664.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_65"
+DialogueNode_NPC_66
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A31317CC4D3889650295FAA4ED596DD6", "正确。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_68'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1424.000000,Y=1520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_66"
+DialogueNode_NPC_67
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "E7406DC1400A3D68EA344BAA59C1CC63", " ……"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_68'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1424.000000,Y=1664.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_67"
+DialogueNode_NPC_68
+         SpeakerID="Sa"
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_6'"
+         PlayerReplies(1)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_7'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1520.000000,Y=1936.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_68"
+DialogueNode_NPC_69
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_69.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "79FA4C4249E357242738B69E5D46964C", "你还知道这个。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_23_HappyTalking_Friendly.Avt_Sa_23_HappyTalking_Friendly'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_71'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-816.000000,Y=1776.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_69"
+DialogueNode_NPC_70
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_70.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "4FDADAD1423AC6CF7E6CC1B49E513109", "所以，你喜欢鱼？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_23_HappyTalking_Friendly.Avt_Sa_23_HappyTalking_Friendly'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_71'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-816.000000,Y=2032.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_70"
+DialogueNode_NPC_71
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_71.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide3"
+         End Object
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "14467236447880865E3259A0FA7CF462", "该信息属于水域生物基础名录。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_73'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-304.000000,Y=1904.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_71"
+DialogueNode_NPC_73
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_74'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=208.000000,Y=1952.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_73"
+DialogueNode_NPC_74
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F68777164975E419088D88B4673DC58D", "哇哦。你连鱼有几层膘都记着。 "),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_23_HappyTalking_Friendly.Avt_Sa_23_HappyTalking_Friendly'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_75'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=544.000000,Y=1952.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_74"
+DialogueNode_NPC_75
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F70BBD51434402B5F05F1FA1B2B117B1", "该记录为公开资料。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_77'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=880.000000,Y=1936.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_75"
+DialogueNode_NPC_76
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "075CB1764982F98D92DBC1AB6307E1ED", "好的好的…公开的。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_06Confusion_Goofy.Avt_Sa_06Confusion_Goofy'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_78'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1712.000000,Y=1968.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_76"
+DialogueNode_NPC_77
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_76'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1248.000000,Y=1952.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_77"
+DialogueNode_NPC_78
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_78.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_79'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1648.000000,Y=2240.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_78"
+DialogueNode_NPC_79
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "4757B99845113A5901382DA8D029BB04", "这地方现在连海怪都不来了。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_80'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1184.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_79"
+DialogueNode_NPC_80
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "8ABE661B42C7B4EB7F959D9CAEF0BF69", "说明依据。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_81'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-864.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_80"
+DialogueNode_NPC_81
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "B531C64646B975A289256BAC153961F4", "这鱼这么圆，还游这么慢。以前哪有这种东西。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_02LookAway_Talking.Avt_Sa_02LookAway_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_82'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-480.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_81"
+DialogueNode_NPC_82
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "0A8E658A47CC08624C6098A9B8D5698F", "这样的东西居然还活着，说明天敌走了。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_83'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=0.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_82"
+DialogueNode_NPC_83
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "6286A1CD4237C25064B62A96D9FE3885", "你不知道吗？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_08Observe_Talking.Avt_Sa_08Observe_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_84'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=400.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_83"
+DialogueNode_NPC_84
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_84.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage.ANM_LS_Sa_L6_SaTunnel_PointUp2_Montage'"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "BC3798D440CD55CEC97C1CB32B7923FF", "这段以前底下挂着一片，那种一坨一坨的，贴着墙壁长。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_85'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=704.000000,Y=2208.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_84"
+DialogueNode_NPC_85
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "B159434740EB472C5C759996D01D28AA", "它们会把软的部分弹出来，直接把路过的鱼舔着卷进去。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_28FocusedTalk.Avt_Sa_28FocusedTalk'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_86'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1312.000000,Y=2256.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_85"
+DialogueNode_NPC_86
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "5AD46D57416679B1902AE8B2EDDDBB05", "该区段自照明系统翻新后未记录大型附着生物活动。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_88'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1680.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_86"
+DialogueNode_NPC_88
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "0B0D6754435B7F5B8C30AE9BB0C1B0F3", "强光环境对多数海怪种群具有一定驱离作用。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_89'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1168.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_88"
+DialogueNode_NPC_89
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "15E4A85745C03ED88376668C234F0328", "…这不是真的。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_90'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-736.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_89"
+DialogueNode_NPC_90
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "C00C39F84D81B6648FF489B0AAD4F2A5", "说明。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_91'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-400.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_90"
+DialogueNode_NPC_91
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_92'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-48.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_91"
+DialogueNode_NPC_92
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "9A2A25994DAF127924AB048C14C2E17B", "光赶不走它们。我之前见过…那地方比这还亮。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_28FocusedTalk.Avt_Sa_28FocusedTalk'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_93'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=320.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_92"
+DialogueNode_NPC_93
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "6CEAD87E449C222819FAAB8663E7EF16", "探照灯，一排，打下去水都白了。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_94'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=752.000000,Y=2464.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_93"
+DialogueNode_NPC_94
+         Begin Object Name="NE_PlayMontage_EndOrTran_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_EndOrTran.NE_PlayMontage_EndOrTran_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_94.NE_PlayMontage_EndOrTran_C_0'"
+            TargetIdentity="SaC"
+         End Object
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "CE873EE249815097C8E5CEB7DAF78FE6", "它们不但没跑，全往光里凑，一堆，密密麻麻的，绕着灯柱转。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_26AwkwardWince.Avt_Sa_26AwkwardWince'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_95'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1136.000000,Y=2448.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_EndOrTran.NE_PlayMontage_EndOrTran_C'NE_PlayMontage_EndOrTran_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_94"
+DialogueNode_NPC_95
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A13B7BE34AC95252AB36D6B0047F18EF", "跟他妈朝圣一样。巨恶心…我记得特别清楚，那是——"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_31WordlessConfusion.Avt_Sa_31WordlessConfusion'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_96'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1648.000000,Y=2704.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_95"
+DialogueNode_NPC_96
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "523EF9D04752CB958C0670AF2C2EDC9B", "——那是在。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_19AtALossTalking.Avt_Sa_19AtALossTalking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_97'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1152.000000,Y=2704.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_96"
+DialogueNode_NPC_97
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_97.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_98'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-768.000000,Y=2688.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_97"
+DialogueNode_NPC_98
+         SpeakerID="Sa"
+         bEnableJawMovement=False
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "4B99E85E446FE3C009067382566B82D7", "(那是在什么地方？)"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_16Irritated_Thoughts.Avt_Sa_16Irritated_Thoughts'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_99'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-160.000000,Y=2720.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_98"
+DialogueNode_NPC_99
+         SpeakerID="Sa"
+         bEnableJawMovement=False
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "05F0D77F42E756959ACF7AB266217CB3", "（什么时候？）"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_16Irritated_Thoughts.Avt_Sa_16Irritated_Thoughts'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_100'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=192.000000,Y=2720.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_99"
+DialogueNode_NPC_100
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "EC53B8BD4C54ADE1D78705BBD0E68EF3", "…算了。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_20AtALoss.Avt_Sa_20AtALoss'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_101'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=512.000000,Y=2720.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_100"
+DialogueNode_NPC_101
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "635F1B61466BB821823718B145EF4630", "……"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_102'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=864.000000,Y=2720.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_101"
+DialogueNode_NPC_102
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_102.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage.ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage'"
+         End Object
+         SpeakerID="Sa"
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_11'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1776.000000,Y=2944.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_102"
+DialogueNode_NPC_103
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A87DBACF44BB3B9EA2731CBF733AD6F9", "说点什么啊，铁球。我好无聊。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_28FocusedTalk.Avt_Sa_28FocusedTalk'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_104'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-960.000000,Y=2976.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_103"
+DialogueNode_NPC_104
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "CF32294E4B7FFAD5B403998068CD6C02", "…"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_105'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-624.000000,Y=2960.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_104"
+DialogueNode_NPC_105
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_105.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide3"
+         End Object
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "29000289446A3505412B3687BDEDAA09", "…你刚才说，朝圣。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_106'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-256.000000,Y=2912.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_105"
+DialogueNode_NPC_106
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "A54D19094709C30000E446B1F283179A", "什么？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_24_Surprised_Neutral.Avt_Sa_24_Surprised_Neutral'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_107'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=256.000000,Y=2960.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_106"
+DialogueNode_NPC_107
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "C44327FE451FDA9EF7AC7BB54057E3DA", "对啊。就是…一群人一拥而上，往什么地方挤的意思，对吧？其实我也不确定。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_28FocusedTalk.Avt_Sa_28FocusedTalk'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_108'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=576.000000,Y=2960.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_107"
+DialogueNode_NPC_108
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "B157B03B49E2C5D52C937F9A86DBB802", "…"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_109'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_108"
+         NodePos=(X=1088.000000,Y=2976.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_108"
+DialogueNode_NPC_110
+         SpeakerID="ID_Monologue"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "BFAC630C43817B2CA78D26A06F2B7D07", "\"前方约四分钟，进入北坞下行匝道。\""))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_112'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1712.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_110"
+DialogueNode_NPC_111
+         SpeakerID="ID_Monologue"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_110'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-2096.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_WakeUp"
+DialogueNode_NPC_112
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_113'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-1296.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_112"
+DialogueNode_NPC_113
+         SpeakerID="Sa"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-896.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_113"
+DialogueNode_NPC_114
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "0E2DA1D14C96EE8E9989EBA36DBEF5D1", "你醒了。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_115'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=-272.000000,Y=3472.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_114"
+DialogueNode_NPC_115
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_116'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=80.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_115"
+DialogueNode_NPC_116
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "428A0CBA4AD3E20A6811B5829580482E", "…差不多吧。"))
+         PlayerReplies(0)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_8'"
+         PlayerReplies(1)="/Game/Narrative/Core/BP_DialogueNode_Player_VTG.BP_DialogueNode_Player_VTG_C'L6Tunnel_ClinicToFactory:DialogueTemplate.BP_DialogueNode_Player_VTG_C_9'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=480.000000,Y=3488.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_116"
+DialogueNode_NPC_117
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "62BD1A564933080D6604799AF39DC1C6", "你刚才是不是说了什么？我睡着了。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_08Observe_Talking.Avt_Sa_08Observe_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_119'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1328.000000,Y=3424.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_117"
+DialogueNode_NPC_118
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "58E9CE204858F0B2A14967AD3CF2A7FD", "我睡了多久？"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_122'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1344.000000,Y=3600.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_118"
+DialogueNode_NPC_119
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "E5C71AAD4A8848D433F2278D1FF30156", "本单元在此期间未进行语音输出。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_120'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1712.000000,Y=3424.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_119"
+DialogueNode_NPC_120
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "F1DDD9F749B6C581D7EEFFBE6F07FBFE", "噢。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_123'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=2112.000000,Y=3440.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_120"
+DialogueNode_NPC_122
+         SpeakerID="IPHA-Drone"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "08085BB246398C4DD377F48D31FF6D14", "大约10分钟。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_123'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=1712.000000,Y=3600.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_122"
+DialogueNode_NPC_123
+         Begin Object Name="NE_PlayMontage_InterruptRes_C_0" ExportPath="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_123.NE_PlayMontage_InterruptRes_C_0'"
+            TargetIdentity="SaC"
+            InterruptMontage="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L6_Tunnel_MarketToFactory/ANM/ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage.ANM_Sa_L6_SaTunnel_SitIdle_LookSide_Montage'"
+         End Object
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_123.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide2"
+         End Object
+         SpeakerID="Sa"
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_124'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=2512.000000,Y=3504.000000)
+         Events(0)="/Game/Narrative/Events/Montage/NE_PlayMontage_InterruptRes.NE_PlayMontage_InterruptRes_C'NE_PlayMontage_InterruptRes_C_0'"
+         Events(1)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_123"
+DialogueNode_NPC_124
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "0467CD264A594B6D475B0A82EE6E3EE1", "看来我们已经到了。"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_02LookAway_Talking.Avt_Sa_02LookAway_Talking'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_125'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=2992.000000,Y=3520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_124"
+DialogueNode_NPC_125
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "27568DE5477349DD8BF35DA0447E43B0", "…我有预感，这里能找到不少东西。"))
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_126'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=3344.000000,Y=3520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_125"
+DialogueNode_NPC_126
+         SpeakerID="Sa"
+         Line=(Text=NSLOCTEXT("[D38DC891879D7D34E3A6DD277BADAA7E]", "DC33C32A49174BB7AF23BE981C4190C1", "铁球，你准备好了吗？"),ProfilePictureExpression="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_09Observing_CunningSmile.Avt_Sa_09Observing_CunningSmile'")
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_27'"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=3712.000000,Y=3520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_126"
+DialogueNode_NPC_27
+         SpeakerID="Sa"
+         Line=(Duration=LD_AfterDuration,DurationSecondsOverride=2.000000)
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_41'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_27"
+         NodePos=(X=4096.000000,Y=3520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_27"
+DialogueNode_NPC_41
+         SpeakerID="Sa"
+         OwningDialogue="DialogueTemplate"
+         NodePos=(X=4480.000000,Y=3520.000000)
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_41"
+DialogueNode_NPC_9
+         Begin Object Name="NE_Cam_LockCameraByID_C_0" ExportPath="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_9.NE_Cam_LockCameraByID_C_0'"
+            CameraID="L6_VanSide"
+         End Object
+         Begin Object Name="NE_BlankForTimePause_C_0" ExportPath="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_9.NE_BlankForTimePause_C_0'"
+         End Object
+         SpeakerID="Sa"
+         Line=(Duration=LD_AfterDuration,DurationSecondsOverride=2.000000)
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_1'"
+         OwningDialogue="DialogueTemplate"
+         OnPlayNodeFuncName="OnDialogueNode Started/Finished Playing - L6Tunnel_ClinicToFactory_DialogueNode_NPC_9"
+         NodeNumber=3
+         bIsSkippable=False
+         NodePos=(X=-1216.000000,Y=3184.000000)
+         Events(0)="/Game/Narrative/Events/LockCam/NE_Cam_LockCameraByID.NE_Cam_LockCameraByID_C'NE_Cam_LockCameraByID_C_0'"
+         Events(1)="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'NE_BlankForTimePause_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_9"
+DialogueNode_NPC_1
+         Begin Object Name="NE_BlankForTimePause_C_0" ExportPath="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'/Game/Narrative/Dialogues/Levels/L6Factory/L6Tunnel_ClinicToFactory/L6Tunnel_ClinicToFactory.L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_1.NE_BlankForTimePause_C_0'"
+         End Object
+         SpeakerID="Sa"
+         Line=(Duration=LD_AfterDuration,DurationSecondsOverride=1.500000)
+         NPCReplies(0)="/Script/Narrative.DialogueNode_NPC'L6Tunnel_ClinicToFactory:DialogueTemplate.DialogueNode_NPC_114'"
+         OwningDialogue="DialogueTemplate"
+         NodeNumber=4
+         bIsSkippable=False
+         NodePos=(X=-800.000000,Y=3248.000000)
+         Events(0)="/Game/Narrative/Events/NE_BlankForTimePause.NE_BlankForTimePause_C'NE_BlankForTimePause_C_0'"
+         ID="L6Tunnel_ClinicToFactory_DialogueNode_NPC_1"

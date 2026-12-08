@@ -1,0 +1,1091 @@
+
+ASSET /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.Default__WB_Document_C CLASS WB_Document_C
+Tabs=()
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Overlay_26 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT Overlay_26
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Overlay_101 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Overlay_26.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=220.000000,Right=0.000000,Bottom=180.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_101
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.VerticalBox_37 CLASS VerticalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Overlay_101.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_37
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_38 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.VerticalBox_37.VerticalBoxSlot_0 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=10.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_38
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox_2 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_38.HorizontalBoxSlot_4 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Right
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox_2
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.LeftButtonImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_Z_Key_Dark.T_Z_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox_2.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_38
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.WB_DocumentHorrizontalButtonsList CLASS WB_ButtonsList_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_38.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=20.000000,Top=0.000000,Right=20.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Right
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_38
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_38.HorizontalBoxSlot_6 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.RightButtonImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_C_Key_Dark.T_C_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_37
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Spacer_170 CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.VerticalBox_37.VerticalBoxSlot_3 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_37
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.VerticalBox_37.VerticalBoxSlot_1 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox_0 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.WB_DocumentButtonsVerticalList CLASS WB_ButtonsList_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.SizeBox_0.SizeBoxSlot_2 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Spacer_62 CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox.HorizontalBoxSlot_2 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=20.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_0 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.100000,Y=1.100000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox.HorizontalBoxSlot_6 CLASS HorizontalBoxSlot
+Padding=(Left=-10.000000,Top=0.000000,Right=-10.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.WB_Note CLASS WB_Note_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=-10.000000,Top=0.000000,Right=-10.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Spacer_286 CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.HorizontalBox.HorizontalBoxSlot_3 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_101
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.TextBlock_364 CLASS TextBlock
+Text=NSLOCTEXT("", "A192DCA24B7EC3574420CA8E829EC336", "No Document.")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-Medium_Font.IBMPlexMono-Medium_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=25.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Document.WB_Document:WidgetTree.Overlay_101.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+
+ASSET /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.Default__WB_NoteMainWidget_C CLASS WB_NoteMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.CanvasPanel_2 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT CanvasPanel_2
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.CanvasPanel_2.CanvasPanelSlot_0 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-561.000000,Right=1920.000000,Bottom=1124.333252),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT Overlay
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.WB_Background CLASS WB_Background_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Image_AddTerminal CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/2DArt/Terminal/terminalBG_a.terminalBG_a'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.SecondOverlay CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay.OverlaySlot_26 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.FirstOverlay CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay.OverlaySlot_27 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.WB_ControlHintsMainWidget CLASS WB_ControlHintsMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=HitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_NoteMainWidget.WB_NoteMainWidget:WidgetTree.Overlay.OverlaySlot_28 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+
+ASSET /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.Default__WB_Note_C CLASS WB_Note_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_0 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT SizeBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_34 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_0.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT Overlay_34
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_2 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_34.OverlaySlot_3 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT SizeBox_2
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Background CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=960.000000,Y=1280.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Material'/InventorySystemX/Modules/Notes/RenderTarget/M_NoteBackground.M_NoteBackground'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_2.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Center
+PARENT Overlay_34
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_3 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_34.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=5.000000,Top=100.000000,Right=5.000000,Bottom=120.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox_3
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.VerticalBox_39 CLASS VerticalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_3.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Center
+PARENT VerticalBox_39
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_126 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.VerticalBox_39.VerticalBoxSlot_3 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Top
+PARENT VerticalBox_39
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.ScrollBox_382_FindWBTextContainer CLASS ScrollBox
+WidgetStyle=(BarThickness=0.000000,TopShadowBrush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=16.000000,Y=8.000000),Margin=(Left=0.500000,Top=1.000000,Right=0.500000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/ScrollBoxShadowTop.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),BottomShadowBrush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=16.000000,Y=8.000000),Margin=(Left=0.500000,Top=0.000000,Right=0.500000,Bottom=1.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/ScrollBoxShadowBottom.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),LeftShadowBrush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=16.000000),Margin=(Left=1.000000,Top=0.500000,Right=0.000000,Bottom=0.500000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/ScrollBoxShadowLeft.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),RightShadowBrush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=16.000000),Margin=(Left=0.000000,Top=0.500000,Right=1.000000,Bottom=0.500000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/ScrollBoxShadowRight.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),HorizontalScrolledContentPadding=(Left=0.000000,Top=0.000000,Right=1.000000,Bottom=0.000000),VerticalScrolledContentPadding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=1.000000))
+WidgetBarStyle=(HorizontalBackgroundImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),VerticalBackgroundImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),VerticalTopSlotImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=8.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Background_Vertical.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),HorizontalTopSlotImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=8.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Background_Horizontal.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),VerticalBottomSlotImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=8.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Background_Vertical.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),HorizontalBottomSlotImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=8.000000,Y=8.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Background_Horizontal.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),NormalThumbImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.250000,Top=0.250000,Right=0.250000,Bottom=0.250000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Thumb.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),HoveredThumbImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.250000,Top=0.250000,Right=0.250000,Bottom=0.250000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Thumb.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),DraggedThumbImage=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=FullColor,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.250000,Top=0.250000,Right=0.250000,Bottom=0.250000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="../../../Engine/Content/Slate/Common/Scrollbar_Thumb.png",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Thickness=0.000000)
+ScrollbarPadding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+NavigationScrollPadding=0.000000
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.VerticalBox_39.VerticalBoxSlot_6 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Center
+PARENT Overlay_34
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_1 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_34.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=50.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Bottom
+PARENT SizeBox_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.ScaleBox_3 CLASS ScaleBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_1.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT ScaleBox_3
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_143 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.ScaleBox_3.ScaleBoxSlot_0 CLASS ScaleBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT Overlay_143
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_47 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_143.OverlaySlot_2 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_47
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.LeftImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Material'/InventorySystemX/Modules/Notes/Images/Materials/M_ArrowNextPage.M_ArrowNextPage'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=-1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_47.HorizontalBoxSlot_20 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=-10.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Right
+VerticalAlignment=VAlign_Center
+PARENT HorizontalBox_47
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_246 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_47.HorizontalBoxSlot_11 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_246
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_247 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_246.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Left
+VerticalAlignment=VAlign_Top
+PARENT SizeBox_247
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Keyboard_Imgages_HorizontalBox CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.SizeBox_247.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Keyboard_Imgages_HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.LeftButtonImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_A_Key_Dark.T_A_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Keyboard_Imgages_HorizontalBox.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Keyboard_Imgages_HorizontalBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.RightButtonImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_D_Key_Dark.T_D_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Keyboard_Imgages_HorizontalBox.HorizontalBoxSlot_1 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_246
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.GamepadDpadImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=52.000000,Y=52.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/Gamepad/T_Dpad_Left_Right.T_Dpad_Left_Right'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_246.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT HorizontalBox_47
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.RightImage CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Material'/InventorySystemX/Modules/Notes/Images/Materials/M_ArrowNextPage.M_ArrowNextPage'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_47.HorizontalBoxSlot_21 CLASS HorizontalBoxSlot
+Padding=(Left=-10.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Left
+VerticalAlignment=VAlign_Center
+PARENT Overlay_143
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_373 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Overlay_143.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_373
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Left CLASS Button
+WidgetStyle=(Normal=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Hovered=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Pressed=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Disabled=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),NormalForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),HoveredForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),PressedForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DisabledForeground=(SpecifiedColor=(R=0.527115,G=0.527115,B=0.527115,A=1.000000),ColorUseRule=UseColor_Specified),NormalPadding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),PressedPadding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),PressedSlateSound=(ResourceObject=None),HoveredSlateSound=(ResourceObject=None))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_373.HorizontalBoxSlot_1 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_373
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.Right CLASS Button
+WidgetStyle=(Normal=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Hovered=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Pressed=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),Disabled=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=0.495466,G=0.495466,B=0.495466,A=0.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=4.000000,Y=4.000000,Z=4.000000,W=4.000000),Color=(SpecifiedColor=(R=0.695111,G=0.695111,B=0.695111,A=1.000000),ColorUseRule=UseColor_Specified),Width=1.000000,RoundingType=FixedRadius,bUseBrushTransparency=True),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False)),NormalForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),HoveredForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),PressedForeground=(SpecifiedColor=(R=0.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DisabledForeground=(SpecifiedColor=(R=0.527115,G=0.527115,B=0.527115,A=1.000000),ColorUseRule=UseColor_Specified),NormalPadding=(Left=12.000000,Top=1.500000,Right=12.000000,Bottom=1.500000),PressedPadding=(Left=12.000000,Top=1.500000,Right=12.000000,Bottom=1.500000),PressedSlateSound=(ResourceObject=None),HoveredSlateSound=(ResourceObject=None))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_Note.WB_Note:WidgetTree.HorizontalBox_373.HorizontalBoxSlot_3 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+
+ASSET /Game/Inventory/InventoryXBased/UMG/WB_TextContainer.WB_TextContainer
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_TextContainer.Default__WB_TextContainer_C CLASS WB_TextContainer_C
+Text=None
+FontSize=20
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=HitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_TextContainer.WB_TextContainer:WidgetTree.SizeBox_22 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT SizeBox_22
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_TextContainer.WB_TextContainer:WidgetTree.Text CLASS TextBlock
+Text=NSLOCTEXT("[B56EC5CA494FADDAB877479DDD4B953D]", "C7AF8CCF48D5B2CD3DA851962725E8BD", "Text")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font.NotoSansSC-Regular_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=1,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.034722,G=0.034722,B=0.034722,A=1.000000)),TypefaceFontName="Default",Size=24.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/WB_TextContainer.WB_TextContainer:WidgetTree.SizeBox_22.SizeBoxSlot_2 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=20.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Center
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.Default__WB_TabSwitcher_C CLASS WB_TabSwitcher_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.CanvasPanel_0 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WidgetSwitcher_132 CLASS WidgetSwitcher
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.CanvasPanel_0.CanvasPanelSlot_3 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=0.544000,Right=0.000000,Bottom=0.000000),Anchors=(Minimum=(X=0.000000,Y=0.000000),Maximum=(X=1.000000,Y=1.000000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT WidgetSwitcher_132
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WB_NoteBase CLASS WB_NoteMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WidgetSwitcher_132.WidgetSwitcherSlot_5 CLASS WidgetSwitcherSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT WidgetSwitcher_132
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WB_TabWidget_Quest CLASS WB_TabWidget_Quest_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WidgetSwitcher_132.WidgetSwitcherSlot_6 CLASS WidgetSwitcherSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT WidgetSwitcher_132
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WB_TabWidget_2 CLASS WB_TabWidget_Map_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WidgetSwitcher_132.WidgetSwitcherSlot_7 CLASS WidgetSwitcherSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT WidgetSwitcher_132
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WB_TabWidget_3 CLASS WB_TabWidget_Mail_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WidgetSwitcher_132.WidgetSwitcherSlot_8 CLASS WidgetSwitcherSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.WB_TabSwitcher CLASS WB_TabSwitcherMenu_C
+Tabs=((ShowInventory_12_ED0CC855414DEB5E86180A93184E5FF9=True,Image_7_595FCACF44A32A045C7EEA80C028C603="/Game/Inventory/InventoryXBased/UMG/Textures/Tabs/T_Hand.T_Hand",Text_8_66FC920E4D5EB9DA07DC8F9BA29A6FE8=NSLOCTEXT("", "D7644789406227710017ECAF9D0BA8FB", "ITEM")),(Image_7_595FCACF44A32A045C7EEA80C028C603="/Game/Inventory/InventoryXBased/UMG/Textures/Tabs/T_Note.T_Note",Text_8_66FC920E4D5EB9DA07DC8F9BA29A6FE8=NSLOCTEXT("", "EF52B4C44BF1012D8E8E7CB03FEC9FF6", "DOCUMENT")),(WidgetIndex_10_06BDA03249CEAD9D921744AB954A28F7=1,Image_7_595FCACF44A32A045C7EEA80C028C603="/Game/Inventory/InventoryXBased/UMG/Textures/Tabs/Tab_Quest.Tab_Quest",Text_8_66FC920E4D5EB9DA07DC8F9BA29A6FE8=NSLOCTEXT("", "22ACDD17464A36429517CD96CDA3E86A", "QUEST")),(WidgetIndex_10_06BDA03249CEAD9D921744AB954A28F7=2,Image_7_595FCACF44A32A045C7EEA80C028C603="/Game/Inventory/InventoryXBased/UMG/Textures/Tabs/Tab_Map.Tab_Map",Text_8_66FC920E4D5EB9DA07DC8F9BA29A6FE8=NSLOCTEXT("", "E1BF355849B05501959FF980E64D4E15", "MAP")),(WidgetIndex_10_06BDA03249CEAD9D921744AB954A28F7=3,Image_7_595FCACF44A32A045C7EEA80C028C603="/Game/Inventory/InventoryXBased/UMG/Textures/Tabs/Tab_Mail.Tab_Mail",Text_8_66FC920E4D5EB9DA07DC8F9BA29A6FE8=NSLOCTEXT("", "EF07382A47C0368FAA978285B279BFA6", "MAIL")))
+PaddingLeftRight=12.402766
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcher.WB_TabSwitcher:WidgetTree.CanvasPanel_0.CanvasPanelSlot_5 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=133.123642,Right=506.177734,Bottom=98.185181),Anchors=(Minimum=(X=0.500000,Y=0.000000),Maximum=(X=0.500000,Y=0.000000)),Alignment=(X=0.500000,Y=0.000000))
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.Default__WB_TabSwitcherMenu_C CLASS WB_TabSwitcherMenu_C
+Tabs=
+PaddingLeftRight=0.000000
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.ScaleBox_0 CLASS ScaleBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT ScaleBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Overlay_1 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.ScaleBox_0.ScaleBoxSlot_0 CLASS ScaleBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Image_147 CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.MaterialInstanceConstant'/InventorySystemX/InventorySystemX/Materials/Material_Instances/MI_BackgroundMateraial_Inst_2.MI_BackgroundMateraial_Inst_2'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Overlay_1.OverlaySlot_2 CLASS OverlaySlot
+Padding=(Left=-5.000000,Top=-20.000000,Right=-5.000000,Bottom=-5.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Overlay_1.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Left
+VerticalAlignment=VAlign_Top
+PARENT HorizontalBox_349
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.SizeBox_150 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349.HorizontalBoxSlot_1 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Top
+PARENT SizeBox_150
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.ButtonLeftImg CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=100.000000,Y=100.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_Q_Key_Dark.T_Q_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.SizeBox_150.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=1.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT HorizontalBox_349
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Spacer_200 CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_349
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Horizontal_Box_Buttons CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349.HorizontalBoxSlot_3 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Horizontal_Box_Buttons
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.WB_TabButton CLASS WB_TabButton_C
+Text=NSLOCTEXT("[2D422F204E16A303E6206DB4C2839C3F]", "9C466F94414F1DC833E55DAE77C7E47F", "Text")
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Horizontal_Box_Buttons.HorizontalBoxSlot_2 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_349
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.Spacer CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349.HorizontalBoxSlot_4 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_349
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.SizeBox CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.HorizontalBox_349.HorizontalBoxSlot_2 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Top
+PARENT SizeBox
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.ButtonRightImg CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=100.000000,Y=100.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Textures/Controls/PC/T_E_Key_Dark.T_E_Key_Dark'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabSwitcherMenu.WB_TabSwitcherMenu:WidgetTree.SizeBox.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=1.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.Default__WB_TabButton_C CLASS WB_TabButton_C
+Text=NSLOCTEXT("[2D422F204E16A303E6206DB4C2839C3F]", "9C466F94414F1DC833E55DAE77C7E47F", "Text")
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_0 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT SizeBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634 CLASS VerticalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_0.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_634
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_1 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634.VerticalBoxSlot_0 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.Image_0 CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.MaterialInstanceConstant'/InventorySystemX/InventorySystemX/Materials/Material_Instances/Menu/MI_MenuIcon.MI_MenuIcon'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_1.SizeBoxSlot_0 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_634
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.Spacer_266 CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634.VerticalBoxSlot_4 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_634
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_2 CLASS SizeBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634.VerticalBoxSlot_2 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Fill
+PARENT SizeBox_2
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.Image_225 CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.SizeBox_2.SizeBoxSlot_1 CLASS SizeBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_634
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.Spacer CLASS Spacer
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634.VerticalBoxSlot_5 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_634
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.TextBlock_455 CLASS TextBlock
+Text=NSLOCTEXT("[2D422F204E16A303E6206DB4C2839C3F]", "8D3675F846EE8473CB6E5EBAB78BBBDE", "Name")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-SemiBold_Font.IBMPlexMono-SemiBold_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=14.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/WB_TabButton.WB_TabButton:WidgetTree.VerticalBox_634.VerticalBoxSlot_3 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.Default__WB_TabWidget_Quest_C CLASS WB_TabWidget_Quest_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.CanvasPanel_0 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.WB_Background CLASS WB_Background_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.CanvasPanel_0.CanvasPanelSlot_3 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),Anchors=(Minimum=(X=0.000000,Y=0.000000),Maximum=(X=1.000000,Y=1.000000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Overlay_1 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.CanvasPanel_0.CanvasPanelSlot_1 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1918.000000,Bottom=1081.500000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Image_AddTerminal CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=0.911000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/2DArt/Terminal/terminalBG_c.terminalBG_c'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Overlay_1.OverlaySlot_4 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.W_NarrativeMenu_QuestJournal CLASS W_NarrativeMenu_QuestJournal_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Overlay_1.OverlaySlot_5 CLASS OverlaySlot
+Padding=(Left=310.000000,Top=130.000000,Right=310.000000,Bottom=100.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.WB_ControlHintsMainWidget CLASS WB_ControlHintsMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=HitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Overlay_1.OverlaySlot_6 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.TextBlock_364 CLASS TextBlock
+Text=NSLOCTEXT("", "54E5E1C946EDFAEA5D9904B57DAE2A76", "No Quest.")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-Medium_Font.IBMPlexMono-Medium_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=25.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Collapsed
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Quest.WB_TabWidget_Quest:WidgetTree.Overlay_1.OverlaySlot_7 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=20.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.Default__WB_TabWidget_Map_C CLASS WB_TabWidget_Map_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.CanvasPanel_0 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.WB_Background CLASS WB_Background_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.CanvasPanel_0.CanvasPanelSlot_3 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),Anchors=(Minimum=(X=0.000000,Y=0.000000),Maximum=(X=1.000000,Y=1.000000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.Overlay_1 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.CanvasPanel_0.CanvasPanelSlot_1 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1918.000000,Bottom=1081.500000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.WB_ControlHintsMainWidget CLASS WB_ControlHintsMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=HitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.Overlay_1.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.TextBlock_364 CLASS TextBlock
+Text=NSLOCTEXT("", "BB4F32AB4CB6F1F28BF318A296B02348", "No Map Available.")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-Medium_Font.IBMPlexMono-Medium_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=25.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.Overlay_1.OverlaySlot_4 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=20.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.WBP_Map_1 CLASS WBP_Map_1_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Map.WB_TabWidget_Map:WidgetTree.CanvasPanel_0.CanvasPanelSlot_0 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=-15.054534,Right=1.460214,Bottom=30.000000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+
+ASSET /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.Default__WB_TabWidget_Mail_C CLASS WB_TabWidget_Mail_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.CanvasPanel_0 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.WB_Background CLASS WB_Background_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.CanvasPanel_0.CanvasPanelSlot_3 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),Anchors=(Minimum=(X=0.000000,Y=0.000000),Maximum=(X=1.000000,Y=1.000000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Overlay_1 CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.CanvasPanel_0.CanvasPanelSlot_1 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1918.000000,Bottom=1081.500000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Image_AddTerminal CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=0.513000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/2DArt/Terminal/terminalBG_Mail.terminalBG_Mail'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Overlay_1.OverlaySlot_4 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.WB_ControlHintsMainWidget CLASS WB_ControlHintsMainWidget_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=HitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Overlay_1.OverlaySlot_2 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.NoMessage CLASS TextBlock
+Text=NSLOCTEXT("", "F3480F5E454D90708A3153B23F50824E", "No Message.")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-Medium_Font.IBMPlexMono-Medium_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=25.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Hidden
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Overlay_1.OverlaySlot_3 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=20.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT Overlay_1
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.OverlayForMail CLASS Overlay
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.Overlay_1.OverlaySlot_0 CLASS OverlaySlot
+Padding=(Left=380.000000,Top=200.000000,Right=386.000000,Bottom=200.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT OverlayForMail
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.MailAvt CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=96.000000,Y=96.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Mail/MailAvt_Mail.MailAvt_Mail'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=5.000000,Y=5.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.OverlayForMail.OverlaySlot_2 CLASS OverlaySlot
+Padding=(Left=62.000000,Top=30.000000,Right=0.000000,Bottom=150.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT OverlayForMail
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.VerticalBox_88 CLASS VerticalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.OverlayForMail.OverlaySlot_1 CLASS OverlaySlot
+Padding=(Left=0.000000,Top=135.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Center
+VerticalAlignment=VAlign_Center
+PARENT VerticalBox_88
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.HorizontalBox_0 CLASS HorizontalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.VerticalBox_88.VerticalBoxSlot_2 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT HorizontalBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.TextBlock CLASS TextBlock
+Text=NSLOCTEXT("", "2AB51BA046F6BDF36315638BC95EC94B", "Incoming New message from")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font.NotoSansSC-Regular_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=20.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_0 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Top
+PARENT HorizontalBox_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.VerticalBox_86 CLASS VerticalBox
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_2 CLASS HorizontalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+PARENT VerticalBox_88
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.MailNamePreview CLASS TextBlock
+Text=NSLOCTEXT("", "EDD8F37C4197AA63DC49E495F1D49093", "Name")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/IBM_Plex_Mono/IBMPlexMono-MediumItalic_Font.IBMPlexMono-MediumItalic_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=20.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.VerticalBox_88.VerticalBoxSlot_1 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Top
+PARENT VerticalBox_88
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.PressOkToRead CLASS TextBlock
+Text=NSLOCTEXT("", "85A21F8548804257B9D52BA12809D069", "Press \"OK\" to Read")
+Font=(FontObject="/Script/Engine.Font'/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Thin_Font.NotoSansSC-Thin_Font'",FontMaterial=None,OutlineSettings=(OutlineSize=0,bSeparateFillAlpha=False,bApplyOutlineToDropShadows=False,OutlineMaterial=None,OutlineColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)),TypefaceFontName="Default",Size=16.000000,LetterSpacing=0,SkewAmount=0.000000)
+StrikeBrush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:WidgetTree.VerticalBox_88.VerticalBoxSlot_3 CLASS VerticalBoxSlot
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Top
+
+ASSET /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.Default__WB_Background_C CLASS WB_Background_C
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT None
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.CanvasPanel_0 CLASS CanvasPanel
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.Image_40 CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.MaterialInstanceConstant'/InventorySystemX/InventorySystemX/Materials/Material_Instances/MI_Inventory_FogMadeIntoCaustic1.MI_Inventory_FogMadeIntoCaustic1'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.CanvasPanel_0.CanvasPanelSlot_0 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1928.500000,Bottom=1093.500000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.BackgroundBlur_92 CLASS BackgroundBlur
+Padding=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+HorizontalAlignment=HAlign_Fill
+VerticalAlignment=VAlign_Fill
+LowQualityFallbackBrush=(bIsDynamicallyLoaded=False,DrawAs=NoDrawType,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=0.000000,Y=0.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject=None,ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=SelfHitTestInvisible
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.CanvasPanel_0.CanvasPanelSlot_1 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1928.500000,Bottom=1090.500000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))
+PARENT CanvasPanel_0
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.Terminal CLASS Image
+Brush=(bIsDynamicallyLoaded=False,DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),ResourceObject="/Script/Engine.Texture2D'/Game/Inventory/InventoryXBased/UMG/Inventory/Background/terminal_BG_Image_copy.terminal_BG_Image_copy'",ResourceName="",UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False))
+BrushDelegate=(null).None
+RenderTransform=(Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot=(X=0.500000,Y=0.500000)
+Visibility=Visible
+OBJECT /Game/Inventory/InventoryXBased/UMG/Inventory/Background/WB_Background.WB_Background:WidgetTree.CanvasPanel_0.CanvasPanelSlot_2 CLASS CanvasPanelSlot
+LayoutData=(Offsets=(Left=-960.000000,Top=-540.000000,Right=1920.000000,Bottom=1080.000000),Anchors=(Minimum=(X=0.500000,Y=0.500000),Maximum=(X=0.500000,Y=0.500000)),Alignment=(X=0.000000,Y=0.000000))

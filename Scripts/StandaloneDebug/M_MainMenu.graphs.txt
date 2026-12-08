@@ -1,0 +1,216 @@
+EventGraph / K2Node_Event_2 Event BeginPlay
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_1.execute, 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_1 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_Event_2.then, 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_2.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = NPRBrightnessOverall(Viswindow230 None -> 
+  IN ParameterValue = 60.000000 None -> 
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_2 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_1.then, 
+  OUT then =  None -> K2Node_CallMaterialParameterCollectionFunction_0.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = ShadowIntensity(-1Dark+1Light)Df2 None -> 
+  IN ParameterValue = 3.000000 None -> 
+EventGraph / K2Node_CreateWidget_4 Create Widget
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+  IN Class =  /Game/Blueprints/Widget/TimeTransition/WBP_TimeHUD.WBP_TimeHUD_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_142.self, K2Node_VariableSet_1.self, 
+  IN OwningPlayer =  None -> 
+EventGraph / K2Node_CallFunction_142 Add to Viewport
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CreateWidget_4.ReturnValue, 
+  IN ZOrder = 1 None -> 
+EventGraph / K2Node_VariableSet_1 Set PastToPresent?
+  IN execute =  None -> K2Node_CreateWidget_4.then, 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  IN PastToPresent? = false None -> 
+  OUT Output_Get = false None -> 
+  IN self =  None -> K2Node_CreateWidget_4.ReturnValue, 
+EventGraph / K2Node_CallFunction_0 Delay
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> K2Node_CallFunction_142.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.2 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_CallMaterialParameterCollectionFunction_0 Set Scalar Parameter Value
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_2.then, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  IN self =  /Script/Engine.Default__KismetMaterialLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Collection =  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor -> 
+  IN ParameterName = ColorContrastDf0 None -> 
+  IN ParameterValue = 0.200000 None -> 
+EventGraph / K2Node_Literal_0 BP_Cine_Sa
+  OUT BP_StillNPC_Sa =  None -> K2Node_VariableSet_0.self, K2Node_CallFunction_5.self, 
+EventGraph / K2Node_VariableSet_0 Set IdleAnim
+  IN execute =  None -> K2Node_CallMaterialParameterCollectionFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_5.execute, 
+  IN IdleAnim =  /Game/Characters/Sa/Anm/MainMenu/ANM_Redo_MainMenu_Sit.ANM_Redo_MainMenu_Sit -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_Literal_0.BP_StillNPC_Sa, 
+EventGraph / K2Node_CallFunction_5 Set Idle Anim for ABP
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_Literal_0.BP_StillNPC_Sa, 
+UberGraphFrame = ()
+BP_Cine_Sa_C_1_ExecuteUbergraph_M_MainMenu_RefProperty = /Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1'
+bInputEnabled = True
+PrimaryActorTick = (TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary = False
+bOnlyRelevantToOwner = False
+bAlwaysRelevant = True
+bReplicateMovement = False
+bCallPreReplication = True
+bCallPreReplicationForReplay = True
+bHidden = False
+bTearOff = False
+bForceNetAddressable = False
+bIsInEditingLevelInstance = False
+bIsMainWorldOnly = False
+bExchangedRoles = False
+bNetLoadOnClient = True
+bNetUseOwnerRelevancy = False
+bRelevantForNetworkReplays = True
+bRelevantForLevelBounds = True
+bReplayRewindable = True
+bAllowTickBeforeBeginPlay = False
+bAutoDestroyWhenFinished = False
+bCanBeDamaged = False
+bBlockInput = False
+bCollideWhenPlacing = False
+bFindCameraComponentWhenViewTarget = True
+bGenerateOverlapEventsDuringLevelStreaming = False
+bIgnoresOriginShifting = False
+bEnableAutoLODGeneration = True
+bIsEditorOnlyActor = False
+bActorSeamlessTraveled = False
+bReplicates = True
+bCanBeInCluster = False
+bAllowReceiveTickEventOnDedicatedServer = True
+bReplicateUsingRegisteredSubObjectList = False
+bActorEnableCollision = True
+bActorIsBeingDestroyed = False
+bAsyncPhysicsTickEnabled = False
+UpdateOverlapsMethodDuringLevelStreaming = UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming = OnlyUpdateMovable
+InitialLifeSpan = 0.000000
+CustomTimeDilation = 1.000000
+RemoteRole = ROLE_SimulatedProxy
+RayTracingGroupId = -1
+GridPlacement = None
+RuntimeGrid = None
+AttachmentReplication = (AttachParent=None,LocationOffset=(X=0.000000,Y=0.000000,Z=0.000000),RelativeScale3D=(X=0.000000,Y=0.000000,Z=0.000000),RotationOffset=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),AttachSocket="",AttachComponent=None)
+ReplicatedMovement = (LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner = None
+NetDriverName = GameNetDriver
+Role = ROLE_Authority
+NetDormancy = DORM_Awake
+SpawnCollisionHandlingMethod = AlwaysSpawn
+AutoReceiveInput = Disabled
+InputPriority = 0
+InputComponent = None
+NetCullDistanceSquared = 225000000.000000
+NetTag = 0
+NetUpdateFrequency = 100.000000
+MinNetUpdateFrequency = 2.000000
+NetPriority = 1.000000
+PhysicsReplicationMode = Default
+Instigator = None
+Children = 
+RootComponent = None
+PivotOffset = (X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer = None
+Layers = 
+ParentComponentActor = None
+ParentComponent = None
+ActorGuid = 00000000000000000000000000000000
+ActorInstanceGuid = 00000000000000000000000000000000
+ContentBundleGuid = 00000000000000000000000000000000
+DataLayers = 
+DataLayerAssets = 
+GroupActor = None
+SpriteScale = 1.000000
+HiddenEditorViews = 0
+ActorLabel = 
+FolderPath = None
+FolderGuid = 00000000000000000000000000000000
+bHiddenEd = False
+bIsEditorPreviewActor = False
+bHiddenEdLayer = False
+bHiddenEdLevel = False
+bLockLocation = False
+bActorLabelEditable = False
+bEditable = False
+bListedInSceneOutliner = True
+bOptimizeBPComponentData = False
+bCanPlayFromHere = False
+bIsSpatiallyLoaded = True
+bHiddenEdTemporary = False
+bForceExternalActorLevelReferenceForPIE = False
+Tags = 
+OnTakeAnyDamage = ()
+OnTakePointDamage = ()
+OnTakeRadialDamage = ()
+OnActorBeginOverlap = ()
+OnActorEndOverlap = ()
+OnBeginCursorOver = ()
+OnEndCursorOver = ()
+OnClicked = ()
+OnReleased = ()
+OnInputTouchBegin = ()
+OnInputTouchEnd = ()
+OnInputTouchEnter = ()
+OnInputTouchLeave = ()
+OnActorHit = ()
+OnDestroyed = ()
+OnEndPlay = ()
+InstanceComponents = 
+BlueprintCreatedComponents = 
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.WorldSettings class=/Script/Engine.WorldSettings hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.Brush_7 class=/Script/Engine.Brush hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.SpotLight_0 class=/Script/Engine.SpotLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_12 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.PlayerStart_0 class=/Script/Engine.PlayerStart hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_2 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.RectLight_6 class=/Script/Engine.RectLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.SpotLight_2 class=/Script/Engine.SpotLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_UnderSeaCity1_C_1 class=/Game/EnvArt/VTGCity/UnderseaCity_Modular/BP_ModularUnderSeaCity1.BP_ModularUnderSeaCity1_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.RectLight_7 class=/Script/Engine.RectLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.RectLight_8 class=/Script/Engine.RectLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.GroupActor_0 class=/Script/UnrealEd.GroupActor hidden=0 editorOnly=1
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.RectLight_9 class=/Script/Engine.RectLight hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_6 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_3 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_0 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_FILMIFY_C_1 class=/Game/FILMIFY-RUNESTORE/Blueprints/BP_FILMIFY.BP_FILMIFY_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_4 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_5 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_FlickeringLight_C_1 class=/Game/Blueprints/Actors/Light/FlickeringLight/BP_FlickeringLight.BP_FlickeringLight_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_FlickeringLight_C_2 class=/Game/Blueprints/Actors/Light/FlickeringLight/BP_FlickeringLight.BP_FlickeringLight_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_0 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_1 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_2 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_3 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_4 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Fish_grey_C_1 class=/Game/Resource/AnimatedPondFish/Fish/Blueprints/BP_Fish_grey.BP_Fish_grey_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Fish_grey_C_2 class=/Game/Resource/AnimatedPondFish/Fish/Blueprints/BP_Fish_grey.BP_Fish_grey_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Fish_grey_C_3 class=/Game/Resource/AnimatedPondFish/Fish/Blueprints/BP_Fish_grey.BP_Fish_grey_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Fish_grey_C_4 class=/Game/Resource/AnimatedPondFish/Fish/Blueprints/BP_Fish_grey.BP_Fish_grey_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BlockingVolume_5 class=/Script/Engine.BlockingVolume hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.StaticMeshActor_9 class=/Script/Engine.StaticMeshActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_ModularUnderSeaCity3_C_2 class=/Game/EnvArt/VTGCity/UnderseaCity_Modular/BP_ModularUnderSeaCity3.BP_ModularUnderSeaCity3_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.CineCameraActor_220 class=/Script/CinematicCamera.CineCameraActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_NPRShadingDirectLight_C_1 class=/Game/Characters/VTGCharacterShader/Custom_Light_Assistance/BP_NPRShade_TargetDirectLight_PointToLightSource.BP_NPRShade_TargetDirectLight_PointToLightSource_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1 class=/Script/LevelSequence.LevelSequenceActor hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1 class=/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C hidden=0 editorOnly=0
+/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.M_MainMenu_C_1 class=/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu_C hidden=0 editorOnly=0

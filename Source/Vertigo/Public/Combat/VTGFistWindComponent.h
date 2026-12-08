@@ -18,12 +18,6 @@ public:
     UPROPERTY(EditAnywhere,Category="Fist Wind") TObjectPtr<UNiagaraSystem> WindSystem;
     UPROPERTY(EditAnywhere,Category="Fist Wind") TArray<TObjectPtr<UAnimMontage>> PunchMontages;
     UPROPERTY(EditAnywhere,Category="Fist Wind",meta=(ClampMin="0.01")) float WindScale=1.f;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind") TObjectPtr<UNiagaraSystem> HammerWindSystem;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind") TObjectPtr<UStaticMesh> HammerMesh;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind") TArray<TObjectPtr<UAnimMontage>> HammerMontages;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind") FVector HammerWindOffset=FVector::ZeroVector;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind") FRotator HammerWindRotation=FRotator::ZeroRotator;
-    UPROPERTY(EditAnywhere,Category="Hammer Wind",meta=(ClampMin="0.01")) float HammerWindScale=1.35f;
     UPROPERTY(EditAnywhere,Category="Recovery",meta=(ClampMin="0.1")) float RecoveryDelay=30.f;
     virtual void BeginPlay() override;
     virtual void EndPlay(EEndPlayReason::Type Reason) override;
@@ -32,13 +26,9 @@ private:
     friend bool VTGVerifyFistWind();
     friend bool VTGVerifyEnhancedWind();
     UPROPERTY(Transient) TArray<TObjectPtr<UNiagaraComponent>> Winds;
-    UPROPERTY(Transient) TObjectPtr<UNiagaraComponent> HammerWind;
     FTimerHandle RecoveryTimer;
     bool WasInCombat=false;
     bool WantsWind() const;
-    bool WantsHammerWind() const;
-    UStaticMeshComponent* FindHammerMesh() const;
-    void SetHammerWindActive(bool Active);
     void UpdateCombatState(bool InCombat);
     void SetWindActive(bool Active);
     void RecoverHealth();

@@ -1,0 +1,228 @@
+EventGraph / K2Node_Event_1 Event Construct
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+EventGraph / K2Node_FormatText_0 Format Text
+  IN Format =  None -> 
+  OUT Result =  None -> K2Node_CallFunction_5.InText, 
+  IN Desc =  None -> K2Node_VariableGet_23.Description, 
+  IN Prog =  None -> K2Node_Select_5.ReturnValue, 
+EventGraph / K2Node_Select_1 Select
+  IN Option 0 =  None -> 
+  IN Option 1 =  None -> 
+  IN Index = false None -> K2Node_VariableGet_19.bOptional, 
+  OUT ReturnValue =  None -> K2Node_FormatText_3.Optional, 
+EventGraph / K2Node_VariableGet_2 Get TaskDesc
+  OUT TaskDesc =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_6 Get Check
+  OUT Check =  None -> K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_3 Set Brush from Texture
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_CallFunction_5.execute, 
+  IN self =  None -> K2Node_VariableGet_6.Check, 
+  IN Texture =  None -> K2Node_Select_3.ReturnValue, 
+  IN bMatchSize = false None -> 
+EventGraph / K2Node_Select_3 Select
+  IN Option 0 =  None -> K2Node_VariableGet_7.TaskIncompleteIcon, 
+  IN Option 1 =  None -> K2Node_VariableGet_3.TaskCompleteIcon, 
+  IN Index = false None -> K2Node_VariableGet_11.TaskComplete, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_3.Texture, 
+EventGraph / K2Node_FormatText_2 Format Text
+  IN Format =  None -> 
+  OUT Result =  None -> K2Node_Select_5.Option 1, 
+  IN text =  None -> K2Node_CallFunction_2.ReturnValue, 
+EventGraph / K2Node_Select_5 Select
+  IN Option 0 =  None -> 
+  IN Option 1 =  None -> K2Node_FormatText_2.Result, 
+  IN Index = false None -> K2Node_CallFunction_4.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_FormatText_0.Prog, 
+EventGraph / K2Node_VariableGet_3 Get TaskCompleteIcon
+  OUT TaskCompleteIcon =  None -> K2Node_Select_3.Option 1, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_7 Get TaskIncompleteIcon
+  OUT TaskIncompleteIcon =  None -> K2Node_Select_3.Option 0, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_4 integer > integer
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = 0 None -> K2Node_VariableGet_15.RequiredQuantity, 
+  IN B = 1 None -> 
+  OUT ReturnValue = false None -> K2Node_Select_5.Index, 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_VariableGet_10 Get TaskDesc
+  OUT TaskDesc =  None -> K2Node_CallFunction_5.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_5 Set Text
+  IN execute =  None -> K2Node_CallFunction_3.then, K2Node_Event_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_10.TaskDesc, 
+  IN InText =  None -> K2Node_FormatText_0.Result, 
+EventGraph / K2Node_VariableSet_0 Set TaskComplete
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  IN TaskComplete = false None -> K2Node_PromotableOperator_0.ReturnValue, 
+  OUT Output_Get = false None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_13 Get TaskComplete
+  OUT TaskComplete = false None -> K2Node_CallFunction_1.bPickA, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_11 Get TaskComplete
+  OUT TaskComplete = false None -> K2Node_Select_3.Index, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_24 Get Task
+  OUT Task =  None -> K2Node_VariableGet_15.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_15 Get RequiredQuantity
+  OUT RequiredQuantity = 0 None -> K2Node_CallFunction_4.A, 
+  IN self =  None -> K2Node_VariableGet_24.Task, 
+EventGraph / K2Node_VariableGet_20 Get Task
+  OUT Task =  None -> K2Node_VariableGet_19.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_19 Get bOptional
+  OUT bOptional = false None -> K2Node_Select_1.Index, 
+  IN self =  None -> K2Node_VariableGet_20.Task, 
+EventGraph / K2Node_CallFunction_6 Get Task Description
+  IN self =  None -> K2Node_VariableGet_14.Task, 
+  OUT ReturnValue =  None -> K2Node_Select_6.Option 1, 
+EventGraph / K2Node_VariableSet_1 Set Description
+  IN execute =  None -> K2Node_Event_1.then, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  IN Description =  None -> K2Node_FormatText_3.Result, 
+  OUT Output_Get =  None -> 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_14 Get Task
+  OUT Task =  None -> K2Node_CallFunction_6.self, K2Node_VariableGet_26.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_7 Text Is Empty
+  IN self =  /Script/Engine.Default__KismetTextLibrary -> 
+  IN InText =  None -> K2Node_VariableGet_26.DescriptionOverride, 
+  OUT ReturnValue = false None -> K2Node_Select_6.Index, 
+EventGraph / K2Node_Select_6 Select
+  IN Option 0 =  None -> K2Node_VariableGet_26.DescriptionOverride, 
+  IN Option 1 =  None -> K2Node_CallFunction_6.ReturnValue, 
+  IN Index = false None -> K2Node_CallFunction_7.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_FormatText_3.Description, 
+EventGraph / K2Node_VariableGet_23 Get Description
+  OUT Description =  None -> K2Node_FormatText_0.Desc, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_28 Get Task
+  OUT Task =  None -> K2Node_CallFunction_2.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_26 Get DescriptionOverride
+  OUT DescriptionOverride =  None -> K2Node_CallFunction_7.InText, K2Node_Select_6.Option 0, 
+  IN self =  None -> K2Node_VariableGet_14.Task, 
+EventGraph / K2Node_VariableGet_16 Get CurrentProgress
+  OUT CurrentProgress = 0 None -> K2Node_PromotableOperator_0.A, 
+  IN self =  None -> K2Node_VariableGet_25.Task, 
+EventGraph / K2Node_VariableGet_17 Get RequiredQuantity
+  OUT RequiredQuantity = 0 None -> K2Node_PromotableOperator_0.B, 
+  IN self =  None -> K2Node_VariableGet_1.Task, 
+EventGraph / K2Node_VariableGet_25 Get Task
+  OUT Task =  None -> K2Node_VariableGet_16.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_1 Get Task
+  OUT Task =  None -> K2Node_VariableGet_17.self, 
+  IN self =  None -> 
+EventGraph / K2Node_PromotableOperator_0 integer >= integer
+  IN A =  None -> K2Node_VariableGet_16.CurrentProgress, 
+  IN B =  None -> K2Node_VariableGet_17.RequiredQuantity, 
+  OUT ReturnValue =  None -> K2Node_VariableSet_0.TaskComplete, 
+  IN ErrorTolerance =  None -> 
+EventGraph / K2Node_FormatText_3 Format Text
+  IN Format =  None -> 
+  OUT Result =  None -> K2Node_VariableSet_1.Description, 
+  IN Description =  None -> K2Node_Select_6.ReturnValue, 
+  IN Optional =  None -> K2Node_Select_1.ReturnValue, 
+EventGraph / K2Node_CallFunction_0 Set Render Opacity
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN self =  None -> K2Node_VariableGet_2.TaskDesc, 
+  IN InOpacity = 0.0 None -> K2Node_CallFunction_1.ReturnValue, 
+EventGraph / K2Node_CallFunction_1 Select Float
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = 0.150000 None -> 
+  IN B = 1.000000 None -> 
+  IN bPickA = false None -> K2Node_VariableGet_13.TaskComplete, 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_0.InOpacity, 
+EventGraph / K2Node_CallFunction_2 Get Task Progress Text
+  IN self =  None -> K2Node_VariableGet_28.Task, 
+  OUT ReturnValue =  None -> K2Node_FormatText_2.text, 
+EventGraph / K2Node_Event_0 Event Tick
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_5.execute, 
+  OUT MyGeometry =  None -> 
+  OUT InDeltaTime = 0.0 None -> 
+UberGraphFrame = ()
+Check = None
+TaskDesc = None
+TaskCompleteColor = (SpecifiedColor=(R=0.216324,G=1.000000,B=0.000000,A=0.600000),ColorUseRule=UseColor_Specified)
+TaskFailedColor = (SpecifiedColor=(R=0.585869,G=0.000000,B=0.003176,A=0.700000),ColorUseRule=UseColor_Specified)
+TaskIncompleteColor = (SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified)
+TaskCompleteIcon = /Script/Engine.Texture2D'/Game/Narrative/NarrativeUI/Assets/Checked.Checked'
+TaskIncompleteIcon = /Script/Engine.Texture2D'/Game/Narrative/NarrativeUI/Assets/Unchecked.Unchecked'
+Failed? = False
+Task = None
+TaskComplete = False
+Description = 
+ColorAndOpacity = (R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+ColorAndOpacityDelegate = (null).None
+ForegroundColor = (SpecifiedColor=(R=1.000000,G=0.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Foreground)
+ForegroundColorDelegate = (null).None
+OnVisibilityChanged = ()
+Padding = (Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+Priority = 0
+bIsFocusable = False
+bStopAction = False
+ActiveSequencePlayers = 
+AnimationTickManager = None
+StoppedSequencePlayers = 
+NamedSlotBindings = 
+Extensions = 
+WidgetTree = None
+DesignTimeSize = (X=600.000000,Y=40.000000)
+DesignSizeMode = Custom
+PaletteCategory = NSLOCTEXT("UMG", "UserCreated", "User Created")
+PreviewBackground = None
+bHasScriptImplementedTick = True
+bHasScriptImplementedPaint = False
+TickFrequency = Auto
+DesiredFocusWidget = (WidgetName="")
+InputComponent = None
+AnimationCallbacks = 
+Slot = None
+bIsEnabledDelegate = (null).None
+ToolTipText = 
+ToolTipTextDelegate = (null).None
+ToolTipWidget = None
+ToolTipWidgetDelegate = (null).None
+VisibilityDelegate = (null).None
+RenderTransform = (Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot = (X=0.500000,Y=0.500000)
+FlowDirectionPreference = Inherit
+bIsVariable = True
+bCreatedByConstructionScript = False
+bIsEnabled = True
+bOverride_Cursor = False
+bOverrideAccessibleDefaults = False
+bCanChildrenBeAccessible = True
+AccessibleBehavior = NotAccessible
+AccessibleSummaryBehavior = Auto
+AccessibleText = 
+AccessibleTextDelegate = (null).None
+AccessibleSummaryText = 
+AccessibleSummaryTextDelegate = (null).None
+bIsVolatile = False
+bHiddenInDesigner = False
+bExpandedInDesigner = False
+bLockedInDesigner = False
+Cursor = Default
+Clipping = Inherit
+Visibility = SelfHitTestInvisible
+RenderOpacity = 1.000000
+PixelSnapping = Inherit
+AccessibleWidgetData = None
+Navigation = None
+NativeBindings = 
+DesignerFlags = 0
+DisplayLabel = 
+CategoryName = 

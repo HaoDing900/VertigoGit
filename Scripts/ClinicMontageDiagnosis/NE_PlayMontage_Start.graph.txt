@@ -1,0 +1,742 @@
+Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_Event_0'"
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_IfThenElse_0 2AC2BED94EFBDEE33FAB8786F9A2B661,
+  Pawn OUT  -> 
+  Controller OUT  -> 
+  NarrativeComponent OUT  -> 
+Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+  execute IN  -> K2Node_IfThenElse_0 88D290BB4770CC14A288C3B5FF19E999,
+  then OUT  -> K2Node_IfThenElse_6 84FDF5E04B563E00E27024BAD287D6FC,
+  self IN /Script/Engine.Default__GameplayStatics -> 
+  WorldContextObject IN  -> 
+  ActorClass IN /Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C -> 
+  ReturnValue OUT  -> K2Node_CallFunction_3 B0333E5F461A6E05CF2198AA2974451D,K2Node_Knot_0 C2E94BBE4E3EB38996D47A8DA6D42100,
+Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_2'"
+VariableReference=(MemberName="TargetIdentity",MemberGuid=9E432E604AB1E7FBDA8F37BBFECD38B2,bSelfContext=True)
+NodeComment="Set in Actor"
+  TargetIdentity OUT None -> K2Node_PromotableOperator_0 8057932F45BDDD5136DCAD953A97D065,K2Node_CallFunction_6 7BE14D1F4DFC039DC93BCDAA302D8EC2,
+  self IN  -> 
+Begin Object Name="K2Node_PromotableOperator_0" ExportPath="/Script/BlueprintGraph.K2Node_PromotableOperator'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_PromotableOperator_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  A IN  -> K2Node_VariableGet_2 808E18CB4AC42586B8C346B89680DD3E,
+  B IN SaP -> 
+  ReturnValue OUT  -> K2Node_IfThenElse_0 2B6073944B2D86203AFB65A2F0267EB3,
+  ErrorTolerance IN  -> 
+Begin Object Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_0'"
+  execute IN  -> K2Node_Event_0 74EAA2064052D76DC7B1BDBC79D1B672,
+  Condition IN true -> K2Node_PromotableOperator_0 81BA5A084431A055EB549EBE03AF4DF1,
+  then OUT  -> K2Node_CallFunction_1 CE6DD0A847A953A3CEEAA49B5ABFA4B3,
+  else OUT  -> K2Node_CallFunction_6 52E7DF8845E93804F6107F96D966FA37,
+Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_DynamicCast_0'"
+  execute IN  -> K2Node_MacroInstance_0 2820B1EE4FC96753D06B8D834BC37E02,
+  then OUT  -> K2Node_IfThenElse_1 81DA31004995276F75090CBF7356CCC4,
+  CastFailed OUT  -> 
+  Object IN  -> K2Node_MacroInstance_0 C19B44024631C7AF6E3D5F92123C0CAB,
+  AsCharacter OUT  -> K2Node_CallFunction_0 B0333E5F461A6E05CF2198AA2974451D,K2Node_Knot_1 1095E01E4A2C3B839A58418FFA9D3AAD,
+  bSuccess OUT  -> 
+Begin Object Name="K2Node_CallFunction_6" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_6'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetAllActorsWithTag")
+  execute IN  -> K2Node_IfThenElse_0 845285004649CBC1C26EC19AF23C7C47,
+  then OUT  -> K2Node_IfThenElse_7 CD248A764D5378D819713EBDE8BC1C7C,
+  self IN /Script/Engine.Default__GameplayStatics -> 
+  WorldContextObject IN  -> 
+  Tag IN None -> K2Node_VariableGet_2 808E18CB4AC42586B8C346B89680DD3E,
+  OutActors OUT  -> K2Node_MacroInstance_0 52B7DB2947B372F0F78ECBB1347B9FDA,K2Node_CallArrayFunction_0 AA5F62454FE3DB3664DFFE84EFC45EBD,
+Begin Object Name="K2Node_MacroInstance_0" ExportPath="/Script/BlueprintGraph.K2Node_MacroInstance'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_MacroInstance_0'"
+  Exec IN  -> K2Node_CallFunction_11 56AA1C404CB307DD0FB2DBACA50A3F19,K2Node_IfThenElse_7 2B9DD4E2468979393E4E748373EFFB14,
+  Array IN  -> K2Node_CallFunction_6 E81FF1F546F9A47D33BE8691E6B74F03,
+  LoopBody OUT  -> K2Node_DynamicCast_0 E3A3F93F4186676BADD64799A2E91CD1,
+  Array Element OUT  -> K2Node_DynamicCast_0 02C5E2E84FDE1C7D921B61BDBBD8F066,K2Node_CallFunction_67 045EBBAC43F47D7CD9382992DD0BA22F,
+  Array Index OUT  -> 
+  Completed OUT  -> 
+Begin Object Name="K2Node_VariableGet_4" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_4'"
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_12 2D6DB2FC4E2E440E3900468FF21EE2CC,K2Node_CallFunction_13 691B135D45A93D7D9B8F28A930C41D40,
+  self IN  -> 
+Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_SetActorTransform")
+  execute IN  -> K2Node_IfThenElse_2 954B7CE64BCC1B218E9E46940E1887BB,
+  then OUT  -> K2Node_IfThenElse_4 3D2EBFB84FD92BAF3FAF4F99C21296D9,
+  self IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+  NewTransform IN  -> K2Node_VariableGet_5 97FA76A14860818B790BB8ACEA759075,
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_SetActorTransform")
+  execute IN  -> K2Node_CallFunction_7 56AA1C404CB307DD0FB2DBACA50A3F19,K2Node_IfThenElse_8 916D21194F11106B0CAE338545F1D9F3,
+  then OUT  -> K2Node_IfThenElse_5 E062CC704118FFDF33429E8B86C6E654,
+  self IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+  NewTransform IN  -> K2Node_VariableGet_5 97FA76A14860818B790BB8ACEA759075,
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+Begin Object Name="K2Node_VariableGet_5" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_5'"
+VariableReference=(MemberName="New Transform",MemberGuid=90D340AF4A29CC5608D839BD1533E473,bSelfContext=True)
+  New Transform OUT  -> K2Node_CallFunction_3 5198FF7F4C07C413E6E7D683B5624C01,K2Node_CallFunction_0 5198FF7F4C07C413E6E7D683B5624C01,
+  self IN  -> 
+Begin Object Name="K2Node_VariableGet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_0'"
+VariableReference=(MemberName="SetTransform?",MemberGuid=B7FDF2954C27128232B619A7BC8F781C,bSelfContext=True)
+  SetTransform? OUT false -> K2Node_IfThenElse_2 6101519A4A857F6940B99EAC1B9E8858,K2Node_IfThenElse_1 6101519A4A857F6940B99EAC1B9E8858,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_2" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_2'"
+  execute IN  -> K2Node_CallFunction_10 56AA1C404CB307DD0FB2DBACA50A3F19,K2Node_IfThenElse_6 5D6447ED47CFDAA050DEA999E5D65A4D,
+  Condition IN true -> K2Node_VariableGet_0 09AE8EE74DF965408AE2FD85889B3BF2,
+  then OUT  -> K2Node_CallFunction_3 111F84E94BA9077BD69A4B8B3FA03941,
+  else OUT  -> K2Node_IfThenElse_4 3D2EBFB84FD92BAF3FAF4F99C21296D9,
+Begin Object Name="K2Node_IfThenElse_1" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_1'"
+  execute IN  -> K2Node_DynamicCast_0 1CD1240149D5679A7FAEE9AF2C75E44E,
+  Condition IN true -> K2Node_VariableGet_0 09AE8EE74DF965408AE2FD85889B3BF2,
+  then OUT  -> K2Node_IfThenElse_8 C4F663244555FA0A55AC9E82E13FBB94,
+  else OUT  -> K2Node_IfThenElse_5 E062CC704118FFDF33429E8B86C6E654,
+Begin Object Name="K2Node_CallArrayFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallArrayFunction_0'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_Length")
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_CallFunction_6 E81FF1F546F9A47D33BE8691E6B74F03,
+  ReturnValue OUT 0 -> K2Node_CallFunction_66 9C5798FE41FE5E9329D094BD688A162C,
+Begin Object Name="K2Node_CallFunction_66" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_66'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetStringLibrary'",MemberName="Conv_IntToString")
+  self IN /Script/Engine.Default__KismetStringLibrary -> 
+  InInt IN 0 -> K2Node_CallArrayFunction_0 4D8E522742A6EA2D59D462BDD37FC94C,
+  ReturnValue OUT  -> 
+Begin Object Name="K2Node_CallFunction_67" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_67'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="GetDisplayName")
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  Object IN  -> K2Node_MacroInstance_0 C19B44024631C7AF6E3D5F92123C0CAB,
+  ReturnValue OUT  -> 
+Begin Object Name="K2Node_CallFunction_10" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_10'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_6 434094964AC93BD90DF90392CEADA9A1,
+  then OUT  -> K2Node_IfThenElse_2 81DA31004995276F75090CBF7356CCC4,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.010000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+Begin Object Name="K2Node_CallFunction_11" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_11'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_7 8F806A9D45A8E086518CB68D01137E88,
+  then OUT  -> K2Node_MacroInstance_0 530B402C47036DEBC0DF2CB783EDAA3B,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.010000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+Begin Object Name="K2Node_CallFunction_7" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_7'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_8 BD491AB94EFC7490A521B9AAD0B142DC,
+  then OUT  -> K2Node_CallFunction_0 111F84E94BA9077BD69A4B8B3FA03941,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.050000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+Begin Object Name="K2Node_IfThenElse_3" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_3'"
+  execute IN  -> K2Node_CallFunction_12 A5121E1C40A826A27ECD0883B0770283,
+  Condition IN true -> K2Node_VariableGet_7 A9B4E2F848DBA1E1796AD884F8F39EBA,
+  then OUT  -> K2Node_CallFunction_9 1A000000000000000000000000000001,
+  else OUT  -> 
+Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_3'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+  Mesh OUT  -> K2Node_CallFunction_4 0D000000000000000000000000000003,
+  self IN  -> K2Node_Knot_0 7AD035DC4686756A74D8C1989D14602A,
+Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_4'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN  -> K2Node_VariableGet_3 0C000000000000000000000000000002,
+  ReturnValue OUT  -> K2Node_CallFunction_8 0E000000000000000000000000000001,K2Node_CallFunction_9 1A000000000000000000000000000003,
+Begin Object Name="K2Node_VariableGet_6" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_6'"
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_8 0E000000000000000000000000000002,K2Node_CallFunction_9 1A000000000000000000000000000006,
+  self IN  -> 
+Begin Object Name="K2Node_CallFunction_8" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_8'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_GetCurrentSection")
+  self IN  -> K2Node_CallFunction_4 0D000000000000000000000000000004,
+  Montage IN None -> K2Node_VariableGet_6 0F000000000000000000000000000001,
+  ReturnValue OUT None -> K2Node_CallFunction_9 1A000000000000000000000000000004,K2Node_CallFunction_9 1A000000000000000000000000000005,
+Begin Object Name="K2Node_CallFunction_9" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_9'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_SetNextSection")
+  execute IN  -> K2Node_IfThenElse_3 0B000000000000000000000000000003,
+  then OUT  -> 
+  self IN  -> K2Node_CallFunction_4 0D000000000000000000000000000004,
+  SectionNameToChange IN None -> K2Node_CallFunction_8 0E000000000000000000000000000003,
+  NextSection IN None -> K2Node_CallFunction_8 0E000000000000000000000000000003,
+  Montage IN None -> K2Node_VariableGet_6 0F000000000000000000000000000001,
+Begin Object Name="K2Node_VariableGet_7" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_7'"
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+  loop? OUT false -> K2Node_IfThenElse_3 0B000000000000000000000000000002,
+  self IN  -> 
+Begin Object Name="K2Node_Knot_0" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_Knot_0'"
+  InputPin IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+  OutputPin OUT  -> K2Node_VariableGet_3 0C000000000000000000000000000001,K2Node_VariableGet_9 9CC2556B488F587E221014AA1B3E9439,K2Node_VariableGet_10 38D6D1E74EEA7D59424F5A824CE8FAF0,K2Node_CallFunction_12 B2B6D39F43E067F108910CABF2CC062E,
+Begin Object Name="K2Node_IfThenElse_9001" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_9001'"
+  execute IN  -> K2Node_CallFunction_13 197862FC403E3B3F4426C2BDD928524E,
+  Condition IN true -> K2Node_VariableGet_1 A9B4E2F848DBA1E1796AD884F8F39EBA,
+  then OUT  -> K2Node_CallFunction_9003 1A000000000000000000000000000001,
+  else OUT  -> 
+Begin Object Name="K2Node_VariableGet_9002" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_9002'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+  Mesh OUT  -> K2Node_CallFunction_9001 0D000000000000000000000000000003,
+  self IN  -> K2Node_Knot_1 4141E1AE45B971E9AD7C8391A30A0795,
+Begin Object Name="K2Node_CallFunction_9001" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_9001'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN  -> K2Node_VariableGet_9002 0C000000000000000000000000000002,
+  ReturnValue OUT  -> K2Node_CallFunction_9002 0E000000000000000000000000000001,K2Node_CallFunction_9003 1A000000000000000000000000000003,
+Begin Object Name="K2Node_VariableGet_9003" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_9003'"
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_9002 0E000000000000000000000000000002,K2Node_CallFunction_9003 1A000000000000000000000000000006,
+  self IN  -> 
+Begin Object Name="K2Node_CallFunction_9002" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_9002'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_GetCurrentSection")
+  self IN  -> K2Node_CallFunction_9001 0D000000000000000000000000000004,
+  Montage IN None -> K2Node_VariableGet_9003 0F000000000000000000000000000001,
+  ReturnValue OUT None -> K2Node_CallFunction_9003 1A000000000000000000000000000004,K2Node_CallFunction_9003 1A000000000000000000000000000005,
+Begin Object Name="K2Node_CallFunction_9003" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_9003'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_SetNextSection")
+  execute IN  -> K2Node_IfThenElse_9001 0B000000000000000000000000000003,
+  then OUT  -> 
+  self IN  -> K2Node_CallFunction_9001 0D000000000000000000000000000004,
+  SectionNameToChange IN None -> K2Node_CallFunction_9002 0E000000000000000000000000000003,
+  NextSection IN None -> K2Node_CallFunction_9002 0E000000000000000000000000000003,
+  Montage IN None -> K2Node_VariableGet_9003 0F000000000000000000000000000001,
+Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_1'"
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+  loop? OUT false -> K2Node_IfThenElse_9001 0B000000000000000000000000000002,
+  self IN  -> 
+Begin Object Name="K2Node_Knot_1" ExportPath="/Script/BlueprintGraph.K2Node_Knot'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_Knot_1'"
+  InputPin IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+  OutputPin OUT  -> K2Node_VariableGet_9002 0C000000000000000000000000000001,K2Node_VariableGet_12 FA4F138F4776D13C02B78D8DF7D9E825,K2Node_VariableGet_13 725DFBC84D0F369326BA12A159A4AEEA,K2Node_CallFunction_13 46ED15AE4D06D3605D1D3E9F5C23C466,
+Begin Object Name="K2Node_VariableGet_8" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_8'"
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+NodeComment="Narrative one-shot repair"
+  loop? OUT false -> K2Node_IfThenElse_4 936306154FD2822D0C6B57A5CECD8562,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_4" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_4'"
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_CallFunction_3 FA71C75D4B1DC810C521BD85D0EFD293,K2Node_IfThenElse_2 6A4D1B73473365686F2984A56285557A,
+  Condition IN true -> K2Node_VariableGet_8 7FBE09F24886D3D62C85CAB34EF382CF,
+  then OUT  -> K2Node_CallArrayFunction_1 BED2F38345965B783F93E883DC8E6AC7,
+  else OUT  -> K2Node_CallArrayFunction_2 7CDCC6074BD4F9499BDC9F99A44F3F12,
+Begin Object Name="K2Node_VariableGet_9" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_9'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_1 E50563624FD5DDF655BA5AA4C57921D2,
+  self IN  -> K2Node_Knot_0 7AD035DC4686756A74D8C1989D14602A,
+Begin Object Name="K2Node_CallArrayFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallArrayFunction_1'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_AddUnique")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_4 6E38E1C54CB342AD95DCB8AC8DCCE01E,
+  then OUT  -> K2Node_CallFunction_12 EB28C85F473E0EBAAFB10397B9628256,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_9 E58B52A6445213CC78B16494454BE2BA,
+  NewItem IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT 0 -> 
+Begin Object Name="K2Node_VariableGet_10" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_10'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_2 DD95A6814FBDBAB8BBB2E19DC0224413,
+  self IN  -> K2Node_Knot_0 7AD035DC4686756A74D8C1989D14602A,
+Begin Object Name="K2Node_CallArrayFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallArrayFunction_2'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_RemoveItem")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_4 2556BE1A490132A2B81BD3BB85C29216,
+  then OUT  -> K2Node_CallFunction_12 EB28C85F473E0EBAAFB10397B9628256,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_10 66A10E764E29658E85A6FA94803B1DB3,
+  Item IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT false -> 
+Begin Object Name="K2Node_VariableGet_11" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_11'"
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+NodeComment="Narrative one-shot repair"
+  loop? OUT false -> K2Node_IfThenElse_5 15D66FCC413FCB1DACF8E6B553C7A0A9,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_5" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_5'"
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_1 6A4D1B73473365686F2984A56285557A,K2Node_CallFunction_0 FA71C75D4B1DC810C521BD85D0EFD293,
+  Condition IN true -> K2Node_VariableGet_11 E91CA6B249A76F9BC224AA976F5AF37E,
+  then OUT  -> K2Node_CallArrayFunction_3 9790BE6F44310EF95C84A88587A0610D,
+  else OUT  -> K2Node_CallArrayFunction_4 E45EED1C4509FA35FAF238A4B993E6A7,
+Begin Object Name="K2Node_VariableGet_12" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_12'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_3 8ABAD80440053E5BFF5ED7B7EAB201F7,
+  self IN  -> K2Node_Knot_1 4141E1AE45B971E9AD7C8391A30A0795,
+Begin Object Name="K2Node_CallArrayFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallArrayFunction_3'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_AddUnique")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_5 DE3B72694BE3B9A4E6FA2C8457BF7A9B,
+  then OUT  -> K2Node_CallFunction_13 8540C31A4A7DC1689D1708A08F6C9F8A,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_12 B85CCF0341496766F2F52EA6ABA34B69,
+  NewItem IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT 0 -> 
+Begin Object Name="K2Node_VariableGet_13" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_13'"
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_4 F8C695B14681A742DCDA98B310231EF0,
+  self IN  -> K2Node_Knot_1 4141E1AE45B971E9AD7C8391A30A0795,
+Begin Object Name="K2Node_CallArrayFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallArrayFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallArrayFunction_4'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_RemoveItem")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_5 BF6E9C8148EDFEC7B89011B8958DADFC,
+  then OUT  -> K2Node_CallFunction_13 8540C31A4A7DC1689D1708A08F6C9F8A,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_13 4BF17EF648D43F07524CE8891F1F08DD,
+  Item IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT false -> 
+Begin Object Name="K2Node_CallFunction_12" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_12'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGNarrativeInsertLibrary'",MemberName="PlayNarrativeMontage")
+  execute IN  -> K2Node_CallArrayFunction_1 54C58F4D428B08953DE8E1A063C30A64,K2Node_CallArrayFunction_2 8ECE775A4808C4617896A0819C931446,
+  then OUT  -> K2Node_IfThenElse_3 0B000000000000000000000000000001,
+  self IN /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  Character IN  -> K2Node_Knot_0 7AD035DC4686756A74D8C1989D14602A,
+  AnimMontage IN  -> K2Node_VariableGet_4 DCCE53F34662CEB2545F96B53E76653A,
+  InPlayRate IN 1.000000 -> 
+  StartSectionName IN None -> 
+  Instant IN false -> K2Node_VariableGet_14 00DF618E49E4AE6D251D6EAD0D60B52F,
+  ReturnValue OUT 0.0 -> 
+Begin Object Name="K2Node_VariableGet_14" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_14'"
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_CallFunction_12 9E7BC0504ADEB4087BB669BCE137569C,
+  self IN  -> 
+Begin Object Name="K2Node_CallFunction_13" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_CallFunction_13'"
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGNarrativeInsertLibrary'",MemberName="PlayNarrativeMontage")
+  execute IN  -> K2Node_CallArrayFunction_3 3180EBBE445AAB508B93CE8BED9F6200,K2Node_CallArrayFunction_4 08CCF04D4821D6DB23543C95549983BE,
+  then OUT  -> K2Node_IfThenElse_9001 0B000000000000000000000000000001,
+  self IN /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  Character IN  -> K2Node_Knot_1 4141E1AE45B971E9AD7C8391A30A0795,
+  AnimMontage IN  -> K2Node_VariableGet_4 DCCE53F34662CEB2545F96B53E76653A,
+  InPlayRate IN 1.000000 -> 
+  StartSectionName IN None -> 
+  Instant IN false -> K2Node_VariableGet_15 C95D71AE4BAC8D10F10451A0780DC409,
+  ReturnValue OUT 0.0 -> 
+Begin Object Name="K2Node_VariableGet_15" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_15'"
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_CallFunction_13 61AC752F484575F738B8708C730BBBF9,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_6" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_6'"
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_CallFunction_1 566B68394556D72D4B6982A8B925AF9F,
+  Condition IN true -> K2Node_VariableGet_16 CF1204214CEC306C0A7127B594AE76A6,
+  then OUT  -> K2Node_IfThenElse_2 81DA31004995276F75090CBF7356CCC4,
+  else OUT  -> K2Node_CallFunction_10 CBC1C5BF48D7B093D2FEB8A486C409E3,
+Begin Object Name="K2Node_VariableGet_16" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_16'"
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_6 99ED0EFE4F16B5208091E3BC98D7D757,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_7" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_7'"
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_CallFunction_6 1DBF217941D7257C2B5C23BEF1CC166E,
+  Condition IN true -> K2Node_VariableGet_17 62C04BC54AE7A53DCAD54AB33A8E39F4,
+  then OUT  -> K2Node_MacroInstance_0 530B402C47036DEBC0DF2CB783EDAA3B,
+  else OUT  -> K2Node_CallFunction_11 CBC1C5BF48D7B093D2FEB8A486C409E3,
+Begin Object Name="K2Node_VariableGet_17" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_17'"
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_7 437F79D94A1BF72DDFD47B807935F1AC,
+  self IN  -> 
+Begin Object Name="K2Node_IfThenElse_8" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_IfThenElse_8'"
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_IfThenElse_1 954B7CE64BCC1B218E9E46940E1887BB,
+  Condition IN true -> K2Node_VariableGet_18 0C15C21C400FE1E2E1FFC0A52EBF5759,
+  then OUT  -> K2Node_CallFunction_0 111F84E94BA9077BD69A4B8B3FA03941,
+  else OUT  -> K2Node_CallFunction_7 CBC1C5BF48D7B093D2FEB8A486C409E3,
+Begin Object Name="K2Node_VariableGet_18" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/Narrative/Events/Montage/NE_PlayMontage_Start.NE_PlayMontage_Start:EventGraph.K2Node_VariableGet_18'"
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_8 1E33784145999691B680F39C9048FCBB,
+  self IN  -> 
+EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  OutputDelegate OUT  -> 
+  then OUT  -> K2Node_IfThenElse_0 2AC2BED94EFBDEE33FAB8786F9A2B661,
+  Pawn OUT  -> 
+  Controller OUT  -> 
+  NarrativeComponent OUT  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+  execute IN  -> K2Node_IfThenElse_0 88D290BB4770CC14A288C3B5FF19E999,
+  then OUT  -> K2Node_IfThenElse_6 84FDF5E04B563E00E27024BAD287D6FC,
+  self IN /Script/Engine.Default__GameplayStatics -> 
+  WorldContextObject IN  -> 
+  ActorClass IN /Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C -> 
+  ReturnValue OUT  -> K2Node_CallFunction_3 B0333E5F461A6E05CF2198AA2974451D,K2Node_VariableGet_3 0C000000000000000000000000000001,K2Node_VariableGet_9 9CC2556B488F587E221014AA1B3E9439,K2Node_VariableGet_10 38D6D1E74EEA7D59424F5A824CE8FAF0,K2Node_CallFunction_12 B2B6D39F43E067F108910CABF2CC062E,
+VariableReference=(MemberName="TargetIdentity",MemberGuid=9E432E604AB1E7FBDA8F37BBFECD38B2,bSelfContext=True)
+NodeComment="Set in Actor"
+  TargetIdentity OUT None -> K2Node_CallFunction_6 7BE14D1F4DFC039DC93BCDAA302D8EC2,K2Node_CallFunction_2 8BBE352141BABCBA5D7DF78FBC531CD3,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  A IN  -> 
+  B IN SaP -> 
+  ReturnValue OUT  -> 
+  ErrorTolerance IN  -> 
+  execute IN  -> K2Node_Event_0 74EAA2064052D76DC7B1BDBC79D1B672,
+  Condition IN true -> K2Node_CallFunction_2 682C4EFB4F879B5350CA80A77D48636A,
+  then OUT  -> K2Node_CallFunction_1 CE6DD0A847A953A3CEEAA49B5ABFA4B3,
+  else OUT  -> K2Node_CallFunction_6 52E7DF8845E93804F6107F96D966FA37,
+  execute IN  -> K2Node_ExecutionSequence_8 B4DA64ED4457FA401CCDE4B6D7D524AB,
+  then OUT  -> K2Node_IfThenElse_1 81DA31004995276F75090CBF7356CCC4,
+  CastFailed OUT  -> 
+  Object IN  -> K2Node_CallArrayFunction_5 CF70317D43ADF7194EA1BBB96CF8137F,
+  AsCharacter OUT  -> K2Node_CallFunction_0 B0333E5F461A6E05CF2198AA2974451D,K2Node_VariableGet_9002 0C000000000000000000000000000001,K2Node_VariableGet_12 FA4F138F4776D13C02B78D8DF7D9E825,K2Node_VariableGet_13 725DFBC84D0F369326BA12A159A4AEEA,K2Node_CallFunction_13 46ED15AE4D06D3605D1D3E9F5C23C466,
+  bSuccess OUT  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetAllActorsWithTag")
+  execute IN  -> K2Node_IfThenElse_0 845285004649CBC1C26EC19AF23C7C47,
+  then OUT  -> K2Node_IfThenElse_7 CD248A764D5378D819713EBDE8BC1C7C,
+  self IN /Script/Engine.Default__GameplayStatics -> 
+  WorldContextObject IN  -> 
+  Tag IN None -> K2Node_VariableGet_2 808E18CB4AC42586B8C346B89680DD3E,
+  OutActors OUT  -> K2Node_CallArrayFunction_836 6BE6626C4AA604EABFC6FE98192C94D0,K2Node_CallArrayFunction_5 8D485F1C4460E14CB530C09A7C0C5D1C,
+  Exec IN  -> 
+  Array IN  -> 
+  LoopBody OUT  -> 
+  Array Element OUT  -> 
+  Array Index OUT  -> 
+  Completed OUT  -> 
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_12 2D6DB2FC4E2E440E3900468FF21EE2CC,K2Node_CallFunction_13 691B135D45A93D7D9B8F28A930C41D40,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_SetActorTransform")
+  execute IN  -> K2Node_IfThenElse_2 954B7CE64BCC1B218E9E46940E1887BB,
+  then OUT  -> K2Node_IfThenElse_4 3D2EBFB84FD92BAF3FAF4F99C21296D9,
+  self IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+  NewTransform IN  -> K2Node_VariableGet_5 97FA76A14860818B790BB8ACEA759075,
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="K2_SetActorTransform")
+  execute IN  -> K2Node_IfThenElse_8 916D21194F11106B0CAE338545F1D9F3,K2Node_ExecutionSequence_0 C48547F747A4F430415F8A992515D40A,
+  then OUT  -> K2Node_IfThenElse_5 E062CC704118FFDF33429E8B86C6E654,
+  self IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+  NewTransform IN  -> K2Node_VariableGet_5 97FA76A14860818B790BB8ACEA759075,
+  bSweep IN false -> 
+  SweepHitResult OUT  -> 
+  bTeleport IN false -> 
+  ReturnValue OUT false -> 
+VariableReference=(MemberName="New Transform",MemberGuid=90D340AF4A29CC5608D839BD1533E473,bSelfContext=True)
+  New Transform OUT  -> K2Node_CallFunction_3 5198FF7F4C07C413E6E7D683B5624C01,K2Node_CallFunction_0 5198FF7F4C07C413E6E7D683B5624C01,
+  self IN  -> 
+VariableReference=(MemberName="SetTransform?",MemberGuid=B7FDF2954C27128232B619A7BC8F781C,bSelfContext=True)
+  SetTransform? OUT false -> K2Node_IfThenElse_2 6101519A4A857F6940B99EAC1B9E8858,K2Node_IfThenElse_1 6101519A4A857F6940B99EAC1B9E8858,
+  self IN  -> 
+  execute IN  -> K2Node_IfThenElse_6 5D6447ED47CFDAA050DEA999E5D65A4D,K2Node_ExecutionSequence_2 40FB09DA4EAA624EE79DBAAAE67E5F69,
+  Condition IN true -> K2Node_VariableGet_0 09AE8EE74DF965408AE2FD85889B3BF2,
+  then OUT  -> K2Node_CallFunction_3 111F84E94BA9077BD69A4B8B3FA03941,
+  else OUT  -> K2Node_IfThenElse_4 3D2EBFB84FD92BAF3FAF4F99C21296D9,
+  execute IN  -> K2Node_DynamicCast_0 1CD1240149D5679A7FAEE9AF2C75E44E,
+  Condition IN true -> K2Node_VariableGet_0 09AE8EE74DF965408AE2FD85889B3BF2,
+  then OUT  -> K2Node_IfThenElse_8 C4F663244555FA0A55AC9E82E13FBB94,
+  else OUT  -> K2Node_IfThenElse_5 E062CC704118FFDF33429E8B86C6E654,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_Length")
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> 
+  ReturnValue OUT 0 -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetStringLibrary'",MemberName="Conv_IntToString")
+  self IN /Script/Engine.Default__KismetStringLibrary -> 
+  InInt IN 0 -> 
+  ReturnValue OUT  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="GetDisplayName")
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  Object IN  -> 
+  ReturnValue OUT  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_6 434094964AC93BD90DF90392CEADA9A1,
+  then OUT  -> K2Node_ExecutionSequence_2 587BEC3F46ABEA60B31BF58390341EAA,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.010000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_7 8F806A9D45A8E086518CB68D01137E88,
+  then OUT  -> K2Node_ExecutionSequence_1 ED5C5F5049E192806041C4A084258518,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.010000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="Delay")
+  execute IN  -> K2Node_IfThenElse_8 BD491AB94EFC7490A521B9AAD0B142DC,
+  then OUT  -> K2Node_ExecutionSequence_0 DF0A433445A7D47A93BDB8A470692C78,
+  self IN /Script/Engine.Default__KismetSystemLibrary -> 
+  WorldContextObject IN  -> 
+  Duration IN 0.050000 -> 
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction=\ -> 
+  execute IN  -> K2Node_CallFunction_12 A5121E1C40A826A27ECD0883B0770283,
+  Condition IN true -> K2Node_VariableGet_7 A9B4E2F848DBA1E1796AD884F8F39EBA,
+  then OUT  -> K2Node_CallFunction_9 1A000000000000000000000000000001,
+  else OUT  -> 
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+  Mesh OUT  -> K2Node_CallFunction_4 0D000000000000000000000000000003,
+  self IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN  -> K2Node_VariableGet_3 0C000000000000000000000000000002,
+  ReturnValue OUT  -> K2Node_CallFunction_8 0E000000000000000000000000000001,K2Node_CallFunction_9 1A000000000000000000000000000003,
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_8 0E000000000000000000000000000002,K2Node_CallFunction_9 1A000000000000000000000000000006,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_GetCurrentSection")
+  self IN  -> K2Node_CallFunction_4 0D000000000000000000000000000004,
+  Montage IN None -> K2Node_VariableGet_6 0F000000000000000000000000000001,
+  ReturnValue OUT None -> K2Node_CallFunction_9 1A000000000000000000000000000004,K2Node_CallFunction_9 1A000000000000000000000000000005,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_SetNextSection")
+  execute IN  -> K2Node_IfThenElse_3 0B000000000000000000000000000003,
+  then OUT  -> 
+  self IN  -> K2Node_CallFunction_4 0D000000000000000000000000000004,
+  SectionNameToChange IN None -> K2Node_CallFunction_8 0E000000000000000000000000000003,
+  NextSection IN None -> K2Node_CallFunction_8 0E000000000000000000000000000003,
+  Montage IN None -> K2Node_VariableGet_6 0F000000000000000000000000000001,
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+  loop? OUT false -> K2Node_IfThenElse_3 0B000000000000000000000000000002,
+  self IN  -> 
+  InputPin IN  -> 
+  OutputPin OUT  -> 
+  execute IN  -> K2Node_CallFunction_13 197862FC403E3B3F4426C2BDD928524E,
+  Condition IN true -> K2Node_VariableGet_1 A9B4E2F848DBA1E1796AD884F8F39EBA,
+  then OUT  -> K2Node_CallFunction_9003 1A000000000000000000000000000001,
+  else OUT  -> 
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Character'",MemberName="Mesh")
+  Mesh OUT  -> K2Node_CallFunction_9001 0D000000000000000000000000000003,
+  self IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SkeletalMeshComponent'",MemberName="GetAnimInstance")
+  self IN  -> K2Node_VariableGet_9002 0C000000000000000000000000000002,
+  ReturnValue OUT  -> K2Node_CallFunction_9002 0E000000000000000000000000000001,K2Node_CallFunction_9003 1A000000000000000000000000000003,
+VariableReference=(MemberName="TargetMontage",MemberGuid=C0A336664DB0FCA443563FAA13EE94A3,bSelfContext=True)
+  TargetMontage OUT  -> K2Node_CallFunction_9002 0E000000000000000000000000000002,K2Node_CallFunction_9003 1A000000000000000000000000000006,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_GetCurrentSection")
+  self IN  -> K2Node_CallFunction_9001 0D000000000000000000000000000004,
+  Montage IN None -> K2Node_VariableGet_9003 0F000000000000000000000000000001,
+  ReturnValue OUT None -> K2Node_CallFunction_9003 1A000000000000000000000000000004,K2Node_CallFunction_9003 1A000000000000000000000000000005,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="Montage_SetNextSection")
+  execute IN  -> K2Node_IfThenElse_9001 0B000000000000000000000000000003,
+  then OUT  -> 
+  self IN  -> K2Node_CallFunction_9001 0D000000000000000000000000000004,
+  SectionNameToChange IN None -> K2Node_CallFunction_9002 0E000000000000000000000000000003,
+  NextSection IN None -> K2Node_CallFunction_9002 0E000000000000000000000000000003,
+  Montage IN None -> K2Node_VariableGet_9003 0F000000000000000000000000000001,
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+  loop? OUT false -> K2Node_IfThenElse_9001 0B000000000000000000000000000002,
+  self IN  -> 
+  InputPin IN  -> 
+  OutputPin OUT  -> 
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+NodeComment="Narrative one-shot repair"
+  loop? OUT false -> K2Node_IfThenElse_4 936306154FD2822D0C6B57A5CECD8562,
+  self IN  -> 
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_CallFunction_3 FA71C75D4B1DC810C521BD85D0EFD293,K2Node_IfThenElse_2 6A4D1B73473365686F2984A56285557A,
+  Condition IN true -> K2Node_VariableGet_8 7FBE09F24886D3D62C85CAB34EF382CF,
+  then OUT  -> K2Node_CallArrayFunction_1 BED2F38345965B783F93E883DC8E6AC7,
+  else OUT  -> K2Node_CallArrayFunction_2 7CDCC6074BD4F9499BDC9F99A44F3F12,
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_1 E50563624FD5DDF655BA5AA4C57921D2,
+  self IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_AddUnique")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_4 6E38E1C54CB342AD95DCB8AC8DCCE01E,
+  then OUT  -> K2Node_CallFunction_12 EB28C85F473E0EBAAFB10397B9628256,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_9 E58B52A6445213CC78B16494454BE2BA,
+  NewItem IN  -> K2Node_PureAssignmentStatement_3 7F9B9B3D44F71FEBCE073ABE2723C444,
+  ReturnValue OUT 0 -> 
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_2 DD95A6814FBDBAB8BBB2E19DC0224413,
+  self IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_RemoveItem")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_4 2556BE1A490132A2B81BD3BB85C29216,
+  then OUT  -> K2Node_CallFunction_12 EB28C85F473E0EBAAFB10397B9628256,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_10 66A10E764E29658E85A6FA94803B1DB3,
+  Item IN  -> K2Node_PureAssignmentStatement_2 B2D3E3BC462E4D708B70B8BC8258DC5E,
+  ReturnValue OUT false -> 
+VariableReference=(MemberName="loop?",MemberGuid=13A50B574D5FEF001D29A18CEF5497D3,bSelfContext=True)
+NodeComment="Narrative one-shot repair"
+  loop? OUT false -> K2Node_IfThenElse_5 15D66FCC413FCB1DACF8E6B553C7A0A9,
+  self IN  -> 
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_1 6A4D1B73473365686F2984A56285557A,K2Node_CallFunction_0 FA71C75D4B1DC810C521BD85D0EFD293,
+  Condition IN true -> K2Node_VariableGet_11 E91CA6B249A76F9BC224AA976F5AF37E,
+  then OUT  -> K2Node_CallArrayFunction_3 9790BE6F44310EF95C84A88587A0610D,
+  else OUT  -> K2Node_CallArrayFunction_4 E45EED1C4509FA35FAF238A4B993E6A7,
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_3 8ABAD80440053E5BFF5ED7B7EAB201F7,
+  self IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_AddUnique")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_5 DE3B72694BE3B9A4E6FA2C8457BF7A9B,
+  then OUT  -> K2Node_CallFunction_13 8540C31A4A7DC1689D1708A08F6C9F8A,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_12 B85CCF0341496766F2F52EA6ABA34B69,
+  NewItem IN  -> K2Node_PureAssignmentStatement_1 441620B04DC5D09A90093CA5C864F2A3,
+  ReturnValue OUT 0 -> 
+VariableReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="Tags")
+NodeComment="Narrative one-shot repair"
+  Tags OUT  -> K2Node_CallArrayFunction_4 F8C695B14681A742DCDA98B310231EF0,
+  self IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_RemoveItem")
+NodeComment="Narrative one-shot repair"
+  execute IN  -> K2Node_IfThenElse_5 BF6E9C8148EDFEC7B89011B8958DADFC,
+  then OUT  -> K2Node_CallFunction_13 8540C31A4A7DC1689D1708A08F6C9F8A,
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_VariableGet_13 4BF17EF648D43F07524CE8891F1F08DD,
+  Item IN  -> K2Node_PureAssignmentStatement_0 3FA362CE461B84AEFB654B9A0BA46465,
+  ReturnValue OUT false -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGNarrativeInsertLibrary'",MemberName="PlayNarrativeMontage")
+  execute IN  -> K2Node_CallArrayFunction_1 54C58F4D428B08953DE8E1A063C30A64,K2Node_CallArrayFunction_2 8ECE775A4808C4617896A0819C931446,
+  then OUT  -> K2Node_IfThenElse_3 0B000000000000000000000000000001,
+  self IN /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  Character IN  -> K2Node_CallFunction_1 DAB172134CECAC324338F2A800D54826,
+  AnimMontage IN  -> K2Node_VariableGet_4 DCCE53F34662CEB2545F96B53E76653A,
+  InPlayRate IN 1.000000 -> 
+  StartSectionName IN None -> 
+  Instant IN false -> K2Node_VariableGet_14 00DF618E49E4AE6D251D6EAD0D60B52F,
+  ReturnValue OUT 0.0 -> 
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_CallFunction_12 9E7BC0504ADEB4087BB669BCE137569C,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGNarrativeInsertLibrary'",MemberName="PlayNarrativeMontage")
+  execute IN  -> K2Node_CallArrayFunction_3 3180EBBE445AAB508B93CE8BED9F6200,K2Node_CallArrayFunction_4 08CCF04D4821D6DB23543C95549983BE,
+  then OUT  -> K2Node_IfThenElse_9001 0B000000000000000000000000000001,
+  self IN /Script/Vertigo.Default__VTGNarrativeInsertLibrary -> 
+  Character IN  -> K2Node_DynamicCast_0 1F3647AE4A6A2186C737EA8AECE2028E,
+  AnimMontage IN  -> K2Node_VariableGet_4 DCCE53F34662CEB2545F96B53E76653A,
+  InPlayRate IN 1.000000 -> 
+  StartSectionName IN None -> 
+  Instant IN false -> K2Node_VariableGet_15 C95D71AE4BAC8D10F10451A0780DC409,
+  ReturnValue OUT 0.0 -> 
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_CallFunction_13 61AC752F484575F738B8708C730BBBF9,
+  self IN  -> 
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_CallFunction_1 566B68394556D72D4B6982A8B925AF9F,
+  Condition IN true -> K2Node_VariableGet_16 CF1204214CEC306C0A7127B594AE76A6,
+  then OUT  -> K2Node_IfThenElse_2 81DA31004995276F75090CBF7356CCC4,
+  else OUT  -> K2Node_CallFunction_10 CBC1C5BF48D7B093D2FEB8A486C409E3,
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_6 99ED0EFE4F16B5208091E3BC98D7D757,
+  self IN  -> 
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_CallFunction_6 1DBF217941D7257C2B5C23BEF1CC166E,
+  Condition IN true -> K2Node_VariableGet_17 62C04BC54AE7A53DCAD54AB33A8E39F4,
+  then OUT  -> K2Node_AssignmentStatement_23 3A21A0A540266D242CD7C7BC9F09451B,
+  else OUT  -> K2Node_CallFunction_11 CBC1C5BF48D7B093D2FEB8A486C409E3,
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_7 437F79D94A1BF72DDFD47B807935F1AC,
+  self IN  -> 
+NodeComment="Instant skips this authored startup delay"
+  execute IN  -> K2Node_IfThenElse_1 954B7CE64BCC1B218E9E46940E1887BB,
+  Condition IN true -> K2Node_VariableGet_18 0C15C21C400FE1E2E1FFC0A52EBF5759,
+  then OUT  -> K2Node_CallFunction_0 111F84E94BA9077BD69A4B8B3FA03941,
+  else OUT  -> K2Node_CallFunction_7 CBC1C5BF48D7B093D2FEB8A486C409E3,
+VariableReference=(MemberName="Instant",MemberGuid=31E1D01143A6EA535F43A0B9B4BFE8A6,bSelfContext=True)
+  Instant OUT false -> K2Node_IfThenElse_8 1E33784145999691B680F39C9048FCBB,
+  self IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+  then OUT  -> 
+  EntryPoint OUT 0 -> 
+  Exec OUT  -> 
+  Array OUT  -> 
+  LoopBody IN  -> 
+  Array Element IN  -> 
+  Array Index IN  -> 
+  Completed IN  -> 
+NodeComment="Warning: Do not add, remove, or reorder elements in the input array during the execution of the loop body!"
+NodeComment="Increment Loop Counter"
+NodeComment="Execute Loop Body"
+NodeComment="Test Loop Condition"
+NodeComment="Init Loop Counter"
+NodeComment="Loop Counter"
+  Variable OUT  -> K2Node_AssignmentStatement_23 5E88F6694DB0384B84648F86609C8CAC,K2Node_CallFunction_563 EE32295E4DDBBB96921C2B948B7AC6F9,K2Node_AssignmentStatement_7 0B98AC1A49079B971D9F78B71E555859,K2Node_CallFunction_36741 EC3BF7F44A21E8A82E01FDBFB53F89C7,K2Node_AssignmentStatement_25 0C1B378E4944F1139110A29683B3F2EC,
+  execute IN  -> K2Node_IfThenElse_7 2B9DD4E2468979393E4E748373EFFB14,K2Node_ExecutionSequence_1 0AF7C21B47067B1537630A8E1C639904,
+  then OUT  -> K2Node_AssignmentStatement_24 E41FA8B04D4F1AEF1D2449A168B19448,
+  Variable IN  -> K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+  Value IN  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Add_IntInt")
+  self IN /Script/Engine.Default__KismetMathLibrary -> 
+  A IN 0 -> K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+  B IN 1 -> 
+  ReturnValue OUT 0 -> K2Node_AssignmentStatement_7 7439AC3543B93677AB580D98A4C1C99D,
+  execute IN  -> K2Node_ExecutionSequence_8 C3118ABC4B93043695AF0DAE9C2F48E0,
+  then OUT  -> K2Node_IfThenElse_9 F387C7E841FEA0F6A2910683BC2F911E,
+  Variable IN  -> K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+  Value IN  -> K2Node_CallFunction_563 572960A041B477113327E891E7B5BF4B,
+  execute IN  -> K2Node_AssignmentStatement_7 31AFCC3946CB6F77343CD4AA4643B1FA,K2Node_AssignmentStatement_24 3E756FE4450D10F6805122831D206CEA,
+  Condition IN true -> K2Node_CallFunction_36741 920330EB4107C46DA0B0AC8450D8100D,
+  then OUT  -> K2Node_AssignmentStatement_25 0E3F32CC4DDD170AA6EA55890FADEF0A,
+  else OUT  -> 
+  execute IN  -> K2Node_AssignmentStatement_25 61D4286C42115C1869A3CF845BF13F24,
+  then_0 OUT  -> K2Node_DynamicCast_0 E3A3F93F4186676BADD64799A2E91CD1,
+  then_1 OUT  -> K2Node_AssignmentStatement_7 EF2F86344BA74FBBC6866393AE9D22AE,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_Length")
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_CallFunction_6 E81FF1F546F9A47D33BE8691E6B74F03,
+  ReturnValue OUT 0 -> K2Node_CallFunction_36741 40ABF052447923FC8BDDC59812AA077C,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="Less_IntInt")
+  self IN /Script/Engine.Default__KismetMathLibrary -> 
+  A IN 0 -> K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+  B IN 0 -> K2Node_CallArrayFunction_836 0ACBFEF741BA10C0BD7767A0CE315AB5,
+  ReturnValue OUT false -> K2Node_IfThenElse_9 E6BF61994B0298E6BE4212A1296220EA,
+NodeComment="Array Index"
+  Variable OUT  -> K2Node_AssignmentStatement_24 3A8C28C44D6B3D6761E7AF86184E0E0E,K2Node_AssignmentStatement_25 7E453F284C8A14F1D59CA1A00C74BE37,K2Node_CallArrayFunction_5 3BF5F9AF4E553973093ADB93FCE1B05B,
+NodeComment="Init Array Index"
+  execute IN  -> K2Node_AssignmentStatement_23 026B5E2147A8C2137C96B49539D2DEAE,
+  then OUT  -> K2Node_IfThenElse_9 F387C7E841FEA0F6A2910683BC2F911E,
+  Variable IN  -> K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,
+  Value IN  -> 
+  execute IN  -> K2Node_IfThenElse_9 B8BB56BE4860A920DE373E8072445F66,
+  then OUT  -> K2Node_ExecutionSequence_8 3AA43D3C4CF80B0B55D12E80EC19A5A0,
+  Variable IN  -> K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,
+  Value IN  -> K2Node_TemporaryVariable_4 CB5456904A863B98D88E408326553E3C,
+  Array IN  -> 
+  Dimension 1 IN 0 -> 
+  Output OUT  -> 
+  Variable OUT  -> K2Node_PureAssignmentStatement_0 4B9B9EAE4787AA234838BB85C4819CA5,
+  Variable IN  -> K2Node_TemporaryVariable_0 127E500A4C4604B46904AF92B96B2197,
+  Value IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT  -> K2Node_CallArrayFunction_4 BCD6F9F1423BD873BEFA5D8E4353E89A,
+  Variable OUT  -> K2Node_PureAssignmentStatement_1 25B793174AE4D7E4554CA1B91CFCA7D6,
+  Variable IN  -> K2Node_TemporaryVariable_1 FBFBC47B459DD0CA44579AB33A3564F0,
+  Value IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT  -> K2Node_CallArrayFunction_3 FE23D638418239D645DB4DB6D806D8A4,
+  Variable OUT  -> K2Node_PureAssignmentStatement_2 96EC01D84320091DD872C1B8BC2396F7,
+  Variable IN  -> K2Node_TemporaryVariable_2 D6C4F9D948CD3A374AD1FE9A767C085C,
+  Value IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT  -> K2Node_CallArrayFunction_2 5F4BD33240215CDDA04727B77A690167,
+  Variable OUT  -> K2Node_PureAssignmentStatement_3 F064793442D9361612E683A5368646CD,
+  Variable IN  -> K2Node_TemporaryVariable_3 65CBA18C450EF569E7827F842F8C3D1C,
+  Value IN VTG.Narrative.Base.Loop -> 
+  ReturnValue OUT  -> K2Node_CallArrayFunction_1 ED8789514D1AA61C96D2BEAF7F5B4331,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMathLibrary'",MemberName="EqualEqual_NameName")
+  self IN /Script/Engine.Default__KismetMathLibrary -> 
+  A IN None -> K2Node_VariableGet_2 808E18CB4AC42586B8C346B89680DD3E,
+  B IN SaP -> 
+  ReturnValue OUT false -> K2Node_IfThenElse_0 2B6073944B2D86203AFB65A2F0267EB3,
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetArrayLibrary'",MemberName="Array_Get")
+  self IN /Script/Engine.Default__KismetArrayLibrary -> 
+  TargetArray IN  -> K2Node_CallFunction_6 E81FF1F546F9A47D33BE8691E6B74F03,
+  Index IN 0 -> K2Node_TemporaryVariable_31 381BA218441AC7CE8EAB94B277877B81,
+  Item OUT  -> K2Node_DynamicCast_0 02C5E2E84FDE1C7D921B61BDBBD8F066,
+  execute IN  -> K2Node_CallFunction_7 56AA1C404CB307DD0FB2DBACA50A3F19,
+  then_0 OUT  -> K2Node_CallFunction_0 111F84E94BA9077BD69A4B8B3FA03941,
+  then_1 OUT  -> 
+  execute IN  -> K2Node_CallFunction_11 56AA1C404CB307DD0FB2DBACA50A3F19,
+  then_0 OUT  -> K2Node_AssignmentStatement_23 3A21A0A540266D242CD7C7BC9F09451B,
+  then_1 OUT  -> 
+  execute IN  -> K2Node_CallFunction_10 56AA1C404CB307DD0FB2DBACA50A3F19,
+  then_0 OUT  -> K2Node_IfThenElse_2 81DA31004995276F75090CBF7356CCC4,
+  then_1 OUT  -> 
+FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Narrative.NarrativeEvent'",MemberName="ExecuteEvent")
+  then OUT  -> K2Node_SetVariableOnPersistentFrame_0 E099F5D0417663063FF6908855F14F27,
+  Pawn OUT  -> K2Node_SetVariableOnPersistentFrame_0 C13C3AB74C99FA8F8258A8A0F1293AA9,
+  Controller OUT  -> K2Node_SetVariableOnPersistentFrame_0 7CAD26CE4E6DFA76282BC8BD82D1F8D5,
+  NarrativeComponent OUT  -> K2Node_SetVariableOnPersistentFrame_0 084FBB4246111B08F68F2D8AA874FD17,
+  execute IN  -> K2Node_FunctionEntry_0 B8DA0CEF477BC581310CE7B31EF97CFC,
+  then OUT  -> K2Node_CallFunction_0 74E9ECF145600EAF7D02488953877AC4,
+  K2Node_Event_Pawn IN  -> K2Node_FunctionEntry_0 1A917E4D4A98084BD6ECADBD793203C4,
+  K2Node_Event_Controller IN  -> K2Node_FunctionEntry_0 EF8C35E54AB3217A50359D87E6E9AD56,
+  K2Node_Event_NarrativeComponent IN  -> K2Node_FunctionEntry_0 D008CD6F434622A3E730D790F6C29F2D,
+FunctionReference=(MemberName="ExecuteUbergraph_NE_PlayMontage_Start",bSelfContext=True)
+  execute IN  -> K2Node_SetVariableOnPersistentFrame_0 C5434C494842E51CB8A3F6AD0CAEB851,
+  then OUT  -> 
+  self IN  -> 
+  EntryPoint IN 0 -> 

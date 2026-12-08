@@ -1,0 +1,20 @@
+CheckCondition / K2Node_FunctionEntry_0 Check Condition
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+  OUT Pawn =  None -> 
+  OUT Controller =  None -> 
+  OUT NarrativeComponent =  None -> K2Node_CallFunction_0.self, 
+CheckCondition / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN ReturnValue = false None -> K2Node_CallFunction_0.ReturnValue, 
+CheckCondition / K2Node_CallFunction_0 Has Completed Task
+  IN self =  None -> K2Node_FunctionEntry_0.NarrativeComponent, 
+  IN Task =  /Narrative/DefaultTasks/PlayDialogueNode.PlayDialogueNode -> 
+  IN Name =  None -> K2Node_VariableGet_0.NodeID, 
+  IN Quantity = 1 None -> 
+  OUT ReturnValue = false None -> K2Node_FunctionResult_0.ReturnValue, 
+CheckCondition / K2Node_VariableGet_0 Get NodeID
+  OUT NodeID =  None -> K2Node_CallFunction_0.Name, 
+  IN self =  None -> 
+NodeID = 
+bNot = False
+PartyConditionPolicy = AnyPlayerPasses

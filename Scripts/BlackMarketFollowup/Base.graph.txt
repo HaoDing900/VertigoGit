@@ -1,0 +1,210 @@
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Default__Base_C
+Speakers=((SpeakerID="Sa",BlipTag="BlipNPC",SpeakingActorTag="SaC",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "A006F92E4BDE8B317BE645BC64B47179", "Sa"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_00Observe_Common.Avt_Sa_00Observe_Common'",NodeColor=(R=0.048173,G=0.265625,B=0.048493,A=1.000000)),(SpeakerID="NPC_1",BlipTag="BlipNPC",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "49BA4DA84558866B34E368978FA35DF7", "1"),NodeColor=(R=0.112847,G=0.047769,B=0.109530,A=1.000000)),(SpeakerID="ID_Thought",BlipTag="Mono",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "C50D7D954C9147C9A1A7CE8BF0229BFA", "Thought"),NodeColor=(R=0.008619,G=0.042535,B=0.031386,A=1.000000)),(SpeakerID="ID_Monologue",BlipTag="Mono",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "4C1A47734E50BCF11BC0AAB1CA1663D0", "Monologue"),NodeColor=(R=0.002715,G=0.010000,B=0.005116,A=1.000000)),(SpeakerID="NPC_2",BlipTag="BlipNPC",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "A1CA4BE44556EFCB2218228E06F59245", "2"),NodeColor=(R=0.708333,G=0.708333,B=0.708333,A=1.000000)),(SpeakerID="NPC_3",BlipTag="BlipNPC",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "79DB814146BB3F2D2FE119B017BEAA48", "3"),NodeColor=(R=0.453125,G=0.089405,B=0.102931,A=1.000000)),(SpeakerID="ID_Mail",BlipTag="Mono",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "BF9A3629472891A1CCE7B6909ED30558", "Mail"),NodeColor=(R=0.292000,G=0.505429,B=0.581597,A=1.000000)),(SpeakerID="IPHA-Drone",BlipTag="IPHAP",SpeakerName=NSLOCTEXT("[EB155A610D7AC82768AF27F0932483E6]", "817EDDBB4531C6A87EC44D9A4C4953EB", "IPHA-Philip"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/IPHA-Drone/Avt_Drone_ipP_Default.Avt_Drone_ipP_Default'",NodeColor=(R=0.026394,G=0.060560,B=0.723958,A=1.000000)))
+PlayerSpeakerInfo=(SelectingReplyShot=None,SpeakerID="Player",BlipTag="Sa",BlipVoicePitch=Default,SpeakingActorTag="",SpeakerName="",DefaultSpeakerShot=None,ProfilePicture=None,SpeakerAvatarClass=None,SpeakerAvatarTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),NodeColor=(R=0.140279,G=0.265625,B=0.111799,A=1.000000),bIsPlayer=True)
+bEnableJawMovement=True
+JawDurationMultiplier=0.200000
+JawMinPlayRate=0.700000
+JawMaxPlayRate=1.200000
+JawMinAmplitude=0.500000
+JawMaxAmplitude=1.000000
+BlipLibrary=/Script/Narrative.NarrativeBlipLibrary'/Game/Narrative/Audio/DA_DialogueBlipLibrary.DA_DialogueBlipLibrary'
+bEnableBlips=True
+bShowPPEOnNodes=True
+DefaultLineDuration=LD_AfterReadingTime
+DefaultLineDurationSeconds=3.000000
+DefaultLineReadingTimeMultiplier=2.000000
+PartySpeakerInfo=
+bFreeMovement=False
+bCanBeExited=False
+bAutoRotateSpeakers=False
+bAutoStopMovement=True
+Priority=0
+DefaultHeadBoneName=head
+DialogueBlendOutTime=0.000000
+bAdjustPlayerTransform=False
+PlayerAutoAdjustTransform=(Rotation=(X=0.000000,Y=-0.000000,Z=1.000000,W=0.000000),Translation=(X=200.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))
+DialogueCameraShake=/Script/Engine.BlueprintGeneratedClass'/Game/EnvArt/CyberpunkRestaurant/Blueprints/BP_Camera_Shake.BP_Camera_Shake_C'
+DialogueSoundAttenuation=None
+DefaultDialogueShot=None
+OwningComp=None
+OwningPawn=None
+OwningController=None
+RootDialogue=None
+NPCReplies=
+PlayerReplies=
+bAlwaysAutoAdvance=False
+NPCReplyChain=
+AvailableResponses=
+CurrentNode=None
+CurrentSpeaker=(SpeakerID="",BlipTag="",BlipVoicePitch=Default,SpeakingActorTag="",SpeakerName="",DefaultSpeakerShot=None,ProfilePicture=None,SpeakerAvatarClass=None,SpeakerAvatarTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),NodeColor=(R=0.036161,G=0.115986,B=0.265625,A=1.000000),bIsPlayer=False)
+CurrentSpeakerAvatar=None
+CurrentListenerAvatar=None
+CurrentPartySpeakerAvatar=None
+CurrentLine=(Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+DialogueSequencePlayer=None
+CurrentDialogueSequence=None
+DialogueSpeakerMontage=None
+DialogueAudio=None
+PlayParams=(StartFromID="",Priority=-1)
+SpeakerAvatars=()
+OldViewTarget=None
+TimerHandle_NPCReplyFinished=()
+TimerHandle_PlayerReplyFinished=()
+
+GRAPH EventGraph
+K2Node_VariableSet_3 | Set NoRunning!SlowDownWalk | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_12.execute
+  NoRunning!SlowDownWalk IN false None
+  Output_Get OUT false None
+  self IN  None
+K2Node_VariableSet_12 | Set DialogueStyle Story or Action or Cine | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_CallFunction_7.execute
+  DialogueStyle Story or Action or Cine IN Story None
+  Output_Get OUT None None
+  self IN  None
+K2Node_CallFunction_7 | Dialogue Style Change Target is BP Player Sa | 
+  execute IN  None -> K2Node_VariableSet_12.then
+  then OUT  None
+  self IN  None
+K2Node_DynamicCast_2 | Cast To BP_Player_Sa | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_11.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_5.ReturnValue
+  AsBP Player Sa OUT  None -> K2Node_VariableSet_11.self -> K2Node_CallFunction_4.self
+  bSuccess OUT  None
+K2Node_CallFunction_5 | Get Player Character | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_2.Object
+K2Node_VariableSet_11 | Set DialogueStyle Story or Action or Cine | 
+  execute IN  None -> K2Node_DynamicCast_2.then
+  then OUT  None -> K2Node_CallFunction_4.execute
+  DialogueStyle Story or Action or Cine IN Story None
+  Output_Get OUT None None
+  self IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+K2Node_CallFunction_4 | Dialogue Style Change Target is BP Player Sa | 
+  execute IN  None -> K2Node_VariableSet_11.then
+  then OUT  None
+  self IN  None -> K2Node_DynamicCast_2.AsBP Player Sa
+K2Node_CallFunction_14 | Get Actor Of Class | 
+  execute IN  None
+  then OUT  None
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  None
+  ReturnValue OUT  None
+
+GRAPH Dialogue Graph
+DialogueGraphNode_Root_0 | DialogueGraphNode_Root | 
+  None OUT  None -> DialogueGraphNode_NPC_0.None
+DialogueGraphNode_NPC_0 | DialogueGraphNode_NPC | 
+  None IN  None -> DialogueGraphNode_Root_0.None
+  None OUT  None -> DialogueGraphNode_NPC_1.None
+DialogueGraphNode_NPC_1 | DialogueGraphNode_NPC | 
+  None IN  None -> DialogueGraphNode_NPC_0.None
+  None OUT  None -> DialogueGraphNode_NPC_2.None
+DialogueGraphNode_NPC_2 | DialogueGraphNode_NPC | 
+  None IN  None -> DialogueGraphNode_NPC_1.None
+  None OUT  None
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_0
+SelectingReplyShot=None
+SpeakerID=None
+bEnableJawMovement=True
+bEnableBlip=True
+Line=(Text=NSLOCTEXT("", "4700115143F69929F4DDD587293C98BF", "111"),Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+AlternativeLines=
+OnDialogueFinished=()
+PlayedLine=(Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+NPCReplies=("/Script/Narrative.DialogueNode_NPC'/Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_1'")
+PlayerReplies=
+OwningDialogue=DialogueTemplate
+OwningComponent=None
+OnPlayNodeFuncName=None
+bCallBoundEventOnFinish=False
+NodeNumber=-1
+DirectedAtSpeakerID=None
+bIsSkippable=True
+bCompactView=False
+NodePos=(X=-1424.000000,Y=208.000000)
+Conditions=
+Events=
+ID=L2_Street_NPC_DialogueNode_NPC_0
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_1
+SelectingReplyShot=None
+SpeakerID=Sa
+bEnableJawMovement=True
+bEnableBlip=True
+Line=(Text=NSLOCTEXT("", "0E8256D8491359392E1929B012C8E91F", "11111111111111111111111111111111111"),Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+AlternativeLines=
+OnDialogueFinished=()
+PlayedLine=(Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+NPCReplies=("/Script/Narrative.DialogueNode_NPC'/Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_2'")
+PlayerReplies=
+OwningDialogue=DialogueTemplate
+OwningComponent=None
+OnPlayNodeFuncName=OnDialogueNode Started/Finished Playing - Base_DialogueNode_NPC_1
+bCallBoundEventOnFinish=False
+NodeNumber=1
+DirectedAtSpeakerID=None
+bIsSkippable=True
+bCompactView=False
+NodePos=(X=-1040.000000,Y=144.000000)
+Conditions=
+Events=("/Narrative/DefaultEvents/NE_BeginQuest.NE_BeginQuest_C'/Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_1.NE_BeginQuest_C_0'")
+ID=Base_DialogueNode_NPC_1
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_1.NE_BeginQuest_C_0
+Quest=/Script/Narrative.QuestBlueprintGeneratedClass'/Game/Narrative/Dialogues/Levels/L4BlackMarket/Q_L4BlackMarketInvestigation.Q_L4BlackMarketInvestigation_C'
+Optional Start from ID=None
+bRefireOnLoad=True
+EventRuntime=Start
+PartyEventPolicy=Party
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_2
+SelectingReplyShot=None
+SpeakerID=Sa
+bEnableJawMovement=True
+bEnableBlip=True
+Line=(Text=NSLOCTEXT("", "7150A08545F2E37AFDE02FB98E9DC932", "111111111111111111111111111111111"),Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+AlternativeLines=
+OnDialogueFinished=()
+PlayedLine=(Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+NPCReplies=("/Script/Narrative.DialogueNode_NPC'/Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_3'")
+PlayerReplies=
+OwningDialogue=DialogueTemplate
+OwningComponent=None
+OnPlayNodeFuncName=None
+bCallBoundEventOnFinish=False
+NodeNumber=2
+DirectedAtSpeakerID=None
+bIsSkippable=True
+bCompactView=False
+NodePos=(X=-496.000000,Y=208.000000)
+Conditions=
+Events=
+ID=Base_DialogueNode_NPC_2
+OBJECT /Game/Narrative/Dialogues/Levels/Base.Base:DialogueTemplate.DialogueNode_NPC_3
+SelectingReplyShot=None
+SpeakerID=Sa
+bEnableJawMovement=True
+bEnableBlip=True
+Line=(Text=NSLOCTEXT("", "ADC0147E466CCA0F4198BDA1B9AFE6FF", "3333333333333333"),Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+AlternativeLines=
+OnDialogueFinished=()
+PlayedLine=(Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+NPCReplies=
+PlayerReplies=
+OwningDialogue=DialogueTemplate
+OwningComponent=None
+OnPlayNodeFuncName=None
+bCallBoundEventOnFinish=False
+NodeNumber=3
+DirectedAtSpeakerID=None
+bIsSkippable=True
+bCompactView=False
+NodePos=(X=-32.000000,Y=208.000000)
+Conditions=
+Events=
+ID=Base_DialogueNode_NPC_3

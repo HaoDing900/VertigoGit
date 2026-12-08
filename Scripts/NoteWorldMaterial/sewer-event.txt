@@ -1,0 +1,789 @@
+
+EdGraphNode_Comment_0
+
+EdGraphNode_Comment_1
+
+EdGraphNode_Comment_2
+
+EdGraphNode_Comment_22
+
+EdGraphNode_Comment_24
+
+EdGraphNode_Comment_3
+
+EdGraphNode_Comment_4
+
+EdGraphNode_Comment_5
+
+EdGraphNode_Comment_6
+
+K2Node_AssignDelegate_0
+ execute = => K2Node_CallFunction_26 D2B78E1746FAAC7D26B23CB2869E8134,
+ then = => 
+ self = => K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+K2Node_CallFunction_0
+ FUNCTION L3_FirstTimeSeeEgg
+ execute = => K2Node_SwitchName_1 C2A2E2924A1E2CA80E73A0996B4371C8,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_1
+ FUNCTION BeginDialogue
+ execute = => K2Node_CustomEvent_18 7F2230574870E200E7878BB5F1296D6C,
+ then = => 
+ self = => K2Node_VariableGet_0 5066D65C4434D1324BDDD9A1BC9FCAE2,
+
+K2Node_CallFunction_10
+ FUNCTION L3_RoundDoorSwitch
+ execute = => K2Node_SwitchName_1 3718226040574318C4FD16AE39BA70E0,K2Node_SwitchName_1 39CBC1644F0720636ED0B4B3EB8C2C4B,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_11
+ FUNCTION BeginDialogue
+ execute = => K2Node_IfThenElse_0 68CD0BFE4F9F1C526DF0E48B3FE7D302,
+ then = => 
+ self = => K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+
+K2Node_CallFunction_12
+ FUNCTION OpenStoryNote
+ execute = => K2Node_CustomEvent_28 A754CD2E41AB663D38BA3E8F15056562,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_13
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_6 9A110731412819BBD3ED4399D6B2B3F8,
+ then = => K2Node_CallFunction_22 C350F5BB40EFCD90B6D379BBAA9A334A,
+ self = => 
+
+K2Node_CallFunction_14
+ FUNCTION PlayAnimation
+ execute = => K2Node_CallFunction_27 C23CC70E455756D22B178E8FF4F6CA86,
+ then = => K2Node_CallFunction_23 7670F6A646B90B6C1FD8B98880C7DAB0,
+ self = => K2Node_VariableGet_10 F220168E42214A7DCEC25B817BD51413,
+
+K2Node_CallFunction_15
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CallFunction_29 C23CC70E455756D22B178E8FF4F6CA86,
+ then = => K2Node_CallFunction_28 AF6C0BF14FCABC113DFFAE9DE4A4CE8B,
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+ NewLocation =440.740319,18518.653237,-470.464923 => 
+
+K2Node_CallFunction_16
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CallFunction_40 EADECD394A25C3AC29613C9BD08D818B,
+ then = => VTG_SetStairBaseIdle F4B1D7A24EF7924AA7A56584C8DA3913,
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+ NewLocation =184.957982,19074.520681,-248.358112 => 
+
+K2Node_CallFunction_17
+ FUNCTION ForceReadMail
+ execute = => 
+ then = => 
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+K2Node_CallFunction_18
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CallFunction_32 EADECD394A25C3AC29613C9BD08D818B,
+ then = => K2Node_Message_1 649E41DE4B00E85BDC171F88CED0DF4F,
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+ NewLocation =286.708723,19158.191753,-213.994970 => 
+
+K2Node_CallFunction_19
+ FUNCTION ForceReadMail
+ execute = => K2Node_CallFunction_28 D1FF3AD9405503C3C4BD4394167C79A7,
+ then = => 
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+K2Node_CallFunction_2
+ FUNCTION L3BossEncounter
+ execute = => K2Node_SwitchName_1 1CBD662F43DD3253DDE1ABAFFA7824BF,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_20
+ FUNCTION K2_SetActorLocation
+ execute = => K2Node_CustomEvent_19 91B932884A223DF9C4E11DABD6D26E2C,
+ then = => 
+ self = => K2Node_VariableGet_4 397918FA414668866B68ECBA907C74E6,
+ NewLocation =620.597948,16201.361817,-692.829100 => 
+
+K2Node_CallFunction_21
+ FUNCTION L3_PassThruRoundDoor
+ execute = => K2Node_SwitchName_1 5C697F4C43D6DC1D09945F98D7E21A49,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_22
+ FUNCTION PlayAnimation
+ execute = => K2Node_CallFunction_13 E4B2D843402DF00F7D05D6B602824B8C,
+ then = => K2Node_CallFunction_60 60D1E209470AC34542A85ABA9A7E230A,
+ self = => K2Node_VariableGet_14 F220168E42214A7DCEC25B817BD51413,
+
+K2Node_CallFunction_23
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CallFunction_14 3333C22644F164E571C3899AC93051BC,
+ then = => K2Node_Knot_2 BE2701144F2A927D91016CBAD933A9B6,
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+ NewLocation =429.181560,17699.195886,-605.674586 => 
+
+K2Node_CallFunction_24
+ FUNCTION ScreenTransition_Short
+ execute = => K2Node_VariableSet_3 58100F0844A89B18F9CB058502B2E748,
+ then = => K2Node_CallFunction_32 B571D13145759AB533A03A846C023EEC,
+ self = => 
+
+K2Node_CallFunction_25
+ FUNCTION CreateLevelSequencePlayer
+ execute = => K2Node_Knot_0 AAAC0B634AFA3F27389E9FB4B79CA265,
+ then = => K2Node_CallFunction_26 F02554C94717E249900D8DB34001492A,
+ self = => 
+
+K2Node_CallFunction_26
+ FUNCTION Play
+ execute = => K2Node_CallFunction_25 CF0C4F794B3F6D6254DFFDAF9B0DFE66,
+ then = => K2Node_AssignDelegate_0 6E1983804B69E546CDCBE1BFE2B8C8AB,
+ self = => K2Node_CallFunction_25 375DBB5A4807AEFCE21537B59BB9564A,
+
+K2Node_CallFunction_27
+ FUNCTION ScreenTransition_Short
+ execute = => K2Node_VariableSet_4 341CB575449AECA22CC04AB53ED9861E,
+ then = => K2Node_CallFunction_14 C350F5BB40EFCD90B6D379BBAA9A334A,
+ self = => 
+
+K2Node_CallFunction_28
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_15 B794BBE04308B1A71B5AC2A4B55CFF0E,
+ then = => K2Node_CallFunction_19 46A84CBA4AF672C239EDCCB6CFC63AA3,
+ self = => 
+
+K2Node_CallFunction_29
+ FUNCTION ScreenTransition_Short
+ execute = => K2Node_CustomEvent_9 ECA619AF4E4305C89E275B9C8B7F43EA,
+ then = => K2Node_CallFunction_15 4377E6F24718B9A548DEA182C94C4864,
+ self = => 
+
+K2Node_CallFunction_3
+ FUNCTION StartBossEncounter
+ execute = => K2Node_CustomEvent_1 FF01602A47F8D71122D3589E0AE443AB,
+ then = => K2Node_CallFunction_52 5C249D4A40AD6D64ECD5F4B95A18C07B,
+ self = => K2Node_VariableGet_1 F506237B46DF110997F5D3BCE09724FE,
+
+K2Node_CallFunction_30
+ FUNCTION K2_SetActorLocation
+ execute = => K2Node_CallFunction_31 5B50FF1449130D20186176BF2CD88108,
+ then = => 
+ self = => K2Node_VariableGet_20 3AAB182D47635AD6EC70A2A3B9403805,
+ NewLocation =431.340695,12980.735886,-749.559192 => 
+
+K2Node_CallFunction_31
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CustomEvent_6 8DD2D2F2426A2DCFE7859281404F29F1,
+ then = => K2Node_CallFunction_30 23839457491B35BBC61D8E82AA91E8DA,
+ self = => K2Node_VariableGet_22 22F84F0D439343427C35F89FE9FFF087,
+ NewLocation =753.750308,6633.399518,21.502550 => 
+
+K2Node_CallFunction_32
+ FUNCTION LockCameraByID
+ execute = => K2Node_CallFunction_24 C23CC70E455756D22B178E8FF4F6CA86,
+ then = => K2Node_CallFunction_18 87C262FD46EA1648C02EFE98A8B79254,
+ self = => 
+
+K2Node_CallFunction_33
+ FUNCTION L3_SaSitOnStairs
+ execute = => K2Node_CustomEvent_17 3394E6D4479A059444F5E39AD84B4E7C,
+ then = => K2Node_CallFunction_57 4CD63B174545E0AB080DB5A3B6B36A0A,
+ self = => 
+
+K2Node_CallFunction_34
+ FUNCTION Sa_RestoreInput
+ execute = => VTG_CanLeaveReleaseCamera B2FDAF5F40910F633153BEA228ECFA56,
+ then = => K2Node_CallFunction_56 BAFCF264400CE6E1ABD465ACD1785CFB,
+ self = => K2Node_VariableGet_17 36028DAA463689A335953F906ED672E1,
+
+K2Node_CallFunction_35
+ FUNCTION TryExitDialogue
+ execute = => K2Node_CustomEvent_30 D936DC5F4F332DF9F247ABBD8A23A3B4,
+ then = => K2Node_CallFunction_78 D21F9F5C41417A9B18E929A6653351CC,
+ self = => K2Node_VariableGet_18 DBA6E42D48C8806B5705E1961B926319,
+
+K2Node_CallFunction_36
+ FUNCTION On Close Note_L3PoliceMail
+ execute = => K2Node_SwitchName_2 1397AF4E4F0DEBB81FB92CB94D774443,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_37
+ FUNCTION L3SewerInitialize
+ execute = => K2Node_SwitchName_3 468E21D64544AE51701C10A3DCFDAB26,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_38
+ FUNCTION L3_SaPosition_Entrance
+ execute = => 
+ then = => 
+ self = => 
+
+K2Node_CallFunction_39
+ FUNCTION ScreenTransition_Short
+ execute = => K2Node_VariableSet_8 58100F0844A89B18F9CB058502B2E748,
+ then = => K2Node_CallFunction_40 B571D13145759AB533A03A846C023EEC,
+ self = => 
+
+K2Node_CallFunction_4
+ FUNCTION BeginDialogue
+ execute = => K2Node_CustomEvent_0 2CC9D49A4AC370642B8E04A876FAD482,
+ then = => K2Node_CallFunction_48 2A3D32184CB76BCA235499B04117D9EF,
+ self = => K2Node_VariableGet_3 5066D65C4434D1324BDDD9A1BC9FCAE2,
+
+K2Node_CallFunction_40
+ FUNCTION LockCameraByID
+ execute = => K2Node_CallFunction_39 C23CC70E455756D22B178E8FF4F6CA86,
+ then = => K2Node_CallFunction_16 B3E6DCA34988F5D121D7878A18722365,
+ self = => 
+
+K2Node_CallFunction_41
+ FUNCTION L3_SaStandUpOnStairs
+ execute = => K2Node_CallFunction_78 8EA219524BACC0F2CDE01197B792CE0D,
+ then = => K2Node_CallFunction_77 7E437DA54E6358F173232EA8AFFE7D26,
+ self = => 
+
+K2Node_CallFunction_42
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_81 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+ then = => VTG_CanLeaveReleaseCamera F0AAC17C4190BD63E1EA8E8A40274FA0,
+ self = => 
+
+K2Node_CallFunction_43
+ FUNCTION LEAVE2
+ execute = => K2Node_SwitchName_1 07DADA824DEA9A9B71A09FA7ED8A0DDB,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_44
+ FUNCTION SetPlayerStoryCombatLock
+ execute = => K2Node_CallFunction_63 8A6491C84968F4614CFEEE85D117DE39,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_45
+ FUNCTION BeginDialogue
+ execute = => K2Node_CallFunction_77 C0F08BB7430C8D9B35C8B3A9EC8009AE,
+ then = => 
+ self = => K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+
+K2Node_CallFunction_46
+ FUNCTION L3LeaveToAlley
+ execute = => K2Node_SwitchName_0 468E21D64544AE51701C10A3DCFDAB26,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_47
+ FUNCTION OpenLevelWithStage
+ execute = => K2Node_CustomEvent_14 DC04B503423DC2575DCA57A778FDC457,
+ then = => 
+ self = => 
+ Stage =L3Day1 => 
+
+K2Node_CallFunction_48
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_4 4AAA2D3B44A7435ACD3CF5890D242E1A,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_49
+ FUNCTION K2_SetActorLocation
+ execute = => 
+ then = => 
+ self = => 
+ NewLocation =450.996256,16689.491630,-590.609932 => 
+
+K2Node_CallFunction_5
+ FUNCTION BeginDialogue
+ execute = => K2Node_IfThenElse_0 85A8D25041E318EBD38A80B0D9C3C9AA,
+ then = => 
+ self = => K2Node_VariableGet_6 5066D65C4434D1324BDDD9A1BC9FCAE2,
+
+K2Node_CallFunction_50
+ FUNCTION K2_SetActorLocation
+ execute = => 
+ then = => 
+ self = => 
+ NewLocation =450.996259,16689.491630,-15.036730 => 
+
+K2Node_CallFunction_51
+ FUNCTION K2_SetActorLocationAndRotation
+ execute = => K2Node_CustomEvent_15 12D3538B4301A00B253916A97A3691F6,
+ then = => 
+ self = => K2Node_VariableGet_7 22F84F0D439343427C35F89FE9FFF087,
+ NewLocation =365.502858,14573.969159,-675.303536 => 
+
+K2Node_CallFunction_52
+ FUNCTION L3_DisableAllISXColiInBossRoom
+ execute = => K2Node_CallFunction_3 A263F4484D2CB1B088F52D808513FEF2,
+ then = => K2Node_VariableSet_9 DA0AD05B4FA8803BAD2920873277EBB1,
+ self = => 
+
+K2Node_CallFunction_53
+ FUNCTION L3_BossRoom_EnableSwitchColi
+ execute = => K2Node_CustomEvent_2 8812FCB74367AE99F7055F85805958C3,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_54
+ FUNCTION Delay
+ execute = => K2Node_CustomEvent_5 F952556F4434CC82BD12729AE31AF88A,
+ then = => K2Node_CallFunction_76 301AB531409E93484079AC80BF6D3D16,
+ self = => 
+
+K2Node_CallFunction_55
+ FUNCTION SetPlayerStoryCombatLock
+ execute = => K2Node_Knot_5 4E8F7CC14EA5D378725F80BCAA4BB098,
+ then = => K2Node_VariableSet_4 FAE00321418E457E6F6B96AECFCAF149,
+ self = => 
+
+K2Node_CallFunction_56
+ FUNCTION SetMovementMode
+ execute = => K2Node_CallFunction_34 733AD55D4DF53EF0FF84DF8A1DF66980,
+ then = => 
+ self = => K2Node_VariableGet_24 9D869560490BD33B1B0B94883092E2C6,
+
+K2Node_CallFunction_57
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_33 4B261200411474272F2ABD89B40B9945,
+ then = => K2Node_CallFunction_74 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+ self = => 
+
+K2Node_CallFunction_58
+ FUNCTION SetMovementMode
+ execute = => 
+ then = => 
+ self = => K2Node_VariableGet_28 9D869560490BD33B1B0B94883092E2C6,
+
+K2Node_CallFunction_59
+ FUNCTION L3_ConstructionSign
+ execute = => K2Node_SwitchName_1 6EA073C445BED44BF8BCF1A7199BFFD1,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_6
+ FUNCTION PlayAnimation
+ execute = => K2Node_CallFunction_64 23E14D984E61BFCCF06382A41266FFAE,
+ then = => K2Node_CallFunction_13 40581F264112DBD6D329D89B49049686,
+ self = => K2Node_VariableGet_8 B5F3E994414C4ACB4BDE26982884FB31,
+
+K2Node_CallFunction_60
+ FUNCTION BeginDialogue
+ execute = => K2Node_CallFunction_22 3333C22644F164E571C3899AC93051BC,
+ then = => 
+ self = => K2Node_VariableGet_21 5066D65C4434D1324BDDD9A1BC9FCAE2,
+
+K2Node_CallFunction_61
+ FUNCTION L3_AfterBossIsDefeated
+ execute = => K2Node_CustomEvent_7 C11BCFDA43B81D8AF1CF2295DDE322BF,
+ then = => K2Node_CallFunction_62 FE28B15641D917A97E56E7BD5C695DCD,
+ self = => 
+
+K2Node_CallFunction_62
+ FUNCTION L3_SaPosition_InBossRoom
+ execute = => K2Node_CallFunction_61 EC8FDB7C477BD03EB947B5B42C76EA1D,
+ then = => K2Node_CallFunction_63 C80FC05342A864EC1DF91BB93EF126E4,
+ self = => 
+
+K2Node_CallFunction_63
+ FUNCTION K2_DestroyActor
+ execute = => K2Node_CallFunction_62 CC4ED08A4EB8B4D141682CAEC2A52E22,
+ then = => K2Node_CallFunction_44 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+ self = => K2Node_VariableGet_26 2AA7BC7F4D5DEAB7F45A58B25A2CEACE,
+
+K2Node_CallFunction_64
+ FUNCTION SetPlayerStoryCombatLock
+ execute = => K2Node_CustomEvent_3 EA8B6A144161E1EB51974FB5129E5771,
+ then = => K2Node_CallFunction_6 D8C082964846CF69246506A4039C3355,
+ self = => 
+
+K2Node_CallFunction_7
+ FUNCTION K2_SetActorLocation
+ execute = => K2Node_CustomEvent_16 7FA0604E4CFAC414AE8EB7BC5AFACD46,
+ then = => 
+ self = => K2Node_VariableGet_5 397918FA414668866B68ECBA907C74E6,
+ NewLocation =620.597948,16201.361817,-136.747789 => 
+
+K2Node_CallFunction_71
+ FUNCTION Show Hint
+ execute = => K2Node_CallFunction_76 641DC409403197374AA05E900BFACDE7,
+ then = => 
+ self = => K2Node_VariableGet_62 BCAF36214B569EE8D2CB3E8840A85E4C,
+
+K2Node_CallFunction_74
+ FUNCTION BeginDialogue
+ execute = => K2Node_CallFunction_57 97A005B940B329FB0A2908A1AACA9EEC,
+ then = => 
+ self = => K2Node_VariableGet_43 E797AD1549749212C1A0CD977584401D,
+
+K2Node_CallFunction_76
+ FUNCTION SetMailData
+ execute = => K2Node_CallFunction_54 65CF317E427BEEBF0E2B3A9D40B64DA7,
+ then = => K2Node_CallFunction_71 64AE213F486B46417FE914950A00F084,
+ self = => K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+K2Node_CallFunction_77
+ FUNCTION Delay
+ execute = => K2Node_CallFunction_41 9884869F46DE1F8F5B7E3987E2D8B701,
+ then = => K2Node_CallFunction_45 7642B3AC45A2F0A9B2ED128CAFBA7B95,
+ self = => 
+
+K2Node_CallFunction_78
+ FUNCTION ScreenTransition_Short
+ execute = => K2Node_CallFunction_35 BC6624BC4D55CEDED0C7FEA84E22FC3D,
+ then = => K2Node_CallFunction_41 AC20D08343F7A44316756D9B60E18453,
+ self = => 
+
+K2Node_CallFunction_8
+ FUNCTION OpenStoryNote
+ execute = => K2Node_CustomEvent_29 6B85B8574541B2B170D34B8CD2FEDDBF,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_81
+ FUNCTION TryExitDialogue
+ execute = => K2Node_CustomEvent_11 6246E3EF4E9BDBD8AD40F38CB678D142,
+ then = => K2Node_CallFunction_42 F19B139B4D939A06F5BF5B9E9270DFED,
+ self = => K2Node_VariableGet_66 DBA6E42D48C8806B5705E1961B926319,
+
+K2Node_CallFunction_84
+ FUNCTION On Close Note_L3Overdue
+ execute = => K2Node_SwitchName_2 C27387C7411474E25792C39FDCE89E15,
+ then = => 
+ self = => 
+
+K2Node_CallFunction_9
+ FUNCTION L3_OpenRoundDoor
+ execute = => K2Node_CustomEvent_4 F38AA5744DDC51B34E0409B816A5CD01,
+ then = => 
+ self = => 
+
+VTG_CanLeaveReleaseCamera
+ FUNCTION ReleaseCameraLock
+ execute = => K2Node_CallFunction_42 B65CEFD543D087AF0E898686A8944A2C,
+ then = => K2Node_CallFunction_34 376CF6B14DAD2BF1411102A943145E2D,
+ self = => 
+
+VTG_SetStairBaseIdle
+ FUNCTION SetPlayerBaseIdle
+ execute = => K2Node_CallFunction_16 A1B9359B4A08687676B4D086E1572DFA,
+ then = => 
+ self = => 
+
+K2Node_CallParentFunction_0
+ FUNCTION ReceiveBeginPlay
+ execute = => K2Node_Event_0 F4CAD4C24575C860C9514385F260AD22,
+ then = => K2Node_VariableSet_2 5737ADA741499F69E2BC82836E37D2BB,
+ self = => 
+
+K2Node_CustomEvent_0
+ FUNCTION L3_FirstTimeSeeEgg
+ then = => K2Node_CallFunction_4 60D1E209470AC34542A85ABA9A7E230A,
+
+K2Node_CustomEvent_1
+ FUNCTION L3BossEncounter
+ then = => K2Node_CallFunction_3 6D3C473C43411D7A25AB08AB7E744DD1,
+
+K2Node_CustomEvent_10
+ FUNCTION L3_SaSitOnStairs
+ then = => K2Node_VariableSet_5 0B029D5F4401A901EBD11F9DBC812C46,
+
+K2Node_CustomEvent_11
+ FUNCTION L3_CanLeave
+ then = => K2Node_CallFunction_81 329646604B1CE5EF8E829E8B30770802,
+
+K2Node_CustomEvent_12
+ FUNCTION L3_SaStandUpOnStairs
+ then = => K2Node_VariableSet_0 0B029D5F4401A901EBD11F9DBC812C46,
+
+K2Node_CustomEvent_13
+ FUNCTION LEAVE2
+ then = => K2Node_SwitchName_0 6E1AE20F4E29408DC9CB85813F151378,
+
+K2Node_CustomEvent_14
+ FUNCTION L3LeaveToAlley
+ then = => K2Node_CallFunction_47 0924FE464C73B0B41C9E8185087AE19A,
+
+K2Node_CustomEvent_15
+ FUNCTION L3_SaPosition_InBossRoom
+ then = => K2Node_CallFunction_51 2A3DF4D2409E366BD7D9E39F9F0EC192,
+
+K2Node_CustomEvent_16
+ FUNCTION L3_DisableAllISXColiInBossRoom
+ then = => K2Node_CallFunction_7 723E262F41B8922EA19FAD9778E74DDD,
+
+K2Node_CustomEvent_17
+ FUNCTION On Close Note_L3PoliceMail
+ then = => K2Node_CallFunction_33 A57FF825476991EB152A509DB486B93A,
+
+K2Node_CustomEvent_18
+ FUNCTION L3_ConstructionSign
+ then = => K2Node_CallFunction_1 60D1E209470AC34542A85ABA9A7E230A,
+
+K2Node_CustomEvent_19
+ FUNCTION L3_BossRoom_EnableSwitchColi
+ then = => K2Node_CallFunction_20 723E262F41B8922EA19FAD9778E74DDD,
+
+K2Node_CustomEvent_2
+ FUNCTION L3_AfterBossIsDefeated
+ then = => K2Node_CallFunction_53 EA5A4CF046085330736737826BC672BE,
+
+K2Node_CustomEvent_28
+ FUNCTION OpenNote_L3PoliceMail
+ then = => K2Node_CallFunction_12 A721A886461067B0EE23899BCB4106C5,
+
+K2Node_CustomEvent_29
+ FUNCTION OpenNote_L3Overdue
+ then = => K2Node_CallFunction_8 A721A886461067B0EE23899BCB4106C5,
+
+K2Node_CustomEvent_3
+ FUNCTION L3_OpenRoundDoor
+ then = => K2Node_CallFunction_64 C25CE59A4DDF9A3EC7D5F8A64CC86377,
+
+K2Node_CustomEvent_30
+ FUNCTION On Close Note_L3Overdue
+ then = => K2Node_CallFunction_35 329646604B1CE5EF8E829E8B30770802,
+
+K2Node_CustomEvent_4
+ FUNCTION L3_RoundDoorSwitch
+ then = => K2Node_CallFunction_9 9D57B8E24E7EC315A5467085F7013F45,
+
+K2Node_CustomEvent_5
+ FUNCTION L3_HintMailOverdue
+ then = => K2Node_CallFunction_54 1E8C43CB4E4168E1615CDDA7CFB9C16C,
+
+K2Node_CustomEvent_6
+ FUNCTION L3_SaPosition_Entrance
+ then = => K2Node_CallFunction_31 9489C5954F58A6BCA7C0DE82C0DB68F7,
+
+K2Node_CustomEvent_7
+ FUNCTION L3SewerInitialize
+ then = => K2Node_CallFunction_61 EAF25E5748CA4DC0DF416C9AB412E1A8,
+
+K2Node_CustomEvent_8
+ FUNCTION L3_PassThruRoundDoor
+ then = => 
+
+K2Node_CustomEvent_9
+ FUNCTION OnFinishStairSequence
+ then = => K2Node_CallFunction_29 1E43D19242F96F296D933785CA3DB871,
+
+K2Node_Event_0
+ then = => K2Node_CallParentFunction_0 4AE58A354F084C5155A85383F2B84294,
+
+K2Node_Event_1
+ then = => K2Node_VariableSet_6 BAF062AD43888F9C496E6B9260D5DAAB,
+ Stage =None => K2Node_VariableSet_6 185B3AD449090259560794A2BE6DF53A,
+
+K2Node_Event_3
+ then = => K2Node_SwitchName_2 18702A3949E8235E8CA1A98C0775A694,
+
+K2Node_Event_6
+ then = => K2Node_SwitchName_1 3224F6994CC2FF3CE6C73EB932F31FA8,
+
+K2Node_IfThenElse_0
+ execute = => K2Node_VariableSet_9 3D1762A64271CCC490B0B28806D7A640,
+ then = => K2Node_CallFunction_5 60D1E209470AC34542A85ABA9A7E230A,
+
+K2Node_Knot_0
+
+K2Node_Knot_1
+
+K2Node_Knot_2
+
+K2Node_Knot_5
+
+K2Node_Message_1
+ FUNCTION SetBaseIdle
+ execute = => K2Node_CallFunction_18 2550B53347AE313492D38280B7018433,
+ then = => 
+ self = => K2Node_VariableGet_23 3FB0C9C54E2E800F94DF45B53D27B13C,
+
+K2Node_PromotableOperator_0
+ FUNCTION GreaterEqual_IntInt
+
+K2Node_SwitchName_0
+ execute = => K2Node_CustomEvent_13 5628272F4C8B48E75A739BB6315028AD,
+
+K2Node_SwitchName_1
+ execute = => K2Node_Event_6 A0B92CC84234B396EE15F0BE4B5773CE,
+
+K2Node_SwitchName_2
+ execute = => K2Node_Event_3 819A8A2B49750F3ED8B83B9E6B727C2D,
+
+K2Node_SwitchName_3
+ execute = => K2Node_VariableSet_6 526EE0104C605766C0CBAD8E59468951,
+
+K2Node_VariableGet_0
+ self = => 
+
+K2Node_VariableGet_1
+ self = => 
+
+K2Node_VariableGet_10
+ self = => K2Node_VariableGet_9 417EB3FD4120E63852F9B3BFF2701FBF,
+
+K2Node_VariableGet_11
+ self = => 
+
+K2Node_VariableGet_12
+ self = => 
+
+K2Node_VariableGet_13
+ self = => 
+
+K2Node_VariableGet_14
+ self = => K2Node_VariableGet_12 417EB3FD4120E63852F9B3BFF2701FBF,
+
+K2Node_VariableGet_15
+ self = => 
+
+K2Node_VariableGet_16
+ self = => 
+
+K2Node_VariableGet_17
+ self = => 
+
+K2Node_VariableGet_18
+ self = => 
+
+K2Node_VariableGet_19
+ Stage =None => K2Node_SwitchName_0 29B8A6E843902B4D6D9B3DAD8B1026C2,
+ self = => 
+
+K2Node_VariableGet_2
+ self = => 
+
+K2Node_VariableGet_20
+ self = => 
+
+K2Node_VariableGet_21
+ self = => 
+
+K2Node_VariableGet_22
+ self = => 
+
+K2Node_VariableGet_23
+ self = => 
+
+K2Node_VariableGet_24
+ self = => K2Node_VariableGet_13 47DFDA6F4432B149D636AC8737414886,
+
+K2Node_VariableGet_25
+ self = => 
+
+K2Node_VariableGet_26
+ self = => 
+
+K2Node_VariableGet_27
+ self = => 
+
+K2Node_VariableGet_28
+ self = => K2Node_VariableGet_27 47DFDA6F4432B149D636AC8737414886,
+
+K2Node_VariableGet_3
+ self = => 
+
+K2Node_VariableGet_4
+ self = => 
+
+K2Node_VariableGet_43
+ self = => 
+
+K2Node_VariableGet_5
+ self = => 
+
+K2Node_VariableGet_57
+ self = => 
+
+K2Node_VariableGet_6
+ self = => 
+
+K2Node_VariableGet_62
+ self = => K2Node_VariableGet_57 02207E4245341F17C15E8795F2C46556,
+
+K2Node_VariableGet_66
+ self = => 
+
+K2Node_VariableGet_7
+ self = => 
+
+K2Node_VariableGet_8
+ self = => K2Node_VariableGet_15 7BF557814D6FF04EDBF60F9C2ABB01CE,
+
+K2Node_VariableGet_9
+ self = => 
+
+K2Node_VariableSet_0
+ execute = => K2Node_CustomEvent_12 648AE6F94B6247B29491B58D16CF23F7,
+ then = => K2Node_VariableSet_1 0444A5044F8343756EA8B0A616EE10D2,
+ self = => 
+
+K2Node_VariableSet_1
+ execute = => K2Node_VariableSet_0 2755551D485F86935C69E2A6B7DE62E8,
+ then = => K2Node_VariableSet_3 D10F27254793484437AB36B9540D035F,
+ self = => 
+
+K2Node_VariableSet_2
+ execute = => K2Node_CallParentFunction_0 6FE74D7A45D9D0A217DE1BA6D56D7A7F,
+ then = => 
+ CurrentStage =L3Sewer => 
+ self = => K2Node_VariableGet_11 64240F9F4FBFF389BB632EBB1E9E202D,
+
+K2Node_VariableSet_3
+ execute = => K2Node_VariableSet_1 CC7C3B8347AA538CD00772BC8B3833CF,
+ then = => K2Node_CallFunction_24 1E43D19242F96F296D933785CA3DB871,
+ self = => 
+
+K2Node_VariableSet_4
+ execute = => K2Node_CallFunction_55 23E14D984E61BFCCF06382A41266FFAE,
+ then = => K2Node_CallFunction_27 1E43D19242F96F296D933785CA3DB871,
+ self = => K2Node_VariableGet_16 584DC55545D2E7AF9FF855BE4E10C0CC,
+
+K2Node_VariableSet_5
+ execute = => K2Node_CustomEvent_10 5C17ED854931616DD6412683786C9267,
+ then = => K2Node_VariableSet_7 0444A5044F8343756EA8B0A616EE10D2,
+ self = => 
+
+K2Node_VariableSet_6
+ execute = => K2Node_Event_1 79A645F54633A33118BBCC9370A09C71,
+ then = => K2Node_SwitchName_3 6E1AE20F4E29408DC9CB85813F151378,
+ Stage =None => K2Node_Event_1 6F763C7C4305501B131A038B8618EF1F,
+ self = => 
+
+K2Node_VariableSet_7
+ execute = => K2Node_VariableSet_5 2755551D485F86935C69E2A6B7DE62E8,
+ then = => K2Node_VariableSet_8 D10F27254793484437AB36B9540D035F,
+ self = => 
+
+K2Node_VariableSet_8
+ execute = => K2Node_VariableSet_7 CC7C3B8347AA538CD00772BC8B3833CF,
+ then = => K2Node_CallFunction_39 1E43D19242F96F296D933785CA3DB871,
+ self = => 
+
+K2Node_VariableSet_9
+ execute = => K2Node_CallFunction_52 D8F1B8F745EEB20F80FE828498A6D381,
+ then = => K2Node_IfThenElse_0 CB137E8C48C38D28787203B03900C292,
+ self = => K2Node_VariableGet_25 1233917F4288B646C6C817979B901BCC,
+
+K2Node_MakeStruct_0
+
+K2Node_MakeStruct_1
+
+K2Node_MakeStruct_2
+
+K2Node_MakeStruct_3
+
+K2Node_MakeStruct_4
+
+K2Node_MakeStruct_5
+
+K2Node_MakeStruct_6

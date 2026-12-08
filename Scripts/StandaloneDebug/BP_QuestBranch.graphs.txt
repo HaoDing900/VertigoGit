@@ -1,0 +1,246 @@
+Get_BranchDescription_Visibility / K2Node_FunctionEntry_0 Get Branch Description Visibility
+  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+Get_BranchDescription_Visibility / K2Node_FunctionResult_0 Return Node
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN ReturnValue = Visible None -> K2Node_Select_1.ReturnValue, 
+Get_BranchDescription_Visibility / K2Node_VariableGet_0 Get BranchDescription
+  OUT BranchDescription =  None -> K2Node_CallFunction_0.self, 
+  IN self =  None -> 
+Get_BranchDescription_Visibility / K2Node_CallFunction_0 Get Text
+  IN self =  None -> K2Node_VariableGet_0.BranchDescription, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_1.InText, 
+Get_BranchDescription_Visibility / K2Node_CallFunction_1 Text Is Empty
+  IN self =  /Script/Engine.Default__KismetTextLibrary -> 
+  IN InText =  None -> K2Node_CallFunction_0.ReturnValue, 
+  OUT ReturnValue = false None -> K2Node_Select_1.Index, 
+Get_BranchDescription_Visibility / K2Node_Select_1 Select
+  IN Option 0 = Collapsed None -> 
+  IN Option 1 = Visible None -> 
+  IN Index = false None -> K2Node_CallFunction_1.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_FunctionResult_0.ReturnValue, 
+EventGraph / K2Node_Event_1 Event Construct
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_VariableGet_9.execute, 
+EventGraph / K2Node_VariableGet_12 Get QuestBranch
+  OUT QuestBranch =  None -> K2Node_VariableGet_15.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CreateWidget_1 Create Widget
+  IN execute =  None -> K2Node_IfThenElse_3.else, 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  IN Class =  /Game/Narrative/NarrativeUI/Widgets/BP_QuestTask.BP_QuestTask_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_4.Content, 
+  IN OwningPlayer =  None -> K2Node_CallFunction_0.ReturnValue, 
+  IN Failed? = False None -> K2Node_VariableGet_13.Failed?, 
+  IN Task =  None -> K2Node_MacroInstance_2.Array Element, 
+EventGraph / K2Node_CallFunction_0 Get Owning Player
+  IN self =  None -> 
+  OUT ReturnValue =  None -> K2Node_CreateWidget_1.OwningPlayer, 
+EventGraph / K2Node_VariableGet_5 Get TasksBox
+  OUT TasksBox =  None -> K2Node_CallFunction_4.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_4 Add Child to Vertical Box
+  IN execute =  None -> K2Node_CreateWidget_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_5.TasksBox, 
+  IN Content =  None -> K2Node_CreateWidget_1.ReturnValue, 
+  OUT ReturnValue =  None -> 
+EventGraph / K2Node_VariableGet_9 Get
+  IN execute =  None -> K2Node_Event_1.then, 
+  OUT then =  None -> K2Node_CallFunction_10.execute, 
+  OUT else =  None -> 
+  OUT QuestBranch =  None -> K2Node_VariableGet_19.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_19 Get Description
+  OUT Description =  None -> K2Node_CallFunction_5.InText, K2Node_CallFunction_10.InText, 
+  IN self =  None -> K2Node_VariableGet_9.QuestBranch, 
+EventGraph / K2Node_IfThenElse_1 Branch
+  IN execute =  None -> K2Node_MacroInstance_2.LoopBody, 
+  IN Condition = true None -> K2Node_VariableGet_3.bOptional, 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_IfThenElse_3.execute, 
+EventGraph / K2Node_MacroInstance_0 For Each Loop
+  IN Exec =  None -> K2Node_MacroInstance_2.Completed, 
+  IN Array =  None -> K2Node_VariableGet_2.QuestTasks, 
+  OUT LoopBody =  None -> K2Node_IfThenElse_0.execute, 
+  OUT Array Element =  None -> K2Node_VariableGet_16.self, K2Node_CreateWidget_0.Task, K2Node_VariableGet_0.self, 
+  OUT Array Index =  None -> 
+  OUT Completed =  None -> K2Node_IfThenElse_4.execute, 
+EventGraph / K2Node_CreateWidget_0 Create Widget
+  IN execute =  None -> K2Node_IfThenElse_2.else, 
+  OUT then =  None -> K2Node_CallFunction_3.execute, 
+  IN Class =  /Game/Narrative/NarrativeUI/Widgets/BP_QuestTask.BP_QuestTask_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_3.Content, 
+  IN OwningPlayer =  None -> K2Node_CallFunction_2.ReturnValue, 
+  IN Failed? = False None -> K2Node_VariableGet_14.Failed?, 
+  IN Task =  None -> K2Node_MacroInstance_0.Array Element, 
+EventGraph / K2Node_CallFunction_2 Get Owning Player
+  IN self =  None -> 
+  OUT ReturnValue =  None -> K2Node_CreateWidget_0.OwningPlayer, 
+EventGraph / K2Node_VariableGet_8 Get TasksBox
+  OUT TasksBox =  None -> K2Node_CallFunction_3.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_3 Add Child to Vertical Box
+  IN execute =  None -> K2Node_CreateWidget_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_8.TasksBox, 
+  IN Content =  None -> K2Node_CreateWidget_0.ReturnValue, 
+  OUT ReturnValue =  None -> 
+EventGraph / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_MacroInstance_0.LoopBody, 
+  IN Condition = true None -> K2Node_VariableGet_16.bOptional, 
+  OUT then =  None -> K2Node_IfThenElse_2.execute, 
+  OUT else =  None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_VariableGet_10 Get Completed?
+  OUT Completed? = false None -> K2Node_IfThenElse_4.Condition, 
+  IN self =  None -> 
+EventGraph / K2Node_IfThenElse_4 Branch
+  IN execute =  None -> K2Node_MacroInstance_0.Completed, 
+  IN Condition = true None -> K2Node_VariableGet_10.Completed?, 
+  OUT then =  None -> K2Node_CallFunction_6.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_CallFunction_6 Set Render Opacity
+  IN execute =  None -> K2Node_IfThenElse_4.then, 
+  OUT then =  None -> 
+  IN self =  None -> 
+  IN InOpacity = 0.500000 None -> 
+EventGraph / EdGraphNode_Comment_2 Comment
+EventGraph / K2Node_VariableGet_13 Get Failed?
+  OUT Failed? = false None -> K2Node_CreateWidget_1.Failed?, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_14 Get Failed?
+  OUT Failed? = false None -> K2Node_CreateWidget_0.Failed?, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_15 Get QuestTasks
+  OUT QuestTasks =  None -> K2Node_MacroInstance_2.Array, 
+  IN self =  None -> K2Node_VariableGet_12.QuestBranch, 
+EventGraph / K2Node_MacroInstance_2 For Each Loop
+  IN Exec =  None -> K2Node_CallFunction_7.then, 
+  IN Array =  None -> K2Node_VariableGet_15.QuestTasks, 
+  OUT LoopBody =  None -> K2Node_IfThenElse_1.execute, 
+  OUT Array Element =  None -> K2Node_VariableGet_3.self, K2Node_CreateWidget_1.Task, K2Node_VariableGet_1.self, 
+  OUT Array Index =  None -> 
+  OUT Completed =  None -> K2Node_MacroInstance_0.Exec, 
+EventGraph / K2Node_VariableGet_3 Get bOptional
+  OUT bOptional = false None -> K2Node_IfThenElse_1.Condition, 
+  IN self =  None -> K2Node_MacroInstance_2.Array Element, 
+EventGraph / K2Node_VariableGet_17 Get QuestBranch
+  OUT QuestBranch =  None -> K2Node_VariableGet_2.self, 
+  IN self =  None -> 
+EventGraph / K2Node_VariableGet_2 Get QuestTasks
+  OUT QuestTasks =  None -> K2Node_MacroInstance_0.Array, 
+  IN self =  None -> K2Node_VariableGet_17.QuestBranch, 
+EventGraph / K2Node_VariableGet_16 Get bOptional
+  OUT bOptional = false None -> K2Node_IfThenElse_0.Condition, 
+  IN self =  None -> K2Node_MacroInstance_0.Array Element, 
+EventGraph / K2Node_VariableGet_1 Get bHidden
+  OUT bHidden = false None -> K2Node_IfThenElse_3.Condition, 
+  IN self =  None -> K2Node_MacroInstance_2.Array Element, 
+EventGraph / K2Node_IfThenElse_3 Branch
+  IN execute =  None -> K2Node_IfThenElse_1.else, 
+  IN Condition = true None -> K2Node_VariableGet_1.bHidden, 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_CreateWidget_1.execute, 
+EventGraph / K2Node_VariableGet_0 Get bHidden
+  OUT bHidden = false None -> K2Node_IfThenElse_2.Condition, 
+  IN self =  None -> K2Node_MacroInstance_0.Array Element, 
+EventGraph / K2Node_IfThenElse_2 Branch
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  IN Condition = true None -> K2Node_VariableGet_0.bHidden, 
+  OUT then =  None -> 
+  OUT else =  None -> K2Node_CreateWidget_0.execute, 
+EventGraph / K2Node_CallFunction_5 Text Is Empty
+  IN self =  /Script/Engine.Default__KismetTextLibrary -> 
+  IN InText =  None -> K2Node_VariableGet_19.Description, 
+  OUT ReturnValue = false None -> K2Node_Select_0.Index, 
+EventGraph / K2Node_VariableGet_18 Get TitleBox
+  OUT TitleBox =  None -> K2Node_CallFunction_7.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_7 Set Visibility
+  IN execute =  None -> K2Node_CallFunction_10.then, 
+  OUT then =  None -> K2Node_MacroInstance_2.Exec, 
+  IN self =  None -> K2Node_VariableGet_18.TitleBox, 
+  IN InVisibility = Visible None -> K2Node_Select_0.ReturnValue, 
+EventGraph / K2Node_Select_0 Select
+  IN Option 0 = Visible None -> 
+  IN Option 1 = Collapsed None -> 
+  IN Index = false None -> K2Node_CallFunction_5.ReturnValue, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_7.InVisibility, 
+EventGraph / K2Node_VariableGet_11 Get BranchDescription
+  OUT BranchDescription =  None -> K2Node_CallFunction_10.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_10 Set Text
+  IN execute =  None -> K2Node_VariableGet_9.then, 
+  OUT then =  None -> K2Node_CallFunction_7.execute, 
+  IN self =  None -> K2Node_VariableGet_11.BranchDescription, 
+  IN InText =  None -> K2Node_VariableGet_19.Description, 
+UberGraphFrame = ()
+BranchDescription = None
+TasksBox = None
+TitleBox = None
+QuestBranch = None
+Completed? = False
+Failed? = False
+MessageOverride = 
+ColorAndOpacity = (R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+ColorAndOpacityDelegate = (null).None
+ForegroundColor = (SpecifiedColor=(R=1.000000,G=0.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Foreground)
+ForegroundColorDelegate = (null).None
+OnVisibilityChanged = ()
+Padding = (Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000)
+Priority = 0
+bIsFocusable = False
+bStopAction = False
+ActiveSequencePlayers = 
+AnimationTickManager = None
+StoppedSequencePlayers = 
+NamedSlotBindings = 
+Extensions = 
+WidgetTree = None
+DesignTimeSize = (X=600.000000,Y=40.000000)
+DesignSizeMode = Custom
+PaletteCategory = NSLOCTEXT("UMG", "UserCreated", "User Created")
+PreviewBackground = None
+bHasScriptImplementedTick = False
+bHasScriptImplementedPaint = False
+TickFrequency = Auto
+DesiredFocusWidget = (WidgetName="")
+InputComponent = None
+AnimationCallbacks = 
+Slot = None
+bIsEnabledDelegate = (null).None
+ToolTipText = 
+ToolTipTextDelegate = (null).None
+ToolTipWidget = None
+ToolTipWidgetDelegate = (null).None
+VisibilityDelegate = (null).None
+RenderTransform = (Translation=(X=0.000000,Y=0.000000),Scale=(X=1.000000,Y=1.000000),Shear=(X=0.000000,Y=0.000000),Angle=0.000000)
+RenderTransformPivot = (X=0.500000,Y=0.500000)
+FlowDirectionPreference = Inherit
+bIsVariable = True
+bCreatedByConstructionScript = False
+bIsEnabled = True
+bOverride_Cursor = False
+bOverrideAccessibleDefaults = False
+bCanChildrenBeAccessible = True
+AccessibleBehavior = NotAccessible
+AccessibleSummaryBehavior = Auto
+AccessibleText = 
+AccessibleTextDelegate = (null).None
+AccessibleSummaryText = 
+AccessibleSummaryTextDelegate = (null).None
+bIsVolatile = False
+bHiddenInDesigner = False
+bExpandedInDesigner = False
+bLockedInDesigner = False
+Cursor = Default
+Clipping = Inherit
+Visibility = SelfHitTestInvisible
+RenderOpacity = 1.000000
+PixelSnapping = Inherit
+AccessibleWidgetData = None
+Navigation = None
+NativeBindings = 
+DesignerFlags = 0
+DisplayLabel = 
+CategoryName = 

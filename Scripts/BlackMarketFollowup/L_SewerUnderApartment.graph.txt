@@ -1,0 +1,227 @@
+OBJECT /Game/ThirdPerson/Maps/L_SewerUnderApartment.Default__L_SewerUnderApartment_C
+bInputEnabled=True
+PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=False,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+bNetTemporary=False
+bOnlyRelevantToOwner=False
+bAlwaysRelevant=True
+bReplicateMovement=False
+bCallPreReplication=True
+bCallPreReplicationForReplay=True
+bHidden=False
+bTearOff=False
+bForceNetAddressable=False
+bIsMainWorldOnly=False
+bNetLoadOnClient=True
+bNetUseOwnerRelevancy=False
+bRelevantForNetworkReplays=True
+bRelevantForLevelBounds=True
+bReplayRewindable=True
+bAllowTickBeforeBeginPlay=False
+bAutoDestroyWhenFinished=False
+bCanBeDamaged=False
+bBlockInput=False
+bCollideWhenPlacing=False
+bFindCameraComponentWhenViewTarget=True
+bGenerateOverlapEventsDuringLevelStreaming=False
+bIgnoresOriginShifting=False
+bEnableAutoLODGeneration=True
+bIsEditorOnlyActor=False
+bActorSeamlessTraveled=False
+bReplicates=True
+bCanBeInCluster=False
+bAllowReceiveTickEventOnDedicatedServer=True
+bReplicateUsingRegisteredSubObjectList=False
+bActorEnableCollision=True
+bAsyncPhysicsTickEnabled=False
+UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+InitialLifeSpan=0.000000
+CustomTimeDilation=1.000000
+RayTracingGroupId=-1
+GridPlacement=None
+RuntimeGrid=None
+ReplicatedMovement=(LocationQuantizationLevel=RoundWholeNumber,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+Owner=None
+NetDriverName=GameNetDriver
+Role=ROLE_Authority
+NetDormancy=DORM_Awake
+SpawnCollisionHandlingMethod=AlwaysSpawn
+AutoReceiveInput=Disabled
+InputPriority=0
+InputComponent=None
+NetCullDistanceSquared=225000000.000000
+NetUpdateFrequency=100.000000
+MinNetUpdateFrequency=2.000000
+NetPriority=1.000000
+PhysicsReplicationMode=Default
+Instigator=None
+RootComponent=None
+PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+HLODLayer=None
+Layers=
+ParentComponentActor=None
+ParentComponent=None
+ActorGuid=00000000000000000000000000000000
+ContentBundleGuid=00000000000000000000000000000000
+DataLayers=
+DataLayerAssets=
+SpriteScale=1.000000
+ActorLabel=
+FolderPath=None
+FolderGuid=00000000000000000000000000000000
+bHiddenEd=False
+bLockLocation=False
+bActorLabelEditable=False
+bEditable=False
+bListedInSceneOutliner=True
+bOptimizeBPComponentData=False
+bCanPlayFromHere=False
+bIsSpatiallyLoaded=True
+Tags=
+OnTakeAnyDamage=()
+OnTakePointDamage=()
+OnTakeRadialDamage=()
+OnActorBeginOverlap=()
+OnActorEndOverlap=()
+OnBeginCursorOver=()
+OnEndCursorOver=()
+OnClicked=()
+OnReleased=()
+OnInputTouchBegin=()
+OnInputTouchEnd=()
+OnInputTouchEnter=()
+OnInputTouchLeave=()
+OnActorHit=()
+OnDestroyed=()
+OnEndPlay=()
+InstanceComponents=
+BlueprintCreatedComponents=
+
+GRAPH EventGraph
+K2Node_Event_2 | Event BeginPlay | 
+  OutputDelegate OUT  None
+  then OUT  None -> K2Node_CallMaterialParameterCollectionFunction_1.execute
+K2Node_CallMaterialParameterCollectionFunction_1 | Set Scalar Parameter Value | NPR
+  execute IN  None -> K2Node_Event_2.then
+  then OUT  None -> K2Node_CallMaterialParameterCollectionFunction_2.execute
+  self IN  /Script/Engine.Default__KismetMaterialLibrary
+  WorldContextObject IN  None
+  Collection IN  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor
+  ParameterName IN NPRBrightnessOverall(Viswindow230 None
+  ParameterValue IN 40.000000 None
+K2Node_CallFunction_2 | Get Actor Of Class | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_0.execute
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  ActorClass IN  None
+  ReturnValue OUT  None -> K2Node_VariableSet_0.self -> K2Node_VariableSet_7.self
+K2Node_VariableSet_0 | Set Dialogue | 
+  execute IN  None -> K2Node_CallFunction_2.then
+  then OUT  None -> K2Node_VariableSet_7.execute
+  Dialogue IN  /Game/Narrative/Dialogues/Levels/Level0-1_May_CQB/Test.Test_C
+  Output_Get OUT  None
+  self IN  None -> K2Node_CallFunction_2.ReturnValue
+K2Node_VariableSet_7 | Set Play Params Start from ID | 
+  execute IN  None -> K2Node_VariableSet_0.then
+  then OUT  None
+  Play Params Start from ID IN L0-1_Bolt_NonAction_AutoTrig_DialogueNode_NPC_40 None
+  Output_Get OUT None None
+  self IN  None -> K2Node_CallFunction_2.ReturnValue
+K2Node_CallFunction_5 | Get Player Character | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_0.Object
+K2Node_DynamicCast_0 | Cast To BP_Player_Sa | 
+  execute IN  None -> K2Node_VariableSet_6.then
+  then OUT  None -> K2Node_VariableSet_5.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_5.ReturnValue
+  AsBP Player Sa OUT  None -> K2Node_VariableSet_5.self
+  bSuccess OUT  None
+K2Node_VariableSet_5 | Set StoryMode? | 
+  execute IN  None -> K2Node_DynamicCast_0.then
+  then OUT  None
+  StoryMode? IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_0.AsBP Player Sa
+K2Node_DynamicCast_1 | Cast To PC_Game_VTG | 
+  execute IN  None -> K2Node_Knot_0.OutputPin
+  then OUT  None -> K2Node_VariableSet_3.execute
+  CastFailed OUT  None
+  Object IN  None -> K2Node_CallFunction_1.ReturnValue
+  AsPC Game VTG OUT  None -> K2Node_VariableSet_3.self -> K2Node_VariableSet_6.self
+  bSuccess OUT  None
+K2Node_CallFunction_1 | Get Player Controller | 
+  self IN  /Script/Engine.Default__GameplayStatics
+  WorldContextObject IN  None
+  PlayerIndex IN 0 None
+  ReturnValue OUT  None -> K2Node_DynamicCast_1.Object
+K2Node_VariableSet_3 | Set FixedCamLevel? | Fixed From First Frame?Influence Player Variable
+  execute IN  None -> K2Node_DynamicCast_1.then
+  then OUT  None -> K2Node_VariableSet_6.execute
+  FixedCamLevel? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+K2Node_VariableSet_6 | Set SaLevel? | 
+  execute IN  None -> K2Node_VariableSet_3.then
+  then OUT  None -> K2Node_DynamicCast_0.execute
+  SaLevel? IN true None
+  Output_Get OUT false None
+  self IN  None -> K2Node_DynamicCast_1.AsPC Game VTG
+EdGraphNode_Comment_3 | Character | Character
+EdGraphNode_Comment_1 | Controller | Controller
+EdGraphNode_Comment_2 | NPC Default Dialogue | NPC Default Dialogue
+K2Node_CallMaterialParameterCollectionFunction_2 | Set Scalar Parameter Value | NPR
+  execute IN  None -> K2Node_CallMaterialParameterCollectionFunction_1.then
+  then OUT  None -> K2Node_CallMaterialParameterCollectionFunction_3.execute
+  self IN  /Script/Engine.Default__KismetMaterialLibrary
+  WorldContextObject IN  None
+  Collection IN  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor
+  ParameterName IN ShadowIntensity(-1Dark+1Light)Df2 None
+  ParameterValue IN 2.000000 None
+K2Node_CreateWidget_4 | Create WBP Time HUD Widget | 
+  execute IN  None
+  then OUT  None -> K2Node_VariableSet_1.execute
+  Class IN  /Game/Blueprints/Widget/TimeTransition/WBP_TimeHUD.WBP_TimeHUD_C
+  ReturnValue OUT  None -> K2Node_CallFunction_142.self -> K2Node_VariableSet_1.self
+  OwningPlayer IN  None
+K2Node_CallFunction_142 | Add to Viewport Target is User Widget | 
+  execute IN  None -> K2Node_CallFunction_0.then
+  then OUT  None
+  self IN  None -> K2Node_CreateWidget_4.ReturnValue
+  ZOrder IN 1 None
+K2Node_VariableSet_1 | Set PastToPresent? | 2085-2090?
+  execute IN  None -> K2Node_CreateWidget_4.then
+  then OUT  None -> K2Node_CallFunction_0.execute
+  PastToPresent? IN false None
+  Output_Get OUT false None
+  self IN  None -> K2Node_CreateWidget_4.ReturnValue
+K2Node_CallFunction_0 | Delay | necassary for widget variable to be read
+  execute IN  None -> K2Node_VariableSet_1.then
+  then OUT  None -> K2Node_CallFunction_142.execute
+  self IN  /Script/Engine.Default__KismetSystemLibrary
+  WorldContextObject IN  None
+  Duration IN 0.2 None
+  LatentInfo IN (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None
+EdGraphNode_Comment_0 | 2090-2085 | 2090-2085
+K2Node_CallMaterialParameterCollectionFunction_3 | Set Scalar Parameter Value | NPR
+  execute IN  None -> K2Node_CallMaterialParameterCollectionFunction_2.then
+  then OUT  None -> K2Node_CallMaterialParameterCollectionFunction_0.execute
+  self IN  /Script/Engine.Default__KismetMaterialLibrary
+  WorldContextObject IN  None
+  Collection IN  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor
+  ParameterName IN ColorContrastDf0 None
+  ParameterValue IN 0.400000 None
+K2Node_CallMaterialParameterCollectionFunction_0 | Set Scalar Parameter Value | NPR
+  execute IN  None -> K2Node_CallMaterialParameterCollectionFunction_3.then
+  then OUT  None -> K2Node_Knot_0.InputPin
+  self IN  /Script/Engine.Default__KismetMaterialLibrary
+  WorldContextObject IN  None
+  Collection IN  /Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor
+  ParameterName IN ColorSaturationDf1 None
+  ParameterValue IN 0.800000 None
+K2Node_Knot_0 | Reroute Node | 
+  InputPin IN  None -> K2Node_CallMaterialParameterCollectionFunction_0.then
+  OutputPin OUT  None -> K2Node_DynamicCast_1.execute

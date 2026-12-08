@@ -3,10 +3,8 @@
 #include "Combat/VTGCombatPresentation.h"
 #include "VTGActionHUD.generated.h"
 class UInputAction;
-class UAnimInstance;
-class UAnimMontage;
 class UCanvasPanel;
-class UProgressBar;
+class UTextBlock;
 UCLASS()
 class VERTIGO_API UVTGActionHUD : public UVTGPlayerHearts
 {
@@ -14,31 +12,29 @@ class VERTIGO_API UVTGActionHUD : public UVTGPlayerHearts
 public:
  UPROPERTY(EditDefaultsOnly, Category="Combat Hints") TObjectPtr<UInputAction> DodgeAction;
  UPROPERTY(EditDefaultsOnly, Category="Combat Hints") TObjectPtr<UInputAction> PunchAction;
+ /** The switch button, for the key shown on the weapon dial. */
+ UPROPERTY(EditDefaultsOnly, Category="Combat Hints") TObjectPtr<UInputAction> SwitchWeaponAction;
  void RefreshHints();
  void RefreshBloodOverlay(bool bInCombat);
- /** Presentation only: reads the authored finisher and existing movement/attack locks. */
- void RefreshRecovery(APawn* Pawn, float DeltaSeconds);
- UPROPERTY(EditDefaultsOnly, Category="Combat Hints")
- TSoftObjectPtr<UAnimMontage> RecoveryMontage = TSoftObjectPtr<UAnimMontage>(FSoftObjectPath(TEXT("/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage")));
+ /**
+  * The weapon dial, bottom left: every weapon she owns, the one in hand picked out, and the key that
+  * moves between them. Nothing but her fists owned and it is not drawn at all - it would be a dial
+  * with one position and a key that does nothing.
+  *
+  * It is built into this widget, so the story lock collapsing the HUD takes the dial with it and
+  * there is no second place that has to remember to hide it.
+  */
+ void RefreshWeapons(APawn* Pawn);
  FKey MappedKeyForAction(const UInputAction* Action) const;
  FText KeyForAction(const UInputAction* Action) const;
-protected:
- virtual void NativeDestruct() override;
 private:
- friend struct FVTGRecoveryHUDRegression;
- void EnsureRecoveryWidgets();
- void ShowRecovery(float Fraction, float Opacity);
- UAnimMontage* ResolveRecoveryMontage(APawn* Pawn) const;
- UFUNCTION() void RecoveryEnded(UAnimMontage* Montage, bool Interrupted);
- UFUNCTION() void RecoveryBlendingOut(UAnimMontage* Montage, bool Interrupted);
- UPROPERTY(Transient) TObjectPtr<UCanvasPanel> RecoveryBox;
- UPROPERTY(Transient) TObjectPtr<UProgressBar> RecoveryBar;
- TWeakObjectPtr<UAnimInstance> RecoveryAnim;
- UPROPERTY(Transient) TObjectPtr<UAnimMontage> TrackedRecoveryMontage;
- int32 RecoveryInstanceID = INDEX_NONE;
- float RecoveryStart = 0.f;
- float ReadyFlash = 0.f;
- bool bRecovering = false;
- bool bInterrupted = false;
- bool bPendingReady = false;
+ friend struct FVTGWeaponHUDRegression;
+ void EnsureWeaponWidgets();
+ /** One row per owned weapon, rebuilt only when the set of weapons or the one in hand changes. */
+ void BuildWeaponRows(const TArray<uint8>& Owned, uint8 Equipped, const class UEnum* Names);
+ UPROPERTY(Transient) TObjectPtr<UCanvasPanel> WeaponBox;
+ UPROPERTY(Transient) TArray<TObjectPtr<UTextBlock>> WeaponRows;
+ UPROPERTY(Transient) TObjectPtr<UTextBlock> WeaponHint;
+ TArray<uint8> ShownWeapons;
+ int32 ShownEquipped = INDEX_NONE;
 };

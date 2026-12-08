@@ -18,6 +18,33 @@ namespace
 	const TCHAR* const AutoSaveVariable = TEXT("VTG.AutoSaveInDevRuns");
 	const FName MainMenuSection(TEXT("VTGProject"));
 
+	const TCHAR* const ShowHitboxVariable = TEXT("VTG.ShowHitboxes");
+	const TCHAR* const HitboxKindsVariable = TEXT("VTG.ShowHitboxes.Kinds");
+	const TCHAR* const CombatCameraVariable = TEXT("VTG.CombatCamera");
+	const TCHAR* const CombatCameraArmVariable = TEXT("VTG.CombatCamera.Arm");
+
+	// Same shape as the autosave entry: looked up on use, never cached, so the menu owns no state.
+	IConsoleVariable* FindVariable(const TCHAR* Name)
+	{
+		return IConsoleManager::Get().FindConsoleVariable(Name);
+	}
+
+	// Hue, not brightness, is what tells these apart in the world; the labels say the same thing so
+	// a screenshot can be read without the menu open.
+	struct FHitboxKindEntry
+	{
+		int32 Bit;
+		const TCHAR* Id;
+		const TCHAR* Label;
+	};
+	const FHitboxKindEntry HitboxKinds[] = {
+		{0, TEXT("VTGHitboxPlayerAttack"), TEXT("Player attacks (green)")},
+		{1, TEXT("VTGHitboxEnemyAttack"), TEXT("Enemy attacks (red)")},
+		{2, TEXT("VTGHitboxHazard"), TEXT("Lingering hazards (yellow)")},
+		{3, TEXT("VTGHitboxContact"), TEXT("Bodies and contact (cyan)")},
+		{4, TEXT("VTGHitboxInvulnerable"), TEXT("Sa invulnerable (magenta)")},
+	};
+
 	// Looked up on use, never cached. The variable lives in the Vertigo runtime module as a file-static,
 	// so the console registry is the only way to reach it from here - which is the right coupling: this
 	// menu owns no state and cannot drift from what the console reports.
@@ -52,6 +79,70 @@ namespace
 				FCanExecuteAction::CreateStatic(&CanToggleAutoSave),
 				FIsActionChecked::CreateStatic(&IsAutoSaveEnabled)),
 			EUserInterfaceActionType::ToggleButton);
+
+		FToolMenuSection& Hitboxes = Menu->AddSection(TEXT("VTGHitboxes"), LOCTEXT("HitboxSection", "Combat Hitboxes"));
+		Hitboxes.AddMenuEntry(
+			TEXT("VTGShowHitboxes"),
+			LOCTEXT("ShowHitboxesLabel", "Show hitboxes"),
+			LOCTEXT("ShowHitboxesTooltip",
+				"On by default. Draws combat volumes in the world so they can be compared against the "
+				"effects that stand for them - a hitbox its VFX does not fill is a hitbox the player "
+				"cannot read, and that stays invisible until it is drawn.\n\n"
+				"Hue says what the volume is and to whom; a dim shape is armed or telegraphed, a bright "
+				"one is dealing damage this instant.\n\n"
+				"Console: VTG.ShowHitboxes. Shipping builds compile the drawing out entirely."),
+			FSlateIcon(),
+			FUIAction(
+				FExecuteAction::CreateLambda([] { SetHitboxesVisible(!AreHitboxesVisible()); }),
+				FCanExecuteAction::CreateStatic(&CanToggleHitboxes),
+				FIsActionChecked::CreateStatic(&AreHitboxesVisible)),
+			EUserInterfaceActionType::ToggleButton);
+		for (const FHitboxKindEntry& Kind : HitboxKinds)
+		{
+			const int32 Bit = Kind.Bit;
+			Hitboxes.AddMenuEntry(
+				FName(Kind.Id),
+				FText::FromString(Kind.Label),
+				LOCTEXT("HitboxKindTooltip", "Which kinds the overlay draws. Console: VTG.ShowHitboxes.Kinds, one bit each."),
+				FSlateIcon(),
+				FUIAction(
+					FExecuteAction::CreateLambda([Bit] { SetHitboxKindVisible(Bit, !IsHitboxKindVisible(Bit)); }),
+					FCanExecuteAction::CreateLambda([] { return CanToggleHitboxes() && AreHitboxesVisible(); }),
+					FIsActionChecked::CreateLambda([Bit] { return IsHitboxKindVisible(Bit); })),
+				EUserInterfaceActionType::ToggleButton);
+		}
+
+		FToolMenuSection& Cameras = Menu->AddSection(TEXT("VTGCombatCamera"), LOCTEXT("CameraSection", "Combat Camera"));
+		struct FCameraChoice
+		{
+			int32 Which;
+			const TCHAR* Id;
+			const TCHAR* Label;
+			const TCHAR* Tip;
+		};
+		const FCameraChoice Choices[] = {
+			{0, TEXT("VTGCombatCamera0"), TEXT("1 - over the shoulder (200)"),
+			 TEXT("In a fight: her Blueprint's own Action Cam - a 200cm arm with the over-the-shoulder offset.\n\n"
+			      "Out of a fight it is always the StoryMode camera (300, centred), whichever is picked here.")},
+			{1, TEXT("VTGCombatCamera1"), TEXT("2 - pulled back (550) - default"),
+			 TEXT("In a fight: the arm held at VTG.CombatCamera.Arm (550), still with the shoulder offset. "
+			      "This is what the game ships with.\n\nOut of a fight it eases back to the StoryMode camera "
+			      "(300, centred). Change the number at the console without leaving this setting.")},
+		};
+		for (const FCameraChoice& Choice : Choices)
+		{
+			const int32 Which = Choice.Which;
+			Cameras.AddMenuEntry(
+				FName(Choice.Id),
+				FText::FromString(Choice.Label),
+				FText::FromString(Choice.Tip),
+				FSlateIcon(),
+				FUIAction(
+					FExecuteAction::CreateLambda([Which] { SetCombatCamera(Which); }),
+					FCanExecuteAction::CreateStatic(&CanToggleCombatCamera),
+					FIsActionChecked::CreateLambda([Which] { return GetCombatCamera() == Which; })),
+				EUserInterfaceActionType::RadioButton);
+		}
 	}
 }
 
@@ -79,6 +170,83 @@ void SetAutoSaveEnabled(bool bEnabled)
 bool CanToggleAutoSave()
 {
 	return FindAutoSaveVariable() != nullptr;
+}
+
+bool AreHitboxesVisible()
+{
+	const IConsoleVariable* Variable = FindVariable(ShowHitboxVariable);
+	// Absent means the runtime module is not loaded yet, and the overlay's own default is on.
+	return !Variable || Variable->GetInt() != 0;
+}
+
+void SetHitboxesVisible(bool bVisible)
+{
+	if (IConsoleVariable* Variable = FindVariable(ShowHitboxVariable))
+	{
+		Variable->Set(bVisible ? 1 : 0, ECVF_SetByConsole);
+		if (!IsRunningCommandlet())
+		{
+			const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+			GConfig->SetBool(TEXT("Vertigo.Debug"), TEXT("ShowHitboxes"), bVisible, Preferences);
+			GConfig->Flush(false, Preferences);
+		}
+	}
+}
+
+bool IsHitboxKindVisible(int32 Kind)
+{
+	const IConsoleVariable* Variable = FindVariable(HitboxKindsVariable);
+	const int32 Mask = Variable ? Variable->GetInt() : 0x1f;
+	return (Mask & (1 << Kind)) != 0;
+}
+
+void SetHitboxKindVisible(int32 Kind, bool bVisible)
+{
+	IConsoleVariable* Variable = FindVariable(HitboxKindsVariable);
+	if (!Variable)
+	{
+		return;
+	}
+	const int32 Mask = bVisible ? (Variable->GetInt() | (1 << Kind)) : (Variable->GetInt() & ~(1 << Kind));
+	Variable->Set(Mask, ECVF_SetByConsole);
+	if (!IsRunningCommandlet())
+	{
+		const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+		GConfig->SetInt(TEXT("Vertigo.Debug"), TEXT("HitboxKinds"), Mask, Preferences);
+		GConfig->Flush(false, Preferences);
+	}
+}
+
+bool CanToggleHitboxes()
+{
+	return FindVariable(ShowHitboxVariable) != nullptr;
+}
+
+int32 GetCombatCamera()
+{
+	const IConsoleVariable* Variable = FindVariable(CombatCameraVariable);
+	// Absent means the runtime module is not loaded yet, and the camera's own default is the
+	// authored one.
+	return Variable ? Variable->GetInt() : 0;
+}
+
+void SetCombatCamera(int32 Which)
+{
+	if (IConsoleVariable* Variable = FindVariable(CombatCameraVariable))
+	{
+		Variable->Set(Which, ECVF_SetByConsole);
+		if (!IsRunningCommandlet())
+		{
+			const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
+			GConfig->SetInt(TEXT("Vertigo.Debug"), TEXT("CombatCamera"), Which, Preferences);
+			GConfig->Flush(false, Preferences);
+		}
+	}
+}
+
+bool CanToggleCombatCamera()
+{
+	return FindVariable(CombatCameraVariable) != nullptr;
 }
 
 void Register()
@@ -116,6 +284,15 @@ void Startup()
 	const FString Preferences=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Config/VertigoSaveTesting.ini"));
 	if (GConfig->GetBool(TEXT("Vertigo.SaveTesting"), TEXT("AutoSaveInDevRuns"), bEnabled, Preferences))
 		if (auto* Variable = FindAutoSaveVariable()) Variable->Set(bEnabled ? 1 : 0, ECVF_SetByProjectSetting);
+	int32 Kinds = 0;
+	if (GConfig->GetInt(TEXT("Vertigo.Debug"), TEXT("HitboxKinds"), Kinds, Preferences))
+		if (auto* Variable = FindVariable(HitboxKindsVariable)) Variable->Set(Kinds, ECVF_SetByProjectSetting);
+	bool bHitboxes = true;
+	if (GConfig->GetBool(TEXT("Vertigo.Debug"), TEXT("ShowHitboxes"), bHitboxes, Preferences))
+		if (auto* Variable = FindVariable(ShowHitboxVariable)) Variable->Set(bHitboxes ? 1 : 0, ECVF_SetByProjectSetting);
+	int32 Camera = 0;
+	if (GConfig->GetInt(TEXT("Vertigo.Debug"), TEXT("CombatCamera"), Camera, Preferences))
+		if (auto* Variable = FindVariable(CombatCameraVariable)) Variable->Set(Camera, ECVF_SetByProjectSetting);
 	StartupHandle = UToolMenus::RegisterStartupCallback(
 		FSimpleMulticastDelegate::FDelegate::CreateStatic(&Register));
 }

@@ -1,0 +1,29 @@
+{
+  "source": "E:\\SFX\\Lo-Fi Music Pack Vol. 2\\Lo-Fi Music Pack Vol. 2\\Joyride (RT 4.068)\\Lo-Fi Vol2 Joyride Main.wav",
+  "reference_samples_used": false,
+  "noise_filters": "apad=pad_len=1200,adeclick=w=20:o=75:t=12:b=1,afftdn=nr=8:nf=-52:nt=v:tn=1:fo=0.7:ad=0.9:gs=8,highpass=f=28:p=2,atrim=start_sample=1200:end_sample=4882556,asetpts=PTS-STARTPTS",
+  "versions": {
+    "Joyride_Clean_Only": {
+      "duration_seconds": 101.69491666666667,
+      "sample_rate": 48000,
+      "bit_depth": 24,
+      "integrated_lufs": -18.0,
+      "true_peak_dbtp": -3.97,
+      "stereo_correlation": 0.7440758635189952
+    },
+    "Joyride_Cold_Clean": {
+      "duration_seconds": 101.69491666666667,
+      "sample_rate": 48000,
+      "bit_depth": 24,
+      "integrated_lufs": -18.0,
+      "true_peak_dbtp": -3.51,
+      "stereo_correlation": 0.921768218315139
+    }
+  },
+  "cleaning_audit": {
+    "latency_compensated_samples": 1200,
+    "signal_difference_rms_dbfs_includes_filter_phase": -20.634246826171875,
+    "source_to_clean_correlation": 0.85666738965813,
+    "raw_rms_change_db": -0.1695239394903183
+  }
+}

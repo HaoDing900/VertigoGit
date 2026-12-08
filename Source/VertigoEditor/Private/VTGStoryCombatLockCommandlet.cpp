@@ -8,6 +8,7 @@
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "UObject/StructOnScope.h"
 
@@ -47,8 +48,10 @@ int32 UVTGStoryCombatLockCommandlet::Main(const FString&)
  PC->UnPossess(); // Test lock enforcement independently from local viewport/HUD creation.
  static_cast<UActorComponent*>(Presentation)->TickComponent(.016,LEVELTICK_All,nullptr);PC->Possess(Player);
  check(Enum->GetPropertyValue_InContainer(Player)==0 && !Ranged->GetEquippedItem() && !Flag(TEXT("InCombat")));
- auto* Combat=NewObject<UVTGCombatComponent>(Player);Player->AddInstanceComponent(Combat);
- check(!Combat->CanDoAction(EVTGCombatAction::Attack) && !Combat->CanDoAction(EVTGCombatAction::Fire) && Combat->CanDoAction(EVTGCombatAction::Move));
+ auto* Combat=Player->FindComponentByClass<UVTGCombatComponent>();
+ if(!Combat){Combat=NewObject<UVTGCombatComponent>(Player);Player->AddInstanceComponent(Combat);Combat->RegisterComponent();}
+ check(Combat->RequestAction(EVTGCombatAction::AttackLeft)==EVTGActionResult::Rejected && Combat->RequestAction(EVTGCombatAction::AttackRight)==EVTGActionResult::Rejected && Combat->RequestAction(EVTGCombatAction::Dodge)==EVTGActionResult::Rejected);
+ check(Player->GetCharacterMovement()->MovementMode!=MOVE_None);
  UE_LOG(LogTemp,Display,TEXT("PASS repeated enable preserves snapshot; re-equip/proximity suppressed; native combat gated without locking movement"));
  Set(TEXT("IsInCineCutscene_LockInput(NotWorkForMont)"),true);
  check(Manager->SetPlayerStoryCombatLock(false));check(!Presentation->IsStoryCombatLocked());

@@ -1,0 +1,2669 @@
+EventGraph / K2Node_CustomEvent_0 OnDialogueNode Started/Finished Playing - L2_Street_NPC_DialogueNode_NPC_9
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_DynamicCast_2.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_8 Get Actor Of Class
+  IN execute =  None -> 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_2.self, 
+EventGraph / K2Node_VariableGet_2 Get Player Pawn
+  OUT Player Pawn =  None -> 
+  IN self =  None -> K2Node_CallFunction_8.ReturnValue, 
+EventGraph / K2Node_DynamicCast_2 Cast To BP_Player_Sa
+  IN execute =  None -> K2Node_CustomEvent_0.then, 
+  OUT then =  None -> K2Node_VariableSet_3.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_13.ReturnValue, 
+  OUT AsBP Player Sa =  None -> K2Node_VariableSet_3.self, K2Node_CallFunction_12.self, K2Node_CallFunction_119.self, 
+  OUT bSuccess =  None -> 
+EventGraph / K2Node_VariableSet_3 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_DynamicCast_2.then, 
+  OUT then =  None -> K2Node_CallFunction_12.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_DynamicCast_2.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_12 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_3.then, 
+  OUT then =  None -> K2Node_CallFunction_119.execute, 
+  IN self =  None -> K2Node_DynamicCast_2.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_13 Get Player Pawn
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_2.Object, 
+EventGraph / K2Node_CallFunction_1 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_22.then, 
+  OUT then =  None -> K2Node_CallFunction_5.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_5.self, K2Node_VariableGet_49.self, 
+EventGraph / K2Node_CallFunction_5 L5 Lobby Complete Main Dialogue
+  IN execute =  None -> K2Node_CallFunction_1.then, 
+  OUT then =  None -> K2Node_CallFunction_117.execute, 
+  IN self =  None -> K2Node_CallFunction_1.ReturnValue, 
+EventGraph / K2Node_CustomEvent_3 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_199
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_DynamicCast_0.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_DynamicCast_0 Cast To BP_Player_Sa
+  IN execute =  None -> K2Node_CustomEvent_3.then, 
+  OUT then =  None -> K2Node_VariableSet_2.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_3.ReturnValue, 
+  OUT AsBP Player Sa =  None -> K2Node_VariableSet_2.self, K2Node_CallFunction_9.self, 
+  OUT bSuccess =  None -> 
+EventGraph / K2Node_VariableSet_2 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_DynamicCast_0.then, 
+  OUT then =  None -> K2Node_CallFunction_9.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_DynamicCast_0.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_9 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_2.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_DynamicCast_0.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_3 Get Player Pawn
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_0.Object, 
+EventGraph / K2Node_CustomEvent_4 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_212
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_10.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_10 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_4.then, 
+  OUT then =  None -> K2Node_VariableSet_0.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_1.self, 
+EventGraph / K2Node_VariableGet_1 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_VariableSet_0.self, K2Node_CallFunction_2.self, 
+  IN self =  None -> K2Node_CallFunction_10.ReturnValue, 
+EventGraph / K2Node_VariableSet_0 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_CallFunction_10.then, 
+  OUT then =  None -> K2Node_CallFunction_2.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_VariableGet_1.Player Pawn, 
+EventGraph / K2Node_CallFunction_2 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_0.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_1.Player Pawn, 
+EventGraph / EdGraphNode_Comment_7 Comment
+EventGraph / K2Node_CustomEvent_6 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_72
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_56.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_56 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_6.then, 
+  OUT then =  None -> K2Node_CallFunction_116.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_11.self, K2Node_VariableGet_48.self, 
+EventGraph / K2Node_CallFunction_11 L 5 IPHAProjection Appear
+  IN execute =  None -> K2Node_CallFunction_116.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_56.ReturnValue, 
+EventGraph / K2Node_CustomEvent_7 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_85
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_DynamicCast_3.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_DynamicCast_3 Cast To BP_Player_Sa
+  IN execute =  None -> K2Node_CustomEvent_7.then, 
+  OUT then =  None -> K2Node_VariableSet_4.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_29.ReturnValue, 
+  OUT AsBP Player Sa =  None -> K2Node_VariableSet_4.self, K2Node_CallFunction_28.self, K2Node_CallFunction_30.self, 
+  OUT bSuccess =  None -> 
+EventGraph / K2Node_VariableSet_4 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_DynamicCast_3.then, 
+  OUT then =  None -> K2Node_CallFunction_28.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_DynamicCast_3.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_28 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_4.then, 
+  OUT then =  None -> K2Node_CallFunction_31.execute, 
+  IN self =  None -> K2Node_DynamicCast_3.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_29 Get Player Pawn
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_3.Object, 
+EventGraph / K2Node_CallFunction_30 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_31.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_DynamicCast_3.AsBP Player Sa, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_6.Ulises, 
+EventGraph / K2Node_CallFunction_31 Get Actor Of Class
+  IN execute =  None -> K2Node_CallFunction_28.then, 
+  OUT then =  None -> K2Node_CallFunction_30.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_6.self, 
+EventGraph / K2Node_VariableGet_6 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_30.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_31.ReturnValue, 
+EventGraph / K2Node_CustomEvent_8 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_138
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_19.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_18 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_19.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_7.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_8.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_19 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_8.then, 
+  OUT then =  None -> K2Node_CallFunction_18.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_7.self, K2Node_VariableGet_8.self, 
+EventGraph / K2Node_VariableGet_9 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_80.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_76.ReturnValue, 
+EventGraph / K2Node_VariableGet_7 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_18.self, 
+  IN self =  None -> K2Node_CallFunction_19.ReturnValue, 
+EventGraph / K2Node_VariableGet_8 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_18.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_19.ReturnValue, 
+EventGraph / K2Node_CustomEvent_9 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_11
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_76.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_80 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_76.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_25.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_9.Ulises, 
+EventGraph / K2Node_CallFunction_76 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_9.then, K2Node_CustomEvent_36.then, 
+  OUT then =  None -> K2Node_CallFunction_80.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_25.self, K2Node_VariableGet_9.self, 
+EventGraph / K2Node_VariableGet_25 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_80.self, 
+  IN self =  None -> K2Node_CallFunction_76.ReturnValue, 
+EventGraph / K2Node_CustomEvent_12 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_31
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_87.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_26 L5 Room Temp IPHAleaves
+  IN execute =  None -> K2Node_CallFunction_41.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_41.ReturnValue, 
+EventGraph / K2Node_CallFunction_87 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_12.then, 
+  OUT then =  None -> K2Node_VariableSet_8.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_86.self, K2Node_VariableSet_8.self, 
+EventGraph / K2Node_CustomEvent_2 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_52
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_67.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / EdGraphNode_Comment_0 Comment
+EventGraph / K2Node_CustomEvent_5 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_233
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_DynamicCast_1.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_DynamicCast_1 Cast To BP_Player_Sa
+  IN execute =  None -> K2Node_CustomEvent_5.then, 
+  OUT then =  None -> K2Node_VariableSet_6.execute, 
+  OUT CastFailed =  None -> 
+  IN Object =  None -> K2Node_CallFunction_7.ReturnValue, 
+  OUT AsBP Player Sa =  None -> K2Node_VariableSet_6.self, K2Node_CallFunction_61.self, 
+  OUT bSuccess =  None -> 
+EventGraph / K2Node_VariableSet_6 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_DynamicCast_1.then, 
+  OUT then =  None -> K2Node_CallFunction_61.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_DynamicCast_1.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_61 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_6.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_DynamicCast_1.AsBP Player Sa, 
+EventGraph / K2Node_CallFunction_7 Get Player Pawn
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN PlayerIndex = 0 None -> 
+  OUT ReturnValue =  None -> K2Node_DynamicCast_1.Object, 
+EventGraph / K2Node_CustomEvent_13 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_344
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_34.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_34 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_13.then, 
+  OUT then =  None -> K2Node_CallFunction_33.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_33.self, 
+EventGraph / K2Node_CallFunction_33 L5 Play PTSDFlash Back
+  IN execute =  None -> K2Node_CallFunction_34.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_34.ReturnValue, 
+EventGraph / K2Node_CustomEvent_14 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_244
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_89.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_89 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_14.then, K2Node_CustomEvent_54.then, 
+  OUT then =  None -> K2Node_CallFunction_35.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_34.self, K2Node_VariableGet_12.self, 
+EventGraph / K2Node_VariableGet_34 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_35.self, 
+  IN self =  None -> K2Node_CallFunction_89.ReturnValue, 
+EventGraph / K2Node_CallFunction_35 Look At
+  IN execute =  None -> K2Node_CallFunction_89.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_34.Ulises, 
+  IN LookAtTarget =  None -> K2Node_VariableGet_12.Player Pawn, 
+EventGraph / K2Node_VariableGet_12 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_35.LookAtTarget, 
+  IN self =  None -> K2Node_CallFunction_89.ReturnValue, 
+EventGraph / EdGraphNode_Comment_19 Comment
+EventGraph / K2Node_CustomEvent_15 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_253
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_39.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_39 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_15.then, 
+  OUT then =  None -> K2Node_CallFunction_37.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_37.self, K2Node_VariableGet_18.self, 
+EventGraph / K2Node_CallFunction_37 L5 Room Temp IPHAReturns
+  IN execute =  None -> K2Node_CallFunction_39.then, 
+  OUT then =  None -> K2Node_CallFunction_38.execute, 
+  IN self =  None -> K2Node_CallFunction_39.ReturnValue, 
+EventGraph / K2Node_VariableGet_18 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_38.self, 
+  IN self =  None -> K2Node_CallFunction_39.ReturnValue, 
+EventGraph / K2Node_CallFunction_38 Stop Look
+  IN execute =  None -> K2Node_CallFunction_37.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_18.Ulises, 
+EventGraph / K2Node_CustomEvent_17 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_265
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_85.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_85 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_17.then, K2Node_CustomEvent_51.then, 
+  OUT then =  None -> K2Node_CallFunction_93.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_19.self, K2Node_VariableGet_36.self, 
+EventGraph / K2Node_VariableGet_19 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_93.self, 
+  IN self =  None -> K2Node_CallFunction_85.ReturnValue, 
+EventGraph / K2Node_CallFunction_93 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_85.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_19.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_36.Ulises, 
+EventGraph / K2Node_VariableGet_36 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_93.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_85.ReturnValue, 
+EventGraph / K2Node_CallFunction_46 Get Actor Of Class
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_CallFunction_43.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_20.self, K2Node_CallFunction_45.self, 
+EventGraph / K2Node_VariableGet_20 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_43.self, 
+  IN self =  None -> K2Node_CallFunction_46.ReturnValue, 
+EventGraph / K2Node_CallFunction_43 Stop Look
+  IN execute =  None -> K2Node_CallFunction_46.then, 
+  OUT then =  None -> K2Node_CallFunction_44.execute, 
+  IN self =  None -> K2Node_VariableGet_20.Player Pawn, 
+EventGraph / K2Node_CallFunction_44 Delay
+  IN execute =  None -> K2Node_CallFunction_43.then, 
+  OUT then =  None -> K2Node_CallFunction_45.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.500000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CallFunction_45 L5 Investigation Conclusion Corridor
+  IN execute =  None -> K2Node_CallFunction_44.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_46.ReturnValue, 
+EventGraph / K2Node_CustomEvent_18 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_310
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_94 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_73.then, 
+  OUT then =  None -> K2Node_CallFunction_55.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_124.self, K2Node_CallFunction_55.self, 
+EventGraph / K2Node_VariableGet_21 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_47.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_47 Terminal Anm to Open
+  IN execute =  None -> 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_21.Player Pawn, 
+EventGraph / K2Node_CustomEvent_19 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_311
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_VariableGet_22 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_49.self, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_49 Terminal Anm Stay Open
+  IN execute =  None -> 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_22.Player Pawn, 
+EventGraph / K2Node_CustomEvent_20 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_328
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_59 Get Actor Of Class
+  IN execute =  None -> 
+  OUT then =  None -> K2Node_CallFunction_51.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_23.self, 
+EventGraph / K2Node_VariableGet_23 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_51.self, 
+  IN self =  None -> K2Node_CallFunction_59.ReturnValue, 
+EventGraph / K2Node_CallFunction_51 Terminal Anm to Close
+  IN execute =  None -> K2Node_CallFunction_59.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_23.Player Pawn, 
+EventGraph / K2Node_CustomEvent_21 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_342
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_48.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / EdGraphNode_Comment_21 Comment
+EventGraph / K2Node_CustomEvent_22 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_349
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_1.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_1 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_84
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_32.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_32 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_1.then, 
+  OUT then =  None -> K2Node_CallFunction_53.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_53.self, 
+EventGraph / K2Node_CallFunction_53 L5 Clinic Note
+  IN execute =  None -> K2Node_CallFunction_32.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_32.ReturnValue, 
+EventGraph / K2Node_CustomEvent_23 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_220
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_4.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_4 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_23.then, 
+  OUT then =  None -> K2Node_CallFunction_57.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_13.self, 
+EventGraph / K2Node_VariableGet_13 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_57.self, 
+  IN self =  None -> K2Node_CallFunction_4.ReturnValue, 
+EventGraph / K2Node_CallFunction_57 Turn Visible
+  IN execute =  None -> K2Node_CallFunction_4.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_13.Player Pawn, 
+EventGraph / K2Node_CustomEvent_25 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_75
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_24.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_VariableSet_1 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_CallFunction_24.then, 
+  OUT then =  None -> K2Node_CallFunction_6.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_VariableGet_15.Player Pawn, 
+EventGraph / K2Node_CallFunction_6 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_1.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_15.Player Pawn, 
+EventGraph / K2Node_CallFunction_24 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_25.then, K2Node_CustomEvent_26.then, K2Node_CustomEvent_27.then, 
+  OUT then =  None -> K2Node_VariableSet_1.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_15.self, 
+EventGraph / K2Node_VariableGet_15 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_VariableSet_1.self, K2Node_CallFunction_6.self, 
+  IN self =  None -> K2Node_CallFunction_24.ReturnValue, 
+EventGraph / K2Node_CustomEvent_26 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_130
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_24.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_27 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_166
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_24.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / EdGraphNode_Comment_2 Comment
+EventGraph / K2Node_CustomEvent_28 OnDialogueNode Started/Finished Playing - L5Clinic_AfterExploreUlises
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_75.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_75 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_28.then, K2Node_CustomEvent_34.then, 
+  OUT then =  None -> K2Node_VariableSet_5.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_31.self, K2Node_VariableGet_24.self, 
+EventGraph / K2Node_VariableGet_31 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_VariableSet_5.self, K2Node_CallFunction_63.self, K2Node_CallFunction_64.LookAtTarget, K2Node_CallFunction_121.self, 
+  IN self =  None -> K2Node_CallFunction_75.ReturnValue, 
+EventGraph / K2Node_VariableSet_5 Set DialogueStyle Story or Action or Cine
+  IN execute =  None -> K2Node_CallFunction_75.then, 
+  OUT then =  None -> K2Node_CallFunction_63.execute, 
+  IN DialogueStyle Story or Action or Cine = Story None -> 
+  OUT Output_Get = None None -> 
+  IN self =  None -> K2Node_VariableGet_31.Player Pawn, 
+EventGraph / K2Node_CallFunction_63 Dialogue Style Change
+  IN execute =  None -> K2Node_VariableSet_5.then, 
+  OUT then =  None -> K2Node_CallFunction_64.execute, 
+  IN self =  None -> K2Node_VariableGet_31.Player Pawn, 
+EventGraph / K2Node_CustomEvent_30 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_59
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_27.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_27 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_30.then, 
+  OUT then =  None -> K2Node_CallFunction_22.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_4.self, 
+EventGraph / K2Node_VariableGet_4 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_22.self, 
+  IN self =  None -> K2Node_CallFunction_27.ReturnValue, 
+EventGraph / K2Node_CallFunction_22 Open Projection
+  IN execute =  None -> K2Node_CallFunction_27.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_4.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_32 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_64
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_52.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_52 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_32.then, 
+  OUT then =  None -> K2Node_CallFunction_62.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_50.self, 
+EventGraph / K2Node_VariableGet_50 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_62.self, 
+  IN self =  None -> K2Node_CallFunction_52.ReturnValue, 
+EventGraph / K2Node_CallFunction_62 Turn Off Projection
+  IN execute =  None -> K2Node_CallFunction_52.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_50.IPHA_Drone, 
+EventGraph / K2Node_VariableGet_24 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_64.self, K2Node_CallFunction_121.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_75.ReturnValue, 
+EventGraph / K2Node_CallFunction_64 Look At
+  IN execute =  None -> K2Node_CallFunction_63.then, 
+  OUT then =  None -> K2Node_CallFunction_121.execute, 
+  IN self =  None -> K2Node_VariableGet_24.Ulises, 
+  IN LookAtTarget =  None -> K2Node_VariableGet_31.Player Pawn, 
+EventGraph / K2Node_CustomEvent_33 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_216
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_71.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_VariableGet_26 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_21.LookAtTarget, K2Node_CallFunction_58.self, 
+  IN self =  None -> K2Node_CallFunction_71.ReturnValue, 
+EventGraph / K2Node_VariableGet_3 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_21.self, 
+  IN self =  None -> K2Node_CallFunction_71.ReturnValue, 
+EventGraph / K2Node_CallFunction_58 Dialogue Style Change
+  IN execute =  None -> K2Node_CallFunction_71.then, 
+  OUT then =  None -> K2Node_CallFunction_21.execute, 
+  IN self =  None -> K2Node_VariableGet_26.Player Pawn, 
+EventGraph / K2Node_CallFunction_21 Look At
+  IN execute =  None -> K2Node_CallFunction_58.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_3.Ulises, 
+  IN LookAtTarget =  None -> K2Node_VariableGet_26.Player Pawn, 
+EventGraph / K2Node_CallFunction_71 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_33.then, 
+  OUT then =  None -> K2Node_CallFunction_58.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_26.self, K2Node_VariableGet_3.self, 
+EventGraph / K2Node_CustomEvent_34 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_4
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_75.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_36 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_171
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_76.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_37 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_173
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_67.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_67 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_37.then, K2Node_CustomEvent_2.then, 
+  OUT then =  None -> K2Node_CallFunction_66.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_17.self, 
+EventGraph / K2Node_VariableGet_17 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_66.self, 
+  IN self =  None -> K2Node_CallFunction_67.ReturnValue, 
+EventGraph / K2Node_CallFunction_66 Stop Look
+  IN execute =  None -> K2Node_CallFunction_67.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_17.Player Pawn, 
+EventGraph / K2Node_CustomEvent_39 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_254
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_69.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_69 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_39.then, 
+  OUT then =  None -> K2Node_CallFunction_102.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_28.self, 
+EventGraph / K2Node_VariableGet_28 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_68.self, K2Node_CallFunction_102.self, 
+  IN self =  None -> K2Node_CallFunction_69.ReturnValue, 
+EventGraph / K2Node_CallFunction_68 Open Scan
+  IN execute =  None -> K2Node_CallFunction_79.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_28.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_36 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_48.then, K2Node_CustomEvent_60.then, 
+  OUT then =  None -> K2Node_CallFunction_70.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_27.self, 
+EventGraph / K2Node_VariableGet_27 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_70.self, 
+  IN self =  None -> K2Node_CallFunction_36.ReturnValue, 
+EventGraph / K2Node_CallFunction_70 Turn Off Scan
+  IN execute =  None -> K2Node_CallFunction_36.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_27.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_44 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_97
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_73.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_73 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_44.then, 
+  OUT then =  None -> K2Node_VariableSet_7.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_30.self, 
+EventGraph / K2Node_VariableGet_30 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_72.self, K2Node_VariableSet_7.self, 
+  IN self =  None -> K2Node_CallFunction_73.ReturnValue, 
+EventGraph / K2Node_CallFunction_72 Open Projection
+  IN execute =  None -> K2Node_VariableSet_7.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_30.IPHA_Drone, 
+EventGraph / K2Node_VariableSet_7 Set Projection Image
+  IN execute =  None -> K2Node_CallFunction_73.then, 
+  OUT then =  None -> K2Node_CallFunction_72.execute, 
+  IN Projection Image =  /Game/Characters/Drone_IPHA/Projection/HPLC_chromatogram.HPLC_chromatogram -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_VariableGet_30.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_20 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_49.then, 
+  OUT then =  None -> K2Node_CallFunction_74.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_29.self, 
+EventGraph / K2Node_VariableGet_29 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_74.self, 
+  IN self =  None -> K2Node_CallFunction_20.ReturnValue, 
+EventGraph / K2Node_CallFunction_74 Turn Off Projection
+  IN execute =  None -> K2Node_CallFunction_20.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_29.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_46 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_238
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_17.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_17 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_46.then, 
+  OUT then =  None -> K2Node_CallFunction_123.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_78.self, K2Node_CallFunction_123.self, 
+EventGraph / K2Node_CallFunction_78 L5 Hide Sa Pand Use Cine
+  IN execute =  None -> K2Node_CallFunction_123.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_17.ReturnValue, 
+EventGraph / K2Node_CallFunction_79 Delay
+  IN execute =  None -> K2Node_CallFunction_102.then, 
+  OUT then =  None -> K2Node_CallFunction_68.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 3.000000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CustomEvent_48 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_260
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_36.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_24 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_135
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_81.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_81 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_24.then, K2Node_CustomEvent_50.then, 
+  OUT then =  None -> K2Node_CallFunction_88.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_33.self, 
+EventGraph / K2Node_VariableGet_33 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_82.self, K2Node_CallFunction_88.self, 
+  IN self =  None -> K2Node_CallFunction_81.ReturnValue, 
+EventGraph / K2Node_CallFunction_82 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_88.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_33.IPHA_Drone, 
+  IN NewLocation = -146.819199,-391.263611,226.149170 None -> 
+  IN NewRotation = 0.000000,96.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CustomEvent_42 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_6
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_23.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_23 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_42.then, 
+  OUT then =  None -> K2Node_CallFunction_14.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_5.self, K2Node_VariableGet_32.self, 
+EventGraph / K2Node_VariableGet_5 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_14.self, 
+  IN self =  None -> K2Node_CallFunction_23.ReturnValue, 
+EventGraph / K2Node_CallFunction_14 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_23.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_5.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_32.IPHA_Drone, 
+EventGraph / K2Node_VariableGet_32 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_14.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_23.ReturnValue, 
+EventGraph / K2Node_CustomEvent_43 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_16
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_16.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_16 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_43.then, 
+  OUT then =  None -> K2Node_CallFunction_60.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_10.self, 
+EventGraph / K2Node_VariableGet_10 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_60.self, K2Node_CallFunction_84.self, 
+  IN self =  None -> K2Node_CallFunction_16.ReturnValue, 
+EventGraph / K2Node_CallFunction_60 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_16.then, 
+  OUT then =  None -> K2Node_CallFunction_84.execute, 
+  IN self =  None -> K2Node_VariableGet_10.IPHA_Drone, 
+  IN NewLocation = -75.479530,-383.745972,250.744583 None -> 
+  IN NewRotation = 0.000000,243.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CustomEvent_49 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_118
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_20.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_84 Open Scan
+  IN execute =  None -> K2Node_CallFunction_60.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_10.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_50 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_18
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_81.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_86 Fade 2s Add Delay After
+  IN execute =  None -> K2Node_VariableSet_8.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_87.ReturnValue, 
+EventGraph / K2Node_VariableSet_8 Set FadeWBP_Time Before Kill
+  IN execute =  None -> K2Node_CallFunction_87.then, 
+  OUT then =  None -> K2Node_CallFunction_86.execute, 
+  IN FadeWBP_Time Before Kill = 1.000000 None -> 
+  OUT Output_Get = 0.0 None -> 
+  IN self =  None -> K2Node_CallFunction_87.ReturnValue, 
+EventGraph / K2Node_CustomEvent_51 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_33
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_85.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_41 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_69.then, 
+  OUT then =  None -> K2Node_CallFunction_26.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_26.self, 
+EventGraph / K2Node_CallFunction_88 Cine Turnoff Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_81.then, 
+  OUT then =  None -> K2Node_CallFunction_82.execute, 
+  IN self =  None -> K2Node_VariableGet_33.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_53 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_12
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_25.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_25 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_53.then, 
+  OUT then =  None -> K2Node_CallFunction_90.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_16.self, 
+EventGraph / K2Node_VariableGet_16 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_90.self, 
+  IN self =  None -> K2Node_CallFunction_25.ReturnValue, 
+EventGraph / K2Node_CallFunction_90 Stop Look
+  IN execute =  None -> K2Node_CallFunction_25.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_16.Ulises, 
+EventGraph / K2Node_CustomEvent_54 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_240
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_89.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_55 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_259
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_104.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_104 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_55.then, 
+  OUT then =  None -> K2Node_CallFunction_92.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_14.self, K2Node_VariableGet_37.self, 
+EventGraph / K2Node_VariableGet_14 Get Ulises
+  OUT Ulises =  None -> K2Node_CallFunction_92.self, 
+  IN self =  None -> K2Node_CallFunction_104.ReturnValue, 
+EventGraph / K2Node_VariableGet_37 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_92.LookAtTarget, 
+  IN self =  None -> K2Node_CallFunction_104.ReturnValue, 
+EventGraph / K2Node_CallFunction_92 Look At
+  IN execute =  None -> K2Node_CallFunction_104.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_14.Ulises, 
+  IN LookAtTarget =  None -> K2Node_VariableGet_37.IPHA_Drone, 
+EventGraph / EdGraphNode_Comment_4 Comment
+EventGraph / K2Node_CustomEvent_56 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_281
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_96.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_96 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_56.then, 
+  OUT then =  None -> K2Node_CallFunction_101.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_39.self, 
+EventGraph / K2Node_VariableGet_39 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_95.self, K2Node_CallFunction_99.self, K2Node_CallFunction_101.self, 
+  IN self =  None -> K2Node_CallFunction_96.ReturnValue, 
+EventGraph / K2Node_CallFunction_95 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_99.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_39.IPHA_Drone, 
+  IN NewLocation = 573.050842,3.524159,229.878128 None -> 
+  IN NewRotation = 0.000000,181.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_112 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_57.then, K2Node_ExecutionSequence_0.then_0, 
+  OUT then =  None -> K2Node_CallFunction_83.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_44.self, 
+EventGraph / K2Node_VariableGet_44 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_VariableGet_45.self, K2Node_CallFunction_100.self, K2Node_CallFunction_83.self, 
+  IN self =  None -> K2Node_CallFunction_112.ReturnValue, 
+EventGraph / K2Node_CallFunction_110 Move Component To
+  IN Move =  None -> K2Node_CallFunction_111.then, 
+  IN Stop =  None -> 
+  IN Return =  None -> 
+  OUT then =  None -> K2Node_CallFunction_100.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Component =  None -> K2Node_VariableGet_45.RootComponent, 
+  IN TargetRelativeLocation = 573.050842,93.114842,250.744609 None -> 
+  IN TargetRelativeRotation = 0.000000,181.000000,0.000000 None -> 
+  IN bEaseOut = true None -> 
+  IN bEaseIn = true None -> 
+  IN OverTime = 1.000000 None -> 
+  IN bForceShortestRotationPath = false None -> 
+  IN MoveAction = Move None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_VariableGet_45 Get RootComponent
+  OUT RootComponent =  None -> K2Node_CallFunction_110.Component, 
+  IN self =  None -> K2Node_VariableGet_44.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_57 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_302
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_112.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_99 Drone Red Lens
+  IN execute =  None -> K2Node_CallFunction_101.then, 
+  OUT then =  None -> K2Node_CallFunction_95.execute, 
+  IN self =  None -> K2Node_VariableGet_39.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_100 Drone Blue Lens
+  IN execute =  None -> K2Node_CallFunction_110.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_44.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_102 Gameplay Turn on Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_69.then, 
+  OUT then =  None -> K2Node_CallFunction_79.execute, 
+  IN self =  None -> K2Node_VariableGet_28.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_101 Gameplay Turn on Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_96.then, 
+  OUT then =  None -> K2Node_CallFunction_99.execute, 
+  IN self =  None -> K2Node_VariableGet_39.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_59 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_174
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_105.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_103 L5 Disable Ulises Interaction Icon
+  IN execute =  None -> K2Node_CallFunction_105.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_105.ReturnValue, 
+EventGraph / K2Node_CallFunction_105 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_59.then, 
+  OUT then =  None -> K2Node_CallFunction_103.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_103.self, 
+EventGraph / K2Node_CustomEvent_60 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_20
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_36.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_61 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_356
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_54.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_54 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_61.then, K2Node_CustomEvent_62.then, 
+  OUT then =  None -> K2Node_CallFunction_107.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_42.self, 
+EventGraph / K2Node_VariableGet_42 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_107.self, 
+  IN self =  None -> K2Node_CallFunction_54.ReturnValue, 
+EventGraph / K2Node_CallFunction_107 Stop Anim Montage
+  IN execute =  None -> K2Node_CallFunction_54.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_42.Player Pawn, 
+  IN AnimMontage =  None -> 
+EventGraph / K2Node_CustomEvent_62 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_146
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_54.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / EdGraphNode_Comment_1 Comment
+EventGraph / K2Node_CustomEvent_63 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_332
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_97.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_97 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_63.then, 
+  OUT then =  None -> K2Node_VariableSet_9.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_43.self, 
+EventGraph / K2Node_VariableGet_43 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_VariableSet_9.self, K2Node_CallFunction_65.self, 
+  IN self =  None -> K2Node_CallFunction_97.ReturnValue, 
+EventGraph / K2Node_VariableSet_9 Set Projection Image
+  IN execute =  None -> K2Node_CallFunction_97.then, 
+  OUT then =  None -> K2Node_CallFunction_65.execute, 
+  IN Projection Image =  /Game/Characters/Drone_IPHA/Projection/L5_FactoryMap.L5_FactoryMap -> 
+  OUT Output_Get =  None -> 
+  IN self =  None -> K2Node_VariableGet_43.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_65 Open Projection
+  IN execute =  None -> K2Node_VariableSet_9.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_43.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_83 Gameplay Turn on Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_112.then, 
+  OUT then =  None -> K2Node_CallFunction_111.execute, 
+  IN self =  None -> K2Node_VariableGet_44.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_64 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_268
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_91.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_91 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_64.then, 
+  OUT then =  None -> K2Node_CallFunction_40.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_35.self, K2Node_VariableGet_41.self, 
+EventGraph / K2Node_VariableGet_35 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_40.self, 
+  IN self =  None -> K2Node_CallFunction_91.ReturnValue, 
+EventGraph / K2Node_CallFunction_40 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_91.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_35.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_41.IPHA_Drone, 
+EventGraph / K2Node_VariableGet_41 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_40.TargetToLookAt, 
+  IN self =  None -> K2Node_CallFunction_91.ReturnValue, 
+EventGraph / K2Node_CustomEvent_65 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_339
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_0.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_0 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_65.then, 
+  OUT then =  None -> K2Node_CallFunction_98.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_11.self, 
+EventGraph / K2Node_VariableGet_11 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_98.self, K2Node_VariableGet_46.self, 
+  IN self =  None -> K2Node_CallFunction_0.ReturnValue, 
+EventGraph / K2Node_CallFunction_98 Turn Off Projection
+  IN execute =  None -> K2Node_CallFunction_0.then, 
+  OUT then =  None -> K2Node_Knot_0.InputPin, 
+  IN self =  None -> K2Node_VariableGet_11.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_66 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_331
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_114.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_114 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_66.then, 
+  OUT then =  None -> K2Node_CallFunction_MoveComponentTo.Move, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_38.self, 
+EventGraph / K2Node_VariableGet_38 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_VariableGet_40.self, 
+  IN self =  None -> K2Node_CallFunction_114.ReturnValue, 
+EventGraph / K2Node_VariableGet_40 Get RootComponent
+  OUT RootComponent =  None -> K2Node_CallFunction_MoveComponentTo.Component, 
+  IN self =  None -> K2Node_VariableGet_38.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_MoveComponentTo Move Component To
+  IN Move =  None -> K2Node_CallFunction_114.then, 
+  IN Stop =  None -> 
+  IN Return =  None -> 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Component =  None -> K2Node_VariableGet_40.RootComponent, 
+  IN TargetRelativeLocation = 575.958310,224.337898,250.744609 None -> 
+  IN TargetRelativeRotation = 0.000000,225.000000,0.000000 None -> 
+  IN bEaseOut = true None -> 
+  IN bEaseIn = true None -> 
+  IN OverTime = 1.000000 None -> 
+  IN bForceShortestRotationPath = false None -> 
+  IN MoveAction = Move None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CustomEvent_67 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_309
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_ExecutionSequence_0.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_111 Delay
+  IN execute =  None -> K2Node_CallFunction_83.then, 
+  OUT then =  None -> K2Node_CallFunction_110.Move, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.500000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_Knot_0 Reroute Node
+  IN InputPin =  None -> K2Node_CallFunction_98.then, 
+  OUT OutputPin =  None -> K2Node_CallFunction_109.execute, 
+EventGraph / K2Node_VariableGet_46 Get RootComponent
+  OUT RootComponent =  None -> K2Node_CallFunction_108.Component, 
+  IN self =  None -> K2Node_VariableGet_11.IPHA_Drone, 
+EventGraph / K2Node_CallFunction_108 Move Component To
+  IN Move =  None -> K2Node_CallFunction_109.then, 
+  IN Stop =  None -> 
+  IN Return =  None -> 
+  OUT then =  None -> 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN Component =  None -> K2Node_VariableGet_46.RootComponent, 
+  IN TargetRelativeLocation = 573.050842,93.114842,250.744609 None -> 
+  IN TargetRelativeRotation = 0.000000,181.000000,0.000000 None -> 
+  IN bEaseOut = true None -> 
+  IN bEaseIn = true None -> 
+  IN OverTime = 1.000000 None -> 
+  IN bForceShortestRotationPath = false None -> 
+  IN MoveAction = Move None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CallFunction_109 Delay
+  IN execute =  None -> K2Node_Knot_0.OutputPin, 
+  OUT then =  None -> K2Node_CallFunction_108.Move, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.500000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_ExecutionSequence_0 Sequence
+  IN execute =  None -> K2Node_CustomEvent_67.then, 
+  OUT then_0 =  None -> K2Node_CallFunction_112.execute, 
+  OUT then_1 =  None -> K2Node_CallFunction_106.execute, 
+EventGraph / K2Node_CallFunction_106 Get Actor Of Class
+  IN execute =  None -> K2Node_ExecutionSequence_0.then_1, 
+  OUT then =  None -> K2Node_CallFunction_113.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_47.self, 
+EventGraph / K2Node_VariableGet_47 Get Player Pawn
+  OUT Player Pawn =  None -> K2Node_CallFunction_113.self, 
+  IN self =  None -> K2Node_CallFunction_106.ReturnValue, 
+EventGraph / K2Node_CallFunction_113 Stop Anim Montage
+  IN execute =  None -> K2Node_CallFunction_106.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_47.Player Pawn, 
+  IN AnimMontage =  None -> 
+EventGraph / K2Node_CallFunction_48 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_21.then, K2Node_CustomEvent_29.then, 
+  OUT then =  None -> K2Node_CallFunction_115.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_115.self, 
+EventGraph / K2Node_CallFunction_115 L5 Go to Next Map
+  IN execute =  None -> K2Node_CallFunction_48.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_48.ReturnValue, 
+EventGraph / K2Node_VariableGet_48 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_116.self, 
+  IN self =  None -> K2Node_CallFunction_56.ReturnValue, 
+EventGraph / K2Node_CallFunction_116 Cine Turnoff Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_56.then, 
+  OUT then =  None -> K2Node_CallFunction_11.execute, 
+  IN self =  None -> K2Node_VariableGet_48.IPHA_Drone, 
+EventGraph / K2Node_VariableGet_49 Get IPHA_Drone
+  OUT IPHA_Drone =  None -> K2Node_CallFunction_117.self, 
+  IN self =  None -> K2Node_CallFunction_1.ReturnValue, 
+EventGraph / K2Node_CallFunction_117 Gameplay Turn on Capsule Collision
+  IN execute =  None -> K2Node_CallFunction_5.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_49.IPHA_Drone, 
+EventGraph / K2Node_CustomEvent_68 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_73
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_15.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_15 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_68.then, 
+  OUT then =  None -> K2Node_CallFunction_118.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_VariableGet_51.self, 
+EventGraph / K2Node_VariableGet_51 Get Projection_Philip
+  OUT Projection_Philip =  None -> K2Node_CallFunction_118.self, K2Node_CallFunction_120.self, 
+  IN self =  None -> K2Node_CallFunction_15.ReturnValue, 
+EventGraph / K2Node_CallFunction_118 Set Actor Hidden In Game
+  IN execute =  None -> K2Node_CallFunction_15.then, 
+  OUT then =  None -> K2Node_CallFunction_120.execute, 
+  IN self =  None -> K2Node_VariableGet_51.Projection_Philip, 
+  IN bNewHidden = false None -> 
+EventGraph / K2Node_CallFunction_119 Set Actor Rotation
+  IN execute =  None -> K2Node_CallFunction_12.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_DynamicCast_2.AsBP Player Sa, 
+  IN NewRotation = 0.000000,14.000000,0.000000 None -> 
+  IN bTeleportPhysics = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_120 Set Actor Location And Rotation
+  IN execute =  None -> K2Node_CallFunction_118.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_51.Projection_Philip, 
+  IN NewLocation = -190.258865,1809.818237,255.878174 None -> 
+  IN NewRotation = 0.000000,245.000000,0.000000 None -> 
+  IN bSweep = false None -> 
+  OUT SweepHitResult =  None -> 
+  IN bTeleport = false None -> 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_121 Look at Interest Point
+  IN execute =  None -> K2Node_CallFunction_64.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_VariableGet_31.Player Pawn, 
+  IN TargetToLookAt =  None -> K2Node_VariableGet_24.Ulises, 
+EventGraph / K2Node_CustomEvent_69 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_30
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_41.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_123 Lock Camera by ID
+  IN execute =  None -> K2Node_CallFunction_17.then, 
+  OUT then =  None -> K2Node_CallFunction_78.execute, 
+  IN self =  None -> K2Node_CallFunction_17.ReturnValue, 
+  IN CameraID = L5_ClinicExam4 None -> 
+EventGraph / K2Node_CustomEvent_73 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_348
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_94.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_124 L5 Investigation Conclusion Corridor
+  IN execute =  None -> K2Node_CallFunction_125.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_94.ReturnValue, 
+EventGraph / K2Node_CallFunction_125 Delay
+  IN execute =  None -> K2Node_CallFunction_55.then, 
+  OUT then =  None -> K2Node_CallFunction_124.execute, 
+  IN self =  /Script/Engine.Default__KismetSystemLibrary -> 
+  IN WorldContextObject =  None -> 
+  IN Duration = 0.500000 None -> 
+  IN LatentInfo = (Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None) None -> 
+EventGraph / K2Node_CustomEvent_16 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_32
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_29 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_368
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_48.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CustomEvent_72 OnDialogueNode Started/Finished Playing - L5Clinic_AfterPTSDFlashBack
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_50 L5 Substage 2
+  IN execute =  None -> K2Node_CallFunction_42.then, 
+  OUT then =  None -> 
+  IN self =  None -> K2Node_CallFunction_42.ReturnValue, 
+EventGraph / EdGraphNode_Comment_3 Comment
+EventGraph / K2Node_CustomEvent_71 OnDialogueNode Started/Finished Playing - L5Clinic_Still_DialogueNode_NPC_51
+  OUT OutputDelegate =  None -> 
+  OUT then =  None -> K2Node_CallFunction_42.execute, 
+  OUT Node =  None -> 
+  OUT bStarted =  None -> 
+EventGraph / K2Node_CallFunction_42 Get Actor Of Class
+  IN execute =  None -> K2Node_CustomEvent_71.then, 
+  OUT then =  None -> K2Node_CallFunction_50.execute, 
+  IN self =  /Script/Engine.Default__GameplayStatics -> 
+  IN WorldContextObject =  None -> 
+  IN ActorClass =  /Game/LevelNSequence/In_Level/L5Clinic/BPLM_Clinic.BPLM_Clinic_C -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_50.self, 
+EventGraph / K2Node_CallFunction_55 L5 Substage 3
+  IN execute =  None -> K2Node_CallFunction_94.then, 
+  OUT then =  None -> K2Node_CallFunction_125.execute, 
+  IN self =  None -> K2Node_CallFunction_94.ReturnValue, 
+EventGraph / EdGraphNode_Comment_5 Comment
+Dialogue Graph / DialogueGraphNode_Root_0 DialogueGraphNode_Root
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_1 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_8 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_18.None, 
+Dialogue Graph / DialogueGraphNode_NPC_18 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_8.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_36.None, 
+Dialogue Graph / DialogueGraphNode_NPC_36 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_18.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_37.None, 
+Dialogue Graph / DialogueGraphNode_NPC_37 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_36.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_38.None, 
+Dialogue Graph / DialogueGraphNode_NPC_38 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_37.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_39.None, 
+Dialogue Graph / DialogueGraphNode_NPC_39 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_38.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_40.None, 
+Dialogue Graph / DialogueGraphNode_NPC_40 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_39.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_52.None, 
+Dialogue Graph / DialogueGraphNode_NPC_52 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_40.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_53.None, 
+Dialogue Graph / DialogueGraphNode_NPC_53 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_52.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_54.None, 
+Dialogue Graph / DialogueGraphNode_NPC_54 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_53.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_55.None, 
+Dialogue Graph / DialogueGraphNode_NPC_55 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_54.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_56.None, 
+Dialogue Graph / DialogueGraphNode_NPC_56 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_55.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_57.None, 
+Dialogue Graph / EdGraphNode_Comment_2 Comment
+Dialogue Graph / DialogueGraphNode_NPC_57 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_56.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_58.None, 
+Dialogue Graph / DialogueGraphNode_NPC_58 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_57.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_59.None, 
+Dialogue Graph / EdGraphNode_Comment_3 Comment
+Dialogue Graph / DialogueGraphNode_NPC_59 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_58.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_60.None, 
+Dialogue Graph / DialogueGraphNode_NPC_60 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_59.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_61.None, 
+Dialogue Graph / DialogueGraphNode_NPC_61 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_60.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_62.None, 
+Dialogue Graph / DialogueGraphNode_NPC_62 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_61.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_63.None, 
+Dialogue Graph / DialogueGraphNode_NPC_63 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_62.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_64.None, 
+Dialogue Graph / DialogueGraphNode_NPC_64 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_63.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_65.None, 
+Dialogue Graph / DialogueGraphNode_NPC_65 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_64.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_66.None, 
+Dialogue Graph / DialogueGraphNode_NPC_66 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_65.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_67.None, 
+Dialogue Graph / DialogueGraphNode_NPC_67 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_66.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_68.None, 
+Dialogue Graph / DialogueGraphNode_NPC_68 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_67.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_69.None, 
+Dialogue Graph / DialogueGraphNode_NPC_69 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_68.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_70.None, 
+Dialogue Graph / DialogueGraphNode_NPC_70 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_69.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_71.None, 
+Dialogue Graph / DialogueGraphNode_NPC_71 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_70.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_219.None, 
+Dialogue Graph / EdGraphNode_Comment_5 Comment
+Dialogue Graph / DialogueGraphNode_NPC_72 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_219.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_73.None, 
+Dialogue Graph / DialogueGraphNode_NPC_73 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_72.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_106.None, 
+Dialogue Graph / DialogueGraphNode_NPC_77 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_108.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_78.None, 
+Dialogue Graph / DialogueGraphNode_NPC_78 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_77.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_79.None, 
+Dialogue Graph / DialogueGraphNode_NPC_79 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_78.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_80.None, 
+Dialogue Graph / EdGraphNode_Comment_6 Comment
+Dialogue Graph / DialogueGraphNode_NPC_80 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_79.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_81.None, 
+Dialogue Graph / DialogueGraphNode_NPC_81 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_80.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_109.None, 
+Dialogue Graph / DialogueGraphNode_NPC_84 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_85.None, 
+Dialogue Graph / DialogueGraphNode_NPC_85 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_84.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_86.None, 
+Dialogue Graph / DialogueGraphNode_NPC_86 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_85.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_87.None, 
+Dialogue Graph / DialogueGraphNode_NPC_87 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_86.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_88.None, 
+Dialogue Graph / DialogueGraphNode_NPC_88 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_87.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_89.None, 
+Dialogue Graph / DialogueGraphNode_NPC_89 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_88.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_90.None, 
+Dialogue Graph / DialogueGraphNode_NPC_90 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_89.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_91.None, 
+Dialogue Graph / DialogueGraphNode_NPC_91 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_90.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_92.None, 
+Dialogue Graph / DialogueGraphNode_NPC_92 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_91.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_93.None, 
+Dialogue Graph / DialogueGraphNode_NPC_93 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_92.None, 
+  OUT None =  None -> DialogueGraphNode_Player_4.None, 
+Dialogue Graph / DialogueGraphNode_Player_4 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_93.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_94.None, 
+Dialogue Graph / DialogueGraphNode_NPC_94 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_4.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_95.None, 
+Dialogue Graph / DialogueGraphNode_NPC_95 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_94.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_96.None, 
+Dialogue Graph / DialogueGraphNode_NPC_96 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_95.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_97.None, 
+Dialogue Graph / EdGraphNode_Comment_7 Comment
+Dialogue Graph / DialogueGraphNode_NPC_97 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_96.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_98.None, 
+Dialogue Graph / DialogueGraphNode_NPC_98 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_97.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_99.None, 
+Dialogue Graph / DialogueGraphNode_NPC_99 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_98.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_100.None, 
+Dialogue Graph / DialogueGraphNode_NPC_100 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_99.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_101.None, 
+Dialogue Graph / DialogueGraphNode_NPC_101 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_100.None, DialogueGraphNode_NPC_117.None, 
+  OUT None =  None -> DialogueGraphNode_Player_5.None, DialogueGraphNode_Player_6.None, DialogueGraphNode_Player_7.None, 
+Dialogue Graph / DialogueGraphNode_Player_5 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_101.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_110.None, 
+Dialogue Graph / DialogueGraphNode_Player_6 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_101.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_102.None, 
+Dialogue Graph / DialogueGraphNode_NPC_102 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_6.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_103.None, 
+Dialogue Graph / DialogueGraphNode_NPC_103 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_102.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_104.None, 
+Dialogue Graph / DialogueGraphNode_NPC_104 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_103.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_105.None, 
+Dialogue Graph / DialogueGraphNode_NPC_105 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_104.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_117.None, 
+Dialogue Graph / DialogueGraphNode_NPC_106 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_73.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_107.None, 
+Dialogue Graph / DialogueGraphNode_NPC_107 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_106.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_108.None, 
+Dialogue Graph / DialogueGraphNode_NPC_108 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_107.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_77.None, 
+Dialogue Graph / DialogueGraphNode_NPC_109 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_81.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_348.None, 
+Dialogue Graph / DialogueGraphNode_Player_7 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_101.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_118.None, 
+Dialogue Graph / EdGraphNode_Comment_8 Comment
+Dialogue Graph / DialogueGraphNode_NPC_110 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_5.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_111.None, 
+Dialogue Graph / DialogueGraphNode_NPC_111 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_110.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_112.None, 
+Dialogue Graph / DialogueGraphNode_NPC_112 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_111.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_114.None, 
+Dialogue Graph / DialogueGraphNode_NPC_114 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_112.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_115.None, 
+Dialogue Graph / DialogueGraphNode_NPC_115 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_114.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_116.None, 
+Dialogue Graph / DialogueGraphNode_NPC_116 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_115.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_117.None, 
+Dialogue Graph / DialogueGraphNode_NPC_117 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_105.None, DialogueGraphNode_NPC_116.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_101.None, 
+Dialogue Graph / DialogueGraphNode_NPC_118 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_7.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_119.None, 
+Dialogue Graph / DialogueGraphNode_NPC_119 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_118.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_120.None, 
+Dialogue Graph / DialogueGraphNode_NPC_120 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_119.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_121.None, 
+Dialogue Graph / DialogueGraphNode_NPC_121 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_120.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_122.None, 
+Dialogue Graph / DialogueGraphNode_NPC_122 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_121.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_123.None, 
+Dialogue Graph / DialogueGraphNode_NPC_123 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_122.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_124.None, 
+Dialogue Graph / DialogueGraphNode_NPC_124 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_123.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_125.None, 
+Dialogue Graph / DialogueGraphNode_NPC_125 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_124.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_126.None, 
+Dialogue Graph / DialogueGraphNode_NPC_126 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_125.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_127.None, 
+Dialogue Graph / DialogueGraphNode_NPC_127 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_126.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_128.None, 
+Dialogue Graph / DialogueGraphNode_NPC_128 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_127.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_130.None, 
+Dialogue Graph / DialogueGraphNode_NPC_130 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_128.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_131.None, 
+Dialogue Graph / EdGraphNode_Comment_9 Comment
+Dialogue Graph / DialogueGraphNode_NPC_131 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_130.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_132.None, 
+Dialogue Graph / DialogueGraphNode_NPC_132 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_131.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_133.None, 
+Dialogue Graph / DialogueGraphNode_NPC_133 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_132.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_134.None, 
+Dialogue Graph / EdGraphNode_Comment_10 Comment
+Dialogue Graph / DialogueGraphNode_NPC_134 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_133.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_135.None, 
+Dialogue Graph / DialogueGraphNode_NPC_135 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_134.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_136.None, 
+Dialogue Graph / DialogueGraphNode_NPC_136 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_135.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_137.None, 
+Dialogue Graph / DialogueGraphNode_NPC_137 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_136.None, 
+  OUT None =  None -> DialogueGraphNode_Player_8.None, DialogueGraphNode_Player_9.None, DialogueGraphNode_Player_0.None, 
+Dialogue Graph / DialogueGraphNode_Player_8 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_137.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_138.None, 
+Dialogue Graph / DialogueGraphNode_Player_9 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_137.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_152.None, 
+Dialogue Graph / DialogueGraphNode_NPC_138 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_8.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_139.None, 
+Dialogue Graph / EdGraphNode_Comment_11 Comment
+Dialogue Graph / DialogueGraphNode_NPC_139 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_138.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_140.None, 
+Dialogue Graph / DialogueGraphNode_NPC_140 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_139.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_141.None, 
+Dialogue Graph / DialogueGraphNode_NPC_141 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_140.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_142.None, 
+Dialogue Graph / DialogueGraphNode_NPC_142 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_141.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_143.None, 
+Dialogue Graph / DialogueGraphNode_NPC_143 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_142.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_144.None, 
+Dialogue Graph / DialogueGraphNode_NPC_144 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_143.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_145.None, 
+Dialogue Graph / DialogueGraphNode_NPC_145 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_144.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_146.None, 
+Dialogue Graph / DialogueGraphNode_NPC_146 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_145.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_147.None, 
+Dialogue Graph / DialogueGraphNode_NPC_147 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_146.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_148.None, 
+Dialogue Graph / EdGraphNode_Comment_12 Comment
+Dialogue Graph / DialogueGraphNode_NPC_148 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_147.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_149.None, 
+Dialogue Graph / DialogueGraphNode_NPC_149 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_148.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_150.None, 
+Dialogue Graph / DialogueGraphNode_NPC_150 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_149.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_151.None, 
+Dialogue Graph / DialogueGraphNode_NPC_151 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_150.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_9.None, 
+Dialogue Graph / DialogueGraphNode_NPC_152 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_9.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_153.None, 
+Dialogue Graph / DialogueGraphNode_NPC_153 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_152.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_154.None, 
+Dialogue Graph / EdGraphNode_Comment_13 Comment
+Dialogue Graph / DialogueGraphNode_NPC_154 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_153.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_155.None, 
+Dialogue Graph / DialogueGraphNode_NPC_155 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_154.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_156.None, 
+Dialogue Graph / DialogueGraphNode_NPC_156 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_155.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_157.None, 
+Dialogue Graph / DialogueGraphNode_NPC_157 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_156.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_158.None, 
+Dialogue Graph / DialogueGraphNode_NPC_158 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_157.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_159.None, 
+Dialogue Graph / DialogueGraphNode_NPC_159 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_158.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_9.None, 
+Dialogue Graph / DialogueGraphNode_Player_0 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_137.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_0.None, 
+Dialogue Graph / DialogueGraphNode_NPC_0 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_0.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_2.None, 
+Dialogue Graph / DialogueGraphNode_NPC_2 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_0.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_6.None, 
+Dialogue Graph / DialogueGraphNode_NPC_6 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_2.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_3.None, 
+Dialogue Graph / DialogueGraphNode_NPC_3 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_6.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_4.None, 
+Dialogue Graph / DialogueGraphNode_NPC_4 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_3.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_5.None, 
+Dialogue Graph / EdGraphNode_Comment_0 Comment
+Dialogue Graph / DialogueGraphNode_NPC_5 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_4.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_7.None, 
+Dialogue Graph / DialogueGraphNode_NPC_7 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_5.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_9.None, 
+Dialogue Graph / EdGraphNode_Comment_1 Comment
+Dialogue Graph / DialogueGraphNode_NPC_9 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_159.None, DialogueGraphNode_NPC_151.None, DialogueGraphNode_NPC_7.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_10.None, 
+Dialogue Graph / DialogueGraphNode_NPC_10 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_9.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_11.None, 
+Dialogue Graph / EdGraphNode_Comment_14 Comment
+Dialogue Graph / DialogueGraphNode_NPC_11 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_10.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_12.None, 
+Dialogue Graph / DialogueGraphNode_NPC_12 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_11.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_13.None, 
+Dialogue Graph / EdGraphNode_Comment_15 Comment
+Dialogue Graph / DialogueGraphNode_NPC_13 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_12.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_14.None, 
+Dialogue Graph / EdGraphNode_Comment_16 Comment
+Dialogue Graph / DialogueGraphNode_NPC_14 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_13.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_15.None, 
+Dialogue Graph / DialogueGraphNode_NPC_15 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_14.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_16.None, 
+Dialogue Graph / EdGraphNode_Comment_17 Comment
+Dialogue Graph / DialogueGraphNode_NPC_16 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_15.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_17.None, 
+Dialogue Graph / DialogueGraphNode_NPC_17 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_16.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_19.None, 
+Dialogue Graph / EdGraphNode_Comment_18 Comment
+Dialogue Graph / DialogueGraphNode_NPC_19 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_17.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_20.None, 
+Dialogue Graph / DialogueGraphNode_NPC_20 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_19.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_21.None, 
+Dialogue Graph / DialogueGraphNode_NPC_21 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_20.None, 
+  OUT None =  None -> DialogueGraphNode_Player_1.None, 
+Dialogue Graph / EdGraphNode_Comment_19 Comment
+Dialogue Graph / DialogueGraphNode_Player_1 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_21.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_223.None, 
+Dialogue Graph / DialogueGraphNode_NPC_22 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_223.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_23.None, 
+Dialogue Graph / EdGraphNode_Comment_20 Comment
+Dialogue Graph / DialogueGraphNode_NPC_23 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_22.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_24.None, 
+Dialogue Graph / DialogueGraphNode_NPC_24 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_23.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_25.None, 
+Dialogue Graph / DialogueGraphNode_NPC_25 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_24.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_26.None, 
+Dialogue Graph / DialogueGraphNode_NPC_26 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_25.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_27.None, 
+Dialogue Graph / DialogueGraphNode_NPC_27 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_26.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_28.None, 
+Dialogue Graph / EdGraphNode_Comment_21 Comment
+Dialogue Graph / DialogueGraphNode_NPC_28 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_27.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_29.None, 
+Dialogue Graph / DialogueGraphNode_NPC_29 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_28.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_30.None, 
+Dialogue Graph / DialogueGraphNode_NPC_30 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_29.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_32.None, 
+Dialogue Graph / EdGraphNode_Comment_22 Comment
+Dialogue Graph / EdGraphNode_Comment_23 Comment
+Dialogue Graph / EdGraphNode_Comment_24 Comment
+Dialogue Graph / DialogueGraphNode_NPC_32 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_30.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_239.None, 
+Dialogue Graph / DialogueGraphNode_NPC_33 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_247.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_334.None, 
+Dialogue Graph / DialogueGraphNode_NPC_34 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_334.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_35.None, 
+Dialogue Graph / DialogueGraphNode_NPC_35 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_34.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_41.None, 
+Dialogue Graph / DialogueGraphNode_NPC_41 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_35.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_42.None, 
+Dialogue Graph / DialogueGraphNode_NPC_42 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_41.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_43.None, 
+Dialogue Graph / DialogueGraphNode_NPC_43 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_42.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_44.None, 
+Dialogue Graph / DialogueGraphNode_NPC_44 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_43.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_45.None, 
+Dialogue Graph / EdGraphNode_Comment_25 Comment
+Dialogue Graph / DialogueGraphNode_NPC_45 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_44.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_46.None, 
+Dialogue Graph / DialogueGraphNode_NPC_46 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_45.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_47.None, 
+Dialogue Graph / DialogueGraphNode_NPC_47 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_46.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_48.None, 
+Dialogue Graph / DialogueGraphNode_NPC_48 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_47.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_49.None, 
+Dialogue Graph / DialogueGraphNode_NPC_49 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_48.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_50.None, 
+Dialogue Graph / DialogueGraphNode_NPC_50 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_49.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_51.None, 
+Dialogue Graph / DialogueGraphNode_NPC_51 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_50.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_357.None, 
+Dialogue Graph / DialogueGraphNode_NPC_74 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_83.None, 
+Dialogue Graph / DialogueGraphNode_NPC_129 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_160.None, 
+Dialogue Graph / DialogueGraphNode_NPC_160 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_129.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_161.None, 
+Dialogue Graph / DialogueGraphNode_NPC_161 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_160.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_162.None, 
+Dialogue Graph / DialogueGraphNode_NPC_162 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_161.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_163.None, 
+Dialogue Graph / DialogueGraphNode_NPC_163 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_162.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_164.None, 
+Dialogue Graph / DialogueGraphNode_NPC_164 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_163.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_353.None, 
+Dialogue Graph / DialogueGraphNode_NPC_165 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_166.None, 
+Dialogue Graph / DialogueGraphNode_NPC_166 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_165.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_167.None, 
+Dialogue Graph / DialogueGraphNode_NPC_167 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_166.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_168.None, 
+Dialogue Graph / DialogueGraphNode_NPC_168 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_167.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_169.None, 
+Dialogue Graph / DialogueGraphNode_NPC_169 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_168.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_170.None, 
+Dialogue Graph / DialogueGraphNode_NPC_170 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_169.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_171.None, 
+Dialogue Graph / EdGraphNode_Comment_26 Comment
+Dialogue Graph / DialogueGraphNode_NPC_171 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_170.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_172.None, 
+Dialogue Graph / DialogueGraphNode_NPC_172 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_171.None, 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_173 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_342.None, DialogueGraphNode_NPC_352.None, 
+  OUT None =  None -> DialogueGraphNode_Player_2.None, DialogueGraphNode_Player_3.None, 
+Dialogue Graph / DialogueGraphNode_Player_2 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_173.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_174.None, 
+Dialogue Graph / DialogueGraphNode_Player_3 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_173.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_184.None, 
+Dialogue Graph / DialogueGraphNode_NPC_174 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_2.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_175.None, 
+Dialogue Graph / DialogueGraphNode_NPC_175 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_174.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_176.None, 
+Dialogue Graph / DialogueGraphNode_NPC_176 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_175.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_177.None, 
+Dialogue Graph / DialogueGraphNode_NPC_177 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_176.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_178.None, 
+Dialogue Graph / DialogueGraphNode_NPC_178 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_177.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_179.None, 
+Dialogue Graph / DialogueGraphNode_NPC_179 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_178.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_180.None, 
+Dialogue Graph / DialogueGraphNode_NPC_180 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_179.None, 
+  OUT None =  None -> DialogueGraphNode_Player_22.None, DialogueGraphNode_Player_23.None, DialogueGraphNode_Player_24.None, 
+Dialogue Graph / DialogueGraphNode_NPC_181 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_23.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_368.None, 
+Dialogue Graph / DialogueGraphNode_NPC_182 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_376.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_183.None, 
+Dialogue Graph / DialogueGraphNode_NPC_183 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_182.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_352.None, 
+Dialogue Graph / DialogueGraphNode_NPC_184 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_3.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_209.None, 
+Dialogue Graph / EdGraphNode_Comment_27 Comment
+Dialogue Graph / DialogueGraphNode_NPC_185 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_209.None, DialogueGraphNode_NPC_208.None, 
+  OUT None =  None -> DialogueGraphNode_Player_10.None, DialogueGraphNode_Player_11.None, DialogueGraphNode_Player_12.None, DialogueGraphNode_Player_13.None, 
+Dialogue Graph / DialogueGraphNode_Player_10 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_185.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_186.None, 
+Dialogue Graph / DialogueGraphNode_Player_11 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_185.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_191.None, 
+Dialogue Graph / DialogueGraphNode_NPC_186 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_10.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_187.None, 
+Dialogue Graph / DialogueGraphNode_NPC_187 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_186.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_188.None, 
+Dialogue Graph / DialogueGraphNode_NPC_188 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_187.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_189.None, 
+Dialogue Graph / DialogueGraphNode_NPC_189 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_188.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_190.None, 
+Dialogue Graph / DialogueGraphNode_NPC_190 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_189.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_208.None, 
+Dialogue Graph / DialogueGraphNode_NPC_191 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_11.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_192.None, 
+Dialogue Graph / DialogueGraphNode_NPC_192 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_191.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_208.None, 
+Dialogue Graph / DialogueGraphNode_Player_12 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_185.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_193.None, 
+Dialogue Graph / DialogueGraphNode_NPC_193 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_12.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_194.None, 
+Dialogue Graph / DialogueGraphNode_NPC_194 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_193.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_195.None, 
+Dialogue Graph / DialogueGraphNode_NPC_195 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_194.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_196.None, 
+Dialogue Graph / DialogueGraphNode_NPC_196 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_195.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_197.None, 
+Dialogue Graph / DialogueGraphNode_NPC_197 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_196.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_199.None, 
+Dialogue Graph / EdGraphNode_Comment_28 Comment
+Dialogue Graph / DialogueGraphNode_NPC_199 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_197.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_201.None, 
+Dialogue Graph / DialogueGraphNode_NPC_201 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_199.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_202.None, 
+Dialogue Graph / DialogueGraphNode_NPC_202 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_201.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_203.None, 
+Dialogue Graph / DialogueGraphNode_NPC_203 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_202.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_204.None, 
+Dialogue Graph / DialogueGraphNode_NPC_204 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_203.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_205.None, 
+Dialogue Graph / DialogueGraphNode_NPC_205 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_204.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_206.None, 
+Dialogue Graph / DialogueGraphNode_NPC_206 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_205.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_207.None, 
+Dialogue Graph / DialogueGraphNode_NPC_207 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_206.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_208.None, 
+Dialogue Graph / DialogueGraphNode_Player_13 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_185.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_210.None, 
+Dialogue Graph / DialogueGraphNode_NPC_208 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_207.None, DialogueGraphNode_NPC_190.None, DialogueGraphNode_NPC_192.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_185.None, 
+Dialogue Graph / DialogueGraphNode_NPC_209 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_184.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_185.None, 
+Dialogue Graph / DialogueGraphNode_NPC_210 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_13.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_213.None, 
+Dialogue Graph / DialogueGraphNode_NPC_213 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_210.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_214.None, 
+Dialogue Graph / DialogueGraphNode_NPC_214 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_213.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_215.None, 
+Dialogue Graph / DialogueGraphNode_NPC_215 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_214.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_216.None, 
+Dialogue Graph / DialogueGraphNode_NPC_216 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_215.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_217.None, 
+Dialogue Graph / EdGraphNode_Comment_29 Comment
+Dialogue Graph / DialogueGraphNode_NPC_217 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_216.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_218.None, 
+Dialogue Graph / DialogueGraphNode_NPC_218 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_217.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_220.None, 
+Dialogue Graph / DialogueGraphNode_NPC_220 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_218.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_221.None, 
+Dialogue Graph / DialogueGraphNode_NPC_221 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_220.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_224.None, 
+Dialogue Graph / DialogueGraphNode_NPC_222 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_224.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_225.None, 
+Dialogue Graph / EdGraphNode_Comment_30 Comment
+Dialogue Graph / DialogueGraphNode_NPC_224 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_221.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_222.None, 
+Dialogue Graph / DialogueGraphNode_NPC_225 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_222.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_226.None, 
+Dialogue Graph / DialogueGraphNode_NPC_226 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_225.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_227.None, 
+Dialogue Graph / DialogueGraphNode_NPC_227 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_226.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_228.None, 
+Dialogue Graph / DialogueGraphNode_NPC_228 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_227.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_229.None, 
+Dialogue Graph / DialogueGraphNode_NPC_229 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_228.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_230.None, 
+Dialogue Graph / DialogueGraphNode_NPC_230 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_229.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_231.None, 
+Dialogue Graph / EdGraphNode_Comment_31 Comment
+Dialogue Graph / DialogueGraphNode_NPC_231 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_230.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_32 Comment
+Dialogue Graph / EdGraphNode_Comment_33 Comment
+Dialogue Graph / DialogueGraphNode_NPC_232 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_234.None, 
+Dialogue Graph / DialogueGraphNode_NPC_234 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_232.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_235.None, 
+Dialogue Graph / DialogueGraphNode_NPC_235 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_234.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_236.None, 
+Dialogue Graph / DialogueGraphNode_NPC_236 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_235.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_366.None, 
+Dialogue Graph / DialogueGraphNode_NPC_237 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_367.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_346.None, 
+Dialogue Graph / DialogueGraphNode_NPC_238 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_240.None, 
+Dialogue Graph / DialogueGraphNode_NPC_240 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_238.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_241.None, 
+Dialogue Graph / DialogueGraphNode_NPC_241 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_240.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_243.None, 
+Dialogue Graph / EdGraphNode_Comment_34 Comment
+Dialogue Graph / DialogueGraphNode_NPC_243 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_241.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_244.None, 
+Dialogue Graph / DialogueGraphNode_NPC_244 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_243.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_375.None, 
+Dialogue Graph / DialogueGraphNode_NPC_245 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_375.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_246.None, 
+Dialogue Graph / DialogueGraphNode_NPC_246 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_245.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_248.None, 
+Dialogue Graph / DialogueGraphNode_NPC_248 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_246.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_249.None, 
+Dialogue Graph / DialogueGraphNode_NPC_249 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_248.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_250.None, 
+Dialogue Graph / DialogueGraphNode_NPC_250 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_249.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_251.None, 
+Dialogue Graph / EdGraphNode_Comment_36 Comment
+Dialogue Graph / DialogueGraphNode_NPC_251 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_250.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_364.None, 
+Dialogue Graph / DialogueGraphNode_NPC_252 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_364.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_253.None, 
+Dialogue Graph / DialogueGraphNode_NPC_253 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_252.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_254.None, 
+Dialogue Graph / EdGraphNode_Comment_37 Comment
+Dialogue Graph / DialogueGraphNode_NPC_254 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_253.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_255.None, 
+Dialogue Graph / EdGraphNode_Comment_38 Comment
+Dialogue Graph / DialogueGraphNode_NPC_255 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_254.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_256.None, 
+Dialogue Graph / DialogueGraphNode_NPC_256 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_255.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_257.None, 
+Dialogue Graph / DialogueGraphNode_NPC_257 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_256.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_258.None, 
+Dialogue Graph / DialogueGraphNode_NPC_258 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_257.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_259.None, 
+Dialogue Graph / DialogueGraphNode_NPC_259 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_258.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_260.None, 
+Dialogue Graph / EdGraphNode_Comment_39 Comment
+Dialogue Graph / DialogueGraphNode_NPC_260 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_259.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_261.None, 
+Dialogue Graph / DialogueGraphNode_NPC_261 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_260.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_262.None, 
+Dialogue Graph / DialogueGraphNode_NPC_262 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_261.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_263.None, 
+Dialogue Graph / DialogueGraphNode_NPC_263 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_262.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_264.None, 
+Dialogue Graph / DialogueGraphNode_NPC_264 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_263.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_265.None, 
+Dialogue Graph / EdGraphNode_Comment_40 Comment
+Dialogue Graph / DialogueGraphNode_NPC_265 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_264.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_266.None, 
+Dialogue Graph / EdGraphNode_Comment_41 Comment
+Dialogue Graph / DialogueGraphNode_NPC_266 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_265.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_347.None, 
+Dialogue Graph / EdGraphNode_Comment_42 Comment
+Dialogue Graph / DialogueGraphNode_NPC_267 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_268.None, 
+Dialogue Graph / DialogueGraphNode_NPC_268 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_267.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_269.None, 
+Dialogue Graph / DialogueGraphNode_NPC_269 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_268.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_270.None, 
+Dialogue Graph / DialogueGraphNode_NPC_270 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_269.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_271.None, 
+Dialogue Graph / DialogueGraphNode_NPC_271 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_270.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_272.None, 
+Dialogue Graph / DialogueGraphNode_NPC_272 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_271.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_273.None, 
+Dialogue Graph / DialogueGraphNode_NPC_273 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_272.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_274.None, 
+Dialogue Graph / DialogueGraphNode_NPC_274 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_273.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_275.None, 
+Dialogue Graph / DialogueGraphNode_NPC_275 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_274.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_276.None, 
+Dialogue Graph / DialogueGraphNode_NPC_276 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_275.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_277.None, 
+Dialogue Graph / DialogueGraphNode_NPC_277 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_276.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_279.None, 
+Dialogue Graph / DialogueGraphNode_NPC_279 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_277.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_280.None, 
+Dialogue Graph / EdGraphNode_Comment_44 Comment
+Dialogue Graph / DialogueGraphNode_NPC_280 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_279.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_281.None, 
+Dialogue Graph / DialogueGraphNode_NPC_281 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_280.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_282.None, 
+Dialogue Graph / DialogueGraphNode_NPC_282 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_281.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_283.None, 
+Dialogue Graph / DialogueGraphNode_NPC_283 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_282.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_284.None, 
+Dialogue Graph / DialogueGraphNode_NPC_284 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_283.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_285.None, 
+Dialogue Graph / DialogueGraphNode_NPC_285 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_284.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_286.None, 
+Dialogue Graph / DialogueGraphNode_NPC_286 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_285.None, DialogueGraphNode_NPC_302.None, 
+  OUT None =  None -> DialogueGraphNode_Player_14.None, DialogueGraphNode_Player_15.None, 
+Dialogue Graph / DialogueGraphNode_Player_14 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_286.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_287.None, 
+Dialogue Graph / DialogueGraphNode_Player_15 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_286.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_303.None, 
+Dialogue Graph / DialogueGraphNode_NPC_287 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_14.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_288.None, 
+Dialogue Graph / DialogueGraphNode_NPC_288 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_287.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_289.None, 
+Dialogue Graph / DialogueGraphNode_NPC_289 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_288.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_290.None, 
+Dialogue Graph / DialogueGraphNode_NPC_290 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_289.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_291.None, 
+Dialogue Graph / DialogueGraphNode_NPC_291 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_290.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_292.None, 
+Dialogue Graph / DialogueGraphNode_NPC_292 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_291.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_293.None, 
+Dialogue Graph / DialogueGraphNode_NPC_293 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_292.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_294.None, 
+Dialogue Graph / DialogueGraphNode_NPC_294 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_293.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_295.None, 
+Dialogue Graph / DialogueGraphNode_NPC_295 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_294.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_296.None, 
+Dialogue Graph / DialogueGraphNode_NPC_296 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_295.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_297.None, 
+Dialogue Graph / DialogueGraphNode_NPC_297 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_296.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_298.None, 
+Dialogue Graph / DialogueGraphNode_NPC_298 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_297.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_299.None, 
+Dialogue Graph / DialogueGraphNode_NPC_299 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_298.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_300.None, 
+Dialogue Graph / DialogueGraphNode_NPC_300 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_299.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_301.None, 
+Dialogue Graph / DialogueGraphNode_NPC_301 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_300.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_302.None, 
+Dialogue Graph / EdGraphNode_Comment_45 Comment
+Dialogue Graph / DialogueGraphNode_NPC_302 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_301.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_286.None, 
+Dialogue Graph / DialogueGraphNode_NPC_303 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_15.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_304.None, 
+Dialogue Graph / DialogueGraphNode_NPC_304 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_303.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_305.None, 
+Dialogue Graph / DialogueGraphNode_NPC_305 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_304.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_306.None, 
+Dialogue Graph / DialogueGraphNode_NPC_306 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_305.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_307.None, 
+Dialogue Graph / DialogueGraphNode_NPC_307 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_306.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_308.None, 
+Dialogue Graph / DialogueGraphNode_NPC_308 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_307.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_309.None, 
+Dialogue Graph / DialogueGraphNode_NPC_309 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_308.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_310.None, 
+Dialogue Graph / EdGraphNode_Comment_46 Comment
+Dialogue Graph / DialogueGraphNode_NPC_310 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_309.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_328.None, 
+Dialogue Graph / DialogueGraphNode_NPC_311 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_327.None, DialogueGraphNode_NPC_328.None, 
+  OUT None =  None -> DialogueGraphNode_Player_16.None, DialogueGraphNode_Player_17.None, DialogueGraphNode_Player_18.None, DialogueGraphNode_Player_19.None, 
+Dialogue Graph / DialogueGraphNode_Player_16 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_311.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_318.None, 
+Dialogue Graph / DialogueGraphNode_Player_17 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_311.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_313.None, 
+Dialogue Graph / DialogueGraphNode_NPC_313 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_17.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_314.None, 
+Dialogue Graph / DialogueGraphNode_NPC_314 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_313.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_315.None, 
+Dialogue Graph / DialogueGraphNode_NPC_315 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_314.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_316.None, 
+Dialogue Graph / DialogueGraphNode_NPC_316 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_315.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_317.None, 
+Dialogue Graph / DialogueGraphNode_NPC_317 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_316.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_327.None, 
+Dialogue Graph / DialogueGraphNode_NPC_318 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_16.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_319.None, 
+Dialogue Graph / DialogueGraphNode_NPC_319 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_318.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_320.None, 
+Dialogue Graph / DialogueGraphNode_NPC_320 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_319.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_321.None, 
+Dialogue Graph / DialogueGraphNode_NPC_321 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_320.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_327.None, 
+Dialogue Graph / DialogueGraphNode_Player_18 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_311.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_322.None, 
+Dialogue Graph / DialogueGraphNode_NPC_322 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_18.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_323.None, 
+Dialogue Graph / DialogueGraphNode_NPC_323 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_322.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_324.None, 
+Dialogue Graph / DialogueGraphNode_NPC_324 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_323.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_325.None, 
+Dialogue Graph / DialogueGraphNode_NPC_325 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_324.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_326.None, 
+Dialogue Graph / DialogueGraphNode_NPC_326 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_325.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_327.None, 
+Dialogue Graph / DialogueGraphNode_NPC_327 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_317.None, DialogueGraphNode_NPC_321.None, DialogueGraphNode_NPC_326.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_311.None, 
+Dialogue Graph / DialogueGraphNode_NPC_328 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_310.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_311.None, 
+Dialogue Graph / DialogueGraphNode_Player_19 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_311.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_329.None, 
+Dialogue Graph / DialogueGraphNode_NPC_329 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_19.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_330.None, 
+Dialogue Graph / DialogueGraphNode_NPC_330 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_329.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_331.None, 
+Dialogue Graph / DialogueGraphNode_NPC_331 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_330.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_332.None, 
+Dialogue Graph / EdGraphNode_Comment_47 Comment
+Dialogue Graph / DialogueGraphNode_NPC_332 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_331.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_333.None, 
+Dialogue Graph / DialogueGraphNode_NPC_333 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_332.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_335.None, 
+Dialogue Graph / DialogueGraphNode_NPC_335 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_333.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_336.None, 
+Dialogue Graph / DialogueGraphNode_NPC_336 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_335.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_337.None, 
+Dialogue Graph / DialogueGraphNode_NPC_337 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_336.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_338.None, 
+Dialogue Graph / DialogueGraphNode_NPC_338 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_337.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_339.None, 
+Dialogue Graph / DialogueGraphNode_NPC_339 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_338.None, 
+  OUT None =  None -> DialogueGraphNode_Player_27.None, DialogueGraphNode_Player_28.None, 
+Dialogue Graph / DialogueGraphNode_NPC_340 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_27.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_358.None, 
+Dialogue Graph / DialogueGraphNode_NPC_341 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_362.None, 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_198 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_200.None, 
+Dialogue Graph / DialogueGraphNode_NPC_200 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_198.None, 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_211 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_212.None, 
+Dialogue Graph / DialogueGraphNode_NPC_212 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_211.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_48 Comment
+Dialogue Graph / DialogueGraphNode_NPC_219 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_71.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_72.None, 
+Dialogue Graph / DialogueGraphNode_NPC_223 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_1.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_22.None, 
+Dialogue Graph / DialogueGraphNode_NPC_239 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_32.None, 
+  OUT None =  None -> DialogueGraphNode_Player_20.None, DialogueGraphNode_Player_21.None, 
+Dialogue Graph / DialogueGraphNode_Player_20 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_239.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_242.None, 
+Dialogue Graph / DialogueGraphNode_Player_21 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_239.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_278.None, 
+Dialogue Graph / DialogueGraphNode_NPC_242 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_20.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_247.None, 
+Dialogue Graph / DialogueGraphNode_NPC_247 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_242.None, DialogueGraphNode_NPC_312.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_33.None, 
+Dialogue Graph / DialogueGraphNode_NPC_278 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_21.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_312.None, 
+Dialogue Graph / DialogueGraphNode_NPC_312 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_278.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_247.None, 
+Dialogue Graph / DialogueGraphNode_NPC_334 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_33.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_34.None, 
+Dialogue Graph / DialogueGraphNode_NPC_342 DialogueGraphNode_NPC
+  IN None =  None -> 
+  OUT None =  None -> DialogueGraphNode_NPC_173.None, 
+Dialogue Graph / EdGraphNode_Comment_49 Comment
+Dialogue Graph / EdGraphNode_Comment_50 Comment
+Dialogue Graph / DialogueGraphNode_NPC_343 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_354.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_31.None, 
+Dialogue Graph / EdGraphNode_Comment_52 Comment
+Dialogue Graph / DialogueGraphNode_NPC_346 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_237.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_354.None, 
+Dialogue Graph / DialogueGraphNode_NPC_347 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_266.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_55 Comment
+Dialogue Graph / DialogueGraphNode_NPC_348 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_109.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_56 Comment
+Dialogue Graph / DialogueGraphNode_NPC_83 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_74.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_57 Comment
+Dialogue Graph / EdGraphNode_Comment_58 Comment
+Dialogue Graph / EdGraphNode_Comment_59 Comment
+Dialogue Graph / EdGraphNode_Comment_60 Comment
+Dialogue Graph / EdGraphNode_Comment_61 Comment
+Dialogue Graph / EdGraphNode_Comment_62 Comment
+Dialogue Graph / EdGraphNode_Comment_63 Comment
+Dialogue Graph / EdGraphNode_Comment_64 Comment
+Dialogue Graph / EdGraphNode_Comment_65 Comment
+Dialogue Graph / DialogueGraphNode_Player_22 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_180.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_75.None, 
+Dialogue Graph / DialogueGraphNode_Player_23 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_180.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_181.None, 
+Dialogue Graph / DialogueGraphNode_Player_24 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_180.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_349.None, 
+Dialogue Graph / DialogueGraphNode_NPC_75 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_22.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_76.None, 
+Dialogue Graph / DialogueGraphNode_NPC_76 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_75.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_82.None, 
+Dialogue Graph / DialogueGraphNode_NPC_82 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_76.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_113.None, 
+Dialogue Graph / DialogueGraphNode_NPC_113 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_82.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_233.None, 
+Dialogue Graph / DialogueGraphNode_NPC_233 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_113.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_344.None, 
+Dialogue Graph / DialogueGraphNode_NPC_344 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_233.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_345.None, 
+Dialogue Graph / DialogueGraphNode_NPC_345 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_344.None, DialogueGraphNode_NPC_351.None, 
+  OUT None =  None -> DialogueGraphNode_Player_25.None, DialogueGraphNode_Player_26.None, 
+Dialogue Graph / DialogueGraphNode_NPC_349 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_24.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_350.None, 
+Dialogue Graph / DialogueGraphNode_NPC_350 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_349.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_351.None, 
+Dialogue Graph / DialogueGraphNode_NPC_351 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_350.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_345.None, 
+Dialogue Graph / EdGraphNode_Comment_4 Comment
+Dialogue Graph / EdGraphNode_Comment_66 Comment
+Dialogue Graph / EdGraphNode_Comment_67 Comment
+Dialogue Graph / DialogueGraphNode_NPC_354 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_346.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_343.None, 
+Dialogue Graph / EdGraphNode_Comment_68 Comment
+Dialogue Graph / EdGraphNode_Comment_69 Comment
+Dialogue Graph / EdGraphNode_Comment_70 Comment
+Dialogue Graph / EdGraphNode_Comment_72 Comment
+Dialogue Graph / EdGraphNode_Comment_35 Comment
+Dialogue Graph / EdGraphNode_Comment_51 Comment
+Dialogue Graph / EdGraphNode_Comment_53 Comment
+Dialogue Graph / EdGraphNode_Comment_71 Comment
+Dialogue Graph / DialogueGraphNode_NPC_357 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_51.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_73 Comment
+Dialogue Graph / EdGraphNode_Comment_74 Comment
+Dialogue Graph / EdGraphNode_Comment_76 Comment
+Dialogue Graph / EdGraphNode_Comment_77 Comment
+Dialogue Graph / EdGraphNode_Comment_78 Comment
+Dialogue Graph / EdGraphNode_Comment_79 Comment
+Dialogue Graph / EdGraphNode_Comment_81 Comment
+Dialogue Graph / EdGraphNode_Comment_82 Comment
+Dialogue Graph / EdGraphNode_Comment_83 Comment
+Dialogue Graph / EdGraphNode_Comment_85 Comment
+Dialogue Graph / EdGraphNode_Comment_43 Comment
+Dialogue Graph / EdGraphNode_Comment_75 Comment
+Dialogue Graph / EdGraphNode_Comment_80 Comment
+Dialogue Graph / EdGraphNode_Comment_84 Comment
+Dialogue Graph / EdGraphNode_Comment_86 Comment
+Dialogue Graph / EdGraphNode_Comment_87 Comment
+Dialogue Graph / DialogueGraphNode_NPC_31 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_343.None, 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_NPC_352 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_360.None, DialogueGraphNode_NPC_361.None, DialogueGraphNode_NPC_183.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_173.None, 
+Dialogue Graph / DialogueGraphNode_Player_25 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_345.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_361.None, 
+Dialogue Graph / DialogueGraphNode_Player_26 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_345.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_355.None, 
+Dialogue Graph / DialogueGraphNode_NPC_355 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_26.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_356.None, 
+Dialogue Graph / DialogueGraphNode_NPC_356 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_355.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_359.None, 
+Dialogue Graph / DialogueGraphNode_NPC_359 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_356.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_360.None, 
+Dialogue Graph / DialogueGraphNode_NPC_360 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_359.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_352.None, 
+Dialogue Graph / DialogueGraphNode_NPC_361 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_25.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_352.None, 
+Dialogue Graph / EdGraphNode_Comment_88 Comment
+Dialogue Graph / EdGraphNode_Comment_54 Comment
+Dialogue Graph / EdGraphNode_Comment_89 Comment
+Dialogue Graph / EdGraphNode_Comment_91 Comment
+Dialogue Graph / DialogueGraphNode_NPC_353 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_164.None, 
+  OUT None =  None -> 
+Dialogue Graph / DialogueGraphNode_Player_27 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_339.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_340.None, 
+Dialogue Graph / DialogueGraphNode_Player_28 DialogueGraphNode_Player
+  IN None =  None -> DialogueGraphNode_NPC_339.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_363.None, 
+Dialogue Graph / DialogueGraphNode_NPC_358 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_340.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_362.None, 
+Dialogue Graph / DialogueGraphNode_NPC_362 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_358.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_341.None, 
+Dialogue Graph / DialogueGraphNode_NPC_363 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_Player_28.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_365.None, 
+Dialogue Graph / DialogueGraphNode_NPC_365 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_363.None, 
+  OUT None =  None -> 
+Dialogue Graph / EdGraphNode_Comment_90 Comment
+Dialogue Graph / EdGraphNode_Comment_92 Comment
+Dialogue Graph / EdGraphNode_Comment_93 Comment
+Dialogue Graph / DialogueGraphNode_NPC_364 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_251.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_252.None, 
+Dialogue Graph / DialogueGraphNode_NPC_366 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_236.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_367.None, 
+Dialogue Graph / DialogueGraphNode_NPC_367 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_366.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_237.None, 
+Dialogue Graph / DialogueGraphNode_NPC_368 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_181.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_369.None, 
+Dialogue Graph / DialogueGraphNode_NPC_369 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_368.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_370.None, 
+Dialogue Graph / DialogueGraphNode_NPC_370 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_369.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_371.None, 
+Dialogue Graph / DialogueGraphNode_NPC_371 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_370.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_372.None, 
+Dialogue Graph / DialogueGraphNode_NPC_372 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_371.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_373.None, 
+Dialogue Graph / DialogueGraphNode_NPC_373 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_372.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_374.None, 
+Dialogue Graph / DialogueGraphNode_NPC_374 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_373.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_376.None, 
+Dialogue Graph / DialogueGraphNode_NPC_376 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_374.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_182.None, 
+Dialogue Graph / EdGraphNode_Comment_94 Comment
+Dialogue Graph / DialogueGraphNode_NPC_375 DialogueGraphNode_NPC
+  IN None =  None -> DialogueGraphNode_NPC_244.None, 
+  OUT None =  None -> DialogueGraphNode_NPC_245.None, 
+UberGraphFrame = ()
+Speakers = ((SpeakerID="Sa",BlipTag="Sa",SpeakingActorTag="SaP",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "59AAA8D64F6D894679ED8F8A0D9DC784", "Sa"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Sa/Avt_Sa_00Observe_Common.Avt_Sa_00Observe_Common'",NodeColor=(R=0.048173,G=0.265625,B=0.048493,A=1.000000)),(SpeakerID="Fell",BlipTag="BlipNPC",BlipVoicePitch=Low,SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "FECA5DDD4E2B1750CAB7EEBA3ADE22DB", "Fell"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/NPC/BlackMarketNPC/Avt_Fell.Avt_Fell'",NodeColor=(R=0.557292,G=0.527667,B=0.110297,A=1.000000)),(SpeakerID="ID_Thought",BlipTag="Mono",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "E9585A2D4EBC2D6FA7BDAE905F132FB0", "Thought"),NodeColor=(R=0.008619,G=0.042535,B=0.031386,A=1.000000)),(SpeakerID="ID_Monologue",BlipTag="Mono",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "5B32679240A70016D218F2897A7E79EB", "Monologue"),NodeColor=(R=0.002715,G=0.010000,B=0.005116,A=1.000000)),(SpeakerID="ID_Mail",BlipTag="Mono",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "1AE2216041798D3E121C3588E3BE8796", "Mail"),NodeColor=(R=0.292000,G=0.505429,B=0.581597,A=1.000000)),(SpeakerID="IPHA-Drone",BlipTag="IPHAP",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "8112E41A4AE2CC11DF138FB136099CF5", "IPHA-Philip"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/IPHA-Drone/Avt_Drone_ipP_Default.Avt_Drone_ipP_Default'",NodeColor=(R=0.026394,G=0.060560,B=0.723958,A=1.000000)),(SpeakerID="Ulises",BlipTag="BlipNPC",SpeakingActorTag="Ulises",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "161061CC4EAA27C10FC0C2BDCE403F19", "Ulises"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Ulises/Avt_Ulises_Masked_1Default.Avt_Ulises_Masked_1Default'",NodeColor=(R=0.687500,G=0.100260,B=0.535349,A=1.000000)),(SpeakerID="IPHA-Projection",BlipTag="IPHAP",SpeakerName=NSLOCTEXT("[292540224713C1E16939D90ACE5ED623]", "4C764D874D68C74BA1100F9E78087A28", "IPHA-Philip"),ProfilePicture="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/IPHAP/Avt_IPHAP_1Default.Avt_IPHAP_1Default'",NodeColor=(R=0.004990,G=0.000000,B=0.276042,A=1.000000)),(SpeakerID="BeginObjectClass=/Script/UnrealEd.EdGraphNode_CommentName=\"EdGraphNode_Comment_59\"ExportPath=\"/Script/UnrealEd.EdGraphNode_Comment\'/Game/Narrative/Dialogues/Levels/L5Clinic/L5Clinic_Still.L5Clinic_Still",BlipTag="BlipNPC"),(SpeakerID="BeginObjectClass=/Script/UnrealEd.EdGraphNode_CommentName=\"EdGraphNode_Comment_35\"ExportPath=\"/Script/UnrealEd.EdGraphNode_Comment\'/Game/Narrative/Dialogues/Levels/L5Clinic/L5Clinic_Still.L5Clinic_Still",BlipTag="BlipNPC"),(SpeakerID="BeginObjectClass=/Script/UnrealEd.EdGraphNode_CommentName=\"EdGraphNode_Comment_60\"ExportPath=\"/Script/UnrealEd.EdGraphNode_Comment\'/Game/Narrative/Dialogues/Levels/L5Clinic/L5Clinic_Still.L5Clinic_Still",BlipTag="BlipNPC"))
+PlayerSpeakerInfo = (SelectingReplyShot=None,SpeakerID="Player",BlipTag="Sa",BlipVoicePitch=Default,SpeakingActorTag="",SpeakerName="",DefaultSpeakerShot=None,ProfilePicture=None,SpeakerAvatarClass=None,SpeakerAvatarTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),NodeColor=(R=0.140279,G=0.265625,B=0.111799,A=1.000000),bIsPlayer=True)
+bEnableJawMovement = True
+JawDurationMultiplier = 0.250000
+JawMinPlayRate = 0.700000
+JawMaxPlayRate = 1.200000
+JawMinAmplitude = 0.500000
+JawMaxAmplitude = 1.000000
+BlipLibrary = /Script/Narrative.NarrativeBlipLibrary'/Game/Narrative/Audio/DA_DialogueBlipLibrary.DA_DialogueBlipLibrary'
+bEnableBlips = True
+BlipAudio = None
+ActiveJawComponent = None
+bShowPPEOnNodes = True
+DefaultLineDuration = LD_AfterReadingTime
+DefaultLineDurationSeconds = 3.000000
+DefaultLineReadingTimeMultiplier = 2.000000
+PartySpeakerInfo = 
+bFreeMovement = False
+bRecordEveryNodePlayed = False
+bCanBeExited = False
+bAutoRotateSpeakers = False
+bAutoStopMovement = True
+Priority = 0
+DefaultHeadBoneName = head
+DialogueBlendOutTime = 0.000000
+bAdjustPlayerTransform = False
+PlayerAutoAdjustTransform = (Rotation=(X=0.000000,Y=-0.000000,Z=1.000000,W=0.000000),Translation=(X=200.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))
+DialogueCameraShake = /Script/Engine.BlueprintGeneratedClass'/Game/EnvArt/CyberpunkRestaurant/Blueprints/BP_Camera_Shake.BP_Camera_Shake_C'
+DialogueSoundAttenuation = None
+DefaultDialogueShot = None
+OwningComp = None
+OwningPawn = None
+OwningController = None
+RootDialogue = None
+NPCReplies = 
+PlayerReplies = 
+bAlwaysAutoAdvance = False
+NPCReplyChain = 
+AvailableResponses = 
+CurrentNode = None
+CurrentSpeaker = (SpeakerID="",BlipTag="",BlipVoicePitch=Default,SpeakingActorTag="",SpeakerName="",DefaultSpeakerShot=None,ProfilePicture=None,SpeakerAvatarClass=None,SpeakerAvatarTransform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),NodeColor=(R=0.036161,G=0.115986,B=0.265625,A=1.000000),bIsPlayer=False)
+CurrentSpeakerAvatar = None
+CurrentListenerAvatar = None
+CurrentPartySpeakerAvatar = None
+CurrentLine = (Text="",Duration=LD_Default,DurationSecondsOverride=0.000000,ProfilePictureExpression=None,Icon=None,ResponsePicture=None,CharacterReactionvfx=None,vfx=None,DialogueSound=None,DialogueMontage=None,FacialAnimation=None,Shot=None)
+DialogueSequencePlayer = None
+CurrentDialogueSequence = None
+DialogueSpeakerMontage = None
+DialogueAudio = None
+PlayParams = (StartFromID="",Priority=-1)
+SpeakerAvatars = ()
+OldViewTarget = None
+TimerHandle_NPCReplyFinished = ()
+TimerHandle_PlayerReplyFinished = ()

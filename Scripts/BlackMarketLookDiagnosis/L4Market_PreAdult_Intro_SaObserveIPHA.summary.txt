@@ -1,0 +1,373 @@
+   Begin Object Name="L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP" ExportPath="/Script/Engine.Blueprint'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP'"
+      Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.EventGraph'"
+      Begin Object Name="Sequencer Events" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events'"
+         Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CustomEvent_0'"
+            CustomFunctionName="SequenceEvent"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_DynamicCast_0 2F55A94542415BD0802006AD8FF87F35,)
+         Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_DynamicCast_0'"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_0 5A7DEDA14C72A8D3A3A05FBADF8D0BCF,)
+PinName="then" LinkedTo=(K2Node_VariableSet_1 D9B76C0649FB7BCFB73D44A31EB56C23,)
+PinName="CastFailed"
+PinName="Object" LinkedTo=(K2Node_CallFunction_0 FA6E6B7841B27FCF5C8EEBAC3D91171D,)
+PinName="AsBP Player Sa" LinkedTo=(K2Node_CallFunction_1 C1C190AD46ED984804B139AF7710A0B8,K2Node_VariableSet_1 1F25DF1C4803DD550D1AC9AFCAE51597,)
+PinName="bSuccess"
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_0'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerPawn")
+PinName="self"
+PinName="WorldContextObject"
+PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+PinName="ReturnValue" LinkedTo=(K2Node_DynamicCast_0 F97D0B8E4360C76CA64D6E919F4D7F2F,)
+         Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_1'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_LockInput",MemberGuid=703B463647481637606408A9E6B99CCC)
+PinName="execute" LinkedTo=(K2Node_VariableSet_1 54EA88FF43C058044A24D792E163FE03,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_DynamicCast_0 46D5E8A243C9C28285414097E4685697,)
+         Begin Object Name="K2Node_VariableSet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_VariableSet_1'"
+            VariableReference=(MemberName="As BP Player Sa",MemberGuid=4EB19CB747A7AA2A20701B89C037A4D0,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_DynamicCast_0 02922E3340088AE604901383AD199F33,)
+PinName="then" LinkedTo=(K2Node_CallFunction_1 77B4DE0D40C0A2CA4DA76396A54D651F,)
+PinName="As BP Player Sa" LinkedTo=(K2Node_DynamicCast_0 46D5E8A243C9C28285414097E4685697,)
+PinName="Output_Get"
+PinName="self"
+         Begin Object Name="K2Node_CustomEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CustomEvent_1'"
+            CustomFunctionName="SequenceEvent_0"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_2 4B74D4364A9A7BC4A213129AAE601914,)
+         Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_VariableGet_1'"
+            VariableReference=(MemberName="As BP Player Sa",MemberGuid=4EB19CB747A7AA2A20701B89C037A4D0,bSelfContext=True)
+PinName="As BP Player Sa" LinkedTo=(K2Node_CallFunction_2 70F7C10C4B1646FE0951A1B5EC819791,K2Node_CallFunction_5 1939FE6842A2CDC75FE02E8E95B34A33,)
+PinName="self"
+         Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_2'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_RestoreInput",MemberGuid=8901E17549B6B096A73FFAB082B000CE)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_1 DCE926DE4AE1C1A32BA06280EB068464,)
+PinName="then" LinkedTo=(K2Node_CallFunction_5 EE9BECEF49EB6CEE1CEC5499B47E31D6,)
+PinName="self" LinkedTo=(K2Node_VariableGet_1 533D2F064825C4C3C4FE1E8B5A8509C3,)
+         Begin Object Name="K2Node_CustomEvent_2" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CustomEvent_2'"
+            CustomFunctionName="SequenceEvent_1"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_4 2F249A1A4C7C27FFC3991196A195E526,)
+         Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_3'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="LookAtInterestPoint",MemberGuid=1625A4264383CB695709C195FB8EF45B)
+PinName="execute" LinkedTo=(K2Node_CallFunction_4 44B73BF24D61C506FA4B4B953491F627,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_VariableGet_3 3E7C91544A9EB7015A46DF9B47EA6894,)
+PinName="TargetToLookAt" LinkedTo=(K2Node_VariableGet_2 8B8D557A413EC04B313679A6976D8B9A,)
+         Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_4'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_2 DDEFEEA84B3BA85EC614829825B08F16,)
+PinName="then" LinkedTo=(K2Node_CallFunction_3 3E67E15D4D5AA32922857BA137637FF5,)
+PinName="self"
+PinName="WorldContextObject"
+PinName="ActorClass"
+PinName="ReturnValue" LinkedTo=(K2Node_VariableGet_2 FFAF56E14F32800DE6FEE9BA17D5D0A9,K2Node_VariableGet_3 9A83D0B84260AAB3C09523BB79864DB5,)
+         Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_VariableGet_2'"
+            VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L4BlackMarket/BPLM_BlackMarket.BPLM_BlackMarket_C'",MemberName="IPHADrone",MemberGuid=EAE070204D5BDC182A64CFA0AE430F13)
+PinName="IPHADrone" LinkedTo=(K2Node_CallFunction_3 CD05F7E643CB34802FFE23B39EFB3229,)
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D150365A4387A126AE18F3972BFFE809,)
+         Begin Object Name="K2Node_CallFunction_5" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_CallFunction_5'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="StopLook",MemberGuid=3C990C9640905F35050D54A8C55987CF)
+PinName="execute" LinkedTo=(K2Node_CallFunction_2 659300EA434A34DFAD9A33AE385C7D55,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_VariableGet_1 533D2F064825C4C3C4FE1E8B5A8509C3,)
+         Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.Sequencer Events.K2Node_VariableGet_3'"
+            VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A)
+PinName="Player Pawn" LinkedTo=(K2Node_CallFunction_3 1657DEFE4DE6353FFFF16FB86AA01E74,)
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D150365A4387A126AE18F3972BFFE809,)
+      Begin Object Name="MovieSceneEventBlueprintExtension_0" ExportPath="/Script/MovieSceneTools.MovieSceneEventBlueprintExtension'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.MovieSceneEventBlueprintExtension_0'"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 CFEA619D438ABF04F2FA57ACFC9082E6,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6418057A4521B49DB1B7A3B6A467CBAD,)
+PinName="then"
+PinName="self"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 21B64FE34D8B41A16646A1A56300EB52,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent_1",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 AC622C5444A45E9320DAA7931E06297B,)
+PinName="then"
+PinName="self"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 A9E4F196433398BBEF4BCD92E1158EAD,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent_0",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 FE8AA14548236DA9A76DB5B16138A273,)
+PinName="then"
+PinName="self"
+      Begin Object Name="ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP'"
+         Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CustomEvent_0'"
+            CustomFunctionName="SequenceEvent"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_DynamicCast_0 2F55A94542415BD0802006AD8FF87F35,)
+         Begin Object Name="K2Node_DynamicCast_0" ExportPath="/Script/BlueprintGraph.K2Node_DynamicCast'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_DynamicCast_0'"
+PinName="execute" LinkedTo=(K2Node_CustomEvent_0 5A7DEDA14C72A8D3A3A05FBADF8D0BCF,)
+PinName="then" LinkedTo=(K2Node_VariableSet_1 D9B76C0649FB7BCFB73D44A31EB56C23,)
+PinName="CastFailed"
+PinName="Object" LinkedTo=(K2Node_CallFunction_0 FA6E6B7841B27FCF5C8EEBAC3D91171D,)
+PinName="AsBP Player Sa" LinkedTo=(K2Node_CallFunction_1 C1C190AD46ED984804B139AF7710A0B8,K2Node_VariableSet_1 1F25DF1C4803DD550D1AC9AFCAE51597,)
+PinName="bSuccess"
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_0'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetPlayerPawn")
+PinName="self"
+PinName="WorldContextObject"
+PinName="PlayerIndex" DefaultValue="0" DefaultValue="0"
+PinName="ReturnValue" LinkedTo=(K2Node_DynamicCast_0 F97D0B8E4360C76CA64D6E919F4D7F2F,)
+         Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_1'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_LockInput",MemberGuid=703B463647481637606408A9E6B99CCC)
+PinName="execute" LinkedTo=(K2Node_VariableSet_1 54EA88FF43C058044A24D792E163FE03,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_DynamicCast_0 46D5E8A243C9C28285414097E4685697,)
+         Begin Object Name="K2Node_VariableSet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_VariableSet_1'"
+            VariableReference=(MemberName="As BP Player Sa",MemberGuid=4EB19CB747A7AA2A20701B89C037A4D0,bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_DynamicCast_0 02922E3340088AE604901383AD199F33,)
+PinName="then" LinkedTo=(K2Node_CallFunction_1 77B4DE0D40C0A2CA4DA76396A54D651F,)
+PinName="As BP Player Sa" LinkedTo=(K2Node_DynamicCast_0 46D5E8A243C9C28285414097E4685697,)
+PinName="self"
+         Begin Object Name="K2Node_CustomEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CustomEvent_1'"
+            CustomFunctionName="SequenceEvent_0"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_2 4B74D4364A9A7BC4A213129AAE601914,)
+         Begin Object Name="K2Node_VariableGet_1" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_VariableGet_1'"
+            VariableReference=(MemberName="As BP Player Sa",MemberGuid=4EB19CB747A7AA2A20701B89C037A4D0,bSelfContext=True)
+PinName="As BP Player Sa" LinkedTo=(K2Node_CallFunction_2 70F7C10C4B1646FE0951A1B5EC819791,K2Node_CallFunction_5 1939FE6842A2CDC75FE02E8E95B34A33,)
+PinName="self"
+         Begin Object Name="K2Node_CallFunction_2" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_2'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="Sa_RestoreInput",MemberGuid=8901E17549B6B096A73FFAB082B000CE)
+PinName="execute" LinkedTo=(K2Node_CustomEvent_1 DCE926DE4AE1C1A32BA06280EB068464,)
+PinName="then" LinkedTo=(K2Node_CallFunction_5 EE9BECEF49EB6CEE1CEC5499B47E31D6,)
+PinName="self" LinkedTo=(K2Node_VariableGet_1 533D2F064825C4C3C4FE1E8B5A8509C3,)
+         Begin Object Name="K2Node_CustomEvent_2" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CustomEvent_2'"
+            CustomFunctionName="SequenceEvent_1"
+PinName="OutputDelegate"
+PinName="then" LinkedTo=(K2Node_CallFunction_4 2F249A1A4C7C27FFC3991196A195E526,)
+         Begin Object Name="K2Node_CallFunction_3" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_3'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="LookAtInterestPoint",MemberGuid=1625A4264383CB695709C195FB8EF45B)
+PinName="execute" LinkedTo=(K2Node_CallFunction_4 44B73BF24D61C506FA4B4B953491F627,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_VariableGet_3 3E7C91544A9EB7015A46DF9B47EA6894,)
+PinName="TargetToLookAt" LinkedTo=(K2Node_VariableGet_2 8B8D557A413EC04B313679A6976D8B9A,)
+         Begin Object Name="K2Node_CallFunction_4" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_4'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+PinName="execute" LinkedTo=(K2Node_CustomEvent_2 DDEFEEA84B3BA85EC614829825B08F16,)
+PinName="then" LinkedTo=(K2Node_CallFunction_3 3E67E15D4D5AA32922857BA137637FF5,)
+PinName="self"
+PinName="WorldContextObject"
+PinName="ActorClass"
+PinName="ReturnValue" LinkedTo=(K2Node_VariableGet_2 FFAF56E14F32800DE6FEE9BA17D5D0A9,K2Node_VariableGet_3 9A83D0B84260AAB3C09523BB79864DB5,)
+         Begin Object Name="K2Node_VariableGet_2" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_VariableGet_2'"
+            VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L4BlackMarket/BPLM_BlackMarket.BPLM_BlackMarket_C'",MemberName="IPHADrone",MemberGuid=EAE070204D5BDC182A64CFA0AE430F13)
+PinName="IPHADrone" LinkedTo=(K2Node_CallFunction_3 CD05F7E643CB34802FFE23B39EFB3229,)
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D150365A4387A126AE18F3972BFFE809,)
+         Begin Object Name="K2Node_CallFunction_5" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_CallFunction_5'"
+            FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'",MemberName="StopLook",MemberGuid=3C990C9640905F35050D54A8C55987CF)
+PinName="execute" LinkedTo=(K2Node_CallFunction_2 659300EA434A34DFAD9A33AE385C7D55,)
+PinName="then"
+PinName="self" LinkedTo=(K2Node_VariableGet_1 533D2F064825C4C3C4FE1E8B5A8509C3,)
+         Begin Object Name="K2Node_VariableGet_3" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_VariableGet_3'"
+            VariableReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/BPLM.BPLM_C'",MemberName="Player Pawn",MemberGuid=F8D035FB46D31A5CED465580C1A47D8A)
+PinName="Player Pawn" LinkedTo=(K2Node_CallFunction_3 1657DEFE4DE6353FFFF16FB86AA01E74,)
+PinName="self" LinkedTo=(K2Node_CallFunction_4 D150365A4387A126AE18F3972BFFE809,)
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+            bIsIntermediateNode=True
+PinName="then"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+      Begin Object Name="SequenceEvent_1" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_1'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_1.K2Node_FunctionEntry_0'"
+            bIsIntermediateNode=True
+PinName="then" LinkedTo=(K2Node_CallFunction_0 34AD26494C3451C07B5B86AA4C5F97B4,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_1.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP",bSelfContext=True)
+            bIsIntermediateNode=True
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 D510308C4E6DEB3F7F073DA2E06F258E,)
+PinName="then"
+PinName="self"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+      Begin Object Name="SequenceEvent_0" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_0'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_0.K2Node_FunctionEntry_0'"
+            bIsIntermediateNode=True
+PinName="then" LinkedTo=(K2Node_CallFunction_0 B45C9FF74858184220750C8899E60325,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent_0.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP",bSelfContext=True)
+            bIsIntermediateNode=True
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 15F7D6374865F580156D3F80FF907DB2,)
+PinName="then"
+PinName="self"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+      Begin Object Name="SequenceEvent" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent.K2Node_FunctionEntry_0'"
+            bIsIntermediateNode=True
+PinName="then" LinkedTo=(K2Node_CallFunction_0 FDD84D7D4AEFDD4A153C228646769D6E,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="ExecuteUbergraph_L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP",bSelfContext=True)
+            bIsIntermediateNode=True
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 A4CFE81E410A6AC896BE6F9D71423081,)
+PinName="then"
+PinName="self"
+PinName="EntryPoint" DefaultValue="0" DefaultValue="0"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_MERGED'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_MERGED.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 CFEA619D438ABF04F2FA57ACFC9082E6,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_MERGED.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 6418057A4521B49DB1B7A3B6A467CBAD,)
+PinName="then"
+PinName="self"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0_MERGED'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0_MERGED.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 21B64FE34D8B41A16646A1A56300EB52,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_0_MERGED.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent_1",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 AC622C5444A45E9320DAA7931E06297B,)
+PinName="then"
+PinName="self"
+      Begin Object Name="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1_MERGED'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1_MERGED.K2Node_FunctionEntry_0'"
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1")
+PinName="then" LinkedTo=(K2Node_CallFunction_0 A9E4F196433398BBEF4BCD92E1158EAD,)
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:L4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP.SequenceEvent__ENTRYPOINTL4Market_PreAdult_Intro_SaObserveIPHA_DirectorBP_1_MERGED.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent_0",bSelfContext=True)
+PinName="execute" LinkedTo=(K2Node_FunctionEntry_0 FE8AA14548236DA9A76DB5B16138A273,)
+PinName="then"
+PinName="self"
+   Begin Object Name="MovieScene_0" ExportPath="/Script/MovieScene.MovieScene'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0'"
+      Begin Object Name="NodeGroupCollection" ExportPath="/Script/MovieScene.MovieSceneNodeGroupCollection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.NodeGroupCollection'"
+      Begin Object Name="MovieSceneEventTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneEventTrack_0'"
+         Begin Object Name="MovieSceneEventTriggerSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseOutFunction'"
+      Begin Object Name="CineCameraActor_1" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_1'"
+         Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_1.SceneComponent'"
+         Begin Object Name="CameraComponent" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_1.CameraComponent'"
+      Begin Object Name="CineCameraActor_2" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_2'"
+         Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_2.SceneComponent'"
+         Begin Object Name="CameraComponent" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.CineCameraActor_2.CameraComponent'"
+      Begin Object Name="MovieScene3DTransformTrack_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_0'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieScene3DTransformTrack_1" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_1'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieScene3DTransformTrack_2" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_2'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieScene3DTransformTrack_3" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_3'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieScene3DTransformTrack_4" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_4'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_4.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_4.MovieScene3DTransformSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieScene3DTransformTrack_4.MovieScene3DTransformSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieSceneBoolTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneBoolTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneBoolTrack_0'"
+         Begin Object Name="MovieSceneBoolSection_0" ExportPath="/Script/MovieScene.MovieSceneBoolSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneBoolTrack_0.MovieSceneBoolSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneBoolTrack_0.MovieSceneBoolSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneBoolTrack_0.MovieSceneBoolSection_0.EaseOutFunction'"
+            BoolCurve=(bHasDefaultValue=True)
+         PropertyBinding=(PropertyName="IsCutscene",PropertyPath="IsCutscene",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneCameraCutTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0'"
+         Begin Object Name="MovieSceneCameraCutSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseOutFunction'"
+            SectionRange=Inclusive:-1600:Exclusive:20800
+         Begin Object Name="MovieSceneCameraCutSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseOutFunction'"
+            SectionRange=Inclusive:20800:Exclusive:120000
+      Begin Object Name="MovieSceneCameraShakeTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraShakeTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_0'"
+         Begin Object Name="MovieSceneCameraShakeSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraShakeSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_0.MovieSceneCameraShakeSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_0.MovieSceneCameraShakeSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_0.MovieSceneCameraShakeSection_0.EaseOutFunction'"
+            SectionRange=Inclusive:-12800:Exclusive:48000
+      Begin Object Name="MovieSceneCameraShakeTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraShakeTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_1'"
+         Begin Object Name="MovieSceneCameraShakeSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraShakeSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_1.MovieSceneCameraShakeSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_1.MovieSceneCameraShakeSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneCameraShakeTrack_1.MovieSceneCameraShakeSection_0.EaseOutFunction'"
+            SectionRange=Inclusive:18400:Exclusive:138400
+      Begin Object Name="MovieSceneFloatTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_0'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="CurrentFocalLength",PropertyPath="CurrentFocalLength",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneFloatTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_1'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="ManualFocusDistance",PropertyPath="FocusSettings.ManualFocusDistance",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneFloatTrack_2" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_2'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="CurrentAperture",PropertyPath="CurrentAperture",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneFloatTrack_3" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_3'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="CurrentFocalLength",PropertyPath="CurrentFocalLength",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneFloatTrack_4" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_4'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="ManualFocusDistance",PropertyPath="FocusSettings.ManualFocusDistance",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneFloatTrack_5" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_5'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+         PropertyBinding=(PropertyName="CurrentAperture",PropertyPath="CurrentAperture",bCanUseClassLookup=True)
+      Begin Object Name="MovieSceneMaterialParameterCollectionTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneMaterialParameterCollectionTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0'"
+         Begin Object Name="MovieSceneParameterSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneParameterSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseOutFunction'"
+            SectionRange=Open:0:Open:0
+      Begin Object Name="MovieSceneSkeletalAnimationTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0'"
+         Begin Object Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            SectionRange=Inclusive:-1601:Exclusive:29600
+         Begin Object Name="MovieSceneSkeletalAnimationSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_1'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_1.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_1.EaseOutFunction'"
+            SectionRange=Inclusive:29600:Exclusive:217601
+         Begin Object Name="MovieSceneSkeletalAnimationSection_2" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_2'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_2.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_2.EaseOutFunction'"
+            SectionRange=Inclusive:18400:Inclusive:44805
+      Begin Object Name="MovieSceneSkeletalAnimationTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_1'"
+         Begin Object Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            SectionRange=Inclusive:-2400:Exclusive:145441
+      Begin Object Name="MovieSceneSpawnTrack_0" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_0'"
+         Begin Object Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseOutFunction'"
+      Begin Object Name="MovieSceneSpawnTrack_1" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_1'"
+         Begin Object Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseInFunction'"
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseOutFunction'"
+            BoolCurve=(Times=((Value=52800)),Values=(True))
+   Begin Object Name="MovieSceneMetaData_0" ExportPath="/Script/MovieScene.MovieSceneMetaData'/Game/LevelNSequence/In_Level/L4BlackMarket/PreAdult/L4Market_PreAdult_Intro_SaObserveIPHA.L4Market_PreAdult_Intro_SaObserveIPHA:MovieSceneMetaData_0'"

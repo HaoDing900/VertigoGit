@@ -1,16 +1,24 @@
 #include "UI/VTGEnemyIdentityComponent.h"
+#include "Combat/VTGCombatPresentation.h"
 #include "Components/WidgetComponent.h"
 #include "Components/TextBlock.h"
 #include "Blueprint/UserWidget.h"
 #include "Engine/Font.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
 #include "UObject/UnrealType.h"
 UVTGEnemyIdentityComponent::UVTGEnemyIdentityComponent()
 {
  PrimaryComponentTick.bCanEverTick=true;
- PrimaryComponentTick.TickInterval=.1f;
  FallbackName=NSLOCTEXT("VTG","EnemyNameFallback","Enemy");
 }
-void UVTGEnemyIdentityComponent::BeginPlay(){Super::BeginPlay();RefreshName();}
+void UVTGEnemyIdentityComponent::BeginPlay()
+{
+ Super::BeginPlay();
+ if (GetOwner()) GetOwner()->OnTakeAnyDamage.AddUniqueDynamic(this,&UVTGEnemyIdentityComponent::HandleOwnerDamaged);
+ RefreshName();
+ UpdateBar(0.f);
+}
 void UVTGEnemyIdentityComponent::RefreshName()
 {
  if (!GetOwner()) return;
@@ -40,5 +48,32 @@ void UVTGEnemyIdentityComponent::RefreshName()
    if (!Text->GetText().EqualTo(Name)) Text->SetText(Name);
   }
 }
+void UVTGEnemyIdentityComponent::HandleOwnerDamaged(AActor*,float,const UDamageType*,AController*,AActor*)
+{
+ IdleFor=0.f;
+ UpdateBar(0.f);
+}
+bool UVTGEnemyIdentityComponent::IsLockedOn() const
+{
+ const APawn* Player=UGameplayStatics::GetPlayerPawn(this,0);
+ const auto* Presentation=Player ? Player->FindComponentByClass<UVTGPlayerPresentationComponent>() : nullptr;
+ return Presentation && Presentation->GetLockOnTarget()==GetOwner();
+}
+void UVTGEnemyIdentityComponent::UpdateBar(float DeltaSeconds)
+{
+ if (!GetOwner()) return;
+ if (IdleFor<TNumericLimits<float>::Max()) IdleFor+=DeltaSeconds;
+ const bool bWanted=HideAfterIdleSeconds<=0.f || IdleFor<HideAfterIdleSeconds || IsLockedOn();
+ BarOpacity=bWanted ? 1.f : (HideFadeSeconds>0.f ? FMath::Max(0.f,BarOpacity-DeltaSeconds/HideFadeSeconds) : 0.f);
+ for (UActorComponent* C : GetOwner()->GetComponents())
+  if (auto* Bar=Cast<UWidgetComponent>(C))
+   if (auto* Widget=Bar->GetUserWidgetObject(); Widget && Widget->GetWidgetFromName(TEXT("EnemyName")) && Widget->GetRenderOpacity()!=BarOpacity)
+    Widget->SetRenderOpacity(BarOpacity);
+}
 void UVTGEnemyIdentityComponent::TickComponent(float Dt,ELevelTick Type,FActorComponentTickFunction* Fn)
-{Super::TickComponent(Dt,Type,Fn);RefreshName();}
+{
+ Super::TickComponent(Dt,Type,Fn);
+ // The name rarely changes; the bar fade wants every frame.
+ if ((NameRefreshIn-=Dt)<=0.f) {NameRefreshIn=.1f;RefreshName();}
+ UpdateBar(Dt);
+}

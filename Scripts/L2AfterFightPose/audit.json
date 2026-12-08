@@ -1,0 +1,2605 @@
+[
+  {
+    "path": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation",
+    "rate": "<Struct 'FrameRate' (0x00000B99FB720800) {numerator: 30, denominator: 1}>",
+    "start": 2,
+    "end": 719,
+    "tracks": [
+      {
+        "binding": "master",
+        "type": "MovieSceneEventTrack",
+        "sections": [
+          {
+            "type": "MovieSceneEventTriggerSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneEventTrack",
+        "sections": [
+          {
+            "type": "MovieSceneEventTriggerSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneSlomoTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSlomoSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneMaterialParameterCollectionTrack",
+        "sections": [
+          {
+            "type": "MovieSceneParameterSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneMaterialParameterCollectionTrack",
+        "sections": [
+          {
+            "type": "MovieSceneParameterSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneCameraCutTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": -5,
+            "end": 29
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 29,
+            "end": 44
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 44,
+            "end": 59
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 59,
+            "end": 73
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 73,
+            "end": 101
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 101,
+            "end": 127
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 127,
+            "end": 149
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 149,
+            "end": 179
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 179,
+            "end": 202
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 202,
+            "end": 217
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 217,
+            "end": 261
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 261,
+            "end": 293
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 293,
+            "end": 323
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 323,
+            "end": 351
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 351,
+            "end": 398
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 398,
+            "end": 580
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 580,
+            "end": 699
+          },
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": 699,
+            "end": 723
+          }
+        ]
+      },
+      {
+        "binding": "BP_NPC_BarFighter",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Player_Sa",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 0,
+            "end": 53,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8929958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_Takedown_DoubleLeg_Start_Att1.Paired_FullMount_Takedown_DoubleLeg_Start_Att1'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "BP_Player_Sa",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": -2,
+            "end": 142,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892ED58) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_Add_3EyeClosed.Face_Sa_Add_3EyeClosed'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 23,
+            "end": 124,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892E158) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Additive_Sa_3Injured.Face_Additive_Sa_3Injured'\", first_loop_start_frame_offset: {value: 22400}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 48,
+            "end": 134,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892DD58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_H2H_Punches_Att1.Paired_FullMount_H2H_Punches_Att1'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 124,
+            "end": 159,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892E558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_VictimAttack_Att1.Paired_FullMount_VictimAttack_Att1'\", first_loop_start_frame_offset: {value: 40001}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 640,
+            "end": 704,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892E958) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/FaceANM_Sa_LookRight_Distrust.FaceANM_Sa_LookRight_Distrust'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "BP_Player_Sa",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Player_Sa",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 69,
+            "end": 86,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892D958) {animation: \"/Script/Engine.AnimSequence'/Game/2DArt/AvatarArt/Sa/3d/Expression_2Arrogant_Talking.Expression_2Arrogant_Talking'\", first_loop_start_frame_offset: {value: 640}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 134,
+            "end": 222,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892D558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/AdjustedLateVicAtk.AdjustedLateVicAtk'\", first_loop_start_frame_offset: {value: 368}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.030000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": -3,
+            "end": 74,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8929D58) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_10_GettingAngry.Face_Sa_10_GettingAngry'\", first_loop_start_frame_offset: {value: 25144}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 44,
+            "end": 63,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892A958) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_7_Surprised_LookDown.Face_Sa_7_Surprised_LookDown'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 83,
+            "end": 366,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892A158) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_10_GettingAngry.Face_Sa_10_GettingAngry'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 115,
+            "end": 134,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892B158) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_7_Surprised_LookDown.Face_Sa_7_Surprised_LookDown'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 154,
+            "end": 173,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892AD58) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_7_Surprised_LookDown.Face_Sa_7_Surprised_LookDown'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 355,
+            "end": 492,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892A558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 51040}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 499,
+            "end": 565,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892F558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/CANM_Sa_PantingOnGround.CANM_Sa_PantingOnGround'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 533,
+            "end": 692,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892F158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/CANM_Sa_PantingOnGround.CANM_Sa_PantingOnGround'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 651,
+            "end": 756,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892F958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/CANM_Sa_PantingOnGround.CANM_Sa_PantingOnGround'\", first_loop_start_frame_offset: {value: 119665}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.080000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 139,
+            "end": 189,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892FD58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace__l2BarFightSuprisedAnger.LSFace__l2BarFightSuprisedAnger'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 166,
+            "end": 197,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8870558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace__l2BarFightSuprisedAnger.LSFace__l2BarFightSuprisedAnger'\", first_loop_start_frame_offset: {value: 15200}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 184,
+            "end": 283,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8870158) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_10_GettingAngry.Face_Sa_10_GettingAngry'\", first_loop_start_frame_offset: {value: 47040}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 208,
+            "end": 227,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8870D58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_SnaresSmirk_Anim.LSFace_l2BarFight_SnaresSmirk_Anim'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 2.100000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 218,
+            "end": 329,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8874158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 218,
+            "end": 260,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8870958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_H2H_Punches_Att1.Paired_FullMount_H2H_Punches_Att1'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 251,
+            "end": 294,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8872558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/ANM_Sa_RideHit_Intensed2.ANM_Sa_RideHit_Intensed2'\", first_loop_start_frame_offset: {value: 26400}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 292,
+            "end": 324,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8873558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/ANM_Sa_RideHit_Intensed3_FaceAlter.ANM_Sa_RideHit_Intensed3_FaceAlter'\", first_loop_start_frame_offset: {value: 2744}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 322,
+            "end": 374,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8872158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/ANM_Sa_RideHit_Intensed2.ANM_Sa_RideHit_Intensed2'\", first_loop_start_frame_offset: {value: 27200}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 329,
+            "end": 534,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8872958) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/LSFace_CantHoldBackLaugh.LSFace_CantHoldBackLaugh'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 341,
+            "end": 478,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8871158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 51040}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 355,
+            "end": 552,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8871558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSANM_L2_Sa_BarFight_LaughAndBreath.LSANM_L2_Sa_BarFight_LaughAndBreath'\", first_loop_start_frame_offset: {value: 92001}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 371,
+            "end": 437,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8872D58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 20640}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 377,
+            "end": 579,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8873D58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSANM_L2_Sa_BarFight_LaughAndBreath.LSANM_L2_Sa_BarFight_LaughAndBreath'\", first_loop_start_frame_offset: {value: 96960}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.600000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 377,
+            "end": 435,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8873958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 439,
+            "end": 513,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8874558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 20640}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 439,
+            "end": 498,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8873158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSFace_l2BarFight_PsychoLaughing.LSFace_l2BarFight_PsychoLaughing'\", first_loop_start_frame_offset: {value: 33440}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 489,
+            "end": 597,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8871958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/CANM_Sa_PantingOnGround.CANM_Sa_PantingOnGround'\", first_loop_start_frame_offset: {value: 40000}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FullBodySlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 497,
+            "end": 570,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8874D58) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/FaceANM_Sa_Pain.FaceANM_Sa_Pain'\", first_loop_start_frame_offset: {value: 3943}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.500000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 552,
+            "end": 657,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8874958) {animation: \"/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Face/Face_Sa_8_Complaint_Thoughts.Face_Sa_8_Complaint_Thoughts'\", first_loop_start_frame_offset: {value: 83121}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.700000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 570,
+            "end": 633,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8871D58) {animation: \"/Script/Engine.AnimSequence'/Game/2DArt/AvatarArt/Sa/3d/Expression_4Judging_SilentLook.Expression_4Judging_SilentLook'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"FaceSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "FightStart",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "FightStart",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "FightStart",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": -5,
+            "end": 25
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1a",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1a",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 25,
+            "end": 95
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 25,
+            "end": 79
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 90,
+            "end": 144
+          }
+        ]
+      },
+      {
+        "binding": "DropOnGround",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "DropOnGround",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "DropOnGround",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 36,
+            "end": 50
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1b",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1b",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1a_i",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1a_i",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punching1a_i",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 60,
+            "end": 114
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch1c",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch1c",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch1c",
+        "type": "MovieSceneActorReferenceTrack",
+        "sections": [
+          {
+            "type": "MovieSceneActorReferenceSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "PushedAway",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "PushedAway",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "PushedAway",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 140,
+            "end": 157
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "GotSpitOnFace",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "GotSpitOnFace",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "GotSpitOnFace",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 79,
+            "end": 259
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2a",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2a",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 206,
+            "end": 323
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 231,
+            "end": 381
+          }
+        ]
+      },
+      {
+        "binding": "Before2ndPunch",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Before2ndPunch",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Before2ndPunch",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 178,
+            "end": 215
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2b",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2b",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2b",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 336,
+            "end": 386
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 323,
+            "end": 373
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 343,
+            "end": 353
+          }
+        ]
+      },
+      {
+        "binding": "Punch2c",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2c",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2d",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Punch2d",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "HystericalLaugh1",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "HystericalLaugh1",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 362,
+            "end": 610
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 440,
+            "end": 688
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 440,
+            "end": 688
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 476,
+            "end": 724
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 538,
+            "end": 786
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "StopLaughing",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "StopLaughing",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "AfterPunch",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "AfterPunch",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "AfterPunch",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 81,
+            "end": 339
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 290,
+            "end": 294
+          }
+        ]
+      },
+      {
+        "binding": "End",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "End",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "End",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 488,
+            "end": 728
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BackgroundNPC",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BackgroundNPC",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 340,
+            "end": 416
+          }
+        ]
+      },
+      {
+        "binding": "Anger",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Anger",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Anger",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 196,
+            "end": 230
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Laugh",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Laugh",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Laugh",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 283,
+            "end": 332
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 303,
+            "end": 453
+          },
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 324,
+            "end": 474
+          }
+        ]
+      },
+      {
+        "binding": "Plane_Spit",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": 148,
+            "end": 261
+          }
+        ]
+      },
+      {
+        "binding": "Plane_Spit",
+        "type": "MovieSceneVisibilityTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Plane_Spit",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Plane_Spit",
+        "type": "MovieScene3DAttachTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DAttachSection",
+            "start": 161,
+            "end": 714
+          },
+          {
+            "type": "MovieScene3DAttachSection",
+            "start": 158,
+            "end": 161
+          },
+          {
+            "type": "MovieScene3DAttachSection",
+            "start": 714,
+            "end": 1256
+          }
+        ]
+      },
+      {
+        "binding": "ABP_Sa_C_0",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "ABP_Sa_C_0",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "ABP_Sa_C_0",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_GNPC_M_HoboDante",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "SkeletalMesh",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 293,
+            "end": 409,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892B558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Sequence3/CANM_NPC_LookAsideAndShrug.CANM_NPC_LookAsideAndShrug'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "SkeletalMesh",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_GNPC_F_Sombra",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "SkeletalMesh",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 293,
+            "end": 462,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892B958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Sequence3/CANM_NPC_GettingUncomfortableAndLookAside1.CANM_NPC_GettingUncomfortableAndLookAside1'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "BP_FemaleClient_StillNPC",
+        "type": "MovieSceneVisibilityTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_FemaleClient_StillNPC",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Shoes",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Shoes",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": 673,
+            "end": 745
+          }
+        ]
+      },
+      {
+        "binding": "PP Headache 1",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "PP Headache 1",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Sa_Headache",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "PhotoBooth_DirectLight",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "NiagaraComponent0",
+        "type": "MovieSceneNiagaraSystemTrack",
+        "sections": [
+          {
+            "type": "MovieSceneNiagaraSystemSpawnSection",
+            "start": 150,
+            "end": 196
+          }
+        ]
+      },
+      {
+        "binding": "NiagaraComponent0",
+        "type": "MovieScene3DAttachTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DAttachSection",
+            "start": 145,
+            "end": 220
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 650,
+            "end": 694,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892BD58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Sequence3/Female_Walk_relaxed_end_Anim1.Female_Walk_relaxed_end_Anim1'\", first_loop_start_frame_offset: {value: 8800}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.200000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 679,
+            "end": 732,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892C158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Sequence3/Female_Walk_relaxed_end_Anim1.Female_Walk_relaxed_end_Anim1'\", first_loop_start_frame_offset: {value: 38400}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.800000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 0,
+            "end": 53,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892C558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_Takedown_DoubleLeg_Start_Vic.Paired_FullMount_Takedown_DoubleLeg_Start_Vic'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 48,
+            "end": 139,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892C958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_H2H_Punches_Vic.Paired_FullMount_H2H_Punches_Vic'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 128,
+            "end": 155,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892CD58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_PushOff_Vic.Paired_FullMount_PushOff_Vic'\", first_loop_start_frame_offset: {value: 1201}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 146,
+            "end": 165,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E892D158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/Paired_FullMount_PushOff_Vic.Paired_FullMount_PushOff_Vic'\", first_loop_start_frame_offset: {value: 13200}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.500000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 157,
+            "end": 281,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8875558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/NPC_Paired_Last.NPC_Paired_Last'\", first_loop_start_frame_offset: {value: 696}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 183,
+            "end": 370,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8875958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/NPC_ReSecondPunch.NPC_ReSecondPunch'\", first_loop_start_frame_offset: {value: 17600}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 239,
+            "end": 277,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8875158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/NPC_ReSecondPunch.NPC_ReSecondPunch'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          },
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 277,
+            "end": 778,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8875D58) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/NPC_Paired_Last.NPC_Paired_Last'\", first_loop_start_frame_offset: {value: 793}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 164,
+            "end": 245,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8876158) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/NPC_PushOff_Insult.NPC_PushOff_Insult'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 1.000000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "NE_WaterMist_NonDir1_System",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "NE_WaterMist_NonDir1_System",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "ABP_FemaleClientLS_C_0",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "HeadachePostProcess",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarbackFlashback_Bowerbird.FLS_L2BarbackFlashback_Bowerbird",
+    "rate": "<Struct 'FrameRate' (0x00000B99FB725048) {numerator: 30, denominator: 1}>",
+    "start": 9,
+    "end": 71,
+    "tracks": [
+      {
+        "binding": "master",
+        "type": "MovieSceneMaterialParameterCollectionTrack",
+        "sections": [
+          {
+            "type": "MovieSceneParameterSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneCameraCutTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraCutSection",
+            "start": -18,
+            "end": 93
+          }
+        ]
+      },
+      {
+        "binding": "Plane11",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Bowerbird_Still",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Bowerbird_Still",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Bowerbird_Still",
+        "type": "MovieSceneVisibilityTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 0,
+            "end": 200,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8FB5558) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSANM_Bowerbird_Paired_Last.LSANM_Bowerbird_Paired_Last'\", first_loop_start_frame_offset: {value: 0}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.010000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "BP_Cine_Sa_Past_LSBowerbird",
+        "type": "MovieSceneBoolTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Cine_Sa_Past_LSBowerbird",
+        "type": "MovieSceneVisibilityTrack",
+        "sections": [
+          {
+            "type": "MovieSceneBoolSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "BP_Cine_Sa_Past_LSBowerbird",
+        "type": "MovieSceneEventTrack",
+        "sections": [
+          {
+            "type": "MovieSceneEventTriggerSection",
+            "start": 9,
+            "end": 39
+          }
+        ]
+      },
+      {
+        "binding": "BP_Cine_Sa_Past_LSBowerbird",
+        "type": "MovieSceneEventTrack",
+        "sections": [
+          {
+            "type": "MovieSceneEventTriggerSection",
+            "start": 9,
+            "end": 40
+          }
+        ]
+      },
+      {
+        "binding": "CharacterMesh0",
+        "type": "MovieSceneSkeletalAnimationTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSkeletalAnimationSection",
+            "start": 0,
+            "end": 340,
+            "params": "<Struct 'MovieSceneSkeletalAnimationParams' (0x00000B99E8FB5958) {animation: \"/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2BarStreet/Anim/LSANM_L2_Sa_BarFight_LaughAndBreath.LSANM_L2_Sa_BarFight_LaughAndBreath'\", first_loop_start_frame_offset: {value: 104000}, start_frame_offset: {value: 0}, end_frame_offset: {value: 0}, play_rate: 0.100000, reverse: False, slot_name: \"DefaultSlot\", mirror_data_table: None, skip_anim_notifiers: False, force_custom_mode: False, swap_root_bone: SwapRootBone_None}>"
+          }
+        ]
+      },
+      {
+        "binding": "Cine Camera Actor",
+        "type": "MovieScene3DTransformTrack",
+        "sections": [
+          {
+            "type": "MovieScene3DTransformSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "Cine Camera Actor",
+        "type": "MovieSceneSpawnTrack",
+        "sections": [
+          {
+            "type": "MovieSceneSpawnSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneFloatTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFloatSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "CameraComponent",
+        "type": "MovieSceneCameraShakeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCameraShakeSection",
+            "start": -10,
+            "end": 54
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight",
+    "rate": "<Struct 'FrameRate' (0x00000B99FB72B578) {numerator: 30, denominator: 1}>",
+    "start": -10,
+    "end": 767,
+    "tracks": [
+      {
+        "binding": "master",
+        "type": "MovieSceneCinematicShotTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCinematicShotSection",
+            "start": 0,
+            "end": 176,
+            "child": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation",
+            "parameters": "<Struct 'MovieSceneSectionParameters' (0x00000B99E8744B58) {start_frame_offset: {value: 0}, can_loop: False, end_frame_offset: {value: 0}, first_loop_start_frame_offset: {value: 0}, time_scale: 1.000000, hierarchical_bias: 100, flags: None}>"
+          },
+          {
+            "type": "MovieSceneCinematicShotSection",
+            "start": 559,
+            "end": 755,
+            "child": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation",
+            "parameters": "<Struct 'MovieSceneSectionParameters' (0x00000B99E8744D58) {start_frame_offset: {value: 416800}, can_loop: False, end_frame_offset: {value: 0}, first_loop_start_frame_offset: {value: 0}, time_scale: 1.000000, hierarchical_bias: 100, flags: None}>"
+          },
+          {
+            "type": "MovieSceneCinematicShotSection",
+            "start": 176,
+            "end": 209,
+            "child": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation",
+            "parameters": "<Struct 'MovieSceneSectionParameters' (0x00000B99E8744958) {start_frame_offset: {value: 141600}, can_loop: False, end_frame_offset: {value: 0}, first_loop_start_frame_offset: {value: 0}, time_scale: 0.100000, hierarchical_bias: 100, flags: None}>"
+          },
+          {
+            "type": "MovieSceneCinematicShotSection",
+            "start": 209,
+            "end": 529,
+            "child": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation",
+            "parameters": "<Struct 'MovieSceneSectionParameters' (0x00000B99E8745158) {start_frame_offset: {value: 161600}, can_loop: False, end_frame_offset: {value: 0}, first_loop_start_frame_offset: {value: 0}, time_scale: 1.000000, hierarchical_bias: 100, flags: None}>"
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneCinematicShotTrack",
+        "sections": [
+          {
+            "type": "MovieSceneCinematicShotSection",
+            "start": 529,
+            "end": 559,
+            "child": "/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarbackFlashback_Bowerbird.FLS_L2BarbackFlashback_Bowerbird",
+            "parameters": "<Struct 'MovieSceneSectionParameters' (0x00000B99E8745358) {start_frame_offset: {value: 0}, can_loop: False, end_frame_offset: {value: 0}, first_loop_start_frame_offset: {value: 0}, time_scale: 1.000000, hierarchical_bias: 100, flags: None}>"
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneFadeTrack",
+        "sections": [
+          {
+            "type": "MovieSceneFadeSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneEventTrack",
+        "sections": [
+          {
+            "type": "MovieSceneEventTriggerSection",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "binding": "master",
+        "type": "MovieSceneAudioTrack",
+        "sections": [
+          {
+            "type": "MovieSceneAudioSection",
+            "start": -10,
+            "end": 175
+          },
+          {
+            "type": "MovieSceneAudioSection",
+            "start": 136,
+            "end": 152
+          },
+          {
+            "type": "MovieSceneAudioSection",
+            "start": 208,
+            "end": 646
+          },
+          {
+            "type": "MovieSceneAudioSection",
+            "start": 640,
+            "end": 835
+          }
+        ]
+      }
+    ]
+  }
+]
