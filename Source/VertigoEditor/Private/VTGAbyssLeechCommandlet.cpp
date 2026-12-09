@@ -1011,12 +1011,13 @@ UDataTable* BuildPhases(int32& Changed)
         if (void* Reach = Nested(Ability, Shoot, TEXT("Targeting"), Targeting))
         {
             SetNumber(Targeting, Reach, TEXT("MinDistance"), 0.0);
-            SetNumber(Targeting, Reach, TEXT("MaxDistance"), 450.0);
+            SetNumber(Targeting, Reach, TEXT("MaxDistance"), 230.0);  // = the radius: past it the shot cannot reach
         }
-        // One ring around the tentacles, not six balls on their ends: Modifier.X is the radius.
+        // One ring around the tentacles, not six balls on their ends: Modifier.X is the radius. 230 = just past the
+        // furthest tentacle tip (226 at 1.80s, measured with -run=VTGLeechReach).
         if (const auto* Modifier = CastField<FStructProperty>(Field(Ability, TEXT("Modifier"))))
         {
-            *Modifier->ContainerPtrToValuePtr<FVector>(Shoot) = FVector(450.0, 1.0, 1.0);
+            *Modifier->ContainerPtrToValuePtr<FVector>(Shoot) = FVector(230.0, 1.0, 1.0);
         }
         const UStruct* Visuals = nullptr;
         if (void* Look = Nested(Ability, Shoot, TEXT("Visuals"), Visuals))

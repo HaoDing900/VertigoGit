@@ -135,6 +135,55 @@ static FAutoConsoleCommandWithWorldAndArgs GVTGPreviewHitFlash(
         }));
 
 
+/** A heavy hit (重击) from straight ahead: the whole reaction - shove, stun, big flinch, dazed screen - without damage. */
+static FAutoConsoleCommandWithWorldAndArgs GVTGPreviewHeavyHit(
+    TEXT("VTG.PreviewHeavyHit"),
+    TEXT("Play a heavy hit reaction on the player from 150 cm in front, no damage. Add 'shots' to screenshot it into Scripts/TrailPreview/daze, "
+         "'delay=N' to wait N seconds first (for -ExecCmds, which runs before the level has finished loading)."),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            for (const FString& Arg : Args)
+                if (Arg.StartsWith(TEXT("delay=")))
+                {
+                    const double Delay = FCString::Atod(*Arg.RightChop(6));
+                    const double Due = FPlatformTime::Seconds() + Delay;
+                    TArray<FString> Rest = Args.FilterByPredicate([](const FString& A) { return !A.StartsWith(TEXT("delay=")); });
+                    FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Due, Rest](float)
+                    {
+                        if (FPlatformTime::Seconds() < Due)
+                            return true;
+                        if (GEngine && GEngine->GameViewport && GEngine->GameViewport->GetWorld())
+                            IConsoleManager::Get().ProcessUserConsoleInput(*(TEXT("VTG.PreviewHeavyHit ") + FString::Join(Rest, TEXT(" "))), *GLog,
+                                                                           GEngine->GameViewport->GetWorld());
+                        return false;
+                    }));
+                    return;
+                }
+            APawn* Pawn = UGameplayStatics::GetPlayerPawn(World, 0);
+            auto* Presentation = Pawn ? Pawn->FindComponentByClass<UVTGPlayerPresentationComponent>() : nullptr;
+            if (!Presentation)
+            {
+                UE_LOG(LogTemp, Warning, TEXT("[VTGPreview] the player has no VTGPlayerPresentation component"));
+                return;
+            }
+            Presentation->PlayHitReaction(Pawn->GetActorLocation() + Pawn->GetActorForwardVector() * 150.f, EVTGHitWeight::Heavy, 0.f);
+            UE_LOG(LogTemp, Display, TEXT("[VTGPreview] heavy hit, daze %.2fs"), Presentation->HeavyHit.Daze);
+            if (!Args.Contains(TEXT("shots")))
+                return;
+            const double Started = FPlatformTime::Seconds();
+            FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Started, Shot = 0](float) mutable
+            {
+                static const double Times[] = {.05, .4, .8, 1.2};
+                if (FPlatformTime::Seconds() - Started >= Times[Shot])
+                {
+                    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir() / FString::Printf(TEXT("Scripts/TrailPreview/daze/daze_%d.png"), Shot), true, false);
+                    ++Shot;
+                }
+                return Shot < UE_ARRAY_COUNT(Times);
+            }));
+        }));
+
 /** Play a DT_CombatStateCues row in front of the camera, so an effect's size can be compared before/after a change. */
 static FAutoConsoleCommandWithWorldAndArgs GVTGPreviewStateCue(
     TEXT("VTG.PreviewStateCue"),

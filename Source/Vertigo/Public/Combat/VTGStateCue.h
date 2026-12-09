@@ -35,6 +35,12 @@ struct VERTIGO_API FVTGStateCueRow : public FTableRowBase
     /** Stop emitting after this many seconds - for a trail or anything else that loops. 0: it ends on its own. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (ClampMin = "0", ForceUnits = "s"))
     float Seconds = 0.f;
+    /**
+     * Play the effect again every this many seconds until Seconds runs out: a spark that flickers
+     * instead of one flash. For effects that are over in an instant. 0: once. Needs Seconds.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Effect", meta = (ClampMin = "0", ForceUnits = "s"))
+    float FlickerInterval = 0.f;
 
     /** Bone or socket on the actor's skeletal mesh. Empty or not found: the actor's origin (middle of the capsule). */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Where")
@@ -87,8 +93,8 @@ class VERTIGO_API UVTGStateCues : public UBlueprintFunctionLibrary
      * so the owner can stop them with StopKept the moment the state ends, however it ends.
      */
     static bool PlayStateCueKept(AActor* On, const FDataTableRowHandle& Cue, TArray<TWeakObjectPtr<USceneComponent>>& Kept);
-    /** Fade out the sounds and stop emitting the effects PlayStateCueKept handed back; empties Kept. */
-    static void StopKept(TArray<TWeakObjectPtr<USceneComponent>>& Kept);
+    /** Fade out the sounds over FadeSeconds and stop emitting the effects PlayStateCueKept handed back; empties Kept. */
+    static void StopKept(TArray<TWeakObjectPtr<USceneComponent>>& Kept, float FadeSeconds = .1f);
 
     /**
      * The break every enemy type gets unless its row picks another: DT_CombatStateCues.DefaultGlassBreak.

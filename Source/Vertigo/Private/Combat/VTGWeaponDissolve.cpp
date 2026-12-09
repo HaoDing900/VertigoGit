@@ -3,6 +3,7 @@
 #include "Combat/VTGCombatComponent.h"
 #include "Combat/VTGCombatPresentation.h"
 #include "Combat/VTGComboTree.h"
+#include "Combat/VTGEncounter.h"
 #include "GameFramework/Character.h"
 #include "Components/MeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -188,15 +189,26 @@ void UVTGWeaponDissolveComponent::TickComponent(float Delta, ELevelTick TickType
     const bool bAwayForMove = UpdateBareHanded();
     // With no fight on she does not carry it at all. She still owns it and still has it equipped -
     // this is only what her hand looks like, so the fight that starts next hands it straight back.
-    const bool bAwayForPeace = AwayForPeace();
-    const bool bPeaceChanged = bAwayForPeace != bPeaceful;
-    bPeaceful = bAwayForPeace;
     // A cutscene and the story lock clear InCombat as well, and burning the hammer away in front of
     // the camera is the one thing that must not happen. So only the quiet that follows a fight is
     // animated, and the game taking control of her still snaps, same as every other cause.
     const auto* Presentation = GetOwner() ? GetOwner()->FindComponentByClass<UVTGPlayerPresentationComponent>() : nullptr;
     const bool bCalm = !VTGDissolve::Flag(GetOwner(), VTGDissolve::CutsceneFlag) &&
                        !(Presentation && Presentation->IsStoryCombatLocked());
+    bool bAwayForPeace = AwayForPeace();
+    // The fight ended on her last swing: InCombat drops in the frame the last enemy dies, but the
+    // swing that killed it is still playing - and the encounter-clear slow motion stretches it to
+    // seconds. Keep the hammer in her hand until the move (and its chain) is over and time is back
+    // to normal, then burn it. Only for a calm end of a fight; a cutscene still snaps at once.
+    if (bAwayForPeace && !bPeaceful && bCalm)
+    {
+        const UWorld* World = GetWorld();
+        const UVTGEncounterClearSubsystem* Clear = World ? World->GetSubsystem<UVTGEncounterClearSubsystem>() : nullptr;
+        if (C->GetCurrentMontage() || !C->GetChainInputs().IsEmpty() || (Clear && Clear->IsPlaying()))
+            bAwayForPeace = false;
+    }
+    const bool bPeaceChanged = bAwayForPeace != bPeaceful;
+    bPeaceful = bAwayForPeace;
 
     // Where it belongs. Peace puts it on her back so that owning it stays visible, but only while
     // the game is still hers: a cutscene and the story lock get the empty silhouette they always

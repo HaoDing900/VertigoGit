@@ -5,7 +5,7 @@ Sa 每天早上选择吃不吃药。吃了是 **LEASHED**，没吃是 **RAW**。
 RAW 下她的辅助心脏运转不良，血条右边两颗心**锈掉**：图标换成锈的那张，而且那部分血量容量不可用。
 LEASHED 不扣任何东西。
 
-这篇只讲**药效对血量做了什么**。AuxPump 充能和放电是另一套，还没做。
+这篇只讲**药效对血量做了什么**。AuxPump 充能和放电是另一套，见 [AuxPump.zh-CN.md](AuxPump.zh-CN.md)。
 
 ## 一句话结构
 
@@ -92,6 +92,23 @@ ApplyDrugState()
 放 `VTGPlayerPresentationComponent` 上，存档系统从来不读它。
 这条有回归钉着（见下），不是靠记性。
 
+## 编辑器里切 RAW / LEASHED 测试
+
+**Vertigo 菜单 → Drug State (combat test)**，三选一：
+
+| 选项 | 控制台 | 效果 |
+|---|---|---|
+| Follow the save (Leashed?) — 默认 | `VTG.DrugOverride -1` | 照 GameInstance 的 `Leashed?` |
+| Force LEASHED | `VTG.DrugOverride 1` | 强制吃过药 |
+| Force RAW | `VTG.DrugOverride 0` | 强制没吃药 |
+
+- **只改战斗读到的值**（`IsLeashed()`），**从不写 `Leashed?`**。存档里还是真实的选择；
+  剧情蓝图自己读 `Leashed?` 的地方也不受影响。
+- 下一帧生效，战斗中切也行：锈心、血上限、充能清零，和真的换药走同一条路。
+- **不记忆**：每次开编辑器都回到「跟随存档」。开着覆盖时屏幕上有一行橙字 `DRUG OVERRIDE: ...`。
+- **Standalone 是另一个进程，菜单管不到**，在游戏里按 `~` 输控制台命令。
+- 发布版（Shipping）里这个变量不存在，`GetDrugOverride()` 永远返回 -1。
+
 ## 工具与回归
 
 ```
@@ -107,6 +124,7 @@ ApplyDrugState()
 覆盖的东西：LEASHED 不动上限、RAW 按比例压低、血量跟着降、
 锈心数不叠加、退 RAW 不回血、penalty 关掉就不扣、缺 `Leashed?` 当吃过药、
 **读档后那一下越界的血在下一帧被压回来**、
+测试开关（强制 RAW / LEASHED 都生效且**不写 `Leashed?`**、非法值不算覆盖、清掉后跟回存档）、
 以及两条存档守卫：`UVTGPlayerProgressComponent` 的 `SaveGame` 属性集合必须正好是已知那四个，
 `UVTGPlayerPresentationComponent` 必须一个都没有。
 
@@ -122,10 +140,12 @@ C++（`Source/Vertigo`）：
 - `Combat/VTGCombatPresentation.h/.cpp` —
   `UVTGPlayerHearts` 加 `Rusty` 贴图和 `RustyCount`，`NativePaint` 右边几颗换底图；
   `UVTGPlayerPresentationComponent` 加 Drug State 那三个旋钮、四个查询、`ApplyDrugState()`、
-  `ClampHealthToMax()`、`UpdateDrugState()`（在 tick 里，**本地控制器判断之前**——能存多少血是 gameplay 不是 HUD）。
+  `ClampHealthToMax()`、`UpdateDrugState()`（在 tick 里，**本地控制器判断之前**——能存多少血是 gameplay 不是 HUD）；
+  `VTG.DrugOverride` 控制台变量和 `GetDrugOverride()`，覆盖时屏幕提示。
 
 `Source/VertigoEditor`：
 
 - `VTGDrugStateCommandlet.h/.cpp` — 新增，只读 + 回归。
+- `VTGSaveDevMenu.h/.cpp/.inl` — Vertigo 菜单加 Drug State 三个单选，及其回归（`-run=VTGAlleyRepair -SaveDevMenu`）。
 
 **蓝图一处没改，资产一个没动。**

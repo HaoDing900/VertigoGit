@@ -224,8 +224,8 @@
 |---|---|---|---|---|
 | `Human` | 人类敌人（空手）。**`BP_Enm_BarFighter` 是蓝本** | 会，会还手 | 默认（`DefaultGlassBreak`） | `BP_Enm_BarFighter`、`BP_Enm_StreetGoon1Misto`、`BP_Enm_StreetGoon2Nara` |
 | `HumanBat` | 拿棍子的人类：和 `Human` 一样，只是还手是一棍（`PrimaryAttack_C_Slow_Montage`），所以还手霸体很短、来得快 | 会，会还手 | 默认（`DefaultGlassBreak`） | `BP_Enm_SteetGoon3_Brosky` |
-| `Egg` | 蛋：不吃失衡 | 不会 | 无 | 还没挂 |
-| `SewerBoss` | 下水道 Boss：条很长。破架是压过它霸体的办法 | 不会 | 默认（`DefaultGlassBreak`） | 还没挂 |
+| `Egg` | 蛋：条短，破架白挨打，不显示条 | 不会 | 默认（`DefaultGlassBreak`） | `BP_SeaMonster_Egg` |
+| `SewerBoss` | 下水道 Boss（眼巢）：条很长、招式打不断。破架是压过它霸体的办法。条画在屏幕底部 Boss 血条下面 | 不会 | 默认（`DefaultGlassBreak`） | `BP_Boss_SeaMonster_L3Sewer` |
 
 谁挂了哪一行，Balance 第 7 节会自动列出来。
 
@@ -270,6 +270,7 @@ Sa 的三行由她的 `VTGPlayerPresentation` 组件播（`PerfectDodgeFlash` / 
 | `Sound` / `Volume` / `Pitch` | 播的声音、音量、音高。声音留空 = 不出声 |
 | `Effect` / `EffectScale` | Niagara 特效、大小。留空 = 没特效。**`EffectScale` 只放大跟着组件缩放的部分**：世界空间的粒子（比如破架的碎玻璃）大小写在特效资产里，要改资产 |
 | `Seconds` | 几秒后停止发射（拖尾这类会一直循环的特效要填）。已经发出去的会按自己的寿命淡掉。0 = 让特效自己结束。勾了 `bFollow` 的特效跑在角色自己的时间上（角色的 CustomTimeDilation），秒数也按它算 |
+| `FlickerInterval` | 每隔几秒把特效再播一次，直到 `Seconds` 用完——一闪就没的特效变成「闪一会儿」。0 = 只播一次。要和 `Seconds` 一起填 |
 | `Socket` | 播在哪根骨头/插槽上。留空或找不到 = 角色中心 |
 | `Offset` | 再挪多少厘米，按角色朝向（X 向前，Z 向上） |
 | `bFollow` | 勾上 = 跟着角色走 |
@@ -358,7 +359,7 @@ Sa 的三行由她的 `VTGPlayerPresentation` 组件播（`PerfectDodgeFlash` / 
 
 ## 15. 还没做
 
-- 下水道 Boss、蛋还没挂组件。人类敌人（酒吧打手和三个街头混混）都挂了。
+- 所有现役敌人都挂了组件。没有头顶血条的 Boss，失衡条画在 `WBP_BossHealthBar` 里（同名 `ProgressBar_Posture`，组件两边都找）。
 - `HumanBat` 是 `Human` 复制出来的一行：以后改 `Human` 的数，要不要同步给拿棍子的，得自己决定。
 - **没有持续举手的循环动画**：举手动画（`AM_HitBlock`）只在举手和每次挡住时播一遍，播完会回到站姿，但其实还在格挡。
 - `GuardBlock` 没有声音；`CounterArmor`、`AttackArmor`、`PushOff`、`Poise` 的声音和特效都是空的。

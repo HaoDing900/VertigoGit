@@ -216,15 +216,19 @@ BP_BossAbility_Base::TelegraphCircle()        ← 生成贴花组件
 
 | 用途 | 资产 |
 |---|---|
-| **圆形（Egg 的 AOE 用的就是它）** | `Materials/MI_Telegraph_Circle` |
+| **圆形（Egg、渊蛭、Boss 毒气的 AOE 都用它）** | `Materials/MI_Telegraph_Circle`（两张贴图都换成了 `T_Telegraph_CircleRing`） |
 | 扇形 | `Materials/MI_Telegraph_Cone`（贴图 `T_Telegraph_Cone_60/90/180/270`） |
 | 圆环 | `Materials/MI_Telegraph_Donut`（母材质 `M_Telegraph_Sub`，多一个 `InnerScale`） |
 | 直线 | `Materials/MI_Telegraph_Line`（贴图 `T_Telegraph_Square`） |
 | 母材质 | `Materials/M_Telegraph`、`M_Telegraph_Sub` |
-| 贴图 | `Textures/T_Telegraph_Cricle`（**资产名就是拼错的**，不是 Circle） |
+| 贴图 | `Textures/T_Telegraph_CircleRing`（我们生成的：边上实心、往圆心淡到空）；原来的实心圆 `T_Telegraph_Cricle`（**资产名就是拼错的**）现在没人用 |
 
 - **改颜色/透明度/闪烁** → 改 `MI_Telegraph_Circle`
 - **改圈的形状** → 换它的 `BaseTexture` / `PulseTexture`
+- **改圆环的粗细/中间多空** → 改 `Scripts/TelegraphRing/make_ring.py` 顶上的旋钮，关编辑器重跑（会覆盖贴图）。
+  屏幕上的不透明度 = (Base + Pulse × 0.75) × Opacity 0.25，读的是贴图 **alpha**（没 alpha = 整块红方块），1.0 就是最实的
+- **敌人在 AOE 放出前被打到失衡/破壳** → `UVTGPostureComponent::CancelKitAbilities` 调工具箱的
+  `DestroyAbility`，红圈跟着技能一起消失。工具箱自己的打断走 `StopAbility`，本来就会清
 - **不要改 `M_Telegraph` 母材质** —— 圆形、扇形、圆环、直线四种预警共用它
 
 另外两个开关决定这圈**会不会出现**：行为组件上的 `ShowTelegraphs`，

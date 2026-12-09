@@ -73,7 +73,7 @@
 | **渊蛭、水母蛋**（Boss AI 工具箱） | Posture 组件每帧把格子 + 窗口写进 Behavior 组件的 `InterruptedBy` | 蓝图里 `InterruptedBy` 填什么都会被盖掉，**改表别改蓝图**。工具箱只在放技能时读它 |
 | **人类敌人**（AI 套件，`BP_AI_Base`） | 受击时问 `ResolveIncomingHit`，里面先查格子 + 窗口 | |
 | **水母蛋的冲撞** | 它不是 montage，是 C++ 状态机（`UVTGEggChargeComponent`） | 「什么时候」由它自己的两个数管：预警/蓄力阶段挨 `WindupInterruptDamage` 以上的伤害、冲出去之后挨 `ChargeInterruptDamage` 以上的才停；**「用什么」照样查格子**。冲完的硬直阶段不算出招 |
-| **下水道 Boss** | **没挂 Posture 组件**，还是它蓝图里的 `InterruptedBy`（空 = 打不断） | 表里的 `SewerBoss` 行现在没人用。要接进来：给它挂 Posture 组件、选这一行 |
+| **下水道 Boss（眼巢）** | 和渊蛭一样，Posture 组件写 `InterruptedBy` | 行 `SewerBoss` 的格子是**打不断**，招式上也没窗口：只有破架能停下它 |
 
 **新敌人要进这套系统**：挂 `Posture` 组件、选一行 `DT_EnemyTypes`。没挂的敌人就是它原来的规矩。
 

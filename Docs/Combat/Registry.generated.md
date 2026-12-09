@@ -30,13 +30,15 @@
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
 | `bAuxPumpEnabled` | `True` | C++ 默认 | Off: no charge, no leakage, and none of the feedback. |
-| `MaxCharge` | `100.000000` | C++ 默认 | Full. Reaching it is what starts the leakage; it is never exceeded. |
+| `MaxCharge` | `5.000000` | **蓝图**（C++ 默认 `100.000000`） | Full. Reaching it is what starts the leakage; it is never exceeded. |
 | `NormalHitCharge` | `5.000000` | C++ 默认 | One landed attack that is not a finisher. |
 | `HeavyHitCharge` | `10.000000` | C++ 默认 | One landed finisher, or a charge attack - the committed, wound-up hits. |
 | `PerfectDodgeCharge` | `15.000000` | C++ 默认 | One perfect dodge. |
 | `LeakageGraceSeconds` | `3.000000` | C++ 默认 | Grace before a full pump starts draining, in seconds. |
 | `LeakageDecayPerSecond` | `8.000000` | C++ 默认 | How fast a leaking pump drains, per second. |
+| `LeashedLeakageDecayPerSecond` | `5.600000` | C++ 默认 | The same drain while LEASHED. |
 | `LeakageCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpLeakage")` | C++ 默认 | Played on her when the pump starts leaking, and stopped the moment it stops. |
+| `LeakageFadeOutSeconds` | `0.500000` | C++ 默认 | How long the leakage's sound takes to fade when it is spent or drains away. |
 
 *Combat|AuxPump|Discharge*
 
@@ -48,8 +50,10 @@
 | `DischargeDamageType` | `BP_DamageType_Default_C` | C++ 默认 | The type DischargeDamage and ArcDamage are dealt as - it is what enemies read as how hard they were hit. |
 | `DischargeHitStop` | `0.000000` | C++ 默认 | Freeze on her and on everything the burst reached, like a landed hit's. |
 | `DischargeCameraPunch` | `1.000000` | C++ 默认 | The camera's FOV punch, in the same units as a landed hit's. |
+| `DischargeShake` | `Sudden_Cam_Shake_Slight_C` | C++ 默认 | The third tier of camera shake: every landed hit shakes Sudden_Cam_Shake_Slight at 0. |
+| `DischargeShakeScale` | `0.450000` | C++ 默认 |  |
 | `DischargeCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpDischarge")` | C++ 默认 | The burst itself, played on her. |
-| `ShockedCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpShocked")` | C++ 默认 | Played on each enemy the electricity reached - by the burst or by the arc. |
+| `ShockedCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpShocked")` | C++ 默认 | Played on each enemy the burst reached, at the row's Socket/Offset. |
 
 *Combat|AuxPump|Leakage Arc*
 
@@ -58,6 +62,7 @@
 | `bLeakageArc` | `True` | C++ 默认 | While leaking, a blow she dodges takes ArcPosture off whoever threw it. |
 | `ArcPosture` | `10.000000` | C++ 默认 | Posture taken from the attacker, once per dodge. |
 | `ArcDamage` | `0.000000` | C++ 默认 | Health taken from the attacker, once per dodge. |
+| `ArcCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpArc")` | C++ 默认 | Played on the attacker an arc stung. |
 
 *Combat|Perfect Dodge*
 
@@ -130,6 +135,12 @@
 | `HitReactRight` | `AM_Sa_HitReact_R` | **蓝图**（C++ 默认 `None`） |  |
 | `HitReactHeavy` | `AM_Sa_HitReact_Heavy` | **蓝图**（C++ 默认 `None`） | A heavy hit (重击) plays this whatever side it came from: she is turned to face the attacker |
 | `bPlayHitReactMontage` | `True` | C++ 默认 | Off leaves the shove, the blood and the camera and skips the animation. |
+
+*Combat|Hit Reaction|Daze*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DazeLook` | `(Vignette=1.100000,Brightness=0.800000,Blur=0.550000,Fringe=2.500000,MotionBlur=1.000000,ZoomFOV=7.000000,ZoomInSeconds=0.200000,SwayDegrees=2.500000,SwayHz=0.800000,InSeconds=0.030000,OutSeconds=0.100000)` | C++ 默认 | The dazed screen a hit can leave: black and white, dark edges, out of focus, drifting. |
 
 *Combat|Attack Motion*
 
@@ -261,7 +272,7 @@
 | 敌人 | 父类 | VTG 组件 | 路径 |
 |---|---|---|---|
 | [BP_Boss_SeaMonster_BackUp](#bp_boss_seamonster_backup) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_BackUp` |
-| [BP_Boss_SeaMonster_L3Sewer](#bp_boss_seamonster_l3sewer) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer` |
+| [BP_Boss_SeaMonster_L3Sewer](#bp_boss_seamonster_l3sewer) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer` |
 | [BP_Boss_StrandedStarSpine](#bp_boss_strandedstarspine) | `BP_Boss_Base_C` | `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/StrandedStarspine/BP_Boss_StrandedStarSpine` |
 | [BP_Enm_AbyssLeech](#bp_enm_abyssleech) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech` |
 | [BP_Enm_AbyssLeech_Crust](#bp_enm_abyssleech_crust) | `BP_Enm_AbyssLeech_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech_Crust` |
@@ -612,6 +623,21 @@
 | `YawJitterComponents` | `` | C++ 默认 | A little difference between one placed instance and the next, so a row of them does not look stamped |
 | `OptionalComponents` | `` | C++ 默认 | These may also be left out entirely - shown with this chance, hidden (and their collision off) otherwise. |
 | `OptionalChance` | `0.700000` | C++ 默认 |  |
+
+**组件 `VTGPostureComponent`**
+
+*Posture*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `EnemyType` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_EnemyTypes.DT_EnemyTypes'",RowName="SewerBoss")` | **蓝图**（C++ 默认 `()`） | Which kind of enemy this is: a row of DT_EnemyTypes. |
+
+*Armor*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `bStartArmored` | `False` | C++ 默认 | This one is wearing its crust: the row's Armor bar is drained before the posture bar, once, for good. |
+| `CrustComponents` | `` | C++ 默认 | Components to hide when the shell shatters, by name: the crust mesh and anything attached to it. |
 
 **组件 `BPC_Boss_Behavior_C`**
 
@@ -2323,7 +2349,7 @@
 | 招式 | ability 类 | 伤害乘数 | **实际伤害** | 射程 Min/Max | `Modifier` | 持续 | 冷却 | 起手延迟 |
 |---|---|---|---|---|---|---|---|---|
 | **Tentacle Swing** | `BP_Ability_Hitbox_C` | `1.000000` | **40**（`BP_Enm_AbyssLeech`）<br>**40**（`BP_Enm_AbyssLeech_Crust`） | 0.000000 / 420.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 7.240000 | 4.000000 | 0.000000 |
-| **Shrink Shoot** | `BP_Ability_Area_C` | `0.600000` | **24**（`BP_Enm_AbyssLeech`）<br>**24**（`BP_Enm_AbyssLeech_Crust`） | 0.000000 / 450.000000 | `(X=450.000000,Y=1.000000,Z=1.000000)` | 4.760000 | 7.000000 | 0.790000 |
+| **Shrink Shoot** | `BP_Ability_Area_C` | `0.600000` | **24**（`BP_Enm_AbyssLeech`）<br>**24**（`BP_Enm_AbyssLeech_Crust`） | 0.000000 / 230.000000 | `(X=230.000000,Y=1.000000,Z=1.000000)` | 4.760000 | 7.000000 | 0.790000 |
 
 每招的伤害类型 / 受击类型 / 击飞力 / CC 以及 DoT（`Damage.Duration` 与 `Damage.PerTickMultiplier`）也在同一行里，上面的表没全列 —— 在编辑器里展开那一行看。
 
@@ -2335,7 +2361,7 @@
 
 | 招式 | ability 类 | 伤害乘数 | **实际伤害** | 射程 Min/Max | `Modifier` | 持续 | 冷却 | 起手延迟 |
 |---|---|---|---|---|---|---|---|---|
-| **Toxic Gas** | `BP_Ability_Area_C` | `1.200000` | **12**（`BP_Boss_SeaMonster_BackUp`）<br>**12**（`BP_Boss_SeaMonster_L3Sewer`）<br>**12**（`BP_SeaMonster_Egg`） | 0.000000 / 900.000000 | `(X=645.368112,Y=1.000000,Z=1.000000)` | 4.000000 | 11.111111 | 0.600000 |
+| **Toxic Gas** | `BP_Ability_Area_C` | `1.200000` | **12**（`BP_Boss_SeaMonster_BackUp`）<br>**12**（`BP_Boss_SeaMonster_L3Sewer`）<br>**12**（`BP_SeaMonster_Egg`） | 0.000000 / 900.000000 | `(X=484.030000,Y=1.000000,Z=1.000000)` | 4.000000 | 11.111111 | 0.600000 |
 | **Spawn Eggs** | `BP_Ability_SpawnEggs_C` | `0.000000` | 不造成伤害<br>不造成伤害<br>不造成伤害 | 0.000000 / 1100.000000 | `(X=3.000000,Y=1.000000,Z=1.000000)` | 3.500000 | 10.000000 | 0.000000 |
 | **AcidSpit** | `BP_Ability_Projectile_C` | `1.125000` | **11.25**（`BP_Boss_SeaMonster_BackUp`）<br>**11.25**（`BP_Boss_SeaMonster_L3Sewer`）<br>**11.25**（`BP_SeaMonster_Egg`） | 450.000000 / 3600.000000 | `(X=1.000000,Y=0.000000,Z=0.000000)` | 3.000000 | 7.000000 | 0.000000 |
 | **Headbutt** | `BP_Ability_Hitbox_C` | `2.250000` | **22.5**（`BP_Boss_SeaMonster_BackUp`）<br>**22.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**22.5**（`BP_SeaMonster_Egg`） | 0.000000 / 420.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 2.700000 | 3.000000 | 0.000000 |

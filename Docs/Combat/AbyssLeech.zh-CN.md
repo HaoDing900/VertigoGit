@@ -116,7 +116,7 @@ montage 在 `/Game/Characters/Monster/AbyssLeech/Montages/`。
 | 招式 | 判定 | 为什么 |
 |---|---|---|
 | **AttackSwing** 触须抽击 | `TipHitbox`（`Tip`）+ `NeckHitbox`（`Body_005`），tag 都是 `Tip` | 就是头顶那一段，动画上也是它打到人 |
-| **ShrinkShoot** 范围攻击 | 以它自己为圆心的一个环（`ComponentTag` 留空） | **不挂六个末端球**：玩家读不出六条触须之间的缝，站在缝里不掉血会被当成 bug。圆心留空就是 actor 本身 —— 它不能离开原地，那里就是触须根部 |
+| **ShrinkShoot** 范围攻击 | 以它自己为圆心的一个环（`ComponentTag` 留空），半径 = 触须射出去最远的地方 | **不挂六个末端球**：玩家读不出六条触须之间的缝，站在缝里不掉血会被当成 bug。圆心留空就是 actor 本身 —— 它不能离开原地，那里就是触须根部。半径（`Modifier.X`，也就是地上红圈）按触须实际伸多远定：`-run=VTGLeechReach` 逐帧蒙皮量 mesh，打到那一刻 178、最远 226（1.80s），取略大一点；数值看 Balance 第 7 节，改了重量一次 |
 
 > 两招打在 Sa 身上都是**普通击**（伤害类型 `BP_DamageType_Strike`）：会推开她、硬直、在可打断窗口里停掉她的招。
 > 以前用的是工具箱默认类型，那是轻击，所以锤子能顶着它一直抡。规则见 [SaInterrupt.zh-CN.md](SaInterrupt.zh-CN.md)。
@@ -137,8 +137,10 @@ montage 在 `/Game/Characters/Monster/AbyssLeech/Montages/`。
 **没有人需要去「调用」它。** 失衡组件每一帧看当前的攻击 montage，按下面的规则决定亮不亮：
 
 - **montage 上有 `VTG Attack Warning` 窗口**（Add Notify State → VTG Attack Warning）：警示**正好在这个窗口里亮**。
-  想提早、推迟、拉长、缩短，就在 montage 编辑器里拖它的两条边。一个 montage 上放了好几个，算成从最早开始到最晚结束的一整段。
-- **没有这个窗口**（现在三个攻击 montage 都没有）：从 montage 开头亮到第一个判定窗口（`Notify_Damage`）开始，
+  想提早、推迟、拉长、缩短，就在 montage 编辑器里拖它的两条边。**放几个就各亮各的**，中间是暗的——抽两下就放两个。
+  `AM_AbyssLeech_AttackSwing` 现在有两个：1.09–2.24 秒、3.40–3.80 秒（各自结束在那一下的判定开始处）。
+- 注意别放成 `VTG Attack Effect`：那是播特效的瞬时 notify，`Effect` 空着就什么都不做，和警示无关。
+- **没有这个窗口**（另外两个攻击 montage）：从 montage 开头亮到第一个判定窗口（`Notify_Damage`）开始，
   也就是**正好等于前摇**。改了 `RateScale` 或者拖了判定窗口，它自己就跟着对。
 
 两种情况屏幕外的红菱形都一起亮。别的敌人 `WarningEffect` 都是空的，所以它们没有变化；
@@ -284,6 +286,15 @@ montage 上的 notify，待机声在 `Enemy Audio` 组件上 —— 见 [CombatA
 **跑第二次什么都不会变**，而且东西一旦存在就是你的了，`-Apply` 不会盖掉你调的数
 （只会修一个指不到东西的破甲动画引用）。要让它重写 `DT_EnemyTypes` 那一行，先 `-Reset`；
 要让它重建别的资产，在编辑器里删掉那个资产再 `-Apply`。
+
+```powershell
+& "G:\Epic\UE_5.3\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" -run=VTGLeechReach -unattended -nopause -nosplash -NullRHI
+```
+
+只读。把 mesh 按 ShrinkShoot 逐帧蒙皮，印出每个时刻触须离中心最远多远（水平），和 montage 上 notify 的时间。
+换了动画或 mesh 之后用它重量范围攻击的半径。加 `-ApplyRadius=230` 会把这个数写进 Shrink Shoot 的
+`Modifier.X`（伤害半径 = 地上红圈）和 `Targeting.MaxDistance`（离太远就不放），写前备份到 `Scripts/LeechReach/Backup`。
+**不要为了改半径跑 `-Apply`**：那个会重建整张相位表。
 
 改完任何数值，重跑生成表：
 

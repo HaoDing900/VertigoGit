@@ -1,6 +1,7 @@
 #include "Animation/AnimInstance.h"
 #include "Combat/VTGCombatComponent.h"
 #include "Combat/VTGComboTree.h"
+#include "Combat/VTGEncounter.h"
 #include "Combat/VTGWeaponDissolve.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -202,6 +203,24 @@ bool VTGVerifyWeaponDissolve()
     const FName Hand = Mesh ? Mesh->GetAttachSocketName() : NAME_None;
     Expect(Dissolve->IsWeaponInHand() && !Dissolve->IsHolstered(),
            TEXT("in a fight the hammer is in her hand, which is what her stance is held on"));
+    // The last kill of an encounter drops InCombat while the clear slow motion is still running (and
+    // the killing swing with it). The hammer waits for time to come back, then burns.
+    if (auto* Clear = World->GetSubsystem<UVTGEncounterClearSubsystem>())
+    {
+        FVTGEncounterClearRow Slow;
+        Slow.HoldSeconds = 1.f;
+        Expect(Clear->Play(Slow, FVector::ZeroVector), TEXT("an encounter clear can play in this world"));
+        Flag(TEXT("InCombat"), false);
+        Settle();
+        Expect(Dissolve->IsWeaponInHand() && FVTGWeaponDissolveRegression::Dissolve(*Dissolve) == 0.f,
+               TEXT("while the clear slow motion runs, the fight being over does not take the hammer yet"));
+        Clear->Stop();
+        Flag(TEXT("InCombat"), true);
+        Settle();
+    }
+    else
+        Expect(false, TEXT("the world has an encounter clear subsystem"));
+
     Flag(TEXT("InCombat"), false);
     Dissolve->TickComponent(.016f, LEVELTICK_All, nullptr);
     Expect(Dissolve->IsAnimating() && FVTGWeaponDissolveRegression::Dissolve(*Dissolve) > 0.f,

@@ -6,6 +6,13 @@
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
+#include "Components/CapsuleComponent.h"
+#include "Misc/ScopeExit.h"
+#include "Sound/SoundBase.h"
+#include "NiagaraComponent.h"
+#include "Containers/Ticker.h"
+#include "UObject/UObjectIterator.h"
+#include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Combat/VTGCombatComponent.h"
 #include "Combat/VTGPosture.h"
@@ -107,9 +114,13 @@ int32 Inspect()
 	                            : nullptr;
 	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT enabled=%d max=%.0f normal=%.0f heavy=%.0f dodge=%.0f"),
 	       C->bAuxPumpEnabled ? 1 : 0, C->MaxCharge, C->NormalHitCharge, C->HeavyHitCharge, C->PerfectDodgeCharge);
-	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT grace=%.1fs decay=%.1f/s soFullLasts=%.1fs"), C->LeakageGraceSeconds,
-	       C->LeakageDecayPerSecond,
-	       C->LeakageDecayPerSecond > 0.f ? C->LeakageGraceSeconds + C->MaxCharge / C->LeakageDecayPerSecond : -1.f);
+	for (const bool bLeashed : {false, true})
+	{
+		const float Decay = bLeashed ? C->LeashedLeakageDecayPerSecond : C->LeakageDecayPerSecond;
+		UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT %s grace=%.1fs decay=%.1f/s soFullLasts=%.1fs"),
+		       bLeashed ? TEXT("LEASHED") : TEXT("RAW"), C->LeakageGraceSeconds, Decay,
+		       Decay > 0.f ? C->LeakageGraceSeconds + C->MaxCharge / Decay : -1.f);
+	}
 	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT leakageCue=%s row=%s present=%d effect=%s sound=%s"),
 	       *GetNameSafe(C->LeakageCue.DataTable), *C->LeakageCue.RowName.ToString(), Cue != nullptr,
 	       Cue ? *Cue->Effect.ToString() : TEXT("-"), Cue ? *Cue->Sound.ToString() : TEXT("-"));
@@ -123,14 +134,19 @@ int32 Inspect()
 	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT discharge radius=%.0fcm posture=%.0f damage=%.0f type=%s hitStop=%.2fs punch=%.1f"),
 	       C->DischargeRadius, C->DischargePosture, C->DischargeDamage, *GetNameSafe(C->DischargeDamageType.Get()),
 	       C->DischargeHitStop, C->DischargeCameraPunch);
+	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT shake discharge=%s x%.2f, finisher=%s x%.2f"),
+	       *C->DischargeShake.ToSoftObjectPath().GetAssetName(), C->DischargeShakeScale,
+	       *C->HeavyLandedShake.ToSoftObjectPath().GetAssetName(), C->HeavyLandedShakeScale);
 	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT arc on=%d posture=%.0f damage=%.0f"), C->bLeakageArc ? 1 : 0, C->ArcPosture,
 	       C->ArcDamage);
-	for (const FDataTableRowHandle *Handle : {&C->DischargeCue, &C->ShockedCue})
+	for (const FDataTableRowHandle *Handle : {&C->DischargeCue, &C->ShockedCue, &C->ArcCue})
 	{
 		const FVTGStateCueRow *Row =
 		    Handle->DataTable ? Handle->DataTable->FindRow<FVTGStateCueRow>(Handle->RowName, TEXT("pump"), false) : nullptr;
-		UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT cue row=%s present=%d effect=%s follow=%d"), *Handle->RowName.ToString(),
-		       Row != nullptr, Row ? *Row->Effect.ToString() : TEXT("-"), Row ? Row->bFollow : 0);
+		UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT cue row=%s present=%d effect=%s sound=%s seconds=%.2f flicker=%.2f follow=%d"),
+		       *Handle->RowName.ToString(), Row != nullptr, Row ? *Row->Effect.ToString() : TEXT("-"),
+		       Row ? *Row->Sound.ToString() : TEXT("-"), Row ? Row->Seconds : 0.f, Row ? Row->FlickerInterval : 0.f,
+		       Row ? Row->bFollow : 0);
 	}
 	// How many bursts break each kind of enemy from full, with nothing else hitting it.
 	if (const auto *Types = LoadObject<UDataTable>(nullptr, TEXT("/Game/Characters/DT_EnemyTypes")))
@@ -156,6 +172,10 @@ int32 ApplyCues()
 	{
 		return TSoftObjectPtr<UNiagaraSystem>(FSoftObjectPath(FString::Printf(TEXT("%s%s.%s"), Vfx, Name, Name)));
 	};
+	auto Sound = [&](const TCHAR *Name)
+	{
+		return TSoftObjectPtr<USoundBase>(FSoftObjectPath(FString::Printf(TEXT("/Game/SFX/Combat/%s.%s"), Name, Name)));
+	};
 	struct FSeed
 	{
 		FName Row;
@@ -167,28 +187,56 @@ int32 ApplyCues()
 	FSeed &Leak = Seeds.AddDefaulted_GetRef();
 	Leak.Row = TEXT("AuxPumpLeakage");
 	Leak.Cue.Effect = Effect(TEXT("NS_Sa_ElectrictyCharged"));
+	Leak.Cue.Sound = Sound(TEXT("SFX_AuxPumpLeakageReady_Combat"));  // fades with LeakageFadeOutSeconds
 	Leak.Cue.bFollow = true;
 	// The burst happens where she stood, once. Not attached, so a dodge carrying her on does not drag
 	// the ring along with her.
 	FSeed &Burst = Seeds.AddDefaulted_GetRef();
 	Burst.Row = TEXT("AuxPumpDischarge");
 	Burst.Cue.Effect = Effect(TEXT("NS_Sa_ElectrictyDischarge"));
+	Burst.Cue.Sound = Sound(TEXT("LeakageAttack"));
 	Burst.Cue.bFollow = false;
-	// The hint on an enemy that got shocked. Left empty on purpose: the effect is still to be made,
-	// and an empty row plays nothing.
+	// On each enemy the burst reached: the large hit, on them and moving with them.
 	FSeed &Shock = Seeds.AddDefaulted_GetRef();
 	Shock.Row = TEXT("AuxPumpShocked");
+	Shock.Cue.Effect = Effect(TEXT("NS_ElectricHit_Large"));
 	Shock.Cue.bFollow = true;
+	Shock.Cue.Seconds = 1.f;  // the system loops: crackle a while, then stop
+	// On the attacker an arc stung: the small hit. Where it plays is the component's (ArcSparkPoint),
+	// so Socket/Offset/follow on this row are not read.
+	FSeed &Arc = Seeds.AddDefaulted_GetRef();
+	Arc.Row = TEXT("AuxPumpArc");
+	Arc.Cue.Effect = Effect(TEXT("NS_ElectricHit_Small"));
+	Arc.Cue.Sound = Sound(TEXT("ElectrictyLeaked_Cue"));
+	// The system is one instant flash: replayed so it flickers, and over sooner than the burst's.
+	Arc.Cue.Seconds = .6f;
+	Arc.Cue.FlickerInterval = .12f;
 
 	int32 Added = 0;
 	for (FSeed &Seed : Seeds)
 	{
-		if (Cues->FindRowUnchecked(Seed.Row))
+		if (auto *Existing = Cues->FindRow<FVTGStateCueRow>(Seed.Row, TEXT("seed"), false))
 		{
-			UE_LOG(LogTemp, Display, TEXT("PUMP CUES row %s already exists - left alone"), *Seed.Row.ToString());
+			// An existing row only gets the cells that are still empty - a value someone typed is theirs.
+			int32 Filled = 0;
+			auto Fill = [&](auto &Cell, const auto &Value, bool bEmpty, const TCHAR *What)
+			{
+				if (!bEmpty)
+					return;
+				Cell = Value;
+				++Filled;
+				UE_LOG(LogTemp, Display, TEXT("PUMP CUES row %s: %s filled"), *Seed.Row.ToString(), What);
+			};
+			Fill(Existing->Effect, Seed.Cue.Effect, Existing->Effect.IsNull() && !Seed.Cue.Effect.IsNull(), TEXT("Effect"));
+			Fill(Existing->Sound, Seed.Cue.Sound, Existing->Sound.IsNull() && !Seed.Cue.Sound.IsNull(), TEXT("Sound"));
+			Fill(Existing->Seconds, Seed.Cue.Seconds, Existing->Seconds == 0.f && Seed.Cue.Seconds > 0.f, TEXT("Seconds"));
+			Fill(Existing->FlickerInterval, Seed.Cue.FlickerInterval,
+			     Existing->FlickerInterval == 0.f && Seed.Cue.FlickerInterval > 0.f, TEXT("FlickerInterval"));
+			if (!Filled)
+				UE_LOG(LogTemp, Display, TEXT("PUMP CUES row %s already complete - left alone"), *Seed.Row.ToString());
+			Added += Filled;
 			continue;
 		}
-		Seed.Cue.Seconds = 0.f;
 		Cues->AddRow(Seed.Row, Seed.Cue);
 		++Added;
 		UE_LOG(LogTemp, Display, TEXT("PUMP CUES row %s added"), *Seed.Row.ToString());
@@ -306,6 +354,40 @@ int32 Tests()
 	Expect(C->IsLeashed(), TEXT("a GameInstance without the flag reads as medicated"));
 	World->SetGameInstance(GI);
 
+	// --- the testing override (VTG.DrugOverride, the Vertigo menu's Drug State radio) --------------
+	{
+		IConsoleVariable *Override = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.DrugOverride"));
+		Expect(Override != nullptr, TEXT("VTG.DrugOverride exists"));
+		if (Override)
+		{
+			const int32 Was = Override->GetInt();
+			auto *Flag = FindFProperty<FBoolProperty>(GI->GetClass(), C->LeashedFlagName);
+			check(Flag);
+			Expect(Was == -1 && UVTGPlayerPresentationComponent::GetDrugOverride() == INDEX_NONE,
+			       TEXT("the override is off by default"));
+			SetLeashed(GI, C->LeashedFlagName, true);
+			Frame(); // settle on the save's LEASHED first, so forcing RAW is a real change
+			Override->Set(0, ECVF_SetByConsole);
+			Frame();
+			Expect(!C->IsLeashed() && C->GetRustyHeartCount() == Rusty && Near(Max(), RawMax),
+			       TEXT("forcing RAW rusts her hearts over a LEASHED save"));
+			Expect(Flag->GetPropertyValue_InContainer(GI), TEXT("forcing RAW never writes Leashed?, so a save keeps the real choice"));
+			SetLeashed(GI, C->LeashedFlagName, false);
+			Override->Set(1, ECVF_SetByConsole);
+			Frame();
+			Expect(C->IsLeashed() && Near(Max(), Base), TEXT("forcing LEASHED gives them back over a RAW save"));
+			Expect(!Flag->GetPropertyValue_InContainer(GI), TEXT("forcing LEASHED never writes Leashed? either"));
+			Override->Set(7, ECVF_SetByConsole);
+			Expect(UVTGPlayerPresentationComponent::GetDrugOverride() == INDEX_NONE, TEXT("a value other than 0 or 1 is no override"));
+			Override->Set(-1, ECVF_SetByConsole);
+			Frame();
+			Expect(!C->IsLeashed() && Near(Max(), RawMax), TEXT("clearing the override follows the save again"));
+			Override->Set(Was, ECVF_SetByConsole);
+			SetLeashed(GI, C->LeashedFlagName, true);
+			Frame();
+		}
+	}
+
 	// --- what the save file is allowed to keep ----------------------------------------------------
 	//
 	// UVTGPlayerProgressComponent serialises every SaveGame property it has, by design - its own
@@ -343,6 +425,16 @@ int32 Tests()
 	// "the same swing again" without a character actually mid-montage in a world with no game tick.
 	auto Land = [&](int32 Instance, bool bHeavy = false) { FVTGDrugStateRegression::Charge(C, Instance, bHeavy); };
 
+	// The rules need a pump that takes more than one hit to fill. A MaxCharge tuned down for a quick
+	// playtest (one hit fills it) is a fine setting and not a broken rule, so the test lifts it on its own
+	// instance rather than failing - and says so.
+	const float Fattest = FMath::Max3(C->NormalHitCharge, C->HeavyHitCharge, C->PerfectDodgeCharge);
+	if (C->MaxCharge < 4.f * Fattest)
+	{
+		UE_LOG(LogTemp, Display, TEXT("DRUG TEST note: MaxCharge is %.0f in the blueprint; testing the rules with %.0f"),
+		       C->MaxCharge, 4.f * Fattest);
+		C->MaxCharge = 4.f * Fattest;
+	}
 	C->ResetAuxPump();
 	Expect(Charge() == 0.f && !C->IsLeaking(), TEXT("the pump starts empty and quiet"));
 
@@ -381,8 +473,11 @@ int32 Tests()
 	Expect(Heard->Ready == 1, TEXT("hitting again while it leaks does not announce it twice"));
 
 	// Grace first, then it drains. Topping up while leaking must not push the drain back.
-	const float Grace = C->LeakageGraceSeconds, Decay = C->LeakageDecayPerSecond;
+	const float Grace = C->LeakageGraceSeconds, Decay = C->GetLeakageDecayPerSecond();
 	Expect(Decay > 0.f && Grace > 0.f, TEXT("the leakage both waits and drains by default"));
+	Expect(Decay == C->LeashedLeakageDecayPerSecond, TEXT("LEASHED drains at LeashedLeakageDecayPerSecond"));
+	Expect(C->LeashedLeakageDecayPerSecond < C->LeakageDecayPerSecond,
+	       TEXT("LEASHED drains slower than RAW - a perfect dodge is harder to come by than a hit"));
 	Advance(Grace * .5f);
 	Expect(FMath::IsNearlyEqual(Charge(), C->MaxCharge), TEXT("the pump does not drain inside the grace"));
 	Advance(Grace);
@@ -430,6 +525,7 @@ int32 Tests()
 	SetLeashed(GI, C->LeashedFlagName, false);
 	Advance(0.f);
 	Expect(Charge() == 0.f, TEXT("changing pill empties the pump"));
+	Expect(C->GetLeakageDecayPerSecond() == C->LeakageDecayPerSecond, TEXT("RAW drains at LeakageDecayPerSecond"));
 	SetLeashed(GI, C->LeashedFlagName, true);
 	Advance(0.f);
 
@@ -506,7 +602,23 @@ int32 Tests()
 		Bar->ApplyPosture(0.f);
 		return Bar;
 	};
+	struct FPlayed
+	{
+		AActor *On;
+		FName Row;
+		FVector At;
+	};
+	TArray<FPlayed> Played;
+	const FDelegateHandle Listening = UVTGStateCues::OnPlayed.AddLambda([&](AActor *On, FName Row, FVector At)
+	                                                                    { Played.Add({On, Row, At}); });
+	ON_SCOPE_EXIT { UVTGStateCues::OnPlayed.Remove(Listening); };
+	auto PlayedOn = [&](AActor *On, FName Row)
+	{
+		const FPlayed *Found = Played.FindByPredicate([&](const FPlayed &P) { return P.On == On && P.Row == Row; });
+		return Found;
+	};
 	UVTGPostureComponent *A = Dummy(FVector(150.f, 0.f, 0.f)), *B = Dummy(FVector(-150.f, 0.f, 0.f));
+	Played.Reset();
 	const float Full = A->GetMaxPosture();
 	Expect(Full > C->DischargePosture + 3.f * C->ArcPosture, TEXT("a Human's posture outlasts one burst and three arcs"));
 	const int32 Reached = FVTGDrugStateRegression::Resolve(C, {A->GetOwner(), A->GetOwner(), B->GetOwner(), Player, nullptr});
@@ -514,6 +626,34 @@ int32 Tests()
 	Expect(FMath::IsNearlyEqual(A->GetPosture(), Full - C->DischargePosture) &&
 	           FMath::IsNearlyEqual(B->GetPosture(), Full - C->DischargePosture),
 	       TEXT("the burst takes DischargePosture off each enemy it reaches"));
+	Expect(PlayedOn(A->GetOwner(), C->ShockedCue.RowName) && PlayedOn(B->GetOwner(), C->ShockedCue.RowName),
+	       TEXT("every enemy the burst reaches plays the shocked cue (the large hit)"));
+	Expect(!PlayedOn(A->GetOwner(), C->ArcCue.RowName), TEXT("the burst never plays the arc's cue"));
+	Expect(C->ShockedCue.RowName == TEXT("AuxPumpShocked") && C->ArcCue.RowName == TEXT("AuxPumpArc") &&
+	           UVTGStateCues::HasContent(C->ShockedCue) && UVTGStateCues::HasContent(C->ArcCue),
+	       TEXT("both hit cues point at seeded rows with something in them (-ApplyCues)"));
+	Expect(!C->DischargeShake.IsNull() && C->DischargeShake.LoadSynchronous() != nullptr, TEXT("the discharge's camera shake exists"));
+	Expect(C->DischargeShake != C->HeavyLandedShake || C->DischargeShakeScale > C->HeavyLandedShakeScale,
+	       TEXT("the discharge shakes harder than a landed finisher"));
+	{
+		auto RowFor = [](const FDataTableRowHandle &H)
+		{ return H.DataTable ? H.DataTable->FindRow<FVTGStateCueRow>(H.RowName, TEXT("t"), false) : nullptr; };
+		const FVTGStateCueRow *Leak = RowFor(C->LeakageCue), *Burst = RowFor(C->DischargeCue), *Shock = RowFor(C->ShockedCue),
+		                      *ArcRow = RowFor(C->ArcCue);
+		Expect(Leak && Burst && Shock && ArcRow, TEXT("all four pump rows exist"));
+		if (Leak && Burst && Shock && ArcRow)
+		{
+			Expect(!Leak->Sound.IsNull() && !Burst->Sound.IsNull() && !ArcRow->Sound.IsNull(),
+			       TEXT("leakage, discharge and arc each have a sound"));
+			Expect(Leak->Seconds == 0.f && C->LeakageFadeOutSeconds > 0.f,
+			       TEXT("the leakage cue lasts until it is spent or drains, then fades rather than cuts"));
+			Expect(Shock->Seconds > 0.f, TEXT("the burst's hit on an enemy stops on its own (the system loops)"));
+			Expect(ArcRow->Seconds > 0.f && ArcRow->Seconds < Shock->Seconds,
+			       TEXT("the arc's hit stops sooner than the burst's"));
+			Expect(ArcRow->FlickerInterval > 0.f && ArcRow->FlickerInterval < ArcRow->Seconds,
+			       TEXT("the arc's hit flickers more than once"));
+		}
+	}
 
 	// --- the arc: a dodged blow stings whoever threw it ---------------------------------------------
 	UVTGPostureComponent *D = Dummy(FVector(0.f, 150.f, 0.f));
@@ -528,8 +668,43 @@ int32 Tests()
 	Fill();
 	FVTGDrugStateRegression::Arc(C, Thrower, EVTGHitWeight::Light);
 	Expect(FMath::IsNearlyEqual(Posture(), Start), TEXT("a hazard's light tick never arcs"));
+	Played.Reset();
 	FVTGDrugStateRegression::Arc(C, Thrower, EVTGHitWeight::Normal);
 	Expect(FMath::IsNearlyEqual(Posture(), Start - C->ArcPosture), TEXT("a dodged blow arcs ArcPosture into the attacker"));
+	{
+		const FPlayed *Spark = PlayedOn(Thrower, C->ArcCue.RowName);
+		Expect(Spark && !PlayedOn(Thrower, C->ShockedCue.RowName), TEXT("the arc plays the arc's cue (the small hit), not the burst's"));
+		// Her at the origin, the thrower 150 cm along +Y: the spark is on the thrower's near side,
+		// one capsule radius toward her, level with her middle.
+		float Radius = 0.f, HalfHeight = 0.f;
+		Cast<ACharacter>(Thrower)->GetCapsuleComponent()->GetScaledCapsuleSize(Radius, HalfHeight);
+		const FVector Her = Player->GetActorLocation(), Them = Thrower->GetActorLocation();
+		const FVector SparkWant(Them.X, Them.Y - Radius * FMath::Sign(Them.Y - Her.Y),
+		                       FMath::Clamp(Her.Z, Them.Z - HalfHeight, Them.Z + HalfHeight));
+		Expect(Spark && Spark->At.Equals(SparkWant, 1.f), TEXT("the arc's spark lands on the attacker's side facing her, at her height"));
+		// The flicker: the same small effect again every FlickerInterval until Seconds, all at the spark.
+		const FVTGStateCueRow *ArcRow = C->ArcCue.DataTable->FindRow<FVTGStateCueRow>(C->ArcCue.RowName, TEXT("t"), false);
+		UNiagaraSystem *Small = ArcRow ? ArcRow->Effect.LoadSynchronous() : nullptr;
+		auto Copies = [&]
+		{
+			int32 N = 0;
+			for (TObjectIterator<UNiagaraComponent> It; It; ++It)
+				if (It->GetWorld() == World && It->GetAsset() == Small && It->GetComponentLocation().Equals(SparkWant, 1.f))
+					++N;
+			return N;
+		};
+		const int32 First = Copies();
+		if (Small && First > 0)
+		{
+			for (float T = 0.f; T < ArcRow->Seconds + .2f; T += .02f)
+				FTSTicker::GetCoreTicker().Tick(.02f);
+			const int32 Want = FMath::CeilToInt(ArcRow->Seconds / ArcRow->FlickerInterval - KINDA_SMALL_NUMBER);
+			Expect(Copies() == First - 1 + Want, *FString::Printf(TEXT("the arc's hit flickers %d times in %.2fs (saw %d)"), Want,
+			                                                       ArcRow->Seconds, Copies() - First + 1));
+		}
+		else
+			UE_LOG(LogTemp, Display, TEXT("DRUG TEST skip: no Niagara component in this world, flicker count not checked"));
+	}
 	FVTGDrugStateRegression::Arc(C, Thrower, EVTGHitWeight::Heavy);
 	Expect(FMath::IsNearlyEqual(Posture(), Start - C->ArcPosture), TEXT("one dodge arcs once"));
 	Expect(C->IsLeaking(), TEXT("an arc does not spend the leakage"));

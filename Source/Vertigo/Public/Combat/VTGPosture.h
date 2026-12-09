@@ -600,6 +600,8 @@ class VERTIGO_API UVTGPostureComponent : public UActorComponent
     /** Who the counter combo turns and steps toward: whoever hit it last. */
     AActor* ComboTarget() const;
     void PauseBrain(const TCHAR* Why);
+    /** A break cuts the attack montage, so the toolkit ability it started never fires: destroy it (and its ground telegraph). */
+    void CancelKitAbilities();
     void ResumeBrain(const TCHAR* Why);
     void FaceToward(const FVector& Where);
     void PlayGuardCue(const FVTGEnemyTypeRow& Type, const AActor* Causer);

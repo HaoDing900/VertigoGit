@@ -31,7 +31,7 @@ PerformAssassintation / K2Node_CallFunction_0 Sphere Trace For Objects
   IN ObjectTypes = ObjectTypeQuery1 None -> K2Node_MakeArray_0.Array, 
   IN bTraceComplex = false None -> 
   IN ActorsToIgnore =  None -> K2Node_MakeArray_1.Array, 
-  IN DrawDebugType = ForDuration None -> 
+  IN DrawDebugType = None None -> 
   OUT OutHit =  None -> K2Node_CallFunction_4.Hit, 
   IN bIgnoreSelf = true None -> 
   IN TraceColor = (R=1.000000,G=0.000000,B=0.000000,A=1.000000) None -> 
@@ -537,7 +537,7 @@ FindNearestEnemy / K2Node_CallFunction_1 Get Actor Location
   OUT ReturnValue = 0, 0, 0 None -> K2Node_CallFunction_2.V2, K2Node_CallFunction_3.Center, 
 FindNearestEnemy / K2Node_MacroInstance_5 For Each Loop
   IN Exec =  None -> K2Node_CallFunction_3.then, 
-  IN Array =  None -> K2Node_CallFunction_3.ReturnValue, 
+  IN Array =  None -> K2Node_CallFunction_4.ReturnValue, 
   OUT LoopBody =  None -> K2Node_Knot_1.InputPin, 
   OUT Array Element =  None -> K2Node_CallFunction_0.self, K2Node_VariableSet_2.TempClosestEnemy, 
   OUT Array Index =  None -> 
@@ -596,7 +596,7 @@ FindNearestEnemy / K2Node_FunctionResult_1 Return Node
   IN FoundTarget = true None -> 
 FindNearestEnemy / K2Node_FunctionResult_0 Return Node
   IN execute =  None -> K2Node_MacroInstance_0.Is Not Valid, 
-  IN FoundTarget = false None -> 
+  IN FoundTarget = false None -> K2Node_CallFunction_4.bAnythingNearby, 
 FindNearestEnemy / K2Node_VariableSet_3 Set CurrentTarget
   IN execute =  None -> K2Node_IfThenElse_0.else, 
   OUT then =  None -> 
@@ -614,8 +614,13 @@ FindNearestEnemy / K2Node_CallFunction_3 Find Melee Targets
   IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
   IN WorldContextObject =  None -> 
   IN Center = 0, 0, 0 None -> K2Node_CallFunction_1.ReturnValue, 
-  IN Radius = 500.000000 None -> 
+  IN Radius = 750.0 None -> 
   IN ActorsToIgnore =  None -> 
+  OUT ReturnValue =  None -> K2Node_CallFunction_4.Targets, 
+FindNearestEnemy / K2Node_CallFunction_4 Filter Lock on Targets
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Targets =  None -> K2Node_CallFunction_3.ReturnValue, 
+  OUT bAnythingNearby = false None -> K2Node_FunctionResult_0.FoundTarget, 
   OUT ReturnValue =  None -> K2Node_MacroInstance_5.Array, 
 DodgeCalculate / K2Node_Tunnel_0 Inputs
   OUT execute =  None -> K2Node_IfThenElse_34.execute, 
@@ -741,8 +746,8 @@ EventGraph / K2Node_EnhancedInputAction_1 EnhancedInputAction IA_Move
   OUT Canceled =  None -> 
   OUT Completed =  None -> 
   OUT ActionValue =  None -> 
-  OUT ActionValue_X = 0.0 None -> K2Node_Knot_19.InputPin, K2Node_CallFunction_7346.ScaleValue, K2Node_CallFunction_89.DodgeRight, K2Node_CallFunction_118.DodgeRight, 
-  OUT ActionValue_Y = 0.0 None -> K2Node_Knot_3.InputPin, K2Node_CallFunction_249.ScaleValue, K2Node_CallFunction_89.DodgeForward, K2Node_CallFunction_118.DodgeForward, 
+  OUT ActionValue_X = 0.0 None -> K2Node_Knot_19.InputPin, K2Node_CallFunction_7346.ScaleValue, 
+  OUT ActionValue_Y = 0.0 None -> K2Node_Knot_3.InputPin, K2Node_CallFunction_249.ScaleValue, 
   OUT ElapsedSeconds =  None -> 
   OUT TriggeredSeconds =  None -> 
   OUT InputAction = IA_Move /Game/ThirdPerson/Input/Actions/IA_Move.IA_Move -> 
@@ -926,13 +931,13 @@ EventGraph / K2Node_VariableGet_80 Get CharacterMovement
 EventGraph / K2Node_VariableSet_45 Set MaxWalkSpeed
   IN execute =  None -> K2Node_Knot_49.OutputPin, 
   OUT then =  None -> K2Node_VariableSet_19.execute, 
-  IN MaxWalkSpeed = 479.000000 None -> 
+  IN MaxWalkSpeed = 574.800049 None -> 
   OUT Output_Get = 0.0 None -> 
   IN self =  None -> K2Node_VariableGet_80.CharacterMovement, 
 EventGraph / K2Node_VariableSet_83 Set MaxWalkSpeed
   IN execute =  None -> K2Node_IfThenElse_73.else, 
   OUT then =  None -> K2Node_VariableSet_18.execute, 
-  IN MaxWalkSpeed = 250.000000 None -> 
+  IN MaxWalkSpeed = 300.0 None -> 
   OUT Output_Get = 0.0 None -> 
   IN self =  None -> K2Node_VariableGet_80.CharacterMovement, 
 EventGraph / K2Node_EnhancedInputAction_6 EnhancedInputAction IA_Fire
@@ -1209,7 +1214,7 @@ EventGraph / K2Node_CallFunction_67 Line Trace For Objects
   IN ObjectTypes = ObjectTypeQuery1 None -> K2Node_VariableGet_30.Object Types, 
   IN bTraceComplex = false None -> 
   IN ActorsToIgnore =  None -> 
-  IN DrawDebugType = None None -> K2Node_VariableGet_31.Draw Debug Type, 
+  IN DrawDebugType = None None -> 
   OUT OutHit =  None -> K2Node_CallFunction_78.Hit, 
   IN bIgnoreSelf = true None -> 
   IN TraceColor = (R=0.920669,G=1.000000,B=0.969327,A=1.000000) None -> 
@@ -1220,7 +1225,7 @@ EventGraph / K2Node_VariableGet_30 Get Object Types
   OUT Object Types = ObjectTypeQuery1 None -> K2Node_CallFunction_67.ObjectTypes, 
   IN self =  None -> 
 EventGraph / K2Node_VariableGet_31 Get Draw Debug Type
-  OUT Draw Debug Type = None None -> K2Node_CallFunction_67.DrawDebugType, 
+  OUT Draw Debug Type = None None -> 
   IN self =  None -> 
 EventGraph / K2Node_Composite_0 CollapseGraph
   OUT ReturnValue =  None -> K2Node_CallFunction_67.Start, 
@@ -1590,7 +1595,7 @@ EventGraph / K2Node_CallFunction_80 Line Trace By Channel
   IN TraceChannel = TraceTypeQuery1 None -> 
   IN bTraceComplex = false None -> 
   IN ActorsToIgnore =  None -> 
-  IN DrawDebugType = ForDuration None -> 
+  IN DrawDebugType = None None -> 
   OUT OutHit =  None -> K2Node_CallFunction_87.Hit, 
   IN bIgnoreSelf = true None -> 
   IN TraceColor = (R=0.000000,G=0.461852,B=1.000000,A=1.000000) None -> 
@@ -1774,7 +1779,7 @@ EventGraph / K2Node_CallFunction_95 Sphere Trace By Channel
   IN TraceChannel = TraceTypeQuery1 None -> 
   IN bTraceComplex = false None -> 
   IN ActorsToIgnore =  None -> 
-  IN DrawDebugType = ForDuration None -> 
+  IN DrawDebugType = None None -> 
   OUT OutHit =  None -> K2Node_CallFunction_48.Hit, 
   IN bIgnoreSelf = true None -> 
   IN TraceColor = (R=1.000000,G=0.000000,B=0.412468,A=1.000000) None -> 
@@ -2290,7 +2295,7 @@ EventGraph / K2Node_VariableGet_61 Get FightingBoss?
   OUT FightingBoss? = false None -> K2Node_IfThenElse_26.Condition, 
   IN self =  None -> 
 EventGraph / K2Node_VariableSet_88 Set Health
-  IN execute =  None -> K2Node_Message_7.then, K2Node_Knot_85.OutputPin, 
+  IN execute =  None -> K2Node_Message_7.then, 
   OUT then =  None -> K2Node_CallFunction_313.execute, 
   IN Health = 0 None -> K2Node_CallFunction_220.ReturnValue, 
   OUT Output_Get = 0 None -> K2Node_CallFunction_131.InInt, 
@@ -2305,7 +2310,7 @@ EventGraph / K2Node_PromotableOperator_7 float - float
 EventGraph / K2Node_CallFunction_220 Truncate
   IN self =  /Script/Engine.Default__KismetMathLibrary -> 
   IN A = 0.0 None -> K2Node_PromotableOperator_7.ReturnValue, 
-  OUT ReturnValue = 0 None -> K2Node_VariableSet_88.Health, K2Node_CallFunction_386.InInt, 
+  OUT ReturnValue = 0 None -> K2Node_VariableSet_88.Health, 
 EventGraph / K2Node_CallFunction_23 Print String
   IN execute =  None -> K2Node_CallFunction_313.then, 
   OUT then =  None -> K2Node_Knot_1.InputPin, 
@@ -2344,7 +2349,7 @@ EventGraph / K2Node_CustomEvent_5 DodgeSystem
   OUT DodgeForward =  None -> K2Node_VariableSet_11.Dodge Forward, 
   OUT DodgeRight =  None -> K2Node_Knot_69.InputPin, 
 EventGraph / K2Node_VariableGet_190 Get IsDodging?
-  OUT IsDodging? = false None -> K2Node_IfThenElse_64.Condition, 
+  OUT IsDodging? = false None -> K2Node_CallFunction_362.A, 
   IN self =  None -> 
 EventGraph / K2Node_VariableSet_11 Set Dodge Forward
   IN execute =  None -> K2Node_CallFunction_316.then, 
@@ -2360,7 +2365,7 @@ EventGraph / K2Node_VariableSet_32 Set Dodge Right
   IN self =  None -> 
 EventGraph / K2Node_IfThenElse_64 Branch
   IN execute =  None -> K2Node_IfThenElse_58.else, 
-  IN Condition = true None -> K2Node_VariableGet_190.IsDodging?, 
+  IN Condition = true None -> K2Node_CallFunction_366.ReturnValue, 
   OUT then =  None -> 
   OUT else =  None -> K2Node_IfThenElse_65.execute, 
 EventGraph / K2Node_VariableGet_57 Get Dodge Forward
@@ -2378,12 +2383,6 @@ EventGraph / K2Node_MacroInstance_11 Dodge Calculate
   IN <0 =  /Game/Characters/Sa/Anm/Dodge/ANM_Sa_Dodge_L_Montage.ANM_Sa_Dodge_L_Montage -> 
   IN >0 =  /Game/Characters/Sa/Anm/Dodge/ANM_Sa_Dodge_R_Montage.ANM_Sa_Dodge_R_Montage -> 
   OUT 0 =  None -> K2Node_MacroInstance_12.execute, 
-EventGraph / K2Node_CallFunction_89 Dodge System
-  IN execute =  None -> K2Node_IfThenElse_33.else, 
-  OUT then =  None -> 
-  IN self =  None -> 
-  IN DodgeForward = 0.0 None -> K2Node_EnhancedInputAction_1.ActionValue_Y, 
-  IN DodgeRight = 0.0 None -> K2Node_EnhancedInputAction_1.ActionValue_X, 
 EventGraph / K2Node_VariableGet_76 Get Dodge Right
   OUT Dodge Right = 0.0 None -> K2Node_MacroInstance_11.Direction, 
   IN self =  None -> 
@@ -2405,19 +2404,13 @@ EventGraph / K2Node_IfThenElse_33 Branch
   IN execute =  None -> K2Node_IfThenElse_59.else, 
   IN Condition = true None -> K2Node_VariableGet_18.IsAiming, 
   OUT then =  None -> K2Node_Knot_74.InputPin, 
-  OUT else =  None -> K2Node_CallFunction_89.execute, 
+  OUT else =  None -> K2Node_CallFunction_370.execute, 
 EventGraph / K2Node_VariableGet_18 Get IsAiming
   OUT IsAiming = false None -> K2Node_IfThenElse_33.Condition, 
   IN self =  None -> 
-EventGraph / K2Node_CallFunction_118 Dodge System
-  IN execute =  None -> K2Node_Knot_73.OutputPin, 
-  OUT then =  None -> 
-  IN self =  None -> 
-  IN DodgeForward = 0.0 None -> K2Node_EnhancedInputAction_1.ActionValue_Y, 
-  IN DodgeRight = 0.0 None -> K2Node_EnhancedInputAction_1.ActionValue_X, 
 EventGraph / K2Node_Knot_73 Reroute Node
   IN InputPin =  None -> K2Node_Knot_74.OutputPin, 
-  OUT OutputPin =  None -> K2Node_CallFunction_118.execute, 
+  OUT OutputPin =  None -> K2Node_CallFunction_371.execute, 
 EventGraph / K2Node_Knot_74 Reroute Node
   IN InputPin =  None -> K2Node_IfThenElse_33.then, 
   OUT OutputPin =  None -> K2Node_Knot_73.InputPin, 
@@ -2619,7 +2612,7 @@ EventGraph / K2Node_Message_5 Process Damage
   IN Damage = 0.0 None -> K2Node_Event_10.DamageReceived, 
   IN Blocked = false None -> 
   IN DamageCauser =  None -> K2Node_Event_10.DamageCauser, 
-  OUT NewDamage = 0.0 None -> 
+  OUT NewDamage = 0.0 None -> K2Node_CallFunction_374.B, 
 EventGraph / K2Node_Self_4 Self-Reference
   OUT self =  None -> K2Node_Message_5.DamagedActor, 
 EventGraph / K2Node_Event_2 Event Receive Debuff
@@ -3264,7 +3257,7 @@ EventGraph / K2Node_IfThenElse_49 Branch
   OUT then =  None -> K2Node_IfThenElse_81.execute, 
   OUT else =  None -> K2Node_VariableSet_103.execute, 
 EventGraph / K2Node_PlayMontage_2 Play Montage
-  IN execute =  None -> K2Node_CallFunction_187.then, 
+  IN execute =  None -> K2Node_CallFunction_365.then, 
   OUT then =  None -> 
   OUT OnCompleted =  None -> K2Node_CallFunction_170.execute, 
   OUT OnBlendOut =  None -> 
@@ -3324,7 +3317,7 @@ EventGraph / K2Node_CallFunction_194 Spawn Sound at Location
   OUT then =  None -> K2Node_CallFunction_353.execute, 
   IN self =  /Script/Engine.Default__GameplayStatics -> 
   IN WorldContextObject =  None -> 
-  IN Sound =  /Game/SFX/FootstepAndFoleySounds/ProSoundCollectionBonusSounds/StereoVersions/Wavs/punch_general_body_impact_01.punch_general_body_impact_01 -> 
+  IN Sound =  None -> K2Node_CallFunction_314.ReturnValue, 
   IN Location = 0, 0, 0 None -> K2Node_Knot_110.OutputPin, 
   IN Rotation = 0, 0, 0 None -> 
   IN VolumeMultiplier = 1.000000 None -> 
@@ -3467,7 +3460,7 @@ EventGraph / K2Node_EnhancedInputAction_8 EnhancedInputAction IA_Inventory
   OUT InputAction = IA_Inventory /Game/ThirdPerson/Input/Actions/IA_Inventory.IA_Inventory -> 
 EventGraph / K2Node_Knot_85 Reroute Node
   IN InputPin =  None -> K2Node_Message_5.then, 
-  OUT OutputPin =  None -> K2Node_VariableSet_88.execute, 
+  OUT OutputPin =  None -> K2Node_VariableSet_63.execute, 
 EventGraph / K2Node_ComponentBoundEvent_1 On Dialogue Finished (Narrative)
   OUT OutputDelegate =  None -> 
   OUT then =  None -> K2Node_CallFunction_151.execute, 
@@ -4497,13 +4490,13 @@ EventGraph / K2Node_IfThenElse_47 Branch
 EventGraph / K2Node_VariableSet_26 Set MaxWalkSpeed
   IN execute =  None -> K2Node_Knot_93.OutputPin, 
   OUT then =  None -> 
-  IN MaxWalkSpeed = 340.000000 None -> 
+  IN MaxWalkSpeed = 441.999969 None -> 
   OUT Output_Get = 0.0 None -> 
   IN self =  None -> K2Node_VariableGet_7.CharacterMovement, 
 EventGraph / K2Node_VariableSet_38 Set MaxWalkSpeed
   IN execute =  None -> K2Node_Knot_92.OutputPin, 
   OUT then =  None -> 
-  IN MaxWalkSpeed = 273.000000 None -> 
+  IN MaxWalkSpeed = 354.899994 None -> 
   OUT Output_Get = 0.0 None -> 
   IN self =  None -> K2Node_VariableGet_7.CharacterMovement, 
 EventGraph / K2Node_VariableGet_7 Get CharacterMovement
@@ -5021,10 +5014,10 @@ EventGraph / K2Node_VariableSet_98 Set IsAiming
   IN self =  None -> 
 EventGraph / K2Node_CustomEvent_35 PerfectDodge_SlowMo
   OUT OutputDelegate =  None -> 
-  OUT then =  None -> K2Node_CallFunction_322.execute, 
+  OUT then =  None -> K2Node_CallFunction_361.execute, 
 EventGraph / K2Node_Timeline_0 SlowMo_Curve
   IN Play =  None -> 
-  IN PlayFromStart =  None -> K2Node_CallFunction_322.then, 
+  IN PlayFromStart =  None -> 
   IN Stop =  None -> 
   IN Reverse =  None -> 
   IN ReverseFromEnd =  None -> 
@@ -5108,14 +5101,14 @@ EventGraph / K2Node_VariableGet_184 Get As WBP Enemy Health Bar
   OUT As WBP Enemy Health Bar =  None -> K2Node_CallFunction_313.self, 
   IN self =  None -> 
 EventGraph / K2Node_CallFunction_313 Update Health UI
-  IN execute =  None -> K2Node_VariableSet_88.then, 
+  IN execute =  None -> K2Node_VariableSet_88.then, K2Node_VariableSet_63.then, 
   OUT then =  None -> K2Node_CallFunction_23.execute, 
   IN self =  None -> K2Node_VariableGet_184.As WBP Enemy Health Bar, 
   IN CurrentHealth = 0.0 None -> K2Node_CallFunction_386.ReturnValue, 
   IN MaxHealth = 100.000000 None -> 
 EventGraph / K2Node_CallFunction_386 To Float (Integer)
   IN self =  /Script/Engine.Default__KismetMathLibrary -> 
-  IN InInt = 0 None -> K2Node_CallFunction_220.ReturnValue, 
+  IN InInt = 0 None -> K2Node_VariableGet_222.Health, 
   OUT ReturnValue = 0.0 None -> K2Node_CallFunction_313.CurrentHealth, 
 EventGraph / K2Node_VariableGet_185 Get IsAttacking
   OUT IsAttacking = false None -> K2Node_IfThenElse_49.Condition, 
@@ -5128,17 +5121,13 @@ EventGraph / K2Node_VariableSet_103 Set IsAttacking
   IN self =  None -> 
 EventGraph / K2Node_VariableSet_104 Set ComboIndex
   IN execute =  None -> K2Node_VariableSet_103.then, 
-  OUT then =  None -> K2Node_CallFunction_218.execute, 
+  OUT then =  None -> K2Node_CallFunction_367.execute, 
   IN ComboIndex = 0 None -> 
   OUT Output_Get = 0 None -> 
   IN self =  None -> 
 EventGraph / K2Node_CustomEvent_36 ExcuteCombo
   OUT OutputDelegate =  None -> 
   OUT then =  None -> K2Node_CallFunction_300.execute, 
-EventGraph / K2Node_CallFunction_218 Excute Combo
-  IN execute =  None -> K2Node_VariableSet_104.then, 
-  OUT then =  None -> 
-  IN self =  None -> 
 EventGraph / K2Node_VariableSet_110 Set SaveAttack
   IN execute =  None -> K2Node_IfThenElse_50.then, 
   OUT then =  None -> K2Node_VariableSet_109.execute, 
@@ -5180,7 +5169,7 @@ EventGraph / K2Node_IfThenElse_81 Branch
   IN execute =  None -> K2Node_IfThenElse_49.then, 
   IN Condition = true None -> K2Node_VariableGet_188.IsInComboWindow, 
   OUT then =  None -> K2Node_Knot_72.InputPin, 
-  OUT else =  None -> K2Node_VariableSet_63.execute, 
+  OUT else =  None -> K2Node_CallFunction_369.execute, 
 EventGraph / K2Node_VariableGet_189 Get ComboIndex
   OUT ComboIndex = 0 None -> K2Node_PromotableOperator_32.A, 
   IN self =  None -> 
@@ -5190,7 +5179,7 @@ EventGraph / K2Node_PromotableOperator_32 int + int
   OUT ReturnValue =  None -> K2Node_CallFunction_317.Value, 
 EventGraph / K2Node_VariableSet_109 Set ComboIndex
   IN execute =  None -> K2Node_VariableSet_110.then, 
-  OUT then =  None -> K2Node_CallFunction_314.execute, 
+  OUT then =  None -> K2Node_CallFunction_368.execute, 
   IN ComboIndex = 0 None -> K2Node_CallFunction_317.ReturnValue, 
   OUT Output_Get = 0 None -> 
   IN self =  None -> 
@@ -5200,16 +5189,6 @@ EventGraph / K2Node_CallFunction_317 Clamp (Integer)
   IN Min = 0 None -> 
   IN Max = 0 None -> K2Node_CallFunction_217.ReturnValue, 
   OUT ReturnValue = 0 None -> K2Node_VariableSet_109.ComboIndex, 
-EventGraph / K2Node_CallFunction_314 Excute Combo
-  IN execute =  None -> K2Node_VariableSet_109.then, 
-  OUT then =  None -> 
-  IN self =  None -> 
-EventGraph / K2Node_VariableSet_63 Set SaveAttack
-  IN execute =  None -> K2Node_IfThenElse_81.else, 
-  OUT then =  None -> 
-  IN SaveAttack = true None -> 
-  OUT Output_Get = false None -> 
-  IN self =  None -> 
 EventGraph / K2Node_CallFunction_216 Deal Punch Dmg
   IN execute =  None -> K2Node_IfThenElse_82.then, 
   OUT then =  None -> 
@@ -5254,7 +5233,7 @@ EventGraph / K2Node_Select_3 Select
   IN Option 2 = 0.100000 None -> 
   IN Option 3 = 0.400000 None -> 
   IN Index = 0 None -> K2Node_VariableGet_101.ComboIndex, 
-  OUT ReturnValue =  None -> K2Node_CallFunction_353.HitStopSeconds, 
+  OUT ReturnValue =  None -> 
 EventGraph / K2Node_Knot_72 Reroute Node
   IN InputPin =  None -> K2Node_IfThenElse_81.then, 
   OUT OutputPin =  None -> K2Node_IfThenElse_50.execute, 
@@ -5289,7 +5268,7 @@ EventGraph / K2Node_VariableGet_106 Get Mesh
 EventGraph / K2Node_CallFunction_175 Get Socket Location
   IN self =  None -> K2Node_VariableGet_106.Mesh, 
   IN InSocketName = None None -> K2Node_Select_5.ReturnValue, 
-  OUT ReturnValue = 0, 0, 0 None -> K2Node_Knot_88.InputPin, 
+  OUT ReturnValue = 0, 0, 0 None -> 
 EventGraph / K2Node_PromotableOperator_33 Equal (Name)
   IN A =  None -> K2Node_Select_1.ReturnValue, 
   IN B = L None -> 
@@ -5301,7 +5280,7 @@ EventGraph / K2Node_Select_5 Select
   IN Index = false None -> K2Node_PromotableOperator_33.ReturnValue, 
   OUT ReturnValue =  None -> K2Node_CallFunction_175.InSocketName, 
 EventGraph / K2Node_Knot_88 Reroute Node
-  IN InputPin =  None -> K2Node_CallFunction_175.ReturnValue, 
+  IN InputPin =  None -> K2Node_CallFunction_267.ReturnValue, 
   OUT OutputPin =  None -> K2Node_Knot_109.InputPin, K2Node_Knot_110.InputPin, K2Node_CallFunction_344.Center, 
 EventGraph / K2Node_CallArrayFunction_1 Length
   IN self =  /Script/Engine.Default__KismetArrayLibrary -> 
@@ -5322,8 +5301,8 @@ EventGraph / K2Node_Knot_110 Reroute Node
   IN InputPin =  None -> K2Node_Knot_88.OutputPin, 
   OUT OutputPin =  None -> K2Node_CallFunction_194.Location, 
 EventGraph / K2Node_CallFunction_322 Spawn Sound at Location
-  IN execute =  None -> K2Node_CustomEvent_35.then, 
-  OUT then =  None -> K2Node_Timeline_0.PlayFromStart, 
+  IN execute =  None -> K2Node_IfThenElse_100.then, 
+  OUT then =  None -> 
   IN self =  /Script/Engine.Default__GameplayStatics -> 
   IN WorldContextObject =  None -> 
   IN Sound =  /Game/SFX/GeneralInteraction/InterfaceSound/082_Select_Signal_Cue.082_Select_Signal_Cue -> 
@@ -5464,7 +5443,7 @@ EventGraph / K2Node_CallFunction_170 Reset Combo
   IN self =  None -> 
 EventGraph / K2Node_CallFunction_187 Set Movement Mode
   IN execute =  None -> K2Node_CallFunction_333.then, K2Node_IfThenElse_93.else, 
-  OUT then =  None -> K2Node_PlayMontage_2.execute, 
+  OUT then =  None -> K2Node_CallFunction_365.execute, 
   IN self =  None -> K2Node_VariableGet_107.CharacterMovement, 
   IN NewMovementMode = MOVE_None None -> 
   IN NewCustomMode = 0 None -> 
@@ -5633,7 +5612,7 @@ EventGraph / K2Node_BreakStruct_2 Break S_MeleeWeaponData
 EventGraph / K2Node_GetArrayItem_1 Get (a copy)
   IN Array =  None -> K2Node_BreakStruct_2.BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4, 
   IN Dimension 1 = 0 None -> K2Node_VariableGet_22.ComboIndex, 
-  OUT Output =  None -> K2Node_CallFunction_345.BaseDamage, 
+  OUT Output =  None -> 
 EventGraph / K2Node_CallFunction_319 Print String
   IN execute =  None -> K2Node_PlayMontage_2.OnInterrupted, 
   OUT then =  None -> K2Node_CallFunction_213.execute, 
@@ -5862,7 +5841,7 @@ EventGraph / K2Node_CallFunction_344 Find Melee Targets
   IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
   IN WorldContextObject =  None -> 
   IN Center = 0, 0, 0 None -> K2Node_Knot_88.OutputPin, 
-  IN Radius = 0.0 None -> K2Node_CallFunction_339.ReturnValue, 
+  IN Radius = 0.0 None -> K2Node_CallFunction_373.ReturnValue, 
   IN ActorsToIgnore =  None -> K2Node_MakeArray_1.Array, 
   OUT ReturnValue =  None -> K2Node_MacroInstance_8.Array, K2Node_CallArrayFunction_1.TargetArray, K2Node_CallFunction_353.Targets, 
 EventGraph / K2Node_CallFunction_345 Apply Point Damage
@@ -5870,7 +5849,7 @@ EventGraph / K2Node_CallFunction_345 Apply Point Damage
   OUT then =  None -> 
   IN self =  /Script/Engine.Default__GameplayStatics -> 
   IN DamagedActor =  None -> K2Node_MacroInstance_8.Array Element, 
-  IN BaseDamage = 0.0 None -> K2Node_GetArrayItem_1.Output, 
+  IN BaseDamage = 0.0 None -> K2Node_CallFunction_118.ReturnValue, 
   IN HitFromDirection = 0, 0, 0 None -> K2Node_CallFunction_347.ReturnValue, 
   IN HitInfo =  None -> K2Node_CallFunction_346.ReturnValue, 
   IN EventInstigator =  None -> K2Node_CallFunction_41.ReturnValue, 
@@ -5959,10 +5938,10 @@ EventGraph / K2Node_CallFunction_338 Equal (Byte)
   OUT ReturnValue = false None -> K2Node_CallFunction_339.bPickA, 
 EventGraph / K2Node_CallFunction_339 Select Float
   IN self =  /Script/Engine.Default__KismetMathLibrary -> 
-  IN A = 300 None -> 
-  IN B = 200 None -> 
+  IN A = 450.0 None -> 
+  IN B = 300.0 None -> 
   IN bPickA = false None -> K2Node_CallFunction_338.ReturnValue, 
-  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_344.Radius, 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_373.Fallback, 
 EventGraph / K2Node_CallFunction_340 Get Right Vector
   IN self =  /Script/Engine.Default__KismetMathLibrary -> 
   IN InRot = 0, 0, 0 None -> 
@@ -6198,7 +6177,7 @@ EventGraph / K2Node_CallFunction_353 Play Melee Hit Feedback
   IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
   IN Attacker =  None -> K2Node_Self_14.self, 
   IN Targets =  None -> K2Node_CallFunction_344.ReturnValue, 
-  IN HitStopSeconds = 0.0 None -> K2Node_Select_3.ReturnValue, 
+  IN HitStopSeconds = 0.0 None -> K2Node_CallFunction_218.ReturnValue, 
   IN CameraShake =  /Game/OtherMaterials/Vefects/Stylized_Galaxy_Shader/Demo/Shared/Cam/Sudden_Cam_Shake_Slight.Sudden_Cam_Shake_Slight_C -> 
   IN CameraShakeScale = 0.050000 None -> 
 EventGraph / K2Node_CallFunction_354 Is Dodge Invincible
@@ -6261,6 +6240,140 @@ EventGraph / K2Node_CallFunction_360 AND Boolean
   IN A = false None -> K2Node_VariableGet_5.HasNewMail, 
   IN B = false None -> K2Node_CallFunction_359.ReturnValue, 
   OUT ReturnValue = false None -> K2Node_IfThenElse_57.Condition, 
+EventGraph / K2Node_CallFunction_361 Try Perfect Dodge
+  IN execute =  None -> K2Node_CustomEvent_35.then, 
+  OUT then =  None -> K2Node_IfThenElse_100.execute, 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_17.self, 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_100.Condition, 
+EventGraph / K2Node_Self_17 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_361.Actor, 
+EventGraph / K2Node_IfThenElse_100 Branch
+  IN execute =  None -> K2Node_CallFunction_361.then, 
+  IN Condition = true None -> K2Node_CallFunction_361.ReturnValue, 
+  OUT then =  None -> K2Node_CallFunction_322.execute, 
+  OUT else =  None -> 
+EventGraph / K2Node_CallFunction_362 AND Boolean
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = false None -> K2Node_VariableGet_190.IsDodging?, 
+  IN B = false None -> K2Node_CallFunction_363.ReturnValue, 
+  OUT ReturnValue = false None -> 
+EventGraph / K2Node_CallFunction_363 NOT Boolean
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = false None -> K2Node_CallFunction_364.ReturnValue, 
+  OUT ReturnValue = false None -> K2Node_CallFunction_362.B, 
+EventGraph / K2Node_CallFunction_364 Is Cancel Window Open
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_18.self, 
+  OUT ReturnValue = false None -> K2Node_CallFunction_363.A, 
+EventGraph / K2Node_Self_18 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_364.Actor, 
+EventGraph / K2Node_CallFunction_365 Start Attack Lunge
+  IN execute =  None -> K2Node_CallFunction_187.then, 
+  OUT then =  None -> K2Node_PlayMontage_2.execute, 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Attacker =  None -> K2Node_Self_19.self, 
+EventGraph / K2Node_Self_19 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_365.Attacker, 
+EventGraph / K2Node_CallFunction_366 Is Dodge Committed
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_20.self, 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_64.Condition, 
+EventGraph / K2Node_Self_20 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_366.Actor, 
+EventGraph / K2Node_CallFunction_367 Request Combat Action
+  IN execute =  None -> K2Node_VariableSet_104.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_21.self, 
+  IN Action = AttackLeft None -> 
+  OUT ReturnValue = Rejected None -> 
+EventGraph / K2Node_Self_21 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_367.Actor, 
+EventGraph / K2Node_CallFunction_368 Request Combat Action
+  IN execute =  None -> K2Node_VariableSet_109.then, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_22.self, 
+  IN Action = AttackLeft None -> 
+  OUT ReturnValue = Rejected None -> 
+EventGraph / K2Node_Self_22 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_368.Actor, 
+EventGraph / K2Node_CallFunction_369 Request Combat Action
+  IN execute =  None -> K2Node_IfThenElse_81.else, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_23.self, 
+  IN Action = AttackLeft None -> 
+  OUT ReturnValue = Rejected None -> 
+EventGraph / K2Node_Self_23 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_369.Actor, 
+EventGraph / K2Node_CallFunction_370 Request Combat Action
+  IN execute =  None -> K2Node_IfThenElse_33.else, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_24.self, 
+  IN Action = Dodge None -> 
+  OUT ReturnValue = Rejected None -> 
+EventGraph / K2Node_Self_24 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_370.Actor, 
+EventGraph / K2Node_CallFunction_371 Request Combat Action
+  IN execute =  None -> K2Node_Knot_73.OutputPin, 
+  OUT then =  None -> 
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> K2Node_Self_25.self, 
+  IN Action = Dodge None -> 
+  OUT ReturnValue = Rejected None -> 
+EventGraph / K2Node_Self_25 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_371.Actor, 
+EventGraph / K2Node_CallFunction_118 Get Attack Damage
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_345.BaseDamage, 
+EventGraph / K2Node_CallFunction_218 Get Attack Hit Stop
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_353.HitStopSeconds, 
+EventGraph / K2Node_CallFunction_267 Get Attack Center
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> 
+  OUT ReturnValue = 0, 0, 0 None -> K2Node_Knot_88.InputPin, 
+EventGraph / K2Node_CallFunction_314 Get Punch Hit Sound
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Attacker =  None -> K2Node_Self_26.self, 
+  OUT ReturnValue =  None -> K2Node_CallFunction_194.Sound, 
+EventGraph / K2Node_Self_26 Self-Reference
+  OUT self =  None -> K2Node_CallFunction_314.Attacker, 
+EventGraph / K2Node_CallFunction_373 Get Attack Radius
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Actor =  None -> 
+  IN Fallback = 0.0 None -> K2Node_CallFunction_339.ReturnValue, 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_344.Radius, 
+EventGraph / K2Node_VariableGet_179 Get Health
+  OUT Health = 0 None -> K2Node_CallFunction_376.InInt, 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_374 float - float
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = 0.0 None -> K2Node_CallFunction_376.ReturnValue, 
+  IN B = 1.000000 None -> K2Node_Message_5.NewDamage, 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_375.A, 
+EventGraph / K2Node_CallFunction_375 Truncate
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN A = 0.0 None -> K2Node_CallFunction_374.ReturnValue, 
+  OUT ReturnValue = 0 None -> K2Node_VariableSet_63.Health, 
+EventGraph / K2Node_VariableSet_63 Set Health
+  IN execute =  None -> K2Node_Knot_85.OutputPin, 
+  OUT then =  None -> K2Node_CallFunction_313.execute, 
+  IN Health = 0 None -> K2Node_CallFunction_375.ReturnValue, 
+  OUT Output_Get = 0 None -> 
+  IN self =  None -> 
+EventGraph / K2Node_CallFunction_376 To Float (Integer)
+  IN self =  /Script/Engine.Default__KismetMathLibrary -> 
+  IN InInt = 0 None -> K2Node_VariableGet_179.Health, 
+  OUT ReturnValue = 0.0 None -> K2Node_CallFunction_374.A, 
+EventGraph / K2Node_VariableGet_222 Get Health
+  OUT Health = 0 None -> K2Node_CallFunction_386.InInt, 
+  IN self =  None -> 
 CollapseGraph / K2Node_Tunnel_0 Inputs
 CollapseGraph / K2Node_Tunnel_1 Outputs
   IN ReturnValue =  None -> K2Node_PromotableOperator_3.ReturnValue, 
@@ -6533,11 +6646,24 @@ BossGetActorList / K2Node_FunctionResult_0 Return Node
   IN execute =  None -> K2Node_FunctionEntry_0.then, 
   IN ReturnValue =  None -> 
 GetStaggerInfo / K2Node_FunctionEntry_0 Get Stagger Info
-  OUT then =  None -> K2Node_FunctionResult_0.execute, 
+  OUT then =  None -> K2Node_IfThenElse_0.execute, 
 GetStaggerInfo / K2Node_FunctionResult_0 Return Node
-  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN execute =  None -> K2Node_IfThenElse_0.else, 
   IN PostureDamage = 0.0 None -> 
   IN HitType = NewEnumerator1 None -> 
+GetStaggerInfo / K2Node_CallFunction_0 Is Heavy Hit
+  IN self =  /Script/Vertigo.Default__VTGCombatStatics -> 
+  IN Attacker =  None -> 
+  OUT ReturnValue = false None -> K2Node_IfThenElse_0.Condition, 
+GetStaggerInfo / K2Node_IfThenElse_0 Branch
+  IN execute =  None -> K2Node_FunctionEntry_0.then, 
+  IN Condition = true None -> K2Node_CallFunction_0.ReturnValue, 
+  OUT then =  None -> K2Node_FunctionResult_1.execute, 
+  OUT else =  None -> K2Node_FunctionResult_0.execute, 
+GetStaggerInfo / K2Node_FunctionResult_1 Return Node
+  IN execute =  None -> K2Node_IfThenElse_0.then, 
+  IN PostureDamage = 0.0 None -> 
+  IN HitType = NewEnumerator2 None -> 
 GetStatusEffectInfo / K2Node_FunctionEntry_0 Get Status Effect Info
   OUT then =  None -> K2Node_FunctionResult_0.execute, 
 GetStatusEffectInfo / K2Node_FunctionResult_0 Return Node
@@ -6584,6 +6710,8 @@ GetSaveId / K2Node_FunctionResult_0 Return Node
   IN execute =  None -> K2Node_FunctionEntry_0.then, 
   IN ReturnValue = None None -> 
 UberGraphFrame = ()
+WeaponDissolve = None
+Combat = None
 FistWindAndRecovery = None
 Weapon_BrassKnuckle_L = None
 Weapon_BrassKnuckle_R = None
@@ -6736,12 +6864,13 @@ Attack = None
 Attack_End_Loc = (X=0.000000,Y=0.000000,Z=0.000000)
 Attack_Start_Loc = (X=0.000000,Y=0.000000,Z=0.000000)
 FoundActiveCamera = None
-WeaponDataMap = ((NewEnumerator1, (WeaponModel_11_A29945534A22C503A6F1DB87118557C1="/Script/Engine.StaticMesh'/Game/Weapon/Hammer/Hammer.Hammer'",ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_1_Root_Montage.Hammer_Attack_2Combo_1_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_2_Root_Montage.Hammer_Attack_2Combo_2_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(40.000000,50.000000,60.000000))),(NewEnumerator0, (ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FightFist09_Inplace_Montage.ANM_Sa_FightFist09_Inplace_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FistFight0.ANM_Sa_FistFight0'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(10.000000,20.000000,30.000000))))
+WeaponDataMap = ((NewEnumerator1, (WeaponModel_11_A29945534A22C503A6F1DB87118557C1="/Script/Engine.StaticMesh'/Game/Weapon/Hammer/Hammer.Hammer'",ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_1_Root_Montage.Hammer_Attack_2Combo_1_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_2_Root_Montage.Hammer_Attack_2Combo_2_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(40.000000,50.000000,60.000000))),(NewEnumerator0, (ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist09_Inplace_Montage.ANM_Sa_FightFist09_Inplace_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FistFight0.ANM_Sa_FistFight0'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Combat/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(10.000000,20.000000,30.000000))))
 CurrentMeleeWeapon = NewEnumerator0
 Mont_OpenTerminal = /Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_Terminal_Open_Montage.ANM_Redo_Terminal_Open_Montage'
 Mont_ReadTerminalLoop = /Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_TerminalLoopRead_Montage.ANM_Redo_TerminalLoopRead_Montage'
 Mont_CloseTerminal = /Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_TerminalClose_Montage.ANM_Redo_TerminalClose_Montage'
 Narrative_ReleaseCamWhenEnd? = True
+OwnedMeleeMask = 0
 Mesh = /Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharacterMesh0'
 CharacterMovement = /Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharMoveComp'
 CapsuleComponent = /Script/Engine.CapsuleComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CollisionCylinder'

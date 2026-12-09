@@ -23,7 +23,7 @@
 | 招式 | Toolkit 能力 | 触发距离 | 说明 |
 |---|---|---|---|
 | 顶人 Headbutt | `BP_Ability_Hitbox`（tag `head`） | 0–4.2m | 头部两个碰撞球（`spine_006`/`spine_004`），伤害窗口 0.85–1.5s（采样头骨运动得出），击退 |
-| 释放毒气 Toxic Gas | `BP_Ability_Area` + `BP_DamageType_Poison` | 0–9m | 以 Boss 为中心半径 7m，地面有预警圈，中毒持续 5 秒 |
+| 释放毒气 Toxic Gas | `BP_Ability_Area` + `BP_DamageType_Poison` | 0–9m | 以 Boss 为中心半径 **4.84m**（相位表 `Modifier.X` = 484，2026-12-08 从 645 缩到 75%），地面有预警圈，中毒持续 5 秒。**只改这一个数**：烟雾大小（`VTGAttackEffectNotify` 按 半径÷223 缩放）和烟雾持续伤害范围都读它。`-run=VTGEyedNest` 查看/`-Apply` 写 |
 | 召唤海怪蛋 Spawn Eggs | `BP_Ability_SpawnEggs` | 0–11m | 一次 3 颗，冷却 15 秒，生成在 Boss 前方可到达的地面上 |
 | 蛋：毒气爆发 Gas Burst | `BP_Ability_Area` + Poison | 0–2.8m | 蛋只在玩家靠近时喷毒，60 血 |
 

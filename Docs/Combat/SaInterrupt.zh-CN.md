@@ -28,8 +28,9 @@
 | 渊蛭的两招（抽击、范围攻击） | `BP_DamageType_Strike` | 普通击 |
 | 人类敌人（AI kit 的出拳/出腿） | `BP_DamageType_Strike` | 普通击 |
 | 水母蛋冲撞 | `DT_EggImpact` | 普通击 |
-| 毒气、酸液、其它用工具箱默认伤害类型的东西（**包括下水道 Boss**） | `BP_DamageType_Default` | 轻击 |
-| **（还没有人用）** | `BP_DamageType_HeavyStrike` | 重击 |
+| 下水道 Boss 的酸液 | `BP_DamageType_Strike` | 普通击 |
+| 毒气（含下水道 Boss 的毒气）、其它用工具箱默认伤害类型的东西 | `BP_DamageType_Default` / `BP_DamageType_Poison` | 轻击 |
+| 下水道 Boss 的头槌 | `BP_DamageType_HeavyStrike` | 重击 |
 
 两个新伤害类型在 `/Game/Blueprints/Combat/DamageTypes/`。完整、实时的对照表在 Registry 第 4 节。
 
@@ -88,7 +89,9 @@
 - 无敌时间（`Invincible`）比硬直多一点点，所以硬直里不会被一群敌人连着打。
 - 在哪调：`BP_Player_Sa` → `VTGPlayerPresentation` → Combat|Hit Table → `HeavyHit`；动画在 Combat|Hit Reaction|Montages → `HitReactHeavy`。
 
-**现在没有任何攻击是重击。** 想要的话，把那一招的伤害类型换成 `BP_DamageType_HeavyStrike`。
+- 重击还会放**眩晕画面**：画面一下变黑白、四周压暗、慢慢失焦带重影、镜头拉近一点并晃，`HeavyHit.Daze` 秒后（默认 1 秒，按参考片 `being hit heavy.mp4` 量的）一下恢复彩色。样子在 Combat|Hit Reaction|Daze → `DazeLook`（饱和度、暗角、亮度、失焦、色散、动态模糊、拉近、晃动幅度/速度、淡入淡出）。实现是相机 modifier（`UVTGHitDazeModifier`），叠在相机最后，不用还原任何东西。控制台 `VTG.PreviewHeavyHit` 原地试一下（加 `shots` 存截图到 `Scripts/TrailPreview/daze`）。
+
+**现在的重击：只有下水道 Boss 的头槌。** 想让别的招也是重击，把它的伤害类型换成 `BP_DamageType_HeavyStrike`。
 
 ---
 
@@ -128,4 +131,4 @@
 | **人类敌人现在会硬直 Sa** | 以前他们的拳头不推人也不硬直。现在每一下都推 + 硬直，人类那几场的节奏会变，可能需要回头调受击表 `NormalHit` 或敌人的出招频率 |
 | **大受击的速度** | 2.6 秒的动画压进 1.5 秒，快了 1.7 倍。看着急就把 `HeavyHit.Stun` 往上调 |
 | **大受击转身** | 转身是瞬间的（同一帧），没有过渡。看着跳就告诉我 |
-| **下水道 Boss** | 它的招还是轻击，不打断。要不要改是一个单独的决定 |
+| **下水道 Boss** | 毒气轻击、酸液普通击、头槌重击（`-run=VTGInterrupt -Apply` 写的，只改还在工具箱类型上的招）。相位表里头槌还有工具箱自己的击退力，可能和 `HeavyHit.Knockback` 叠加（没实测）：推得太远先调小那个 |

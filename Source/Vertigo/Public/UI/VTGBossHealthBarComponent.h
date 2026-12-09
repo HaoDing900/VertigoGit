@@ -28,6 +28,10 @@ public:
 	UFUNCTION(BlueprintCallable,Category="Boss Health Bar") void SetPresentationAllowed(bool bAllowed);
 	UFUNCTION(BlueprintPure,Category="Boss Health Bar") bool IsPresentationAllowed() const {return bPresentationAllowed;}
 
+	/** The bar on the HUD, or null until the fight first starts (it is created then). The Posture component
+	 *  draws its posture / armour bars into it, the same way it does into a head-bar widget. */
+	UVTGBossHealthBar* GetBarWidget() const { return Bar; }
+
 	/** Name shown above the bar. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boss Health Bar")
 	FText DisplayName;

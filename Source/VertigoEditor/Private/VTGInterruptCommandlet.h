@@ -14,6 +14,8 @@
  *           - AM_Sa_HitReact_Heavy from Sa_Large_Hit_Inplace, the heavy row's stun 1.5s (clip retimed to it);
  *           - every montage in both combo trees gets VTG Interruptible windows on the wind-up and the
  *             recovery, unless it already has any (then it is the user's and is left alone).
+ *           - the sewer boss (DT_SeaMonster_Phases SeaMonster_P1): AcidSpit deals Strike, Headbutt HeavyStrike,
+ *             while each is still on a toolkit type (the gas stays the toolkit's poison: light);
  *           The Abyss Leech's own abilities are switched to Strike by -run=VTGAbyssLeech -Apply.
  *           Enemies, once (Scripts/Interrupt/EnemyPresetsWritten.txt marks it done; after that the cells and
  *           windows are the user's): the starting DT_EnemyTypes Interrupt cells, a Posture component on the

@@ -22,6 +22,7 @@ namespace
 	const TCHAR* const HitboxKindsVariable = TEXT("VTG.ShowHitboxes.Kinds");
 	const TCHAR* const CombatCameraVariable = TEXT("VTG.CombatCamera");
 	const TCHAR* const CombatCameraArmVariable = TEXT("VTG.CombatCamera.Arm");
+	const TCHAR* const DrugOverrideVariable = TEXT("VTG.DrugOverride");
 
 	// Same shape as the autosave entry: looked up on use, never cached, so the menu owns no state.
 	IConsoleVariable* FindVariable(const TCHAR* Name)
@@ -143,7 +144,59 @@ namespace
 					FIsActionChecked::CreateLambda([Which] { return GetCombatCamera() == Which; })),
 				EUserInterfaceActionType::RadioButton);
 		}
+
+		FToolMenuSection& Drug = Menu->AddSection(TEXT("VTGDrugState"), LOCTEXT("DrugSection", "Drug State (combat test)"));
+		struct FDrugChoice
+		{
+			int32 Which;
+			const TCHAR* Id;
+			const TCHAR* Label;
+		};
+		const FDrugChoice DrugChoices[] = {
+			{-1, TEXT("VTGDrugFollow"), TEXT("Follow the save (Leashed?) - default")},
+			{1, TEXT("VTGDrugLeashed"), TEXT("Force LEASHED")},
+			{0, TEXT("VTGDrugRaw"), TEXT("Force RAW")},
+		};
+		for (const FDrugChoice& Choice : DrugChoices)
+		{
+			const int32 Which = Choice.Which;
+			Drug.AddMenuEntry(
+				FName(Choice.Id),
+				FText::FromString(Choice.Label),
+				LOCTEXT("DrugTooltip",
+					"Which pill the combat systems think she took: rusty hearts, the AuxPump's discharge route.\n\n"
+					"Only combat reads this. The GameInstance's Leashed? is never written, so saves keep the real "
+					"choice and story Blueprints that read Leashed? still follow it.\n\n"
+					"Takes effect next frame, mid-fight too (the pump empties, as on a real change). Resets to "
+					"'Follow the save' every editor session; an orange line on screen says when it is forced.\n\n"
+					"Console: VTG.DrugOverride -1 / 0 / 1 - use that in Standalone, which is a separate process."),
+				FSlateIcon(),
+				FUIAction(
+					FExecuteAction::CreateLambda([Which] { SetDrugOverride(Which); }),
+					FCanExecuteAction::CreateStatic(&CanSetDrugOverride),
+					FIsActionChecked::CreateLambda([Which] { return GetDrugOverride() == Which; })),
+				EUserInterfaceActionType::RadioButton);
+		}
 	}
+}
+
+int32 GetDrugOverride()
+{
+	const IConsoleVariable* Variable = FindVariable(DrugOverrideVariable);
+	const int32 Value = Variable ? Variable->GetInt() : -1;
+	return Value == 0 || Value == 1 ? Value : -1;
+}
+
+void SetDrugOverride(int32 Which)
+{
+	// No ini write, unlike the switches above: a forced pill left on from yesterday would read as a bug.
+	if (IConsoleVariable* Variable = FindVariable(DrugOverrideVariable))
+		Variable->Set(Which, ECVF_SetByConsole);
+}
+
+bool CanSetDrugOverride()
+{
+	return FindVariable(DrugOverrideVariable) != nullptr;
 }
 
 bool IsAutoSaveEnabled()

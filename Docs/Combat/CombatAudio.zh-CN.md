@@ -93,7 +93,8 @@
 - `Heavy Landed Shake`：用哪个 Camera Shake
 - `Heavy Landed Shake Scale`：幅度，填 0 就关掉
 
-只在 Sa 的收尾技**打中**时触发，打空不震。
+只在 Sa 的收尾技**打中**时触发，打空不震。三档震屏（普通 / 收尾技 / AuxPump 放电）的对照见
+[AuxPump.zh-CN.md 的「震屏三档」](AuxPump.zh-CN.md#震屏三档)。
 
 ## 工具
 

@@ -32,7 +32,7 @@
 | `H03` | HammerHeavy | 60 | 0.1 | 80 | 0.97 | 1.50 |
 | `R01` | RightLight | 10 | 0.07 | 10 | 0.36 | 0.38 |
 | `R02` | RightHeavy | 20 | 0.08 | 15 | 0.43 | 0.90 |
-| `C01` | HammerCharged | 60 | 0.1 | 160 | 1.03 | 0.00 |
+| `C01` | HammerCharged | 90 | 0.1 | 200 | 1.03 | 0.00 |
 
 **持续每秒输出前 8 的连段**（重复打这一套、中间用移动收招；`!` = 有一步缺判定或缺条，时间不完整）：
 
@@ -58,7 +58,7 @@
 | `L03` | LeftHeavy | 15 | 0.1 | 20 | 0.26 | 0.45 |
 | `R01` | RightLight | 10 | 0.07 | 8 | 0.36 | 0.38 |
 | `R02` | RightHeavy | 15 | 0.08 | 12 | 0.43 | 0.90 |
-| `C01` | LeftCharged | 15 | 0.1 | 40 | 0.23 | 0.00 |
+| `C01` | LeftCharged | 22.5 | 0.1 | 50 | 0.23 | 0.00 |
 
 **持续每秒输出前 8 的连段**（重复打这一套、中间用移动收招；`!` = 有一步缺判定或缺条，时间不完整）：
 
@@ -264,7 +264,7 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 |---|---|---|---|---|---|---|---|---|---|
 | `Human` | 80 | 1.5 | 30 | Execution | 2 | 是 | **1.73** | **2.56** | `BP_Enm_BarFighter`, `BP_Enm_StreetGoon1Misto`, `BP_Enm_StreetGoon2Nara` |
 | `Egg` | 100 | 1.5 | 30 | Free Hits | 2 | 否 | **2.17** | **3.20** | `BP_SeaMonster_Egg` |
-| `SewerBoss` | 250 | 2 | 25 | Free Hits | 2.5 | 是 | **5.42** | **7.99** | （没有敌人用） |
+| `SewerBoss` | 250 | 2 | 25 | Free Hits | 2.5 | 是 | **5.42** | **7.99** | `BP_Boss_SeaMonster_L3Sewer` |
 | `HumanBat` | 80 | 1.5 | 30 | Execution | 2 | 是 | **1.73** | **2.56** | `BP_Enm_SteetGoon3_Brosky` |
 | `AbyssLeech` | 70 | 1.2 | 35 | Free Hits | 4.3 | 是 | **1.52** | **2.24** | `BP_Enm_AbyssLeech`, `BP_Enm_AbyssLeech_Crust` |
 
@@ -272,6 +272,7 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 
 | 敌人 | 类型 | HP | 空手 TTK s | 空手破架 s | 先 |
 |---|---|---|---|---|---|
+| `BP_Boss_SeaMonster_L3Sewer` | `SewerBoss` | 700 | 23.01 | 7.99 | 破架 |
 | `BP_Enm_AbyssLeech` | `AbyssLeech` | 900 | 29.58 | 2.24 | 破架 |
 | `BP_Enm_AbyssLeech_Crust` | `AbyssLeech` | 900 | 29.58 | 2.24 | 破架 |
 | `BP_Enm_BarFighter` | `Human` | 200 | 6.57 | 2.56 | 破架 |
@@ -313,12 +314,14 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 |---|---|---|---|
 | `Human` | （没甲） | 任何一下 | `BP_Enm_BarFighter` `BP_Enm_StreetGoon1Misto` `BP_Enm_StreetGoon2Nara` |
 | `Egg` | （没甲） | **只有收尾技** | `BP_SeaMonster_Egg` |
-| `SewerBoss` | （没甲） | 任何一下 | （没人用） |
+| `SewerBoss` | （没甲） | **打不断** | `BP_Boss_SeaMonster_L3Sewer` |
 | `HumanBat` | （没甲） | 任何一下 | `BP_Enm_SteetGoon3_Brosky` |
 | `AbyssLeech` | **打不断** | **只有收尾技** | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` |
 
 | 招式 montage | 谁用 | 长 s | 出手 s | 可打断窗口 s |
 |---|---|---|---|---|
+| `AM_EggProducer_AcidSpit` | `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
+| `AM_EggProducer_Headbutt` | `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
 | `AM_AbyssLeech_AttackSwing` | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` | 7.24 | 2.24–4.26 | 4.34–7.24 |
 | `AM_AbyssLeech_ShrinkShoot` | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` | 4.76 | 1.41–1.94 | 1.97–4.76 |
 | `A_UnarmedFightingAnimationsV1_10_IP_Montage` | `BP_Enm_BarFighter` `BP_Enm_SteetGoon3_Brosky` `BP_Enm_StreetGoon1Misto` `BP_Enm_StreetGoon2Nara` | 3.80 | 0.26–2.42 | 0.00–0.26，2.42–3.80 |
@@ -326,8 +329,6 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 | `A_UnarmedFightingAnimationsV1_7_IP_Montage` | `BP_Enm_BarFighter` `BP_Enm_SteetGoon3_Brosky` `BP_Enm_StreetGoon1Misto` `BP_Enm_StreetGoon2Nara` | 2.40 | 0.50–1.63 | 0.00–0.50，1.63–2.40 |
 | `PrimaryAttack_C_Slow_Montage` | `BP_Enm_SteetGoon3_Brosky` | 1.06 | 0.17–0.34 | 0.00–0.17，0.34–1.06 |
 | `PrimaryAttack_D_Slow_Montage` | `BP_Enm_SteetGoon3_Brosky` | 1.22 | 0.15–0.34 | 0.00–0.15，0.34–1.22 |
-| `AM_EggProducer_AcidSpit` | `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
-| `AM_EggProducer_Headbutt` | `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
 
 **被打、破架、破甲时的样子**（`DT_EnemyTypes` 的 Hit Effect 两列 + `BreakCue` / `ArmorBreakCue`）。受击特效是 `DT_HitEffects` 的一行，在 Sa 每一下打中的位置播；收尾技换成同名 `.Large` 那一行（那一行有内容时）。受击特效空着 = 用敌人 `Combat Feedback` 组件上的 `HitEffect`（旧做法）。破架空着 = `DefaultGlassBreak`。
 

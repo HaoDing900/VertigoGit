@@ -20,6 +20,8 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "UI/VTGBossHealthBar.h"
+#include "UI/VTGBossHealthBarComponent.h"
 
 const FName UVTGPostureComponent::BarWidgetName(TEXT("ProgressBar_Posture"));
 const FName UVTGPostureComponent::ArmorBarWidgetName(TEXT("ProgressBar_Armor"));
@@ -764,6 +766,7 @@ void UVTGPostureComponent::BeginBreak()
     LastStringHit = -1.0;
     SetPhase(EVTGGuardPhase::None);
     PauseBrain(TEXT("Posture break"));
+    CancelKitAbilities();
     RecoverLeft = 0.f;
     // The push-back runs with the break montage: straight back from where he faces, the way he reels.
     PushLeft = 0.f;
@@ -864,6 +867,7 @@ void UVTGPostureComponent::BreakArmor()
     LastStringHit = -1.0;
     SetPhase(EVTGGuardPhase::None);
     PauseBrain(TEXT("Armor break"));
+    CancelKitAbilities();
     RecoverLeft = 0.f;
     PushLeft = 0.f;
     if (ACharacter* Character = Cast<ACharacter>(GetOwner()))
@@ -1047,6 +1051,35 @@ void UVTGPostureComponent::PauseBrain(const TCHAR* Why)
     }
 }
 
+void UVTGPostureComponent::CancelKitAbilities()
+{
+    // Boss AI Toolkit: BPC_Boss_Behavior keeps the spawned ability actors in ActiveAbilities. An Area ability
+    // puts its telegraph down on BeginPlay and only takes it away when its damage notify fires - which a cut
+    // montage never reaches. DestroyAbility is the toolkit's own cleanup (RemoveTelegraph + DestroyActor);
+    // its ResetAbility timer drops the dead entries later.
+    AActor* Owner = GetOwner();
+    if (!Owner)
+        return;
+    for (UActorComponent* Component : Owner->GetComponents())
+    {
+        const FArrayProperty* List = Component ? FindFProperty<FArrayProperty>(Component->GetClass(), TEXT("ActiveAbilities")) : nullptr;
+        const FObjectPropertyBase* Inner = List ? CastField<FObjectPropertyBase>(List->Inner) : nullptr;
+        if (!Inner)
+            continue;
+        TArray<AActor*, TInlineAllocator<4>> Abilities;
+        FScriptArrayHelper Array(List, List->ContainerPtrToValuePtr<void>(Component));
+        for (int32 Index = 0; Index < Array.Num(); ++Index)
+            if (AActor* Ability = Cast<AActor>(Inner->GetObjectPropertyValue(Array.GetRawPtr(Index))); IsValid(Ability))
+                Abilities.Add(Ability);
+        for (AActor* Ability : Abilities)
+            if (UFunction* Destroy = Ability->FindFunction(TEXT("DestroyAbility")); Destroy && Destroy->NumParms == 0)
+            {
+                UE_LOG(LogTemp, Display, TEXT("[VTGCombat] break cancels %s's %s"), *GetNameSafe(Owner), *GetNameSafe(Ability));
+                Ability->ProcessEvent(Destroy, nullptr);
+            }
+    }
+}
+
 void UVTGPostureComponent::ResumeBrain(const TCHAR* Why)
 {
     if (!bPausedBrain)
@@ -1205,24 +1238,26 @@ void UVTGPostureComponent::WarnWindUp()
     const UAnimMontage* Montage = Anim ? Anim->GetCurrentActiveMontage() : nullptr;
     if (!Montage)
         return;
-    // A "VTG Attack Warning" window on the montage says exactly when. Without one: an attack is a montage
-    // with a hit window, and the wind-up is everything before the window opens.
-    float From = Montage->GetPlayLength(), Until = -1.f;
+    // "VTG Attack Warning" windows on the montage say exactly when, each on its own: a two-swing attack
+    // draws one before each swing and goes dark in between. Without any: an attack is a montage with a hit
+    // window, and the wind-up is everything before the first window opens.
+    const float Position = Anim->Montage_GetPosition(Montage);
+    bool bAnyWindow = false;
+    float Until = -1.f;
     for (const FAnimNotifyEvent& Notify : Montage->Notifies)
         if (Cast<UVTGAttackWarningNotify>(Notify.NotifyStateClass))
         {
-            From = FMath::Min(From, Notify.GetTriggerTime());
-            Until = FMath::Max(Until, Notify.GetEndTriggerTime());
+            bAnyWindow = true;
+            if (Position >= Notify.GetTriggerTime() && Position < Notify.GetEndTriggerTime())
+                Until = FMath::Max(Until, Notify.GetEndTriggerTime());
         }
-    if (Until < 0.f)
+    if (!bAnyWindow)
     {
-        From = 0.f;
         Until = HitWindowStart(Montage);
-        if (Until >= Montage->GetPlayLength())
+        if (Until >= Montage->GetPlayLength() || Position >= Until)
             return;
     }
-    const float Position = Anim->Montage_GetPosition(Montage);
-    if (Position < From || Position >= Until)
+    if (Until < 0.f)
         return;
     const float Rate = FMath::Max(KINDA_SMALL_NUMBER, FMath::Abs(Anim->Montage_GetPlayRate(Montage) * Montage->RateScale));
     Feedback->ShowAttackWarning((Until - Position) / Rate);
@@ -1426,36 +1461,43 @@ void UVTGPostureComponent::AdvancePush(float OwnerSeconds)
 
 // ---- bar ----------------------------------------------------------------------------------------
 
+// The bars live in whichever health widget the enemy has: a head bar (a widget component), or a boss's
+// HUD bar (UVTGBossHealthBarComponent - created only once the fight starts, so until then this finds
+// nothing and is simply asked again on the next refresh).
+static UProgressBar* FindBarNamed(const AActor* Owner, FName Name)
+{
+    if (!Owner)
+        return nullptr;
+    for (UActorComponent* Component : Owner->GetComponents())
+    {
+        UUserWidget* User = nullptr;
+        if (const UWidgetComponent* Widget = Cast<UWidgetComponent>(Component))
+            User = Widget->GetUserWidgetObject();
+        else if (const UVTGBossHealthBarComponent* Boss = Cast<UVTGBossHealthBarComponent>(Component))
+            User = Boss->GetBarWidget();
+        if (User)
+            if (UProgressBar* Found = Cast<UProgressBar>(User->GetWidgetFromName(Name)))
+                return Found;
+    }
+    return nullptr;
+}
+
 UProgressBar* UVTGPostureComponent::FindBar()
 {
     if (Bar.IsValid())
         return Bar.Get();
-    if (const AActor* Owner = GetOwner())
-        for (UActorComponent* Component : Owner->GetComponents())
-            if (const UWidgetComponent* Widget = Cast<UWidgetComponent>(Component))
-                if (UUserWidget* User = Widget->GetUserWidgetObject())
-                    if (UProgressBar* Found = Cast<UProgressBar>(User->GetWidgetFromName(BarWidgetName)))
-                    {
-                        Bar = Found;
-                        return Found;
-                    }
-    return nullptr;
+    UProgressBar* Found = FindBarNamed(GetOwner(), BarWidgetName);
+    Bar = Found;
+    return Found;
 }
 
 UProgressBar* UVTGPostureComponent::FindArmorBar()
 {
     if (ArmorBar.IsValid())
         return ArmorBar.Get();
-    if (const AActor* Owner = GetOwner())
-        for (UActorComponent* Component : Owner->GetComponents())
-            if (const UWidgetComponent* Widget = Cast<UWidgetComponent>(Component))
-                if (UUserWidget* User = Widget->GetUserWidgetObject())
-                    if (UProgressBar* Found = Cast<UProgressBar>(User->GetWidgetFromName(ArmorBarWidgetName)))
-                    {
-                        ArmorBar = Found;
-                        return Found;
-                    }
-    return nullptr;
+    UProgressBar* Found = FindBarNamed(GetOwner(), ArmorBarWidgetName);
+    ArmorBar = Found;
+    return Found;
 }
 
 void UVTGPostureComponent::RefreshArmorBar()

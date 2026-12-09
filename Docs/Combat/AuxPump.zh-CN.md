@@ -19,7 +19,7 @@ Sa 的辅助心脏在打得好的时候会积蓄电荷。满了就开始**漏电
 漏电中，三件事谁先到算谁：
    ├─ RAW 的下一次命中      → TriggerElectricalDischarge()  ← ChargeForAttack 里
    ├─ LEASHED 的下一次完美闪避 → TriggerElectricalDischarge()  ← TryPerfectDodge 的 payout 上
-   └─ Grace 秒后按 LeakageDecayPerSecond 衰减 → 掉到 0 → EndLeakage()，广播 Lost
+   └─ Grace 秒后按衰减速度往下掉（RAW: LeakageDecayPerSecond，LEASHED: LeashedLeakageDecayPerSecond） → 掉到 0 → EndLeakage()，广播 Lost
 另外：漏电中每次闪避躲掉的一击 → TryLeakageArc()，蹭掉出手的人一点架势，不花电
 ```
 
@@ -112,6 +112,13 @@ Sa 的辅助心脏在打得好的时候会积蓄电荷。满了就开始**漏电
 | 投射物蹭扔的人 | causer 没有架势组件、又不能受伤时，改找它的 Instigator / Owner |
 | 不打断 | 敌人出手那一段永远不在可打断窗口里（[规矩 18](../CombatLevelNote.md#18-敌人能不能被打断表格的格子--montage-的窗口)），电弧正好落在那一段 |
 | 漏电本身的衰减就是上限 | 不另设次数 |
+| **没有范围** | 不搜索、没有 hitbox，直接认那一击的出手人。多远都行——能打到她的人就够得着 |
+| RAW、LEASHED 都有 | 只看在不在漏电，不看药效 |
+
+**特效落在哪**：电弧没有真正的落点（她躲开了，什么都没打中），
+所以 `ArcSparkPoint()` 算一个：**出手人胶囊朝向她的那一侧表面、和她腰部（胶囊中心）一样高**
+——一道电从她身上跳过去会落的位置。用胶囊不用 mesh，人类和 Boss 都落在体表而不是身体里。
+朝向指着她。播一次，不跟随。
 
 LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在引擎的 `OnTakeAnyDamage` 之前），漏电已经停了，所以**不会再额外蹭一次**。
 
@@ -137,8 +144,10 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `HeavyHitCharge` | 一次收尾技或蓄力命中 |
 | `PerfectDodgeCharge` | 一次完美闪避 |
 | `LeakageGraceSeconds` | 满了之后多久才开始掉 |
-| `LeakageDecayPerSecond` | 掉多快。0 = 永远等着 |
+| `LeakageDecayPerSecond` | RAW 掉多快。0 = 永远等着 |
+| `LeashedLeakageDecayPerSecond` | LEASHED 掉多快。比 RAW 慢 30%：完美闪避要等敌人出手，比命中难凑 |
 | `LeakageCue` | 漏电的样子和声音，指向 `DT_CombatStateCues` 的一行 |
+| `LeakageFadeOutSeconds` | 漏电结束（放电或漏完）时声音淡出几秒 |
 
 **Combat | AuxPump | Discharge**
 
@@ -150,8 +159,9 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `DischargeDamageType` | 扣血时用的伤害类型（电弧也用它） |
 | `DischargeHitStop` | 顿帧秒数。默认 0 |
 | `DischargeCameraPunch` | 镜头 FOV 冲一下，和命中同一个单位 |
+| `DischargeShake` / `DischargeShakeScale` | 震屏第三档，默认 `Sudden_Cam_Shake_Slight` × 0.45（见下面「震屏三档」） |
 | `DischargeCue` | 放电本身，`AuxPumpDischarge` 行 |
-| `ShockedCue` | 被电到的敌人身上播什么，`AuxPumpShocked` 行 |
+| `ShockedCue` | 被放电打中的敌人身上播什么，`AuxPumpShocked` 行 |
 
 **Combat | AuxPump | Leakage Arc**
 
@@ -160,6 +170,7 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `bLeakageArc` | 电弧开关 |
 | `ArcPosture` | 每次闪避蹭掉多少架势 |
 | `ArcDamage` | 每次闪避蹭掉多少血。默认 0 |
+| `ArcCue` | 被蹭的人身上播什么，`AuxPumpArc` 行（位置由代码算，行里的 Socket/Offset/Follow 不读） |
 
 ```
 -run=VTGDrugState -Inspect
@@ -169,21 +180,36 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 
 ## 表现
 
+### 震屏三档
+
+都是同一个 `Sudden_Cam_Shake_Slight`，只差幅度：
+
+| 档 | 幅度 | 在哪改 |
+|---|---|---|
+| 每次打中 | 0.05–0.1（按顿帧轻重） | `BP_Player_Sa` 的 `DealPunchDmg` 里 `PlayMeleeHitFeedback` 节点的 `CameraShakeScale` |
+| 收尾技打中 | 上面那下 + 0.25 | 组件 **Combat \| Attack Feel** 的 `HeavyLandedShakeScale` |
+| 放电 | 0.45 | 组件 **Combat \| AuxPump \| Discharge** 的 `DischargeShakeScale` |
+
+- RAW 放电是被一拳触发的，那一拳自己的震屏也会播，叠在一起。
+- LEASHED 放电在完美闪避那一刻，**刚好进慢动作**：震屏跟着世界时间走，会被拉慢、变成慢慢晃。
+- 放电没电到人也震（电已经放出去了）。回归钉着「放电比收尾技震得重」。
+
 漏电的样子在 `DT_CombatStateCues` 的 **`AuxPumpLeakage`** 行，字段说明见
 [Posture.md 第 7 节](Posture.md#7-状态反馈表-dt_combatstatecues)。
 
-现在填的是 `NS_Sa_ElectrictyCharged`，`bFollow` 开、`Seconds` 留 0 ——
-漏电要持续到被花掉或漏完，长度不由资产决定。
-`Sound` 空着，要加 loop 音效填那一格就行。
+| 行 | 什么时候 | 特效 | 声音 | 多久 | bFollow |
+|---|---|---|---|---|---|
+| `AuxPumpLeakage` | 条充满 | `NS_Sa_ElectrictyCharged` | `SFX_AuxPumpLeakageReady_Combat` | 到放电或漏完；声音按 `LeakageFadeOutSeconds` 淡出 | 开 |
+| `AuxPumpDischarge` | 放电那一下 | `NS_Sa_ElectrictyDischarge` | `LeakageAttack` | 特效自己结束 | 关（留在放电的位置） |
+| `AuxPumpShocked` | 放电打中的每个敌人 | `NS_ElectricHit_Large` | — | `Seconds` 1.0（特效本身循环，靠这个停） | 开（挂敌人身上，位置用 Socket/Offset） |
+| `AuxPumpArc` | 电弧蹭到的出手人 | `NS_ElectricHit_Small` | `ElectrictyLeaked_Cue` | `Seconds` 0.6，每 `FlickerInterval` 0.12 秒再播一次 = 闪 5 下 | 不读（位置见「特效落在哪」） |
 
-| 行 | 现在填的 | bFollow |
-|---|---|---|
-| `AuxPumpLeakage` | `NS_Sa_ElectrictyCharged` | 开（跟着她，持续到花掉或漏完） |
-| `AuxPumpDischarge` | `NS_Sa_ElectrictyDischarge` | 关（留在放电的位置，闪避带走她时圈不跟着跑） |
-| `AuxPumpShocked` | **空着**，等你加敌人被电到的特效 | 开 |
+- **想闪久一点 / 快一点**：改那一行的 `Seconds` / `FlickerInterval`，不用编译。小的要比大的先停，回归里钉着。
+- **漏电声音淡出多久**：组件 **Combat | AuxPump** 的 `LeakageFadeOutSeconds`（默认 0.5）。
+  声音资产本身不循环的话，它播完就停，不会撑满整个漏电。
 
 行不在、或者整行是空的，都只是什么都不播，不会报错也不会坏。
-行是 `-run=VTGDrugState -ApplyCues` 建的，**已经建过就不会再动它**。
+行是 `-run=VTGDrugState -ApplyCues` 建的：**已经填了的格子不动，只补空格子。**
 
 ### HUD 上的充能条
 
@@ -244,7 +270,6 @@ plan 里要的 `OnFirstRawLeakageReady` / `OnFirstLeashedLeakageReady` **不是�
 
 ## 还没做
 
-- **`AuxPumpShocked` 特效空着**，等你加。
 - **没进游戏试玩。** 充能速度、宽限、衰减、放电半径、架势数值都要在 `CombatLab1` 实测再调。
   放电半径开 hitbox 叠加层看那个球。
 
@@ -254,7 +279,7 @@ plan 里要的 `OnFirstRawLeakageReady` / `OnFirstLeashedLeakageReady` **不是�
 -run=VTGDrugState             # Inspect + Tests
 -run=VTGDrugState -Inspect    # 只读：旋钮、充满要几下、满了能撑多久、每种敌人几次放电破架、cue 行有没有
 -run=VTGDrugState -Tests      # 临时游戏世界里跑真实的充能、漏电、放电、电弧
--run=VTGDrugState -ApplyCues  # 写：缺的话补上三行 cue（已有的不动）
+-run=VTGDrugState -ApplyCues  # 写：缺的话补上四行 cue（已有的不动，空特效格会补）
 ```
 
 **断言条数会随改动增长，所以这里不写数字**，跑一次看 `failures=0`。
@@ -262,12 +287,14 @@ plan 里要的 `OnFirstRawLeakageReady` / `OnFirstLeashedLeakageReady` **不是�
 覆盖的东西：命中充能、重击充更多、**同一次攻击的第二个伤害窗口不充**、下一次攻击照充、
 `NoteAttackLanded` 自己能从组件问出招式和轻重、永不超过 `MaxCharge`、
 充满只播一次 Ready、满着再打不重复播、
-宽限内不掉、宽限过了才掉、漏完只广播一次 Lost、**正在充的时候永远不掉**、
+宽限内不掉、宽限过了才掉、漏完只广播一次 Lost、LEASHED 按自己的速度掉且比 RAW 慢、**正在充的时候永远不掉**、
 战斗结束清零、死亡清零、换药效清零、开关关掉会停掉正在漏的电且拒绝新充能。
 
 放电与电弧：RAW 命中放电、**装满的那一拳的第二个窗口不放**、RAW 完美闪避不放、
 LEASHED 完美闪避放电、LEASHED 命中不放、放电清空且不报 Lost、放完从空开始重新充、
-不漏电时手动放电无效、每个敌人只吃一次且永远不电到她自己、扣的正好是 `DischargePosture`；
+不漏电时手动放电无效、每个敌人只吃一次且永远不电到她自己、扣的正好是 `DischargePosture`、
+放电打中的每个人播 `AuxPumpShocked`、电弧播 `AuxPumpArc` 且**落在出手人朝她那一侧、她的高度**、两行都有内容、
+三个声音都填了、大的会停、小的比大的先停且会闪不止一下；
 没漏电不蹭、轻击不蹭、蹭的正好是 `ArcPosture`、一次闪避只蹭一次、蹭电不花电、投射物蹭扔的人、
 **躲掉的一击不播受击**而且走伤害事件也能蹭、没躲掉的一击照播受击且不蹭。
 
@@ -291,4 +318,4 @@ C++（`Source/Vertigo`）：
 
 - `VTGDrugStateCommandlet.h/.cpp` — 加 AuxPump 的 Inspect、回归和 `-ApplyCues`。
 
-资产：`DT_CombatStateCues` 加了三行 `AuxPumpLeakage` / `AuxPumpDischarge` / `AuxPumpShocked`。**蓝图一处没改。**
+资产：`DT_CombatStateCues` 加了四行 `AuxPumpLeakage` / `AuxPumpDischarge` / `AuxPumpShocked` / `AuxPumpArc`。**蓝图一处没改。**

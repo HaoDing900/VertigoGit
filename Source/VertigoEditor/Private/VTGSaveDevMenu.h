@@ -47,4 +47,8 @@ namespace VTGSaveDevMenu
 	int32 GetCombatCamera();
 	void SetCombatCamera(int32 Which);
 	bool CanToggleCombatCamera();
+	/** VTG.DrugOverride: -1 follow the save, 0 force RAW, 1 force LEASHED. Deliberately not remembered. */
+	int32 GetDrugOverride();
+	void SetDrugOverride(int32 Which);
+	bool CanSetDrugOverride();
 }

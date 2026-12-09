@@ -16,7 +16,9 @@
 #include "Materials/MaterialInterface.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
+#include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
+#include "HAL/IConsoleManager.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
@@ -41,6 +43,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Animation/AnimMontage.h"
 #include "Camera/CameraShakeBase.h"
+#include "Camera/PlayerCameraManager.h"
 
 namespace VTGPresentation
 {
@@ -399,6 +402,8 @@ UVTGPlayerPresentationComponent::UVTGPlayerPresentationComponent()
     HeavyHit.CameraPunch = 1.96f;
     HeavyHit.CameraPull = 80.f;
     HeavyHit.ShakeScale = .53f;
+    // "being hit heavy.mp4": black and white from the hit frame for 31 frames at 30 fps.
+    HeavyHit.Daze = 1.f;
     LightHit.CameraPunch = .22f;
     LightHit.ShakeScale = .08f;
     // The ram is a Blueprint damage type (it has to be, see UVTGImpactDamageType), so it is filed by hand.
@@ -422,6 +427,8 @@ UVTGPlayerPresentationComponent::UVTGPlayerPresentationComponent()
         DischargeCue.RowName = TEXT("AuxPumpDischarge");
         ShockedCue.DataTable = Cues.Object;
         ShockedCue.RowName = TEXT("AuxPumpShocked");
+        ArcCue.DataTable = Cues.Object;
+        ArcCue.RowName = TEXT("AuxPumpArc");
     }
     // The Boss AI Toolkit's own default, the family every enemy in the project already reads its hits
     // from. Only used if somebody turns DischargeDamage or ArcDamage above 0.
@@ -449,6 +456,14 @@ void UVTGPlayerPresentationComponent::TickComponent(float Dt, ELevelTick T, FAct
     if (!PC || !PC->IsLocalController())
         return;
     RefreshBrassKnuckles();
+#if !UE_BUILD_SHIPPING
+    // Up for as long as the override is set, so a forced state can never be mistaken for the save's.
+    // A fixed key replaces the line each frame instead of stacking it.
+    if (const int32 Override = GetDrugOverride(); Override != INDEX_NONE && GEngine)
+        GEngine->AddOnScreenDebugMessage(int32(GetTypeHash(TEXT("VTG.DrugOverride"))), 0.f, FColor(255, 170, 60),
+                                         Override == 1 ? TEXT("DRUG OVERRIDE: LEASHED  (VTG.DrugOverride -1 to clear)")
+                                                       : TEXT("DRUG OVERRIDE: RAW  (VTG.DrugOverride -1 to clear)"));
+#endif
     if (!Hearts)
     {
         Hearts = CreateWidget<UVTGPlayerHearts>(PC, ActionHUDClass ? ActionHUDClass.Get() : UVTGPlayerHearts::StaticClass());
@@ -506,8 +521,33 @@ void UVTGPlayerPresentationComponent::TickComponent(float Dt, ELevelTick T, FAct
 //  and none of those three has to learn that this exists. The hearts widget is told the authored
 //  maximum separately, purely so it can draw the missing capacity instead of a shorter bar.
 // =================================================================================================
+#if !UE_BUILD_SHIPPING
+// A testing switch, never a story one. It answers IsLeashed for combat and nothing else: the
+// GameInstance's flag is left untouched, so a save written while it is on still carries the
+// player's real choice, and story Blueprints that read Leashed? themselves keep following it.
+// Not remembered between editor sessions - a forgotten override would look like a bug.
+static TAutoConsoleVariable<int32> CVarDrugOverride(
+    TEXT("VTG.DrugOverride"), -1,
+    TEXT("Combat drug state for testing. -1 = follow the GameInstance's Leashed? (default), 0 = force RAW, ")
+    TEXT("1 = force LEASHED. Never written to the save. Also in the editor's Vertigo menu."),
+    ECVF_Cheat);
+#endif
+
+int32 UVTGPlayerPresentationComponent::GetDrugOverride()
+{
+#if !UE_BUILD_SHIPPING
+    const int32 Value = CVarDrugOverride.GetValueOnGameThread();
+    return Value == 0 || Value == 1 ? Value : INDEX_NONE;
+#else
+    return INDEX_NONE;
+#endif
+}
+
 bool UVTGPlayerPresentationComponent::IsLeashed() const
 {
+    const int32 Override = GetDrugOverride();
+    if (Override != INDEX_NONE)
+        return Override == 1;
     UGameInstance *GI = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
     const FBoolProperty *Flag = GI ? FindFProperty<FBoolProperty>(GI->GetClass(), LeashedFlagName) : nullptr;
     // No GameInstance, or one without the flag (a test world, a map booted on its own): medicated.
@@ -580,6 +620,10 @@ void UVTGPlayerPresentationComponent::ClampHealthToMax()
 //  The action that fills the pump never spends it. Both triggers ask "already leaking?" before they
 //  charge, so the hit or dodge that tops it up only starts the leakage and the next one spends it.
 // =================================================================================================
+float UVTGPlayerPresentationComponent::GetLeakageDecayPerSecond() const
+{
+    return IsLeashed() ? LeashedLeakageDecayPerSecond : LeakageDecayPerSecond;
+}
 float UVTGPlayerPresentationComponent::GetAuxPumpFraction() const
 {
     return MaxCharge > 0.f ? FMath::Clamp(AuxPumpCharge / MaxCharge, 0.f, 1.f) : 0.f;
@@ -643,7 +687,7 @@ void UVTGPlayerPresentationComponent::EndLeakage(bool bSpent)
         return;
     bLeaking = false;
     LeakageAge = 0.f;
-    UVTGStateCues::StopKept(LeakageKept);
+    UVTGStateCues::StopKept(LeakageKept, LeakageFadeOutSeconds);
     // A spent leakage is announced by the discharge; "lost" is only for one that went to waste, so a
     // tutorial listening for it never hears it after the player did exactly the right thing.
     if (!bSpent)
@@ -675,6 +719,13 @@ int32 UVTGPlayerPresentationComponent::TriggerElectricalDischarge()
     UVTGStateCues::PlayStateCue(Pawn, DischargeCue);
     if (DischargeCameraPunch > 0.f)
         PlayCameraPunch(DischargeCameraPunch);
+    // Her own camera only, like a landed hit's shake - and whether or not the burst reached anyone:
+    // it went off around her either way.
+    if (DischargeShakeScale > 0.f)
+        if (const auto *Controller = Cast<APlayerController>(Pawn->GetInstigatorController()))
+            if (APlayerCameraManager *Camera = Controller->PlayerCameraManager.Get())
+                if (UClass *Shake = DischargeShake.LoadSynchronous())
+                    Camera->StartCameraShake(Shake, DischargeShakeScale);
     if (DischargeHitStop > 0.f && Hit > 0)
     {
         UVTGCombatStatics::ApplyHitStop(Pawn, DischargeHitStop);
@@ -699,6 +750,7 @@ int32 UVTGPlayerPresentationComponent::ResolveDischarge(const TArray<AActor *> &
             continue;
         Shocked.Add(Target);
         ShockTarget(Target, DischargePosture, DischargeDamage);
+        UVTGStateCues::PlayStateCue(Target, ShockedCue);
     }
     return Shocked.Num();
 }
@@ -719,7 +771,21 @@ void UVTGPlayerPresentationComponent::ShockTarget(AActor *Target, float Posture,
         UGameplayStatics::ApplyPointDamage(Target, Damage, Direction, FHitResult(), Pawn->GetInstigatorController(), Pawn,
                                            DischargeDamageType ? DischargeDamageType.Get() : UDamageType::StaticClass());
     }
-    UVTGStateCues::PlayStateCue(Target, ShockedCue);
+}
+FVector UVTGPlayerPresentationComponent::ArcSparkPoint(const AActor *Target) const
+{
+    // The arc has no point of impact of its own - nothing struck anything, she dodged. So it lands
+    // where a spark jumping from her to them would: their near side, level with her middle. The
+    // capsule rather than the mesh, so a boss and a human both get it on their skin, not inside them.
+    const FVector Centre = Target->GetActorLocation();
+    const FVector Her = GetOwner() ? GetOwner()->GetActorLocation() : Centre;
+    float Radius = 0.f, HalfHeight = 0.f;
+    if (const auto *Capsule = Cast<UCapsuleComponent>(Target->GetRootComponent()))
+        Capsule->GetScaledCapsuleSize(Radius, HalfHeight);
+    const FVector Toward = FVector(Her.X - Centre.X, Her.Y - Centre.Y, 0.f).GetSafeNormal();
+    FVector At = Centre + Toward * Radius;
+    At.Z = FMath::Clamp(Her.Z, Centre.Z - HalfHeight, Centre.Z + HalfHeight);
+    return At;
 }
 void UVTGPlayerPresentationComponent::TryLeakageArc(AActor *Causer, EVTGHitWeight Weight)
 {
@@ -737,6 +803,9 @@ void UVTGPlayerPresentationComponent::TryLeakageArc(AActor *Causer, EVTGHitWeigh
         return;
     bArcPaid = true;
     ShockTarget(Target, ArcPosture, ArcDamage);
+    const FVector At = ArcSparkPoint(Target);
+    const FVector Toward = GetOwner()->GetActorLocation() - At;
+    UVTGStateCues::PlayStateCueAt(Target, ArcCue, At, Toward.IsNearlyZero() ? Target->GetActorRotation() : Toward.Rotation());
     UE_LOG(LogTemp, Display, TEXT("[VTGCombat] leakage arc: %s -%.0f posture"), *GetNameSafe(Target), ArcPosture);
 }
 void UVTGPlayerPresentationComponent::UpdateAuxPump(float Dt)
@@ -771,10 +840,11 @@ void UVTGPlayerPresentationComponent::UpdateAuxPump(float Dt)
     // charged for time that was still grace.
     const float Before = LeakageAge;
     LeakageAge += FMath::Max(0.f, Dt);
-    if (LeakageDecayPerSecond <= 0.f || LeakageAge <= LeakageGraceSeconds)
+    const float Decay = GetLeakageDecayPerSecond();
+    if (Decay <= 0.f || LeakageAge <= LeakageGraceSeconds)
         return;
     const float Draining = LeakageAge - FMath::Max(Before, LeakageGraceSeconds);
-    AuxPumpCharge = FMath::Max(0.f, AuxPumpCharge - LeakageDecayPerSecond * Draining);
+    AuxPumpCharge = FMath::Max(0.f, AuxPumpCharge - Decay * Draining);
     if (AuxPumpCharge <= 0.f)
     {
         EndLeakage(false);
@@ -1384,6 +1454,12 @@ void UVTGPlayerPresentationComponent::StartPerfectDodgeSlowMotion()
     World->GetTimerManager().SetTimer(SlowMoTimer, this, &ThisClass::EndPerfectDodgeSlowMotion,
                                       FMath::Max(.01f, PerfectDodgeSlowMoDuration * Scale), false);
 }
+void UVTGPlayerPresentationComponent::CancelPerfectDodgeSlowMotion()
+{
+    const UWorld *World = GetWorld();
+    if (SlowMoPlayerDilation > 0.f || (World && World->GetTimerManager().IsTimerActive(SlowMoTimer)))
+        EndPerfectDodgeSlowMotion();
+}
 void UVTGPlayerPresentationComponent::EndPerfectDodgeSlowMotion()
 {
     if (UWorld *World = GetWorld())
@@ -1404,7 +1480,7 @@ void UVTGPlayerPresentationComponent::BeginPlay()
     // this event, so nothing new has to remember to report a hit.
     if (AActor *Pawn = GetOwner())
         Pawn->OnTakeAnyDamage.AddUniqueDynamic(this, &ThisClass::HandleOwnerDamaged);
-    for (const FDataTableRowHandle *Cue : {&PerfectDodgeFlash, &PerfectDodgeTrail, &LungeTrail, &LeakageCue, &DischargeCue, &ShockedCue})
+    for (const FDataTableRowHandle *Cue : {&PerfectDodgeFlash, &PerfectDodgeTrail, &LungeTrail, &LeakageCue, &DischargeCue, &ShockedCue, &ArcCue})
         LoadedDodgeCues.Append(UVTGStateCues::Preload(*Cue));
 }
 void UVTGPlayerPresentationComponent::HandleOwnerDamaged(AActor *Damaged, float Damage, const UDamageType *Type,
@@ -1646,6 +1722,8 @@ void UVTGPlayerPresentationComponent::PlayHitReaction(FVector FromLocation, EVTG
     if (Row.Shake)
         if (auto *Controller = Cast<APlayerController>(Character->GetController()))
             Controller->ClientStartCameraShake(Row.Shake, Row.ShakeScale);
+    if (Row.Daze > 0.f)
+        PlayDaze(Row.Daze);
     // A stun ends whatever she was doing, and forgets the press she had queued: otherwise the swing
     // she was in, or the next one, comes straight back out of the flinch.
     if (Row.Stun > 0.f)
@@ -1684,6 +1762,28 @@ void UVTGPlayerPresentationComponent::PlayHitReaction(FVector FromLocation, EVTG
     OnHitTaken.Broadcast(Away, Damage);
     UE_LOG(LogTemp, Verbose, TEXT("[VTGCombat] hit taken: %s, %.1f damage from %s, shove %.0f"),
            *UEnum::GetValueAsString(Weight), Damage, *FromLocation.ToCompactString(), Row.Knockback);
+}
+void UVTGPlayerPresentationComponent::PlayDaze(float Seconds)
+{
+    auto *Pawn = Cast<APawn>(GetOwner());
+    auto *Controller = Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
+    // Only the screen of the player who was hit, and only if there is a screen (not on a server's copy).
+    if (!Controller || !Controller->IsLocalController() || !Controller->PlayerCameraManager || Seconds <= 0.f)
+        return;
+    UVTGHitDazeModifier *Modifier = DazeModifier.Get();
+    if (!Modifier || Modifier->GetOuter() != Controller->PlayerCameraManager)
+    {
+        Modifier = Cast<UVTGHitDazeModifier>(Controller->PlayerCameraManager->FindCameraModifierByClass(UVTGHitDazeModifier::StaticClass()));
+        if (!Modifier)
+            Modifier = Cast<UVTGHitDazeModifier>(Controller->PlayerCameraManager->AddNewCameraModifier(UVTGHitDazeModifier::StaticClass()));
+        DazeModifier = Modifier;
+    }
+    if (Modifier)
+        Modifier->Play(DazeLook, Seconds);
+}
+bool UVTGPlayerPresentationComponent::IsDazed() const
+{
+    return DazeModifier.IsValid() && DazeModifier->IsPlaying();
 }
 void UVTGPlayerPresentationComponent::PlayShove(FVector FromLocation, float Distance, float Stun)
 {
@@ -1724,6 +1824,9 @@ void UVTGPlayerPresentationComponent::EndPlay(EEndPlayReason::Type Reason)
     // permanently invulnerable with nothing left alive to notice.
     bHoldingDamageGate = false;
     HitInvincibleUntil = -1.f;
+    // The camera manager outlives her: a daze running at death or a level change must not carry over.
+    if (UVTGHitDazeModifier *Modifier = DazeModifier.Get())
+        Modifier->Stop();
     MoveLockUntil = -1.0;
     UpdateMovementLock();
     if (AActor *Owner = GetOwner())

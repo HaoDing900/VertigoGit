@@ -51,6 +51,13 @@ struct VERTIGO_API FVTGHitWeightRow
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hit")
 	bool bLockMovement = false;
+	/**
+	 * Seconds of the dazed screen: colour drains to black and white, the edges go dark, the picture loses
+	 * focus and drifts. 0: none. How it looks is the component's Daze settings (Combat|Hit Reaction|Daze);
+	 * this is only how long. Measured off "being hit heavy.mp4": about one second, then colour snaps back.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hit", meta = (ClampMin = "0", ForceUnits = "s"))
+	float Daze = 0.f;
 };
 
 /**

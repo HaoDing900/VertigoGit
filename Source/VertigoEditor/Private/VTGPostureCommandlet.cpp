@@ -657,6 +657,125 @@ bool AddPostureBar(TArray<UPackage*>& Save, int32& Changed)
     return true;
 }
 
+// ---- the sewer boss (Eyed Broodnest) ---------------------------------------------------------
+//
+// It has no head bar: its health is the HUD bar at the bottom of the screen (UVTGBossHealthBarComponent),
+// and the Posture component finds its bar there too. So the boss gets the component, and the HUD bar gets
+// a thin posture bar right under its health bar.
+
+const TCHAR* SewerBossPath = TEXT("/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer");
+const TCHAR* BossBarPath = TEXT("/Game/Widget/BossHealthBar/WBP_BossHealthBar");
+const FName SewerBossRow(TEXT("SewerBoss"));
+const FName BossHealthBarName(TEXT("HealthBar"));
+
+bool GiveSewerBossPosture(UDataTable* Table, TArray<UPackage*>& Save, int32& Changed)
+{
+    UBlueprint* Boss = LoadObject<UBlueprint>(nullptr, SewerBossPath);
+    if (!Boss || !Boss->SimpleConstructionScript)
+    {
+        UE_LOG(LogTemp, Error, TEXT("POSTURE %s not found"), SewerBossPath);
+        return false;
+    }
+    if (PostureOf(Boss->GeneratedClass))
+        return true;
+    // The row was seeded before anyone used it, with the default "anything interrupts". This boss's moves
+    // carry no VTG Interruptible windows, so that would let every punch cancel every move. Until now it was
+    // never interruptible (empty InterruptedBy): breaking its posture is the way through its super armour
+    // (Posture.md), so the row says so. Only done here, the one time the row gets its first user.
+    if (FVTGEnemyTypeRow* Row = Table->FindRow<FVTGEnemyTypeRow>(SewerBossRow, TEXT("Posture")))
+    {
+        if (Row->Interrupt == EVTGInterruptBy::Anything)
+        {
+            Backup(Table->GetOutermost());
+            Table->Modify();
+            Row->Interrupt = EVTGInterruptBy::Nothing;
+            Table->MarkPackageDirty();
+            Save.AddUnique(Table->GetOutermost());
+            UE_LOG(LogTemp, Display, TEXT("POSTURE DT_EnemyTypes.SewerBoss: Interrupt Anything -> Nothing"));
+        }
+    }
+    else
+    {
+        UE_LOG(LogTemp, Error, TEXT("POSTURE DT_EnemyTypes has no row %s"), *SewerBossRow.ToString());
+        return false;
+    }
+    Backup(Boss->GetOutermost());
+    Boss->Modify();
+    USCS_Node* Node = Boss->SimpleConstructionScript->CreateNode(UVTGPostureComponent::StaticClass(), TEXT("Posture"));
+    auto* Template = CastChecked<UVTGPostureComponent>(Node->ComponentTemplate);
+    Template->EnemyType.DataTable = Table;
+    Template->EnemyType.RowName = SewerBossRow;
+    Boss->SimpleConstructionScript->AddNode(Node);
+    FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Boss);
+    if (!Compile(Boss))
+        return false;
+    Save.AddUnique(Boss->GetOutermost());
+    ++Changed;
+    UE_LOG(LogTemp, Display, TEXT("POSTURE %s: Posture component on row %s"), SewerBossPath, *SewerBossRow.ToString());
+    return true;
+}
+
+bool AddBossPostureBar(TArray<UPackage*>& Save, int32& Changed)
+{
+    UWidgetBlueprint* Widget = LoadObject<UWidgetBlueprint>(nullptr, BossBarPath);
+    if (!Widget)
+    {
+        UE_LOG(LogTemp, Error, TEXT("POSTURE %s not found"), BossBarPath);
+        return false;
+    }
+    if (Widget->WidgetTree->FindWidget(UVTGPostureComponent::BarWidgetName))
+        return true;
+    // The health bar sits inside a few wrappers (frame, size box, layers); the posture bar goes under the
+    // outermost one that is placed on the root canvas, so it lines up with the whole visible bar.
+    UWidget* Holder = Widget->WidgetTree->FindWidget(BossHealthBarName);
+    for (UWidget* W = Holder; W; W = W->GetParent())
+        UE_LOG(LogTemp, Display, TEXT("POSTURE boss bar chain: %s (%s) slot %s"), *W->GetName(), *W->GetClass()->GetName(),
+               W->Slot ? *W->Slot->GetClass()->GetName() : TEXT("-"));
+    while (Holder && Holder->Slot && !Cast<UCanvasPanelSlot>(Holder->Slot))
+        Holder = Holder->GetParent();
+    auto* Reference = Holder ? Cast<UCanvasPanelSlot>(Holder->Slot) : nullptr;
+    auto* Canvas = Reference ? Cast<UCanvasPanel>(Reference->Parent) : nullptr;
+    if (!Canvas)
+    {
+        UE_LOG(LogTemp, Error, TEXT("POSTURE %s: %s is not under a canvas - place the posture bar by hand"), BossBarPath,
+               *BossHealthBarName.ToString());
+        return false;
+    }
+    FAnchorData Layout = Reference->GetLayout();
+    UE_LOG(LogTemp, Display, TEXT("POSTURE boss bar holder %s at %s"), *Holder->GetName(), *VTGPostureSetup::Layout(Reference));
+    if (!FMath::IsNearlyEqual(Layout.Anchors.Minimum.Y, Layout.Anchors.Maximum.Y))
+    {
+        UE_LOG(LogTemp, Error, TEXT("POSTURE %s: the health bar stretches vertically - place the posture bar by hand"), BossBarPath);
+        return false;
+    }
+    Backup(Widget->GetOutermost());
+    Widget->Modify();
+    auto* Bar = Widget->WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), UVTGPostureComponent::BarWidgetName);
+    // Plain style, not the health bar's: that one fills with the liquid material. Thin and quiet amber, the
+    // same colour as the head bars' posture bar, so it reads as the same thing and as secondary.
+    FProgressBarStyle Style = Bar->GetWidgetStyle();
+    Style.BackgroundImage.TintColor = FSlateColor(FLinearColor(0.f, 0.f, 0.f, .35f));
+    Bar->SetWidgetStyle(Style);
+    Bar->SetFillColorAndOpacity(FLinearColor(1.f, .78f, .35f, .8f));
+    Bar->SetPercent(1.f);
+    Bar->SetVisibility(ESlateVisibility::Collapsed);
+    UCanvasPanelSlot* Slot = Canvas->AddChildToCanvas(Bar);
+    // Same width as the holder, directly under its rect with a 3 px gap, 4 px tall.
+    const float Height = Layout.Offsets.Bottom;
+    Layout.Offsets.Top += Height * (1.f - Layout.Alignment.Y) + 3.f;
+    Layout.Alignment.Y = 0.f;
+    Layout.Offsets.Bottom = 4.f;
+    Slot->SetLayout(Layout);
+    FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Widget);
+    if (!Compile(Widget))
+        return false;
+    Save.AddUnique(Widget->GetOutermost());
+    ++Changed;
+    UE_LOG(LogTemp, Display, TEXT("POSTURE %s: added %s at %s"), BossBarPath, *UVTGPostureComponent::BarWidgetName.ToString(),
+           *VTGPostureSetup::Layout(Slot));
+    return true;
+}
+
 /**
  * The lab has no nav mesh bounds, and the AI kit walks on nav. Navigation generates at runtime in this
  * project (RuntimeGeneration=Dynamic), so a bounds volume is all it needs: one box around the floor
@@ -813,6 +932,8 @@ int32 Apply()
     bool bOK = GiveBarFighterPosture(Table, Save, Changed);
     bOK &= bCues;
     bOK &= AddPostureBar(Save, Changed);
+    bOK &= AddBossPostureBar(Save, Changed);
+    bOK &= GiveSewerBossPosture(Table, Save, Changed);
     bOK &= HookAIBase(Save, Changed);
     // Assets first: the map's new actor refers to the Blueprint just compiled.
     if (!SaveAll(Save))

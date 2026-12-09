@@ -124,6 +124,25 @@ struct FVTGSaveDevMenuRegression
 			            "bit and its own hue, armed draws darker than live, and the master switch wins over the "
 			            "mask. The menu holds no state - it reads and writes VTG.ShowHitboxes[.Kinds]."));
 		}
+		{
+			// Drug State: three radios over one variable, and nothing remembered between sessions.
+			IConsoleVariable* Drug = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.DrugOverride"));
+			check(Drug && VTGSaveDevMenu::CanSetDrugOverride());
+			const int32 WasDrug = Drug->GetInt();
+			check(WasDrug == -1 && VTGSaveDevMenu::GetDrugOverride() == -1);  // follows the save by default
+			for (const int32 Which : {0, 1, -1})
+			{
+				VTGSaveDevMenu::SetDrugOverride(Which);
+				check(Drug->GetInt() == Which && VTGSaveDevMenu::GetDrugOverride() == Which);
+			}
+			Drug->Set(0, ECVF_SetByConsole);  // and it follows a typed command
+			check(VTGSaveDevMenu::GetDrugOverride() == 0);
+			Drug->Set(WasDrug, ECVF_SetByConsole);
+			const FString Preferences = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Config/VertigoSaveTesting.ini"));
+			FString Stored;
+			check(!GConfig->GetString(TEXT("Vertigo.Debug"), TEXT("DrugOverride"), Stored, Preferences));
+			UE_LOG(LogTemp, Display, TEXT("DRUG MENU PASS: follow-the-save is the default, each radio sets VTG.DrugOverride and reads it back, a typed value shows in the menu, and nothing is written to the preferences ini."));
+		}
 
 
 		check(Variable->GetInt() == Original);

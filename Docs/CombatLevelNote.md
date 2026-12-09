@@ -114,7 +114,7 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 | `VTGPlayerPresentation` | `BP_Player_Sa` |
 | `VTGFistWind` | `BP_Player_Sa` |
 | `VTGEggCharge` | `BP_SeaMonster_Egg` |
-| `VTGPosture`（失衡条、格挡、还手、受击方向） | `BP_Enm_BarFighter`（其余敌人还没挂） |
+| `VTGPosture`（失衡条、格挡、还手、受击方向） | 所有现役敌人（人类、蛋、渊蛭、下水道 Boss） |
 | `VTGBossHealthBar` / `VTGEnemyAudio` / `VTGEnemyFeedback` / `VTGEnemyIdentity` | 各敌人 |
 
 ### DataTable
@@ -126,6 +126,7 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 | `Content/Characters/DT_EnemyTypes` | **敌人的失衡与格挡**：一行一种敌人（条长、回复、破了怎样、几下举手、多久还手、四方向受击动画）。见 [Combat/Posture.md](Combat/Posture.md) |
 | `Content/Characters/DT_CombatStateCues` | **战斗状态的声音+特效**：一行一种状态。敌人：`DefaultGlassBreak`（`BreakCue` 空着的敌人破架都播它）、`ArmorBreak_Rock`、`GuardBlock`（挡住时代替命中特效）、`CounterArmor`；Sa：`PerfectDodgeFlash`、`PerfectDodgeTrail`、`AttackLungeTrail`。见 [Combat/Posture.md](Combat/Posture.md) 第 7 节 |
 | `Content/Characters/DT_HitEffects` | **敌人被打时溅出什么**：一行一类，行名就是分类（`Blood.Cyan.Mid`、`Impact.Rock`）；`DT_EnemyTypes` 的 Hit Effect 两列选用哪一类，收尾技自动换 `.Large`。见 [Combat/HitEffects.zh-CN.md](Combat/HitEffects.zh-CN.md) |
+| `Content/Characters/DT_EncounterClear` | **最后一个敌人倒下时的收尾演出**：一行一档（`Light` / `Heavy`），慢动作、Zoom Blur、震屏、后处理。在关卡的 VTG Encounter 上选用哪一行。见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md) |
 
 **打击声音量**不在表里，在两个 Sound Class（`/Game/SFX/Combat/SCL_CombatHit_Light` / `_Heavy`）。打击声、踢的风声、完美闪避声、重击震屏各在哪调：[Combat/CombatAudio.zh-CN.md](Combat/CombatAudio.zh-CN.md)。
 
@@ -200,10 +201,16 @@ Sa 的 `Event Point Damage` 把伤害类型 Cast 到工具箱的 `BI_DamageType`
 
 新伤害类型必须是**蓝图**且**继承** `BP_DamageType_Default`。
 
+**范围攻击走的是另一条入口。** 工具箱的 `BP_Ability_Area`（渊蛭 Shrink Shoot、蛋的 Gas Burst、Boss 的毒气）
+用 `Apply Radial Damage`，进的是 Sa 的 `Event RadialDamage`，不是 `Event Point Damage`。
+这两条路各自有 `Process Damage` → `Set Health`；**改其中一条，另一条要一起看**。
+以前范围那条的 `NewDamage` 没接线，扣的是点伤害那条上一次的数（多数时候是 0），所有 AOE 都打不疼。
+`-run=VTGRadialDamage` 检查它还接着（不接着返回 1），`-Apply` 会重新接好。
+
 ### 2. 被打的手感看伤害类型，不看伤害量 —— 受击表
 
-主角被打分三档：**重击**（巨大的东西砸中）、**普通击**（一拳、蛋的冲撞）、**轻击**（毒雾、酸液）。
-每档一行：击退、硬直、受击无敌、镜头 FOV 冲击 / 拉近 / 震屏。轻击硬直为 0 = 不播受击、不打断连招。
+主角被打分三档：**重击**（巨大的东西砸中，如下水道 Boss 的头槌）、**普通击**（一拳、蛋的冲撞、下水道 Boss 的酸液）、**轻击**（毒雾）。
+每档一行：击退、硬直、受击无敌、镜头 FOV 冲击 / 拉近 / 震屏、**眩晕画面秒数 `Daze`**（只有重击有：黑白+暗角+失焦+镜头拉近晃动，样子在 Combat|Hit Reaction|Daze 的 `DazeLook`，控制台 `VTG.PreviewHeavyHit` 预览）。轻击硬直为 0 = 不播受击、不打断连招。
 伤害量只管扣血。
 
 **哪一招算哪档**由它的伤害类型查表：`HitWeights` 里的条目覆盖该类型和它的子类；
@@ -316,7 +323,7 @@ Interrupt 格子（有甲一格、没甲一格）说「任何一下 / 只有收�
 
 - 「收尾技」= Sa 回答 `GetStaggerInfo` 时的 Heavy：`UVTGCombatStatics::IsHeavyHit`，连招树里同键接不下去的那一招。改哪些招算收尾技：改连招树的 `Next`。架势伤害回 0（工具箱架势条已退役，规矩 19）。
 - 挂了 Posture 组件的工具箱敌人（渊蛭、蛋），蓝图里的 `InterruptedBy` 会被组件每帧覆盖 —— **改表，别改蓝图**。
-- 下水道 Boss 没挂 Posture 组件，仍按它蓝图的 `InterruptedBy`（空 = 技能霸体，它从压制里脱身的办法）。
+- 下水道 Boss 挂了 Posture 组件，行 `SewerBoss` 格子是打不断：技能全程霸体，破架是唯一的办法。
 - 回归：`-run=VTGInterrupt -Test`、`-run=VTGPosture -Test` 第 28 条、`-run=VTGCombo -Test` 第 21 条。
 - 这套接线由 `-run=VTGImpactLevel -Apply` 写进资产（幂等）；不带 `-Apply` 只读，并列出所有和 `BI_Ability` 打交道的蓝图。
 
@@ -466,7 +473,7 @@ UVTGAttackDirectorStatics::FinishedAttacking(Self);
 | 练招用的靶子 | ✅ `BP_TrainingDummy`：走近就能打、永远不被锁定、打不死（[Combat/TrainingDummy.zh-CN.md](Combat/TrainingDummy.zh-CN.md)） | 外观还是引擎的圆柱；没有专门的被打音效/特效（打击感全来自她那一下） |
 | 各模组的连招 | ✅ 连招树资产，按武器选（生成表第 5 节） | — |
 | 连招之间的**预输入** | ✅ 一格缓冲，Buffer 窗口决定何时能记 | — |
-| 打断敌人的技能 | ✅ `DT_EnemyTypes` 的 Interrupt 格子 + 招式上的 `VTG Interruptible` 窗口（规矩 18） | 下水道 Boss 还没接进来 |
+| 打断敌人的技能 | ✅ `DT_EnemyTypes` 的 Interrupt 格子 + 招式上的 `VTG Interruptible` 窗口（规矩 18） | — |
 | 失衡（一直压着打让敌人停住） | ✅ `VTGPosture` 组件 + `DT_EnemyTypes`（规矩 19） | 只有 BarFighter 挂了；处决、破架动画、Boss 大血条上的条都没有 |
 | 人类敌人格挡、还手、四方向受击 | ✅ 同一个组件 + `DT_EnemyTypes` 的 Guard / Hit Reaction 列（规矩 19） | 只对 `BP_AI_Base` 敌人；没有持续举手的循环动画；格挡/还手的音效特效是空行 |
 | 连招**优先级** | ✅ `Next` 的顺序即优先级 | — |
@@ -508,7 +515,7 @@ commandlet 是这个项目的标准手段：只读检查、带备份的资产改
 
 **改了资产或加了敌人/招式，重跑两张生成表**：`-run=VTGCombatRegistry` 和 `-run=VTGBalance`。
 
-其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
+其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGEncounter`（战斗区 + 打完收尾，见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md)）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGEyedNest`（下水道 Boss 眼巢：毒气半径，一个数带动伤害圈、预警圈、烟雾大小和持续伤害范围）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
 `VTGGoonDamage`、`VTGAbilityWarn`、`VTGSewerCombat`、
 `VTGCombatPolish`、`VTGCombatSewerPolish`。多数支持 `-Inspect`（只读）/
 `-Apply`（写），写之前备份到 `Scripts/<Pass>/Backup/`。

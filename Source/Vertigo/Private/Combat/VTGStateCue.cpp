@@ -67,6 +67,50 @@ void KeepOnActorClock(UNiagaraComponent* Effect, AActor* On, bool bFollow, float
         }));
 }
 
+/**
+ * FlickerInterval: the same effect again and again until Seconds is up, on the same clock KeepOnActorClock
+ * uses. Each copy is told how long is left, so a looping system put on a flicker still stops on time.
+ * Following copies keep the first one's place relative to the anchor, so the flicker moves with the actor.
+ */
+void Flicker(UNiagaraSystem* System, AActor* On, USceneComponent* Anchor, FName Socket, bool bFollow, const FVector& At,
+             const FRotator& Facing, float Scale, float Interval, float Seconds)
+{
+    const FTransform Base = bFollow && Anchor ? Anchor->GetSocketTransform(Socket) : FTransform::Identity;
+    const FVector Local = Base.InverseTransformPosition(At);
+    const FQuat LocalFacing = Base.InverseTransformRotation(Facing.Quaternion());
+    TWeakObjectPtr<AActor> WeakOn(On);
+    TWeakObjectPtr<USceneComponent> WeakAnchor(Anchor);
+    TWeakObjectPtr<UNiagaraSystem> WeakSystem(System);
+    FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
+        [=, Elapsed = 0.f, Next = Interval](float RealDelta) mutable
+        {
+            AActor* Actor = WeakOn.Get();
+            UWorld* World = Actor ? Actor->GetWorld() : nullptr;
+            if (!World || !WeakSystem.IsValid() || (bFollow && !WeakAnchor.IsValid()))
+                return false;
+            if (World->IsPaused())
+                return true;
+            Elapsed += RealDelta * World->GetWorldSettings()->GetEffectiveTimeDilation() * (bFollow ? Actor->CustomTimeDilation : 1.f);
+            while (Next <= Elapsed && Next < Seconds)
+            {
+                UNiagaraComponent* Copy = nullptr;
+                if (bFollow)
+                {
+                    const FTransform Now = WeakAnchor->GetSocketTransform(Socket);
+                    Copy = UNiagaraFunctionLibrary::SpawnSystemAttached(
+                        WeakSystem.Get(), WeakAnchor.Get(), Socket, Now.TransformPosition(Local),
+                        Now.TransformRotation(LocalFacing).Rotator(), FVector(Scale), EAttachLocation::KeepWorldPosition, true,
+                        ENCPoolMethod::None);
+                }
+                else
+                    Copy = UNiagaraFunctionLibrary::SpawnSystemAtLocation(Actor, WeakSystem.Get(), At, Facing, FVector(Scale));
+                if (Copy)
+                    KeepOnActorClock(Copy, Actor, bFollow, Seconds - Next);
+                Next += Interval;
+            }
+            return Next < Seconds;
+        }));
+}
 
 /** Overlays a cue laid on a mesh, so a repeat play extends it and the end puts back what was there before. */
 struct FCueOverlay
@@ -163,6 +207,8 @@ bool PlayCueRow(AActor* On, const FDataTableRowHandle& Cue, const FVector* AtPoi
                     : UNiagaraFunctionLibrary::SpawnSystemAtLocation(On, Effect, At, Facing, FVector(Row->EffectScale));
         if (Spawned && (Row->Seconds > 0.f || bFollow))
             KeepOnActorClock(Spawned, On, bFollow, Row->Seconds);
+        if (Spawned && Row->FlickerInterval > 0.f && Row->Seconds > Row->FlickerInterval)
+            Flicker(Effect, On, Anchor, Socket, bFollow, At, Facing, Row->EffectScale, Row->FlickerInterval, Row->Seconds);
         if (Kept && Spawned)
             Kept->Add(Spawned);
     }
@@ -247,12 +293,12 @@ bool UVTGStateCues::PlayStateCueKept(AActor* On, const FDataTableRowHandle& Cue,
     return PlayCueRow(On, Cue, nullptr, nullptr, &Kept);
 }
 
-void UVTGStateCues::StopKept(TArray<TWeakObjectPtr<USceneComponent>>& Kept)
+void UVTGStateCues::StopKept(TArray<TWeakObjectPtr<USceneComponent>>& Kept, float FadeSeconds)
 {
     for (const TWeakObjectPtr<USceneComponent>& Each : Kept)
     {
         if (auto* Audio = Cast<UAudioComponent>(Each.Get()))
-            Audio->FadeOut(.1f, 0.f);
+            Audio->FadeOut(FMath::Max(0.f, FadeSeconds), 0.f);
         else if (auto* Effect = Cast<UNiagaraComponent>(Each.Get()))
             Effect->Deactivate();
     }

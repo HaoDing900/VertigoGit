@@ -5,6 +5,7 @@
 #include "Components/ActorComponent.h"
 #include "CoreMinimal.h"
 #include "Combat/VTGDamageTypes.h"
+#include "Combat/VTGHitDaze.h"
 #include "Engine/DataTable.h"
 #include "UI/VTGHealthSource.h"
 #include "VTGCombatPresentation.generated.h"
@@ -161,8 +162,8 @@ class VERTIGO_API UVTGDodgeInvincibleNotify : public UAnimNotifyState
  *
  * Optional. A montage without one warns from its start until its first hit window (Notify_Damage) opens;
  * a montage with one warns exactly while this window runs - drag its ends to make the warning earlier,
- * later, longer or shorter. Several on one montage count as one window from the first start to the last
- * end. Read by UVTGPostureComponent each frame, so it needs that and UVTGEnemyFeedbackComponent (with a
+ * later, longer or shorter. Several on one montage each light on their own: one per swing of a
+ * multi-swing attack, dark in between. Read by UVTGPostureComponent each frame, so it needs that and UVTGEnemyFeedbackComponent (with a
  * WarningEffect) on the enemy; the notify itself does nothing when it fires.
  */
 UCLASS(meta = (DisplayName = "VTG Attack Warning"))
@@ -257,6 +258,12 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     GENERATED_BODY()
   public:
     UVTGPlayerPresentationComponent();
+    /**
+     * End the perfect-dodge slow motion now if it is running. Whoever takes over the world's time
+     * dilation next (the encounter clear) calls this first, so the dodge's own end timer cannot snap
+     * the world back to full speed in the middle of the other effect.
+     */
+    void CancelPerfectDodgeSlowMotion();
     UFUNCTION(BlueprintPure, Category="Combat") bool ResolveCombatState(bool EnemyNearby, bool SewerLevel) const;
     UFUNCTION(BlueprintCallable, Category="Combat") void FinishSewerCombat();
     /** Hold empty hands and suppress combat until explicitly released. Does not own cinematic input/camera. */
@@ -310,9 +317,20 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
      */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump", meta = (ClampMin = "0"))
     float LeakageDecayPerSecond = 8.f;
+    /**
+     * The same drain while LEASHED. Slower by default: LEASHED spends the leakage on a perfect dodge,
+     * which she has to wait for an enemy to give her, where RAW only needs her next landed hit.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump", meta = (ClampMin = "0"))
+    float LeashedLeakageDecayPerSecond = 5.6f;
+    /** The drain for her drug state right now: LeashedLeakageDecayPerSecond or LeakageDecayPerSecond. */
+    UFUNCTION(BlueprintPure, Category = "Combat|AuxPump") float GetLeakageDecayPerSecond() const;
     /** Played on her when the pump starts leaking, and stopped the moment it stops. Empty: silence. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump")
     FDataTableRowHandle LeakageCue;
+    /** How long the leakage's sound takes to fade when it is spent or drains away. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump", meta = (ClampMin = "0", ForceUnits = "s"))
+    float LeakageFadeOutSeconds = .5f;
 
     UFUNCTION(BlueprintPure, Category = "Combat|AuxPump") float GetAuxPumpCharge() const { return AuxPumpCharge; }
     /** 0 to 1, for a meter. */
@@ -379,10 +397,21 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     /** The camera's FOV punch, in the same units as a landed hit's. 0: none. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge", meta = (ClampMin = "0"))
     float DischargeCameraPunch = 1.f;
+    /**
+     * The third tier of camera shake: every landed hit shakes Sudden_Cam_Shake_Slight at 0.05-0.1 (from
+     * the attack graph), a landed finisher adds HeavyLandedShake at 0.25, and the burst this - a little
+     * above a finisher's total. Empty class or 0: no shake. A RAW burst rides on the hit that set it off,
+     * so that hit's own shake plays too.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge")
+    TSoftClassPtr<UCameraShakeBase> DischargeShake = TSoftClassPtr<UCameraShakeBase>(FSoftObjectPath(
+        TEXT("/Game/OtherMaterials/Vefects/Stylized_Galaxy_Shader/Demo/Shared/Cam/Sudden_Cam_Shake_Slight.Sudden_Cam_Shake_Slight_C")));
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge", meta = (ClampMin = "0"))
+    float DischargeShakeScale = .45f;
     /** The burst itself, played on her. A DT_CombatStateCues row, like every other state's look. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge")
     FDataTableRowHandle DischargeCue;
-    /** Played on each enemy the electricity reached - by the burst or by the arc. Empty: nothing. */
+    /** Played on each enemy the burst reached, at the row's Socket/Offset. Empty: nothing. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge")
     FDataTableRowHandle ShockedCue;
 
@@ -403,6 +432,12 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     /** Health taken from the attacker, once per dodge. 0 by default for the same reason as DischargeDamage. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Leakage Arc", meta = (ClampMin = "0"))
     float ArcDamage = 0.f;
+    /**
+     * Played on the attacker an arc stung. Not at the row's Socket: placed on the side of them facing
+     * her, at her middle's height - where a spark jumping the gap between them would land.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Leakage Arc")
+    FDataTableRowHandle ArcCue;
 
     /**
      * Spend the leakage: empty the pump and shock everything within DischargeRadius, once each.
@@ -603,6 +638,14 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     TObjectPtr<class UAnimMontage> HitReactHeavy;
     /** Off leaves the shove, the blood and the camera and skips the animation. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Combat|Hit Reaction|Montages") bool bPlayHitReactMontage = true;
+    /**
+     * The dazed screen a hit can leave: black and white, dark edges, out of focus, drifting. Played for the
+     * hit-table row's Daze seconds (only Heavy has any by default). Preview: console VTG.PreviewHeavyHit.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Combat|Hit Reaction|Daze") FVTGHitDazeLook DazeLook;
+    /** Play the dazed screen for Seconds, as a hit with that Daze would. For scripted moments too. */
+    UFUNCTION(BlueprintCallable, Category="Combat|Hit Reaction|Daze") void PlayDaze(float Seconds);
+    UFUNCTION(BlueprintPure, Category="Combat|Hit Reaction|Daze") bool IsDazed() const;
     /** Every reaction, with where it came from and how hard, for sound and anything else. */
     UPROPERTY(BlueprintAssignable, Category="Combat") FVTGHitTakenSignature OnHitTaken;
 
@@ -732,6 +775,11 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
 
     /** True when she took her pill, and true whenever the question cannot be asked (see LeashedFlagName). */
     UFUNCTION(BlueprintPure, Category = "Combat|Drug State") bool IsLeashed() const;
+    /**
+     * The testing override from VTG.DrugOverride: 0 = forced RAW, 1 = forced LEASHED, -1 = none.
+     * Always -1 in shipping builds. While it is set, IsLeashed answers with it and ignores Leashed?.
+     */
+    UFUNCTION(BlueprintPure, Category = "Combat|Drug State") static int32 GetDrugOverride();
     /** Hearts rusted shut right now: RawRustyHearts in RAW, 0 medicated or with the penalty off. */
     UFUNCTION(BlueprintPure, Category = "Combat|Drug State") int32 GetRustyHeartCount() const;
     /** MaxHealth_Normal as her Blueprint authored it, before any rusting. */
@@ -817,10 +865,12 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     bool bArcPaid = false;
     /** Shock each target once: the burst's resolution, split from the search so it can be tested. */
     int32 ResolveDischarge(const TArray<AActor *> &Targets);
-    /** Posture, then health if any, then the shocked cue - what both the burst and the arc do to one enemy. */
+    /** Posture, then health if any - what both the burst and the arc do to one enemy. Cues are the caller's. */
     void ShockTarget(AActor *Target, float Posture, float Damage);
     /** A blow was dodged while leaking: sting whoever threw it, once for this dodge. */
     void TryLeakageArc(AActor *Causer, EVTGHitWeight Weight);
+    /** Where the arc's spark lands on Target: its capsule's side facing her, at her centre's height. */
+    FVector ArcSparkPoint(const AActor *Target) const;
     /** One tutorial-worthy first time per component, which is per level and per load. */
     bool bLeakedThisSession = false;
     /** The attack instance the last charge was paid for, so two damage windows pay once. */
@@ -880,6 +930,8 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     class UCameraComponent *ActiveCamera() const;
     void SetMeshOverlay(UMaterialInterface *Material);
     void ClearPerfectDodgeOverlay();
+    /** The camera modifier PlayDaze added to her camera manager, kept to restart it. */
+    TWeakObjectPtr<class UVTGHitDazeModifier> DazeModifier;
     float PunchElapsed = -1.f, PunchStrength = 0.f, PunchBaseFOV = 0.f;
     float StreakElapsed = -1.f, StreakPreviousBlur = 0.f, StreakBaseArm = 0.f;
     bool bStreakOverrodeBlur = false;

@@ -553,6 +553,85 @@ bool PresetEnemies(int32& Changed)
     return true;
 }
 
+// ---- the sewer boss (Eyed Broodnest) ---------------------------------------------------------------
+//
+// Its three moves, by what they are: the gas is something she stands in (light, the toolkit's poison type
+// already is), the acid is a blow (普通击), the headbutt knocks the sense out of her (重击 - shove, long
+// stun, dazed screen). Only a move still on the toolkit's own types is switched: a type somebody picked
+// by hand is theirs.
+
+const TCHAR* SewerPhases = TEXT("/Game/Characters/Monster/SeaMonsterBoss/DT_SeaMonster_Phases");
+const FName SewerBossPhase(TEXT("SeaMonster_P1"));
+const TCHAR* ToolkitTypesFolder = TEXT("/Game/AI/BossAIToolkit/Blueprints/DamageTypes/");
+
+/** Each of the boss's moves and the damage type it deals now; with bWrite, AcidSpit and Headbutt are switched first. */
+bool ArmSewerBoss(UClass* Strike, UClass* Heavy, int32& Changed, bool bWrite = true, TMap<FString, const UObject*>* Dealt = nullptr)
+{
+    auto* Table = Load<UDataTable>(SewerPhases);
+    uint8* Row = Table ? Table->FindRowUnchecked(SewerBossPhase) : nullptr;
+    if (!Row || !Strike || !Heavy)
+    {
+        Say(FString::Printf(TEXT("sewer boss: no %s row in %s"), *SewerBossPhase.ToString(), SewerPhases));
+        return false;
+    }
+    // The toolkit's structs are Blueprint structs: their fields carry a GUID suffix, so match the authored name.
+    auto FieldOf = [](const UStruct* Struct, const TCHAR* Name) -> FProperty*
+    {
+        for (TFieldIterator<FProperty> It(Struct); It; ++It)
+            if (It->GetAuthoredName() == Name || It->GetName() == Name)
+                return *It;
+        return nullptr;
+    };
+    const auto* List = CastField<FArrayProperty>(FieldOf(Table->RowStruct, TEXT("Abilities")));
+    const auto* Item = List ? CastField<FStructProperty>(List->Inner) : nullptr;
+    if (!Item)
+    {
+        Say(TEXT("sewer boss: no Abilities array on the phase row"));
+        return false;
+    }
+    const FProperty* NameField = FieldOf(Item->Struct, TEXT("AbilityName"));
+    const auto* DamageField = CastField<FStructProperty>(FieldOf(Item->Struct, TEXT("Damage")));
+    const auto* TypeField = DamageField ? CastField<FObjectPropertyBase>(FieldOf(DamageField->Struct, TEXT("DamageType"))) : nullptr;
+    if (!NameField || !TypeField)
+    {
+        Say(TEXT("sewer boss: ability / damage type fields not found"));
+        return false;
+    }
+    TArray<FString> Did;
+    FScriptArrayHelper Abilities(List, List->ContainerPtrToValuePtr<void>(Row));
+    for (int32 Index = 0; Index < Abilities.Num(); ++Index)
+    {
+        void* Entry = Abilities.GetRawPtr(Index);
+        FString Name;
+        NameField->ExportTextItem_InContainer(Name, Entry, nullptr, nullptr, PPF_None);
+        void* Damage = DamageField->ContainerPtrToValuePtr<void>(Entry);
+        const UObject* Was = TypeField->GetObjectPropertyValue_InContainer(Damage);
+        if (Dealt)
+            Dealt->Add(Name, Was);
+        UClass* Want = Name == TEXT("AcidSpit") ? Strike : Name == TEXT("Headbutt") ? Heavy : nullptr;
+        if (!bWrite || !Want)
+            continue;
+        if (Was == Want || (Was && !Was->GetPathName().StartsWith(ToolkitTypesFolder)))
+            continue;
+        if (Dealt)
+            Dealt->Add(Name, Want);
+        if (Did.IsEmpty())
+        {
+            Backup(Table);
+            Table->Modify();
+        }
+        TypeField->SetObjectPropertyValue_InContainer(Damage, Want);
+        Did.Add(FString::Printf(TEXT("%s %s -> %s"), *Name, *GetNameSafe(Was), *Want->GetName()));
+    }
+    if (Did.IsEmpty())
+        return true;
+    if (!Save(Table))
+        return false;
+    ++Changed;
+    Say(TEXT("sewer boss: ") + FString::Join(Did, TEXT(", ")));
+    return true;
+}
+
 int32 Apply()
 {
     int32 Changed = 0;
@@ -561,7 +640,7 @@ int32 Apply()
     UClass* Heavy = EnsureType(HeavyName, Strike, Changed);
     UAnimMontage* HeavyReaction = EnsureHeavyMontage(Changed);
     const bool bOk = Strike && Heavy && WirePlayer(Strike, Heavy, HeavyReaction, Changed) && WireHumans(Strike, Changed) &&
-                     PresetWindows(Changed) && PresetEnemies(Changed);
+                     PresetWindows(Changed) && PresetEnemies(Changed) && ArmSewerBoss(Strike, Heavy, Changed);
     Say(FString::Printf(TEXT("apply: %d asset(s) changed, %s"), Changed, bOk ? TEXT("ok") : TEXT("FAILED")));
     return bOk ? 0 : 1;
 }
@@ -644,6 +723,23 @@ int32 Test()
         }
     }
     Expect(bEggHasPosture, TEXT("the egg carries a Posture component, so it reads its row too"));
+    // The sewer boss: gas light, acid normal, headbutt heavy - and a heavy hit dazes her.
+    {
+        int32 Unused = 0;
+        TMap<FString, const UObject*> Dealt;
+        ArmSewerBoss(Strike, Heavy, Unused, false, &Dealt);
+        auto WeightOf = [&](const TCHAR* Move)
+        {
+            const UObject* const* Type = Dealt.Find(Move);
+            const UClass* Class = Type ? Cast<UClass>(*Type) : nullptr;
+            return Class ? Component->ResolveHitWeight(const_cast<UClass*>(Class)) : EVTGHitWeight::Light;
+        };
+        Expect(Dealt.Contains(TEXT("Toxic Gas")) && WeightOf(TEXT("Toxic Gas")) == EVTGHitWeight::Light, TEXT("sewer boss: Toxic Gas is a light hit"));
+        Expect(WeightOf(TEXT("AcidSpit")) == EVTGHitWeight::Normal, TEXT("sewer boss: AcidSpit is a normal hit"));
+        Expect(WeightOf(TEXT("Headbutt")) == EVTGHitWeight::Heavy, TEXT("sewer boss: Headbutt is a heavy hit"));
+    }
+    Expect(Component->HeavyHit.Daze > 0.f && Component->NormalHit.Daze == 0.f && Component->LightHit.Daze == 0.f,
+           TEXT("only a heavy hit dazes her (black and white, out of focus)"));
     // The rule itself, with no windows: never armoured, which is how everything behaved before.
     Expect(UVTGInterruptibleNotify::IsInterruptibleAt(Component->HitReactFront, .1f),
            TEXT("a montage with no windows can always be interrupted"));
