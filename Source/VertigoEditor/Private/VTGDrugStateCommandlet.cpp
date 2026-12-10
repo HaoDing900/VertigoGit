@@ -15,6 +15,9 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Combat/VTGCombatComponent.h"
+#include "Combat/VTGCombatStatics.h"
+#include "Combat/VTGComboTree.h"
+#include "TimerManager.h"
 #include "Combat/VTGPosture.h"
 #include "Combat/VTGStateCue.h"
 #include "Engine/DataTable.h"
@@ -137,8 +140,8 @@ int32 Inspect()
 	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT shake discharge=%s x%.2f, finisher=%s x%.2f"),
 	       *C->DischargeShake.ToSoftObjectPath().GetAssetName(), C->DischargeShakeScale,
 	       *C->HeavyLandedShake.ToSoftObjectPath().GetAssetName(), C->HeavyLandedShakeScale);
-	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT arc on=%d posture=%.0f damage=%.0f"), C->bLeakageArc ? 1 : 0, C->ArcPosture,
-	       C->ArcDamage);
+	UE_LOG(LogTemp, Display, TEXT("PUMP INSPECT arc on=%d posture=%.0f damage=%.0f hitStop=%.2fs"), C->bLeakageArc ? 1 : 0, C->ArcPosture,
+	       C->ArcDamage, C->ArcHitStop);
 	for (const FDataTableRowHandle *Handle : {&C->DischargeCue, &C->ShockedCue, &C->ArcCue})
 	{
 		const FVTGStateCueRow *Row =
@@ -715,6 +718,58 @@ int32 Tests()
 	FVTGDrugStateRegression::Arc(C, Projectile, EVTGHitWeight::Normal);
 	Expect(FMath::IsNearlyEqual(Posture(), Start - 2.f * C->ArcPosture), TEXT("a projectile's arc lands on whoever threw it"));
 
+	// --- hit stop: the arc ~ a light blow, the burst a tier above her heaviest ---------------------------
+	{
+		float Lightest = TNumericLimits<float>::Max(), Heaviest = 0.f;
+		if (const auto *Combat = Player->FindComponentByClass<UVTGCombatComponent>())
+		{
+			TArray<const UVTGComboTree *> Trees{Combat->DefaultTree};
+			for (const auto &Pair : Combat->WeaponTrees)
+				Trees.Add(Pair.Value);
+			for (const UVTGComboTree *Tree : Trees)
+				if (Tree)
+					for (const FVTGAttackType &Type : Tree->AttackTypes)
+						if (Type.HitStop > 0.f)
+						{
+							Lightest = FMath::Min(Lightest, Type.HitStop);
+							Heaviest = FMath::Max(Heaviest, Type.HitStop);
+						}
+		}
+		Expect(Heaviest > 0.f, TEXT("her combo trees carry hit stop"));
+		Expect(C->DischargeHitStop > Heaviest, TEXT("the burst freezes longer than her heaviest blow"));
+		Expect(C->ArcHitStop > 0.f && C->ArcHitStop <= Lightest, TEXT("the arc freezes about as long as a light blow, not more"));
+		// Thaw anything earlier steps froze, then sting fresh.
+		FTimerManager &Timers = World->GetTimerManager();
+		auto TickTimers = [&](float Seconds)
+		{
+			++GFrameCounter;
+			Timers.Tick(Seconds);
+		};
+		TickTimers(0.f);
+		TickTimers(1.f);
+		Thrower->CustomTimeDilation = 1.f;
+		Player->CustomTimeDilation = 1.f;
+		C->SetDodgeInvincible(true);
+		FVTGDrugStateRegression::Arc(C, Thrower, EVTGHitWeight::Normal);
+		Expect(Thrower->CustomTimeDilation < 1.f, TEXT("an arc freezes the attacker it stung"));
+		Expect(Player->CustomTimeDilation == 1.f, TEXT("an arc never freezes her: she is mid-dodge"));
+		TickTimers(0.f);
+		TickTimers(C->ArcHitStop + .01f);
+		Expect(Thrower->CustomTimeDilation == 1.f, TEXT("the arc's freeze ends after ArcHitStop"));
+		// Overlapping freezes: a short one never thaws a long one early (a RAW burst on its punch).
+		UVTGCombatStatics::ApplyHitStop(Thrower, .3f);
+		UVTGCombatStatics::ApplyHitStop(Thrower, .05f);
+		TickTimers(0.f);
+		TickTimers(.1f);
+		Expect(Thrower->CustomTimeDilation < 1.f, TEXT("a short freeze landing on a long one does not end it early"));
+		UVTGCombatStatics::ApplyHitStop(Thrower, .4f);
+		TickTimers(0.f);
+		TickTimers(.25f);
+		Expect(Thrower->CustomTimeDilation < 1.f, TEXT("a longer freeze extends one already running"));
+		TickTimers(.2f);
+		Expect(Thrower->CustomTimeDilation == 1.f, TEXT("the extended freeze ends when the longer one does"));
+	}
+
 	// --- a dodged blow is not a hit she took ------------------------------------------------------------
 	auto *Strike = LoadClass<UDamageType>(nullptr, TEXT("/Game/Blueprints/Combat/DamageTypes/BP_DamageType_Strike.BP_DamageType_Strike_C"));
 	check(Strike);
@@ -724,11 +779,11 @@ int32 Tests()
 	const double ReactedAt = FVTGDrugStateRegression::LastReaction(C);
 	FVTGDrugStateRegression::Damaged(C, 10.f, Strike->GetDefaultObject<UDamageType>(), Thrower);
 	Expect(FVTGDrugStateRegression::LastReaction(C) == ReactedAt, TEXT("a dodged blow plays no hit reaction"));
-	Expect(FMath::IsNearlyEqual(Posture(), Start - 3.f * C->ArcPosture), TEXT("a dodged blow reaching her damage event arcs"));
+	Expect(FMath::IsNearlyEqual(Posture(), Start - 4.f * C->ArcPosture), TEXT("a dodged blow reaching her damage event arcs"));
 	C->SetDodgeInvincible(false);
 	FVTGDrugStateRegression::Damaged(C, 10.f, Strike->GetDefaultObject<UDamageType>(), Thrower);
 	Expect(FVTGDrugStateRegression::LastReaction(C) != ReactedAt, TEXT("a blow she did not dodge still plays its reaction"));
-	Expect(FMath::IsNearlyEqual(Posture(), Start - 3.f * C->ArcPosture), TEXT("a blow she did not dodge arcs nothing"));
+	Expect(FMath::IsNearlyEqual(Posture(), Start - 4.f * C->ArcPosture), TEXT("a blow she did not dodge arcs nothing"));
 	C->ResetAuxPump();
 	SetFlag(TEXT("InCombat"), false);
 	Advance(0.f);

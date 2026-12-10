@@ -67,4 +67,13 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Utility", meta = (DeterminesOutputType = "ActorClass"))
 	static AActor* FindActorOfClassInWorldOf(const UObject* WorldSource, TSubclassOf<AActor> ActorClass);
+
+	/**
+	 * Destroy Actor, but the save does not remember it: load a save and the actor is back.
+	 * For things removed only for this stage / sub-stage. A plain Destroy Actor is remembered, and the
+	 * actor stays gone after every load - right for a killed enemy or a picked-up item.
+	 * Whether it should be gone after a load is then the Hard Initiate's job, read from a variable.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Save", meta = (DisplayName = "Destroy Actor (No Save)", Keywords = "remove delete kill VTGNoSaveDestroy"))
+	static void DestroyActorNoSave(AActor* Actor);
 };

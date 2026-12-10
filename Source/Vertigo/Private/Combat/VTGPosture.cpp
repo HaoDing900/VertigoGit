@@ -1253,6 +1253,8 @@ void UVTGPostureComponent::WarnWindUp()
         }
     if (!bAnyWindow)
     {
+        if (Feedback->bWarnOnlyWhereMarked)
+            return;
         Until = HitWindowStart(Montage);
         if (Until >= Montage->GetPlayLength() || Position >= Until)
             return;

@@ -43,6 +43,14 @@ class VERTIGO_API UVTGSaveCoordinator : public UGameInstanceSubsystem
 
 public:
 
+ /**
+  * Actor tag "VTGNoSaveDestroy": destroying this actor is NOT remembered, so a load brings it back.
+  * For things a story beat removes but an earlier checkpoint still needs (a crate a cutscene clears
+  * away). Whether it should be gone after a load is then the Hard Initiate's job, read from a variable.
+  * Untagged map-placed actors stay destroyed, as before.
+  */
+ static const FName NoSaveDestroyTag;
+
  void RestoreLevelManager(AVTGLevelManagerBase* Manager) const;
 
 	// ---- Public API: call these from your menu / BPLM ----

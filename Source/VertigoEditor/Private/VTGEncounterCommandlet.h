@@ -30,6 +30,10 @@ class UVTGEncounterTestHealth : public UActorComponent
   public:
     UPROPERTY() float Health = 100.f;
     UPROPERTY() float MaxHealth = 100.f;
+    /** The toolkit's E_CombatTrigger (0 After Spawn) and its way into the fight - what a seed holds and restores. */
+    UPROPERTY() uint8 CombatTrigger = 0;
+    UPROPERTY() bool bFighting = false;
+    UFUNCTION() void SetCombatState(bool InCombat) { bFighting = InCombat; }
 };
 
 UCLASS()

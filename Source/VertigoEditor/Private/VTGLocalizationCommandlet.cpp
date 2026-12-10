@@ -10,14 +10,187 @@
 #include "UObject/UObjectHash.h"
 #include "Internationalization/TextLocalizationManager.h"
 #include "Internationalization/TextLocalizationResource.h"
+#include "Internationalization/TextNamespaceUtil.h"
+#include "Internationalization/TextKey.h"
 #include "Misc/FileHelper.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Dom/JsonObject.h"
+#include "Internationalization/TextNamespaceUtil.h"
+/**
+ * -AuditDialogue [-Culture=en-US] [-Root=/Game] [-Verbose]: read-only. For every dialogue text (line, alternative
+ * lines, player option, hint) it compares the four places that must agree for a translation to reach the game:
+ * the editable DialogueTemplate (what you edit), the compiled copy in the generated class (what the game plays),
+ * the translation table entry, and the compiled .locres. Prints one count per way the chain can break.
+ */
+namespace VTGDialogueLocAudit
+{
+struct FCatalogEntry { FString Source; bool bApproved = false; FString Lock; FString Text; FString Reviewed; };
+
+FString Show(const FString& S) { return S.Replace(TEXT("\r"), TEXT("\\r")).Replace(TEXT("\n"), TEXT("\\n")).Left(70); }
+
+int32 Run(const FString& Params)
+{
+    FString Culture = TEXT("en-US"), Root = TEXT("/Game");
+    FParse::Value(*Params, TEXT("Culture="), Culture);
+    FParse::Value(*Params, TEXT("Root="), Root);
+    const bool bVerbose = FParse::Param(*Params, TEXT("Verbose"));
+
+    TMap<FString, FCatalogEntry> Catalog;
+    {
+        FString Json;
+        TSharedPtr<FJsonObject> Top;
+        if (!FFileHelper::LoadFileToString(Json, *(FPaths::ProjectDir() / TEXT("Localization/ManualTranslations.json"))) ||
+            !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Top) || !Top.IsValid())
+        { UE_LOG(LogTemp, Error, TEXT("LOCAUDIT cannot read ManualTranslations.json")); return 1; }
+        for (const auto& Value : Top->GetArrayField(TEXT("entries")))
+        {
+            const auto& O = Value->AsObject();
+            FCatalogEntry E;
+            E.Source = O->GetStringField(TEXT("source"));
+            E.bApproved = O->GetBoolField(TEXT("approvedDisplayText"));
+            E.Lock = O->GetStringField(TEXT("lockReason"));
+            const TSharedPtr<FJsonObject>* T = nullptr;
+            const TSharedPtr<FJsonObject>* Translations = nullptr;
+            if (O->TryGetObjectField(TEXT("translations"), Translations) && (*Translations)->TryGetObjectField(Culture, T))
+            {
+                E.Text = (*T)->GetStringField(TEXT("text"));
+                E.Reviewed = (*T)->GetStringField(TEXT("reviewedSource"));
+            }
+            Catalog.Add(O->GetStringField(TEXT("namespace")) + TEXT("\x1f") + O->GetStringField(TEXT("key")), E);
+        }
+    }
+    FTextLocalizationResource Locres;
+    if (!Locres.LoadFromFile(FPaths::ProjectContentDir() / TEXT("Localization/Vertigo") / Culture / TEXT("Vertigo.locres"), 0))
+    { UE_LOG(LogTemp, Error, TEXT("LOCAUDIT cannot read %s locres"), *Culture); return 1; }
+
+    TMap<FString, int32> Counts;
+    TMap<FString, TArray<FString>> Examples;
+    auto Note = [&](const FString& Kind, const FString& Line)
+    {
+        ++Counts.FindOrAdd(Kind);
+        auto& List = Examples.FindOrAdd(Kind);
+        if (bVerbose || List.Num() < 4)
+            List.Add(Line);
+    };
+
+    auto& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+    Registry.SearchAllAssets(true);
+    TArray<FAssetData> Assets;
+    Registry.GetAssetsByPath(FName(Root), Assets, true);
+    int32 Dialogues = 0;
+    for (const FAssetData& Asset : Assets)
+    {
+        if (Asset.AssetClassPath.GetAssetName() != TEXT("DialogueBlueprint"))
+            continue;
+        auto* BP = Cast<UBlueprint>(Asset.GetAsset());
+        auto* Class = BP ? Cast<UDialogueBlueprintGeneratedClass>(BP->GeneratedClass) : nullptr;
+        const auto* EditableField = BP ? FindFProperty<FObjectProperty>(BP->GetClass(), TEXT("DialogueTemplate")) : nullptr;
+        UDialogue* Editable = EditableField ? Cast<UDialogue>(EditableField->GetObjectPropertyValue_InContainer(BP)) : nullptr;
+        UDialogue* Played = Class ? Class->GetDialogueTemplate() : nullptr;
+        if (!Editable || !Played)
+        {
+            Note(TEXT("dialogue has no editable or compiled template"), Asset.PackageName.ToString());
+            continue;
+        }
+        ++Dialogues;
+        TMap<FName, UDialogueNode*> PlayedNodes;
+        for (UDialogueNode* Node : Played->GetNodes())
+            if (Node)
+                PlayedNodes.Add(Node->GetFName(), Node);
+
+        auto Check = [&](const FText& E, const FText* P, const FString& Where)
+        {
+            const FString* Src = FTextInspector::GetSourceString(E);
+            if (!Src || Src->IsEmpty())
+                return;
+            Note(TEXT("0 texts checked"), Where);
+            const auto NS = FTextInspector::GetNamespace(E), Key = FTextInspector::GetKey(E);
+            if (E.IsCultureInvariant() || !Key.IsSet() || Key->IsEmpty())
+                return Note(TEXT("1 no text key (culture invariant) - can never be translated"), Where);
+            const FString Namespace = TextNamespaceUtil::StripPackageNamespace(NS.Get(FString()));
+            if (!P)
+                Note(TEXT("2 node missing from the compiled copy - Blueprint not compiled"), Where);
+            else
+            {
+                const FString* PSrc = FTextInspector::GetSourceString(*P);
+                if (FTextInspector::GetKey(*P).Get(FString()) != *Key ||
+                    TextNamespaceUtil::StripPackageNamespace(FTextInspector::GetNamespace(*P).Get(FString())) != Namespace)
+                    Note(TEXT("3 compiled copy has a different key - game looks up another entry"), Where);
+                else if (!PSrc || *PSrc != *Src)
+                    Note(TEXT("4 compiled copy has older text - Blueprint not compiled/saved"),
+                         Where + TEXT(" edit=[") + Show(*Src) + TEXT("] game=[") + Show(PSrc ? *PSrc : FString()) + TEXT("]"));
+            }
+            const FCatalogEntry* C = Catalog.Find(Namespace + TEXT("\x1f") + *Key);
+            if (!C)
+                return Note(TEXT("5 not in the translation table - never gathered"), Where);
+            if (C->Text.IsEmpty())
+                return Note(TEXT("6 no translation written yet (shows Origin)"), Where);
+            if (!C->bApproved)
+                return Note(TEXT("7 translated but not approved - compile skips it"), Where);
+            if (!C->Lock.IsEmpty())
+                return Note(TEXT("8 translated but locked - compile skips it"), Where);
+            if (C->Source != *Src)
+                Note(TEXT("9 table source differs from the asset - table not regathered since the edit"),
+                     Where + TEXT(" asset=[") + Show(*Src) + TEXT("] table=[") + Show(C->Source) + TEXT("]"));
+            if (C->Reviewed != C->Source)
+            {
+                const bool bOnlyLineEnds = C->Reviewed.Replace(TEXT("\r"), TEXT("")) == C->Source.Replace(TEXT("\r"), TEXT(""));
+                const bool bOnlySpaces = C->Reviewed.TrimStartAndEnd() == C->Source.TrimStartAndEnd();
+                Note(bOnlyLineEnds ? TEXT("A stale: Origin differs only in line endings (\\r\\n vs \\n) - shows Origin")
+                     : bOnlySpaces ? TEXT("B stale: Origin differs only in leading/trailing spaces - shows Origin")
+                                   : TEXT("C stale: Origin changed after the translation was reviewed - shows Origin"),
+                     Where + TEXT(" now=[") + Show(C->Source) + TEXT("] reviewed=[") + Show(C->Reviewed) + TEXT("]"));
+                return;
+            }
+            const auto* L = Locres.Entries.Find(FTextId(FTextKey(Namespace), FTextKey(*Key)));
+            const FString* GameSrc = P ? FTextInspector::GetSourceString(*P) : Src;
+            if (!L)
+                return Note(TEXT("D translated + reviewed but missing from .locres - resources not recompiled"), Where);
+            if (!L->LocalizedString.IsValid() || *L->LocalizedString != C->Text)
+                return Note(TEXT("E .locres holds an older translation - resources not recompiled"), Where);
+            if (L->SourceStringHash != FTextLocalizationResource::HashString(GameSrc ? *GameSrc : *Src))
+                return Note(TEXT("F .locres source hash != the text the game plays - UE ignores the translation"), Where);
+            Note(TEXT("G OK - reaches the game"), Where);
+        };
+
+        for (UDialogueNode* Node : Editable->GetNodes())
+        {
+            if (!Node)
+                continue;
+            UDialogueNode* const* PNode = PlayedNodes.Find(Node->GetFName());
+            const FString Where = Asset.AssetName.ToString() + TEXT(".") + Node->GetName();
+            Check(Node->Line.Text, PNode ? &(*PNode)->Line.Text : nullptr, Where);
+            for (int32 I = 0; I < Node->AlternativeLines.Num(); ++I)
+                Check(Node->AlternativeLines[I].Text,
+                      PNode && (*PNode)->AlternativeLines.IsValidIndex(I) ? &(*PNode)->AlternativeLines[I].Text : nullptr,
+                      Where + FString::Printf(TEXT(".Alt%d"), I));
+            if (auto* Player = Cast<UDialogueNode_Player>(Node))
+            {
+                auto* PPlayer = PNode ? Cast<UDialogueNode_Player>(*PNode) : nullptr;
+                Check(Player->GetRawOptionText(), PPlayer ? &PPlayer->GetRawOptionText() : nullptr, Where + TEXT(".Option"));
+                Check(Player->GetRawHintText(), PPlayer ? &PPlayer->GetRawHintText() : nullptr, Where + TEXT(".Hint"));
+            }
+        }
+    }
+    UE_LOG(LogTemp, Display, TEXT("LOCAUDIT %d dialogues under %s, culture %s"), Dialogues, *Root, *Culture);
+    Counts.KeySort(TLess<FString>());
+    for (const auto& Pair : Counts)
+    {
+        UE_LOG(LogTemp, Display, TEXT("LOCAUDIT %5d  %s"), Pair.Value, *Pair.Key);
+        if (!Pair.Key.StartsWith(TEXT("0")) && !Pair.Key.StartsWith(TEXT("G")) && !Pair.Key.StartsWith(TEXT("6")))
+            for (const FString& Line : Examples[Pair.Key])
+                UE_LOG(LogTemp, Display, TEXT("LOCAUDIT          e.g. %s"), *Line);
+    }
+    return 0;
+}
+} // namespace VTGDialogueLocAudit
+
 UVTGLocalizationCommandlet::UVTGLocalizationCommandlet(){IsEditor=true;IsClient=false;IsServer=false;LogToConsole=true;}
 int32 UVTGLocalizationCommandlet::Main(const FString& Params)
 {
     FString Error,Root;
+    if(FParse::Param(*Params,TEXT("AuditDialogue")))return VTGDialogueLocAudit::Run(Params);
     if(FParse::Value(*Params,TEXT("InspectDialogue="),Root,false))
     {
         auto* BP=LoadObject<UBlueprint>(nullptr,*Root);check(BP && BP->GeneratedClass);

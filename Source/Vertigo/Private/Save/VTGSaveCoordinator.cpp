@@ -35,6 +35,7 @@
 const FName UVTGSaveCoordinator::CheckpointIdKey(TEXT("VTG.Checkpoint"));
 const FName UVTGSaveCoordinator::StoryAutoSaveStageKey(TEXT("VTG.StoryAutoSaveStage"));
 const FName UVTGSaveCoordinator::StoryCheckpointStageKey(TEXT("VTG.StoryCheckpointStage"));
+const FName UVTGSaveCoordinator::NoSaveDestroyTag(TEXT("VTGNoSaveDestroy"));
 const FName UVTGSaveCoordinator::CombatFlagProperty(TEXT("InCombat"));
 const FName UVTGSaveCoordinator::CheckpointLevelKey(TEXT("VTG.CheckpointLevel"));
 const FName UVTGSaveCoordinator::CheckpointOrderKey(TEXT("VTG.CheckpointOrder"));
@@ -187,6 +188,11 @@ bool UVTGSaveCoordinator::ShouldTrackDestruction(const AActor* Actor) const
 	// Nor is a level manager: it is the level's brain, its BeginPlay is what restores progress in the
 	// first place, and one of them (L2StreetBarFight) destroys itself as part of normal flow.
 	if (Actor->IsA<AVTGLevelManagerBase>())
+	{
+		return false;
+	}
+	// Opted out per actor: a story beat removes it, but a checkpoint from before that beat needs it back.
+	if (Actor->ActorHasTag(NoSaveDestroyTag))
 	{
 		return false;
 	}

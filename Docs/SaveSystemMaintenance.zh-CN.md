@@ -210,7 +210,7 @@ G:\Epic\Unreal projects\VertigoGit\Saved\SaveGames\
 | 内容 | 来源 |
 |---|---|
 | BPLM 进度 | 每个 `AVTGLevelManagerBase` 的蓝图值变量，按 `GetProgressKey()` 存 |
-| 已销毁的 actor | `RF_WasLoaded` 且被销毁过的，**加上**战斗状态为 Dead 的 |
+| 已销毁的 actor | `RF_WasLoaded` 且被销毁过的，**加上**战斗状态为 Dead 的。用 `Destroy Actor (No Save)` 删的（即带 `VTGNoSaveDestroy` tag 的）不记 |
 | 每个 actor 的状态 | 只有实现了 `IVTGSaveable` 的（opt-in） |
 | 玩家 | transform、inventory、`UVTGPlayerProgressComponent`、邮件字段、Health |
 | GameInstance 变量 | 蓝图值变量快照，`Leashed?` 就在这里 |
@@ -316,12 +316,30 @@ stage 为 `None` 是合法的——一张没有 stage 的图照样值得存一�
 
 ### 让 BPLM 销毁一个 actor
 
-**临时退场请用 Hidden，不要用 Destroy 代替。** 当前销毁记录在“读档恢复目标地图”时应用；普通 OpenLevel 回访不会自动应用旧地图记录。所以 stage A 销毁后普通切回 stage B，和读取一份含该销毁记录的存档，不能当作同一路径。此次未改变销毁存档规则，避免使现有永久删除的物件、触发器复活。
+先分清是哪一种：
 
-不用做任何事——销毁会被自动记录。但是：
+| | `Destroy Actor` | `Destroy Actor (No Save)` |
+|---|---|---|
+| 进不进存档 | 进 | 不进 |
+| 读档后 | 一直没有 | 回来 |
+| 用在 | 打死的敌人、捡走的道具：永远不该回来的 | 只在这个 stage / sub-stage 里不要的 |
+
+**普通的**不用做任何事——销毁会被自动记录。但是：
 
 - 被销毁的那个 actor**别删掉重摆**，key 会变（watcher 会提示）
 - 如果它很重要，给它实现 `IVTGSaveable::GetSaveId()` 返回一个固定名字
+
+**No Save 的**，读档后它会回来，所以「该不该在」要由 Hard Initiate 按变量决定
+（事件里设 `bXxxRemoved = true`，Hard Initiate 里 `bXxxRemoved? → Destroy Actor (No Save)`）。
+写法见 `Docs/HardInitiate.md`「只在这个 stage / sub-stage 里删」。
+实现：节点（`UVTGLevelStatics::DestroyActorNoSave`）在删之前给 actor 加 `VTGNoSaveDestroy` tag，
+`ShouldTrackDestruction` 见到这个 tag 就不记。直接在关卡里给 actor 加这个 tag，它每次被删都不记。
+
+销毁名单**每次进图清零**，只在读档时套用存档所在那张图的名单；普通 OpenLevel 回访同一张图不会套用。
+所以同一张图第二次来（另一个 stage），上一次删掉的东西会回来。
+
+同一次进图里先删掉、后面又要它回来的，不要用 Destroy——`Destroy` 在运行时本来就不可逆，和存档无关。
+用隐藏 + 关 collision，并由 Hard Initiate 按变量决定显隐。
 
 ### 加一个需要保存自身状态的 actor
 

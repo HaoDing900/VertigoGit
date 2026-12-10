@@ -77,7 +77,7 @@ Sa 的辅助心脏在打得好的时候会积蓄电荷。满了就开始**漏电
 1. **先花掉**：充能清零、漏电停掉（`EndLeakage(true)`）。放电引起的任何连锁——最后一个敌人倒下战斗结束、破架、死亡事件——看到的都已经是空的，不可能再花一次，也不会被报成 Lost。
 2. 以她为圆心 `DischargeRadius` 找人（`FindMeleeTargets`，和她每一拳同一个搜索，**hitbox 叠加层上自动画出这个球**）。
 3. 每个人**只算一次**：扣 `DischargePosture` 架势、播 `ShockedCue`；`DischargeDamage` > 0 才扣血。
-4. 在她身上播 `DischargeCue`、镜头 FOV 冲一下；`DischargeHitStop` > 0 才顿帧。
+4. 在她身上播 `DischargeCue`、镜头 FOV 冲一下；打中了人就让她和被打中的人一起顿帧 `DischargeHitStop`（见下面「顿帧分档」）。
 5. 广播 `OnElectricalDischarge(bLeashed, TargetsHit)`。
 
 **原本那一拳照打。** RAW 放电是加在命中之上的，不是替换——`DealPunchDmg` 在走到这里之前已经把伤害结算完了。
@@ -114,6 +114,7 @@ Sa 的辅助心脏在打得好的时候会积蓄电荷。满了就开始**漏电
 | 漏电本身的衰减就是上限 | 不另设次数 |
 | **没有范围** | 不搜索、没有 hitbox，直接认那一击的出手人。多远都行——能打到她的人就够得着 |
 | RAW、LEASHED 都有 | 只看在不在漏电，不看药效 |
+| 只冻出手的人 | 被蹭的人顿帧 `ArcHitStop`；她正在闪避，冻她会让闪避卡一下 |
 
 **特效落在哪**：电弧没有真正的落点（她躲开了，什么都没打中），
 所以 `ArcSparkPoint()` 算一个：**出手人胶囊朝向她的那一侧表面、和她腰部（胶囊中心）一样高**
@@ -157,7 +158,7 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `DischargePosture` | 范围内每个敌人扣多少架势 |
 | `DischargeDamage` | 每个敌人扣多少血。默认 0 |
 | `DischargeDamageType` | 扣血时用的伤害类型（电弧也用它） |
-| `DischargeHitStop` | 顿帧秒数。默认 0 |
+| `DischargeHitStop` | 放电的顿帧秒数，要比她最重的一招长（见「顿帧分档」） |
 | `DischargeCameraPunch` | 镜头 FOV 冲一下，和命中同一个单位 |
 | `DischargeShake` / `DischargeShakeScale` | 震屏第三档，默认 `Sudden_Cam_Shake_Slight` × 0.45（见下面「震屏三档」） |
 | `DischargeCue` | 放电本身，`AuxPumpDischarge` 行 |
@@ -170,6 +171,7 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `bLeakageArc` | 电弧开关 |
 | `ArcPosture` | 每次闪避蹭掉多少架势 |
 | `ArcDamage` | 每次闪避蹭掉多少血。默认 0 |
+| `ArcHitStop` | 被蹭的人顿帧多久，跟轻击差不多。只冻对方，不冻她 |
 | `ArcCue` | 被蹭的人身上播什么，`AuxPumpArc` 行（位置由代码算，行里的 Socket/Offset/Follow 不读） |
 
 ```
@@ -193,6 +195,18 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 - RAW 放电是被一拳触发的，那一拳自己的震屏也会播，叠在一起。
 - LEASHED 放电在完美闪避那一刻，**刚好进慢动作**：震屏跟着世界时间走，会被拉慢、变成慢慢晃。
 - 放电没电到人也震（电已经放出去了）。回归钉着「放电比收尾技震得重」。
+
+### 顿帧分档
+
+| 档 | 冻谁 | 在哪改 |
+|---|---|---|
+| 电弧 | 只冻被蹭的人，跟轻击差不多 | 组件 **Combat \| AuxPump \| Leakage Arc** 的 `ArcHitStop` |
+| 她的每一招 | 她和被打中的人 | 连招树 `AttackTypes` 每行的 `HitStop` |
+| 放电 | 她和所有被电到的人，比她最重的一招还长 | 组件 **Combat \| AuxPump \| Discharge** 的 `DischargeHitStop` |
+
+- 放电没电到人就不冻。
+- RAW 放电和触发它的那一拳会叠在一起。**两段顿帧叠上时取更晚结束的那个**：短的不会把长的提前解冻，长的会把短的延长（`ApplyHitStop`，所有顿帧都走它）。
+- 回归钉着「放电比连招树里最重的一招冻得久」「电弧不比最轻的一招久」「电弧不冻她」。
 
 漏电的样子在 `DT_CombatStateCues` 的 **`AuxPumpLeakage`** 行，字段说明见
 [Posture.md 第 7 节](Posture.md#7-状态反馈表-dt_combatstatecues)。
@@ -297,6 +311,7 @@ LEASHED 完美闪避放电、LEASHED 命中不放、放电清空且不报 Lost�
 三个声音都填了、大的会停、小的比大的先停且会闪不止一下；
 没漏电不蹭、轻击不蹭、蹭的正好是 `ArcPosture`、一次闪避只蹭一次、蹭电不花电、投射物蹭扔的人、
 **躲掉的一击不播受击**而且走伤害事件也能蹭、没躲掉的一击照播受击且不蹭。
+顿帧：放电比连招树里最重的一招久、电弧不比最轻的一招久、电弧冻对方不冻她且按时解冻、短顿帧不提前解冻长的、长的会延长短的。
 
 期望值全部从旋钮推出来，不写死，所以调数不会把回归变成假警报。
 

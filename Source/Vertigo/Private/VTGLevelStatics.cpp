@@ -1,6 +1,7 @@
 #include "VTGLevelStatics.h"
 #include "VTGLevelManagerBase.h"
 #include "VTGGameInstanceBase.h"
+#include "Save/VTGSaveCoordinator.h"
 #include "Loading/VTGMediaLoadingPageSystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
@@ -113,4 +114,14 @@ AActor* UVTGLevelStatics::FindActorOfClassInWorldOf(const UObject* WorldSource, 
 	}
 
 	return nullptr;
+}
+
+void UVTGLevelStatics::DestroyActorNoSave(AActor* Actor)
+{
+	if (!IsValid(Actor)) return;
+	// The save coordinator skips any actor carrying this tag when it records a destruction, so marking
+	// it right before the destroy is the whole mechanism. Per call, not per actor: the same actor can be
+	// removed for good in one place and only for a stage in another.
+	Actor->Tags.AddUnique(UVTGSaveCoordinator::NoSaveDestroyTag);
+	Actor->Destroy();
 }

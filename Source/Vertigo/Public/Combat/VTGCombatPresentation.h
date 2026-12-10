@@ -52,6 +52,11 @@ class VERTIGO_API UVTGEnemyFeedbackComponent : public UActorComponent
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|Attack Warning") float WarningScale = 4.f;
     /** Re-fired this often, which reads as an alarm rather than one puff. 0 fires it once. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|Attack Warning") float WarningPulseSeconds = .22f;
+    /**
+     * On: only montages carrying a "VTG Attack Warning" window warn, exactly there. Off: a montage without one
+     * also warns, from its start until its first hit window. For an enemy where only some moves should warn.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Feedback|Attack Warning") bool bWarnOnlyWhereMarked = false;
 
     /** Keep the warning up for this much longer. Called every frame of a wind-up; safe to spam. */
     UFUNCTION(BlueprintCallable, Category="Feedback|Attack Warning")
@@ -96,6 +101,10 @@ class VERTIGO_API UVTGAttackEffectNotify : public UAnimNotify
      * A boss that never turns its root still reads as hitting forwards, which is what the splash has to show.
      */
     UPROPERTY(EditAnywhere, Category = "Effect") bool bOrientToTarget = false;
+    /** Drop it straight down onto the floor under where it would play - for an attacker that hovers. */
+    UPROPERTY(EditAnywhere, Category = "Effect") bool bOnGround = false;
+    /** Ride on Socket Name while it plays (an aura on a body that moves), instead of staying where it started. */
+    UPROPERTY(EditAnywhere, Category = "Effect") bool bFollowSocket = false;
     /** Use a smoke hazard with a shared, authored particle/damage lifetime. */
     UPROPERTY(EditAnywhere, Category = "Smoke Damage") bool bPersistentSmokeDamage = false;
     UPROPERTY(EditAnywhere, Category = "Smoke Damage") float SmokeLifetime = 3.f;
@@ -391,9 +400,13 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     /** The type DischargeDamage and ArcDamage are dealt as - it is what enemies read as how hard they were hit. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge")
     TSubclassOf<UDamageType> DischargeDamageType;
-    /** Freeze on her and on everything the burst reached, like a landed hit's. 0: none. */
+    /**
+     * Freeze on her and on everything the burst reached: a tier of its own, above her heaviest blow's
+     * (AttackTypes.HitStop in the combo trees). A RAW burst rides on the punch that set it off; the
+     * longer freeze wins. 0: none.
+     */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge", meta = (ClampMin = "0", ForceUnits = "s"))
-    float DischargeHitStop = 0.f;
+    float DischargeHitStop = .16f;
     /** The camera's FOV punch, in the same units as a landed hit's. 0: none. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Discharge", meta = (ClampMin = "0"))
     float DischargeCameraPunch = 1.f;
@@ -432,6 +445,12 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     /** Health taken from the attacker, once per dodge. 0 by default for the same reason as DischargeDamage. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Leakage Arc", meta = (ClampMin = "0"))
     float ArcDamage = 0.f;
+    /**
+     * Freeze on the attacker an arc stung, about a light hit's. Only on them: she is mid-dodge and
+     * keeps moving. 0: none.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump|Leakage Arc", meta = (ClampMin = "0", ForceUnits = "s"))
+    float ArcHitStop = .06f;
     /**
      * Played on the attacker an arc stung. Not at the row's Socket: placed on the side of them facing
      * her, at her middle's height - where a spark jumping the gap between them would land.

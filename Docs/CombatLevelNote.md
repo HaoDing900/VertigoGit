@@ -127,6 +127,8 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 | `Content/Characters/DT_CombatStateCues` | **战斗状态的声音+特效**：一行一种状态。敌人：`DefaultGlassBreak`（`BreakCue` 空着的敌人破架都播它）、`ArmorBreak_Rock`、`GuardBlock`（挡住时代替命中特效）、`CounterArmor`；Sa：`PerfectDodgeFlash`、`PerfectDodgeTrail`、`AttackLungeTrail`。见 [Combat/Posture.md](Combat/Posture.md) 第 7 节 |
 | `Content/Characters/DT_HitEffects` | **敌人被打时溅出什么**：一行一类，行名就是分类（`Blood.Cyan.Mid`、`Impact.Rock`）；`DT_EnemyTypes` 的 Hit Effect 两列选用哪一类，收尾技自动换 `.Large`。见 [Combat/HitEffects.zh-CN.md](Combat/HitEffects.zh-CN.md) |
 | `Content/Characters/DT_EncounterClear` | **最后一个敌人倒下时的收尾演出**：一行一档（`Light` / `Heavy`），慢动作、Zoom Blur、震屏、后处理。在关卡的 VTG Encounter 上选用哪一行。见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md) |
+| `Content/Characters/DT_SpawnEmerge` | **敌人怎么从地上钻出来**：一行一种出法（`EggGoo` / `LeechGoo`）：水滩贴图和大小、先冒的底座、钻出来多久、水滩留不留、用哪个出生音效类。见 [Combat/SpawnEmerge.zh-CN.md](Combat/SpawnEmerge.zh-CN.md) |
+| `Content/Characters/DT_SpawnSounds` | **出生音效类**：一行一类（`SeaMonsterGoon`）。同类短时间内一起生，只响一次 |
 
 **打击声音量**不在表里，在两个 Sound Class（`/Game/SFX/Combat/SCL_CombatHit_Light` / `_Heavy`）。打击声、踢的风声、完美闪避声、重击震屏各在哪调：[Combat/CombatAudio.zh-CN.md](Combat/CombatAudio.zh-CN.md)。
 
@@ -151,6 +153,13 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 | `VTG.CombatCamera` | 战斗里用哪个相机：1 = 拉远（默认）、0 = 越肩。战斗外永远是 StoryMode。见 [Combat/Camera.zh-CN.md](Combat/Camera.zh-CN.md) |
 | `VTG.ShowHitboxes` / `.Kinds` | hitbox 叠加层开关与按种类过滤 |
 | `VTG.PreviewCombatHUD` | 不进战斗预览战斗 HUD |
+| `VTG.GoTo <类名片段> [距离]` | 把玩家放到那个敌人正前方（默认 7m）、面朝它；3 秒后在日志里打它的 `InCombat`。查「看到会不会进战」用（仅编辑器版） |
+| `VTG.After <秒> <命令>` | 过几秒再跑一条命令。`-ExecCmds` 在关卡加载完之前就跑了，套一层这个就行（仅编辑器版） |
+| `VTG.Summon <蓝图路径> [距离] [angle=度] [shots]` | 在镜头前方的地上生一个敌人（算「中途生出来」，会从水滩里钻），`shots` 连拍到 `Scripts/TrailPreview/emerge`（仅编辑器版） |
+| `VTG.PlayMontage <类名片段> <montage 路径>` | 让那个敌人立刻播一段 montage，上面的 notify 照常触发（工具箱的招本身不跑）（仅编辑器版） |
+| `VTG.Shot <名字>` | 截图到 `Scripts/TrailPreview/shots/<名字>.png`。引擎自带的 `shot` 在 `-game` 下不出文件（仅编辑器版） |
+| `VTG.Seed <类名片段>` / `VTG.Wake` | 把关卡里这类敌人全藏进一个临时种子战斗区 / 叫醒所有还藏着的（仅编辑器版） |
+| `VTG.Reach <类名片段> <组件 tag> [秒]` | 每帧记那个 tag 的 hitbox 离敌人多远、在它哪个方向（度，0 = 正前、负 = 左）、多高、追踪半径，最后报最远够到哪。定招式触发距离用（仅编辑器版） |
 
 相机两档在 **Vertigo 菜单 → Combat Camera** 里是单选，存到
 `Saved/Config/VertigoSaveTesting.ini`，下次启动恢复（这个文件只有编辑器读；打包游戏用默认值 1）。
@@ -160,6 +169,11 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 **hitbox 叠加层**：色相 = 种类，亮度 = 是否生效。
 绿 `PlayerAttack` / 红 `EnemyAttack` / 黄 `Hazard`（攻击结束后还留着的）/
 青 `Contact`（身体）/ 洋红 `Invulnerable`（此刻完全不能被打）。
+
+- 工具箱 `BP_Ability_Hitbox` 那类招（眼巢顶人）打人用的是**敌人身上**按 `ComponentTag` 找到的碰撞体，不是技能 actor 自己的，叠加层从技能的 `Hitboxes` 数组里画它们：起手暗红、伤害窗口里亮红。
+- **montage 编辑器的预览里也画**，同一个开关：打开一个工具箱招的 montage，拖时间轴就能看到 hitbox 跟着骨头走，`Notify_Damage` 窗口里变亮。哪些碰撞体 = 相位表里播这个 montage 的那招的 `ComponentTag`，在用这张表的蓝图上找（`VTGMontageHitboxPreview`）。没有相位表用的 montage 不画。
+- **菜单里没勾「敌人攻击」就什么都看不到**：选择存在 `Saved/Config/VertigoSaveTesting.ini` 的 `HitboxKinds`（位掩码，31 = 全开；2026-12-09 发现是 28 = 敌人和玩家攻击都关着）。
+- 碰撞体挂在**骨头**上时要看骨头的缩放：眼巢的骨头是 100 倍，所以它头上的球要勾 **Absolute Scale**，不然 85cm 会变成 85 米（2026-12-09 顶人「哪来的都不知道」的真正原因）。
 
 ---
 
@@ -176,9 +190,11 @@ PIE 和 Standalone 不等价的地方：**Sequencer 预览绕过 AnimBP**（mont
 | `VTGEggCharge` | 蛋的冲撞**整招**，**不走工具箱技能槽** |
 | `VTGSmokeHazard` | 烟雾/毒气类场地危害 |
 | `VTGFistWindComponent` | 拳风 + 脱战回血 |
-| `VTGHitboxDebug` | 调试叠加层 |
+| `VTGHitboxDebug` | 调试叠加层（游戏里） |
+| `VTGMontageHitboxPreview`（VertigoEditor） | 同一个叠加层画进 montage 编辑器的预览 |
 | `VTGSewerEncounterComponent` / `VTGSewerBossPresentation` | 下水道这一场的编排 |
 | `VTGStoryCombatLock` | 剧情锁战斗 |
+| `VTGSpawnEmerge` | 中途生出来的敌人从水滩里钻出来，还有种子的藏起来 / 叫醒（`UVTGSpawnEmergeComponent`），以及两张表的行结构 |
 | `VTGCombatComponent` | **近战控制**：输入入口、一格缓冲、四种窗口的判定、连招树走向、交还移动。组件名 `Combat`，在 `BP_Player_Sa` 上 |
 | `VTGComboTree` | 连招配置（唯一来源）：招式和默认走向、Override、攻击类型、重复递减；`Resolve` 是唯一的解析器 |
 | `VTGActionWindowNotify` | montage 上的窗口条：Buffer / Attack / Dodge / Move |
@@ -377,6 +393,7 @@ Interrupt 格子（有甲一格、没甲一格）说「任何一下 / 只有收�
 7. 头顶血条：没被打、也没被锁定一段时间就淡出；被打或被锁定立刻出现。旋钮在 `EnemyIdentity` 组件：
    `Hide After Idle Seconds`（0 = 永不隐藏）、`Hide Fade Seconds`。它只改控件的透明度，
    所以蓝图里的 `ShowHealthBar`、死后隐藏这些照常工作。「锁定」= 锁定框框住的那个敌人；把锁定框关了，锁定就不会让血条出现。
+8. 游戏中途生出来时要从地上的一滩水里钻出来：加 `SpawnEmerge` 组件，`Style` 选 `DT_SpawnEmerge` 的一行。关卡里摆好的不会钻。见 [Combat/SpawnEmerge.zh-CN.md](Combat/SpawnEmerge.zh-CN.md)。
 
 ### 给人类敌人加一招
 
@@ -515,7 +532,7 @@ commandlet 是这个项目的标准手段：只读检查、带备份的资产改
 
 **改了资产或加了敌人/招式，重跑两张生成表**：`-run=VTGCombatRegistry` 和 `-run=VTGBalance`。
 
-其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGEncounter`（战斗区 + 打完收尾，见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md)）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGEyedNest`（下水道 Boss 眼巢：毒气半径，一个数带动伤害圈、预警圈、烟雾大小和持续伤害范围）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
+其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGEncounter`（战斗区 + 打完收尾，见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md)）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGEyedNest`（下水道 Boss 眼巢：毒气半径，一个数带动伤害圈、预警圈、烟雾大小和持续伤害范围；`-Lab` 管 CombatLab 版眼巢 `BP_Boss_SeaMonster_CombatLab`，看到就进战；`-Apply` 还会补酸液的预警窗口、下蛋前的黏雨）、`VTGSpawnEmerge`（建两张出生表、给蛋和渊蛭挂钻出来的组件，只补缺的）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
 `VTGGoonDamage`、`VTGAbilityWarn`、`VTGSewerCombat`、
 `VTGCombatPolish`、`VTGCombatSewerPolish`。多数支持 `-Inspect`（只读）/
 `-Apply`（写），写之前备份到 `Scripts/<Pass>/Backup/`。

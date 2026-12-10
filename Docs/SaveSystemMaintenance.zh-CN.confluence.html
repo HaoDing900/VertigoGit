@@ -375,7 +375,7 @@ VTG_Narrative_&lt;N&gt;.sav   Narrative 的 quest + 已完成任务表</code></p
 </tr>
 <tr>
 <td>已销毁的 actor</td>
-<td><code>RF_WasLoaded</code> 且被销毁过的，<strong>加上</strong>战斗状态为 Dead 的</td>
+<td><code>RF_WasLoaded</code> 且被销毁过的，<strong>加上</strong>战斗状态为 Dead 的。用 <code>Destroy Actor (No Save)</code> 删的（即带 <code>VTGNoSaveDestroy</code> tag 的）不记</td>
 </tr>
 <tr>
 <td>每个 actor 的状态</td>
@@ -499,11 +499,27 @@ VTG_Narrative_&lt;N&gt;.sav   Narrative 的 quest + 已完成任务表</code></p
 <li><strong>注意父类 <code>BPLM</code> 上的变量默认不存。</strong> 只有 <code>GeneralLevelPhase</code> 和标了 <code>SaveGame</code> 的例外——因为父类上那些是摄像机、输入、sequence 的临时记账，读档后必须是干净的。所以变量加在父类上还想存，<strong>就得标 <code>SaveGame</code></strong></li>
 </ol>
 <h3>让 BPLM 销毁一个 actor</h3>
-<p>不用做任何事——销毁会被自动记录。但是：</p>
+<p>先分清是哪一种：</p>
+<table>
+<tr><th></th><th><code>Destroy Actor</code></th><th><code>Destroy Actor (No Save)</code></th></tr>
+<tr><td>进不进存档</td><td>进</td><td>不进</td></tr>
+<tr><td>读档后</td><td>一直没有</td><td>回来</td></tr>
+<tr><td>用在</td><td>打死的敌人、捡走的道具：永远不该回来的</td><td>只在这个 stage / sub-stage 里不要的</td></tr>
+</table>
+<p><strong>普通的</strong>不用做任何事——销毁会被自动记录。但是：</p>
 <ul>
 <li>被销毁的那个 actor<strong>别删掉重摆</strong>，key 会变（watcher 会提示）</li>
 <li>如果它很重要，给它实现 <code>IVTGSaveable::GetSaveId()</code> 返回一个固定名字</li>
 </ul>
+<p><strong>No Save 的</strong>，读档后它会回来，所以「该不该在」要由 Hard Initiate 按变量决定
+（事件里设 <code>bXxxRemoved = true</code>，Hard Initiate 里 <code>bXxxRemoved? → Destroy Actor (No Save)</code>）。
+写法见 <code>Docs/HardInitiate.md</code>「只在这个 stage / sub-stage 里删」。
+实现：节点（<code>UVTGLevelStatics::DestroyActorNoSave</code>）在删之前给 actor 加 <code>VTGNoSaveDestroy</code> tag，
+<code>ShouldTrackDestruction</code> 见到这个 tag 就不记。直接在关卡里给 actor 加这个 tag，它每次被删都不记。</p>
+<p>销毁名单<strong>每次进图清零</strong>，只在读档时套用存档所在那张图的名单；普通 OpenLevel 回访同一张图不会套用。
+所以同一张图第二次来（另一个 stage），上一次删掉的东西会回来。</p>
+<p>同一次进图里先删掉、后面又要它回来的，不要用 Destroy——<code>Destroy</code> 在运行时本来就不可逆，和存档无关。
+用隐藏 + 关 collision，并由 Hard Initiate 按变量决定显隐。</p>
 <h3>加一个需要保存自身状态的 actor</h3>
 <ol>
 <li>实现 <code>IVTGSaveable</code></li>

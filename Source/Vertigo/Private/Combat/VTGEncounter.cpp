@@ -4,6 +4,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Combat/VTGCombatPresentation.h"
 #include "Combat/VTGCombatStatics.h"
+#include "Combat/VTGSpawnEmerge.h"
 #include "Components/BillboardComponent.h"
 #include "Components/BoxComponent.h"
 #include "Engine/Texture2D.h"
@@ -105,10 +106,52 @@ void AVTGEncounter::BeginPlay()
         UE_LOG(LogTemp, Warning, TEXT("[VTGEncounter] %s lists no enemies; it will never clear"), *GetActorNameOrLabel());
 }
 
+void AVTGEncounter::PostInitializeComponents()
+{
+    Super::PostInitializeComponents();
+    // Here, not BeginPlay: every actor of the level is initialized before any begins play, so the enemies are
+    // asleep before their own BeginPlay could start a fight ("After Spawn") or an idle sound.
+    if (!bStartHidden || !GetWorld() || !GetWorld()->IsGameWorld())
+        return;
+    bAwake = false;
+    for (const TObjectPtr<AActor>& Enemy : Enemies)
+        if (IsValid(Enemy))
+            if (UVTGSpawnEmergeComponent* Emerge = UVTGSpawnEmergeComponent::FindOrAdd(Enemy))
+                Emerge->Sleep();
+}
+
 void AVTGEncounter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (!bAwake && WakeAfter && WakeAfter->IsCleared() && WakeAt < 0.0)
+    {
+        // Already over when the map loaded: no moment to dress up, they are just there.
+        if (!WakeAfter->WasClearedLive())
+            Wake(false);
+        else
+            WakeAt = GetWorld()->GetTimeSeconds() + WakeDelay;
+    }
+    if (!bAwake && WakeAt >= 0.0 && GetWorld()->GetTimeSeconds() >= WakeAt)
+        Wake(true);
     Evaluate();
+}
+
+void AVTGEncounter::WakeEnemies()
+{
+    Wake(true);
+}
+
+void AVTGEncounter::Wake(bool bShow)
+{
+    if (bAwake)
+        return;
+    bAwake = true;
+    int32 Woken = 0;
+    for (const TObjectPtr<AActor>& Enemy : Enemies)
+        if (IsValid(Enemy))
+            if (auto* Emerge = Enemy->FindComponentByClass<UVTGSpawnEmergeComponent>(); Emerge && Emerge->IsAsleep())
+                Woken += Emerge->Wake(bShow) ? 1 : 0;
+    UE_LOG(LogTemp, Display, TEXT("[VTGEncounter] %s woke %d enemies (%s)"), *GetActorNameOrLabel(), Woken, bShow ? TEXT("coming out") : TEXT("quietly"));
 }
 
 void AVTGEncounter::AddEnemy(AActor* Enemy)
@@ -187,6 +230,7 @@ void AVTGEncounter::Evaluate()
 void AVTGEncounter::Clear(AActor* LastEnemy, const FVector& Focus, bool bSeenKill)
 {
     bCleared = true;
+    bClearedLive = bSeenKill;
     SetActorTickEnabled(false);
     UWorld* World = GetWorld();
     const FVTGEncounterClearRow* Row = !ClearEffect.DataTable || ClearEffect.RowName.IsNone() ? nullptr : ClearEffect.GetRow<FVTGEncounterClearRow>(TEXT("VTGEncounter"));

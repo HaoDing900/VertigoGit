@@ -125,6 +125,7 @@ public:
 	/**
 	 * Freeze an actor for a moment of hit stop. Applied by the attacker to both sides of a hit, so the
 	 * freeze matches; both unfreeze on the same frame because the timer runs on world time.
+	 * A freeze already running on the actor that ends later wins; a longer one extends it.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	static void ApplyHitStop(AActor* Actor, float Duration, float TimeDilation = 0.05f);

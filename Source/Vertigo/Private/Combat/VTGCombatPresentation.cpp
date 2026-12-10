@@ -222,8 +222,36 @@ void UVTGAttackEffectNotify::Notify(USkeletalMeshComponent *Mesh, UAnimSequenceB
                         VisualScale*=FMath::Max(0.01f,float(Radius->GetFloatingPointPropertyValue(Radius->ContainerPtrToValuePtr<void>(Ability)))/EffectReferenceRadius);
     if(bPersistentSmokeDamage)
     {AVTGSmokeHazard::Spawn(Mesh->GetOwner(),CurrentAbility,this,Selected,CurrentAbility?CurrentAbility->GetActorLocation():Mesh->GetOwner()->GetActorLocation(),VisualScale);return;}
-    const FVector Origin =
+    if (bFollowSocket && !SocketName.IsNone() && Selected)
+    {
+        // No pre-cull check (rule 13): a boss's aura dropped at distance is the warning going missing.
+        if (auto* FX = UNiagaraFunctionLibrary::SpawnSystemAttached(Selected, Mesh, SocketName, FVector::ZeroVector, FRotator::ZeroRotator,
+                                                                     EAttachLocation::SnapToTarget, true, true, ENCPoolMethod::None, false))
+        {
+            FX->SetUsingAbsoluteScale(true);
+            FX->SetWorldScale3D(FVector(FMath::Max(.01f, VisualScale)));
+            FX->SetCustomTimeDilation(FMath::Max(.01f, EffectPlayRate));
+            FTimerHandle Stop, Cleanup;
+            Mesh->GetWorld()->GetTimerManager().SetTimer(Stop, FTimerDelegate::CreateWeakLambda(FX, [FX]() { FX->Deactivate(); }),
+                                                         FMath::Max(.05f, ActiveSeconds), false);
+            Mesh->GetWorld()->GetTimerManager().SetTimer(Cleanup, FTimerDelegate::CreateWeakLambda(FX, [FX]() { FX->DestroyComponent(); }),
+                                                         FMath::Max(.05f, ActiveSeconds) + 8.f, false);
+        }
+        return;
+    }
+    FVector Origin =
         SocketName.IsNone() ? Mesh->GetOwner()->GetActorLocation() : Mesh->GetSocketLocation(SocketName);
+    if (bOnGround)
+    {
+        // Level geometry only: Sa or a summon standing underneath is not the floor.
+        FHitResult Floor;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(VTGEffectFloor), false, Mesh->GetOwner());
+        if (Mesh->GetWorld()->LineTraceSingleByObjectType(Floor, Origin, Origin - FVector(0, 0, 5000), FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+        {
+            UE_LOG(LogTemp, Verbose, TEXT("[VTGAttackEffect] %s dropped %.0f cm to the floor"), *GetNameSafe(Effect), Origin.Z - Floor.ImpactPoint.Z);
+            Origin = Floor.ImpactPoint;
+        }
+    }
     FRotator Facing = Mesh->GetOwner()->GetActorRotation();
     if (bOrientToTarget)
         if (APawn *Player = UGameplayStatics::GetPlayerPawn(Mesh, 0); Player && Player != Mesh->GetOwner())
@@ -803,6 +831,7 @@ void UVTGPlayerPresentationComponent::TryLeakageArc(AActor *Causer, EVTGHitWeigh
         return;
     bArcPaid = true;
     ShockTarget(Target, ArcPosture, ArcDamage);
+    UVTGCombatStatics::ApplyHitStop(Target, ArcHitStop);
     const FVector At = ArcSparkPoint(Target);
     const FVector Toward = GetOwner()->GetActorLocation() - At;
     UVTGStateCues::PlayStateCueAt(Target, ArcCue, At, Toward.IsNearlyZero() ? Target->GetActorRotation() : Toward.Rotation());

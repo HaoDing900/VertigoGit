@@ -4,6 +4,10 @@
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
+#include "VTGSubStageStart.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/EngineBaseTypes.h"
 
 /**
@@ -163,7 +167,47 @@ struct FVTGHardInitiateRegression
    check(Probe->SawSubStage.Num()==1 && Probe->SawSubStage[0].IsNone());
   }
 
+  // ---- Sub-stage start: a load at a sub-stage puts Sa on its marker; nothing else moves her ------
+  {
+   FActorSpawnParameters Spawn;Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+   auto* PC=World->SpawnActor<APlayerController>(APlayerController::StaticClass(),FTransform::Identity,Spawn);
+   auto* Sa=World->SpawnActor<ACharacter>(ACharacter::StaticClass(),FTransform::Identity,Spawn);
+   check(PC&&Sa);PC->Possess(Sa);
+   check(UGameplayStatics::GetPlayerPawn(World,0)==Sa);
+   const FVector Spot(1200,-300,150);
+   auto* Start=World->SpawnActor<AVTGSubStageStart>(AVTGSubStageStart::StaticClass(),FTransform(FRotator(0,90,0),Spot),Spawn);
+   Start->SubStage=TEXT("L5.Corridor");
+   auto* Off=World->SpawnActor<AVTGSubStageStart>(AVTGSubStageStart::StaticClass(),FTransform(FVector(-999,0,0)),Spawn);
+   Off->SubStage=TEXT("L5.Corridor");Off->bEnabled=false;                       // switched off: never used
+   auto Reset=[&]{Sa->SetActorLocationAndRotation(FVector::ZeroVector,FRotator::ZeroRotator);PC->SetControlRotation(FRotator::ZeroRotator);};
+   auto Enter=[&](const FVTGLevelProgressRecord* Record){
+    auto* Probe=Place(World,TEXT("ProbeInitiate"));
+    if(Record)Probe->RestoreLevelProgress(*Record);
+    Probe->DispatchBeginPlay();Pump(World,4);
+    check(Probe->Initiates==1);
+   };
+   FVTGLevelProgressRecord AtCorridor;AtCorridor.SubStage=TEXT("L5.Corridor");
+
+   Reset();Enter(&AtCorridor);                                                  // load at the sub-stage
+   check(Sa->GetActorLocation().Equals(Spot,1.f));
+   check(FMath::IsNearlyEqual(Sa->GetActorRotation().Yaw,90.f,.5f));
+   check(FMath::IsNearlyEqual(PC->GetControlRotation().Yaw,90.f,.5f));          // the camera turns too
+
+   Reset();Enter(nullptr);                                                      // normal arrival
+   check(Sa->GetActorLocation().IsNearlyZero(1.f));
+   Start->bEnabled=false;Reset();Enter(&AtCorridor);                            // only start switched off
+   check(Sa->GetActorLocation().IsNearlyZero(1.f));                             // stays where the save had her
+   Start->bEnabled=true;
+   FVTGLevelProgressRecord Resume=AtCorridor;Resume.EncounterResumeEvent=TEXT("ProbeResume");
+   Reset();Enter(&Resume);                                                      // combat checkpoint: its own respawn
+   check(Sa->GetActorLocation().IsNearlyZero(1.f));
+   FVTGLevelProgressRecord Elsewhere;Elsewhere.SubStage=TEXT("L5.NoMarker");
+   Reset();Enter(&Elsewhere);                                                   // no marker for it
+   check(Sa->GetActorLocation().IsNearlyZero(1.f));
+  }
+
   World->DestroyWorld(false);GEngine->DestroyWorldContext(World);
+  UE_LOG(LogTemp,Display,TEXT("SUB-STAGE START PASS: loading at a sub-stage puts the possessed pawn on its enabled VTG Sub-Stage Start, body and control rotation facing its yaw; a normal arrival, a combat checkpoint resume, a sub-stage with no marker, and a marker switched off all leave her where she was."));
   UE_LOG(LogTemp,Display,TEXT("HARD INITIATE PASS: fires exactly once per level entry and not during BeginPlay; fires on a checkpoint resume that skips OnStageBegin, reporting DidEnterFromLoad; an unset name is a clean opt-out; a missing or parameterised name is refused rather than called; RunHardInitiate drives it by hand without disarming the one-shot; a sub-stage is recorded even when no autosave can be scheduled, rides the progress record, is readable by the time the hard initiate runs, and reads as None out of a save written before it existed. Not covered here: ordering against a live save restore's OnSlotLoaded, which needs the real coordinator."));
   return 0;
  }

@@ -246,6 +246,10 @@ private:
  void PollLevelReadyAfterRestore();
  bool bLevelReadyFired = false;
  bool bEnteredFromLoad = false;
+ /** The editor toolbar picked a sub-stage for this Play: rebuild as if a save of it were loaded. */
+ bool bPIESubStageJump = false;
+ /** Puts Sa at the VTG Sub-Stage Start for SubStage (or the editor camera, for a toolbar Play). */
+ void PlacePlayerForSubStage();
  /** Visible in the actor's details while the game runs, so "which checkpoint does it think it is in"
   *  is answerable without reading the log. Written only by StoryCheckpoint and the save restore. */
  UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Stage", meta = (AllowPrivateAccess = "true"))

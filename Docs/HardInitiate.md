@@ -160,9 +160,9 @@ Event HardInitiate
 
 ### 整段不让手动存档：`Set Manual Save Blocked`
 
-有些段落没法从任意一刻重建 —— 典型是黑市小巷，它 `Destroy Actor` 很多，而**被销毁的 actor 会进
-存档、读档时再销毁一次，hard initiate 还原不回来**。与其把每个销毁都改成可逆，不如不让玩家在
-那段里存档。
+有些段落没法从任意一刻重建 —— 典型是黑市小巷，它 `Destroy Actor` 很多，而**普通 `Destroy Actor`
+删掉的会进存档、读档时再删一次，hard initiate 还原不回来**（改用 `Destroy Actor (No Save)` 就可以还原）。
+与其把每个销毁都改成可逆，不如不让玩家在那段里存档。
 
 ```
 段落开始 → Set Manual Save Blocked (True)
@@ -182,6 +182,127 @@ Event HardInitiate
 再 `Set Manual Save Blocked (True)` 一次 —— 新实例是开着的，不会自动记得。
 
 日志过滤 `VTG LEVEL` 能看到每次开关；运行时也能在 BPLM 的 Details 里看 `b Manual Save Blocked`。
+
+### 存档记的是「结果」，不是「事件」
+
+| 会进存档 | 不会进存档 |
+|---|---|
+| BPLM 上你自己声明的变量（全部） | 「某个事件发生过」这件事本身 |
+| Sa 的位置 | 灯的颜色、collision 开没开、材质 / MPC 参数、actor 显隐和位置 |
+| Narrative 的对话进度 | `Do Once` / `Gate` / `FlipFlop` 的状态 |
+| 销毁名单（`Destroy Actor (No Save)` 删的除外） | |
+
+所以只有一条规矩：**事件造成的、看得见或碰得到的变化，都要能在 Hard Initiate 里由一个变量还原出来。**
+
+```
+对话 / 事件里：  门能开 = true → 灯变绿 → 打开 collision A
+Hard Initiate：  门能开? → 灯变绿 → 打开 collision A
+```
+
+对话改的是 BPLM 上的变量，变量会进存档，所以读档回来它是对的；灯和 collision 不进存档，
+得靠 Hard Initiate 按那个变量再设一次。
+
+手动存档不会采样当前世界：它**整份复制最近一份自动存档**（剧情检查点或战斗检查点），
+所以变量、位置、销毁名单永远是同一刻的。
+
+### 只在这个 stage / sub-stage 里删：`Destroy Actor (No Save)`
+
+| 节点 | 进不进存档 | 读档后 | 用在 |
+|---|---|---|---|
+| `Destroy Actor` | 进 | 永远不回来，**哪怕读的是删之前的检查点** | 打死的敌人、捡走的道具 |
+| **`Destroy Actor (No Save)`** | 不进 | 回来 | 只在这个 stage / sub-stage 里不要的东西 |
+
+是**每次调用**决定的，不是每个 actor：同一个 actor 可以在这里暂时删、在别处永久删。
+
+读档后它会回来，所以「读档后它该不该在」要由 Hard Initiate 决定：
+
+```
+事件里：       Destroy Actor (No Save)(箱子) → Set bHallBoxRemoved = true
+Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)
+```
+
+不加 Hard Initiate 那一步，读档后箱子会回来挡路——体检会用灰色提醒你。
+
+（底层是给 actor 加 `VTGNoSaveDestroy` tag 再删。也可以在关卡里直接给 actor 加这个 tag，
+那它**每次**被删都不进存档。）
+
+### `Story Checkpoint` 放在演出**之后**
+
+自动存档不会在过场、对话、战斗里写，它会等到第一个安全的时刻。所以：
+
+```
+✗ Story Checkpoint("L3.Hall") → 播过场（过场里用普通 Destroy Actor 删箱子）
+   存档等过场结束才写：sub-stage 是过场之前，销毁名单和变量却是过场之后
+   读档 → 按 L3.Hall 重播过场 → 箱子已经没了
+
+✓ 播过场 → 过场结束 → Story Checkpoint("L3.AfterHall")
+```
+
+### Sub-stage 出生点：`VTG Sub-Stage Start`
+
+读档回到一个 sub-stage 时，Sa 该站哪 —— 不用再在还原链里手写 `Set Actor Location / Rotation`。
+
+1. Place Actors 里搜 **VTG Sub-Stage Start**，拖进关卡
+2. Details 里 `Sub Stage` 下拉选名字（名单从 Hard Initiate 的 sub-stage switch 里读）
+3. 黄色胶囊 = Sa 站的位置，箭头 = 她和镜头朝哪
+
+| 什么时候生效 | 什么时候**不**动她 |
+|---|---|
+| 读档，存档的 sub-stage 和它一样 | 正常进图、正常走到这个 sub-stage |
+| 工具栏选了这个 sub-stage 再按 Play | 战斗检查点复活（有自己的复活点） |
+| | 这个 sub-stage 没有出生点 → 留在存档时站的地方 |
+| | `Enabled` 关掉（默认开）→ 当它不存在 |
+
+- 在 **Hard Initiate 之前**放好，所以 Hard Initiate 里看到的就是到位的 Sa
+- 游戏里看不见、没有碰撞
+- 同一个 sub-stage 摆了两个开着的 → 体检报红
+
+### 工具栏：从哪个 stage / sub-stage 开始 Play
+
+Play 按钮旁边两个下拉：
+
+| 下拉 | 选项 | 效果 |
+|---|---|---|
+| **Stage** | 默认 / Hard Initiate 里 stage switch 的每个 case | 这次 Play 用这个 stage。比 BPLM 上的 `TestStage` 优先 |
+| **Sub** | Default / 这个 stage 下面的 sub-stage | 当成读了这个检查点的档：`Did Enter From Load` = true，Sa 放到出生点 |
+| Sub 里的「从编辑器镜头位置出生」 | 开 / 关 | Sa 放到编辑器镜头正下方的地面上，朝向跟镜头。比出生点优先 |
+
+- 名单每次点开都现读 BPLM 的蓝图，加了 case 不用重启
+- 没有出生点的 sub-stage 后面会写「（没有出生点）」
+- 选择存在本机编辑器设置里、按地图分开记，**不进地图文件、不会被提交**
+- **只管 PIE 进的第一张图**。Open Level 之后、读档之后就不管了（和 `TestStage` 一样）
+- 打包版本里这段代码不存在
+
+### 关卡体检（按 Play 时自动跑）
+
+上面这些规矩漏了都**不会报编译错误**，所以交给工具：每次按 Play，自动检查当前地图里每个 BPLM
+（连同它的父蓝图），结果放在 **Message Log → VTG Level Health**。每条后面有「跳到节点」。
+
+| 颜色 | 意思 | 查什么 |
+|---|---|---|
+| 红（必须修） | 一定错 | sub-stage 的 Switch 没接 Default；Hard Initiate 里读 stage 的 Switch 没接 Default；检查点名字重复或为空（`Story Checkpoint` 和 `Save Flag Checkpoint` 一起算）；同一个 sub-stage 有两个开着的出生点 |
+| 黄（多半要修） | 偶尔是故意的 | `Do Once` / `DoN` / `Gate` / `MultiGate` / `FlipFlop` |
+| 灰（去看一眼） | 工具猜的，可能误报 | 事件里用普通 `Destroy Actor` 删东西（是不是该换成 No Save？）；事件里 `Destroy Actor (No Save)` 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到 |
+
+- **只有红的会打扰你**：自动弹出 Message Log，屏幕上出一行红字。黄和灰只在 Message Log 里
+- **消音**：看过一条、确认没问题，就在那个节点上右键加注释，写 `VTG:OK`（大小写都行），以后不再报
+- 灰色那条只看同一个 BPLM 里的 Hard Initiate 和 BeginPlay（顺着调用进自己的函数和自定义事件）。
+  对话资产里改的东西它看不到
+- 针对玩家的移动 / collision 不报（Sa 的位置本来就进存档）
+- 不按 Play 也能跑：控制台 `VTG.LevelHealth`
+- 出生点那几条后面是「选中」，点了在关卡里选中它、镜头飞过去
+
+### 事件分档：大 / 中 / 小
+
+BPLM 里事件多了分不清主次：在 Custom Event 上右键 → **Event Tier**。
+
+| 档 | 样子 |
+|---|---|
+| 大 | 金色标题 + 右上角大金点 |
+| 中 | 右上角银点 |
+| 小（默认） | 不变 |
+
+只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。
 
 ### 怎么确认它在工作
 
@@ -204,6 +325,9 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 和 hard initiate 同一条命令：`-run=VTGAlleyRepair -HardInitiate`。
 覆盖：默认是 None、没有协调器也照样记下、空名字被拒且不擦掉已有值、进得了进度快照、
 读档后在 hard initiate 跑之前就位、老存档读出 None。
+出生点：读档到 sub-stage 时 Sa 和镜头朝向到位；正常进图、战斗检查点、没有出生点、出生点关掉时都不动她
+（打印 `SUB-STAGE START PASS`）。
+工具栏的下拉和事件分档是编辑器界面，没有无头回归，要在编辑器里点一下看。
 
 ---
 
@@ -218,6 +342,10 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 | `-run=VTGBPLMInitiate` | 一行一个 BPLM 报现状（有没有事件 / switch 读什么 / Default 接没接） |
 | `-run=VTGBPLMInitiate -Dump` | 把每个 BPLM 的整张 event graph 按 exec 链打出来，只读 |
 | `-run=VTGBPLMInitiate -Apply` | 把还没转的 BPLM 转成范本形状；已经转过的只补 Default 警告 |
+| `-run=VTGLevelHealth` | 关卡体检，扫 `In_Level` 下所有 BPLM（只看蓝图，不知道 actor 有没有 tag） |
+| `-run=VTGLevelHealth -Map=<地图路径>` | 体检某张图里摆着的 BPLM，actor 引用会解析到实际的 actor；另外打印 `STAGE TREE`（工具栏下拉会列出的东西）和出生点检查 |
+| `-run=VTGLevelHealth -SelfTest` | 体检的回归，打印 `LEVEL HEALTH TESTS PASSED` 和 `SUB-STAGE START TESTS PASSED` |
+| `-run=VTGAlleyRepair -SaveGateOnly` | 存档门禁 + 销毁记录回归（含 `Destroy Actor (No Save)`） |
 
 `-Only=<名字片段>` 可以只跑一个，`-Root=<Content 下的目录>` 换扫描目录。
 改前备份在 `Scripts/L2HardInitiate/Backup/`（L2）和 `Scripts/BPLMHardInitiate/Backup/`（其余）。
@@ -276,10 +404,11 @@ L4 的 `BPLM_AdultStore` 和 `BPLM_L4BlackMarket` 是**重定向器**（2 KB 左
 L2 的真实入口是酒吧的对话资产 `L2_Bar_NPC`，里面是
 `Open Level with Stage(L2_StreetOutsideBar, Stage_BarStreet_L2)`。
 
-PIE 直接进图想要 stage，用 BPLM 上的 `bOverrideStageForTesting` + `TestStage`。
-它**只在 PIE、且没人显式传过 stage 时**生效，不可能影响正常流程或打包版本。
+PIE 直接进图想要 stage，用 Play 旁边的 **Stage 下拉**（见上面「工具栏」）。BPLM 上的
+`bOverrideStageForTesting` + `TestStage` 还在，下拉选了就以下拉为准。
+两者都**只在 PIE、且没人显式传过 stage 时**生效，不可能影响正常流程或打包版本。
 
-> **PIE 里存的档不要当数据用。** `TestStage` 不写 `GI->CurrentStage`，所以 `Meta.Stage` 存下来还是
+> **PIE 里存的档不要当数据用。** 下拉和 `TestStage` 都不写 `GI->CurrentStage`，所以 `Meta.Stage` 存下来还是
 > None；而且读档会无条件把 `bHasExplicitStage` 设成 true，从那一刻起 `TestStage` 覆盖就失效了。
 > **验证存读请走正常流程。**
 

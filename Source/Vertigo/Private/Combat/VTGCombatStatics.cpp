@@ -208,12 +208,30 @@ void UVTGCombatStatics::ApplyHitStop(AActor* Actor, float Duration, float TimeDi
 	{
 		return;
 	}
+	// One freeze per actor. Overlapping ones (a RAW discharge riding on the punch that set it off) keep
+	// whichever ends later: a short one must never thaw the actor in the middle of a long one.
+	static TMap<TWeakObjectPtr<AActor>, FTimerHandle> Freezes;
+	for (auto It = Freezes.CreateIterator(); It; ++It)
+		if (!It->Key.IsValid())
+			It.RemoveCurrent();
+	FTimerManager& Timers = World->GetTimerManager();
+	FTimerHandle& Handle = Freezes.FindOrAdd(Actor);
+	if (Timers.IsTimerActive(Handle) && Timers.GetTimerRemaining(Handle) >= Duration)
+		return;
 	Actor->CustomTimeDilation = FMath::Clamp(TimeDilation, 0.f, 1.f);
 	// World time, not the actor's dilated time, so the freeze lasts what was asked for and both
 	// actors of one hit come back on the same frame.
-	FTimerHandle Handle;
-	World->GetTimerManager().SetTimer(
-		Handle, FTimerDelegate::CreateWeakLambda(Actor, [Actor]() { Actor->CustomTimeDilation = 1.f; }), Duration, false);
+	const TWeakObjectPtr<AActor> Weak(Actor);
+	Timers.SetTimer(
+		Handle,
+		FTimerDelegate::CreateWeakLambda(Actor,
+		                                 [Weak]()
+		                                 {
+			                                 if (AActor* Thawed = Weak.Get())
+				                                 Thawed->CustomTimeDilation = 1.f;
+			                                 Freezes.Remove(Weak);
+		                                 }),
+		Duration, false);
 }
 
 bool UVTGCombatStatics::IsDodgeCommitted(const AActor* Actor)

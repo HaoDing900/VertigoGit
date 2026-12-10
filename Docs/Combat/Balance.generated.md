@@ -86,6 +86,7 @@
 | 敌人 | 在哪 | HP | 攻击力 | MaxPosture | 架势破后自我硬直 s | `InterruptedBy`（蓝图里填的；挂了 Posture 组件的敌人运行时被第 7 节的格子覆盖） | 受击动画 |
 |---|---|---|---|---|---|---|---|
 | `BP_Boss_SeaMonster_BackUp` | 类默认 | 1000 | 10 | 1000 | 4 | **空** | AM_EggProducer_GotHit ×4 |
+| `BP_Boss_SeaMonster_CombatLab` | 类默认 | 700 | 10 | 1000 | 4 | **空** | AM_EggProducer_GotHit ×4 |
 | `BP_Boss_SeaMonster_L3Sewer` | 类默认 | 700 | 10 | 1000 | 4 | **空** | AM_EggProducer_GotHit ×4 |
 | `BP_Boss_StrandedStarSpine` | 类默认 | 4000 | 10 | 1000 | 4 | Heavy（NewEnumerator2） | **空** |
 | `BP_Enm_AbyssLeech` | 类默认 | 900 | 40 | 100 | 6 | Heavy（NewEnumerator2） | AM_AbyssLeech_Hit_Fwd, AM_AbyssLeech_Hit_Bwd, AM_AbyssLeech_Hit_L, AM_AbyssLeech_Hit_R |
@@ -95,6 +96,7 @@
 | `BP_SeaMonster_Egg` | `L_SewerUnderApartment` ×9, `CombatLab1` ×5 | 150 | 10 | 1000 | 6 | Heavy（NewEnumerator2） | AM_SeaMonsterEgg_GotHit ×4 |
 | `BP_Enm_AbyssLeech` | `CombatLab1` | 900 | 40 | 100 | 6 | Heavy（NewEnumerator2） | AM_AbyssLeech_Hit_Fwd, AM_AbyssLeech_Hit_Bwd, AM_AbyssLeech_Hit_L, AM_AbyssLeech_Hit_R |
 | `BP_Enm_AbyssLeech_Crust` | `CombatLab1` | 900 | 40 | 100 | 6 | Heavy（NewEnumerator2） | AM_AbyssLeech_Hit_Fwd, AM_AbyssLeech_Hit_Bwd, AM_AbyssLeech_Hit_L, AM_AbyssLeech_Hit_R |
+| `BP_Boss_SeaMonster_CombatLab` | `CombatLab1` | 700 | 10 | 1000 | 4 | **空** | AM_EggProducer_GotHit ×4 |
 
 ---
 
@@ -143,6 +145,17 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 | **Tentacle Swing** | 1 | **40** | 2.5 | 偏快 | 偏快 |
 | **Shrink Shoot** | 0.6 | **24** | 4.2 | 偏快 | 达标 |
 
+### `BP_Boss_SeaMonster_CombatLab` —— `CombatLab1`
+
+HP 700 → **TTK 21.4 秒**（偏慢）
+
+| 它的招 | 乘数 | **实际伤害** | 打死 Sa 要几下 | 当轻击 | 当重击 |
+|---|---|---|---|---|---|
+| **Toxic Gas** | 1.2 | **12** | 8.3 | 达标 | 偏慢 |
+| **Spawn Eggs** | - | **-** | - | - | - |
+| **AcidSpit** | 1.12 | **11.25** | 8.9 | 达标 | 偏慢 |
+| **Headbutt** | 2.25 | **22.5** | 4.4 | 偏快 | 达标 |
+
 > 没摆在这三张图里的：`BP_Boss_SeaMonster_BackUp`、`BP_Boss_StrandedStarSpine`。只有类默认值，按它算出的 TTK/TTD 没有意义，不列。
 
 ---
@@ -168,7 +181,7 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 
 图是活的，但唯一的入口是上表里 `DecreasePosture` 的 `Amount` = `GetStaggerInfo` 的 `PostureDamage`。Sa 回 0，所以这根条永远满着。**不要让 Sa 回非 0**：那会多出一根谁都不管的条。要给敌人加第二根条（外甲），用第 7 节的 Armor 列。
 
-> 扫了 `/Game/AI/BossAIToolkit`、`/Game/Characters`、`/Game/ThirdPerson/Blueprints` 下的 180 个蓝图（跳过 `BackUp` 文件夹），只看蓝图节点。
+> 扫了 `/Game/AI/BossAIToolkit`、`/Game/Characters`、`/Game/ThirdPerson/Blueprints` 下的 181 个蓝图（跳过 `BackUp` 文件夹），只看蓝图节点。
 
 ---
 
@@ -264,7 +277,7 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 |---|---|---|---|---|---|---|---|---|---|
 | `Human` | 80 | 1.5 | 30 | Execution | 2 | 是 | **1.73** | **2.56** | `BP_Enm_BarFighter`, `BP_Enm_StreetGoon1Misto`, `BP_Enm_StreetGoon2Nara` |
 | `Egg` | 100 | 1.5 | 30 | Free Hits | 2 | 否 | **2.17** | **3.20** | `BP_SeaMonster_Egg` |
-| `SewerBoss` | 250 | 2 | 25 | Free Hits | 2.5 | 是 | **5.42** | **7.99** | `BP_Boss_SeaMonster_L3Sewer` |
+| `SewerBoss` | 250 | 2 | 25 | Free Hits | 2.5 | 是 | **5.42** | **7.99** | `BP_Boss_SeaMonster_CombatLab`, `BP_Boss_SeaMonster_L3Sewer` |
 | `HumanBat` | 80 | 1.5 | 30 | Execution | 2 | 是 | **1.73** | **2.56** | `BP_Enm_SteetGoon3_Brosky` |
 | `AbyssLeech` | 70 | 1.2 | 35 | Free Hits | 4.3 | 是 | **1.52** | **2.24** | `BP_Enm_AbyssLeech`, `BP_Enm_AbyssLeech_Crust` |
 
@@ -272,6 +285,7 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 
 | 敌人 | 类型 | HP | 空手 TTK s | 空手破架 s | 先 |
 |---|---|---|---|---|---|
+| `BP_Boss_SeaMonster_CombatLab` | `SewerBoss` | 700 | 23.01 | 7.99 | 破架 |
 | `BP_Boss_SeaMonster_L3Sewer` | `SewerBoss` | 700 | 23.01 | 7.99 | 破架 |
 | `BP_Enm_AbyssLeech` | `AbyssLeech` | 900 | 29.58 | 2.24 | 破架 |
 | `BP_Enm_AbyssLeech_Crust` | `AbyssLeech` | 900 | 29.58 | 2.24 | 破架 |
@@ -314,14 +328,14 @@ HP 900 → **TTK 27.5 秒**（偏慢）
 |---|---|---|---|
 | `Human` | （没甲） | 任何一下 | `BP_Enm_BarFighter` `BP_Enm_StreetGoon1Misto` `BP_Enm_StreetGoon2Nara` |
 | `Egg` | （没甲） | **只有收尾技** | `BP_SeaMonster_Egg` |
-| `SewerBoss` | （没甲） | **打不断** | `BP_Boss_SeaMonster_L3Sewer` |
+| `SewerBoss` | （没甲） | **打不断** | `BP_Boss_SeaMonster_CombatLab` `BP_Boss_SeaMonster_L3Sewer` |
 | `HumanBat` | （没甲） | 任何一下 | `BP_Enm_SteetGoon3_Brosky` |
 | `AbyssLeech` | **打不断** | **只有收尾技** | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` |
 
 | 招式 montage | 谁用 | 长 s | 出手 s | 可打断窗口 s |
 |---|---|---|---|---|
-| `AM_EggProducer_AcidSpit` | `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
-| `AM_EggProducer_Headbutt` | `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
+| `AM_EggProducer_AcidSpit` | `BP_Boss_SeaMonster_CombatLab` `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.85–1.50 | 0.00–0.85，1.50–2.62 |
+| `AM_EggProducer_Headbutt` | `BP_Boss_SeaMonster_CombatLab` `BP_Boss_SeaMonster_L3Sewer` `BP_SeaMonster_Egg` | 2.62 | 0.79–1.10 | 0.00–0.79，1.22–2.62 |
 | `AM_AbyssLeech_AttackSwing` | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` | 7.24 | 2.24–4.26 | 4.34–7.24 |
 | `AM_AbyssLeech_ShrinkShoot` | `BP_Enm_AbyssLeech` `BP_Enm_AbyssLeech_Crust` | 4.76 | 1.41–1.94 | 1.97–4.76 |
 | `A_UnarmedFightingAnimationsV1_10_IP_Montage` | `BP_Enm_BarFighter` `BP_Enm_SteetGoon3_Brosky` `BP_Enm_StreetGoon1Misto` `BP_Enm_StreetGoon2Nara` | 3.80 | 0.26–2.42 | 0.00–0.26，2.42–3.80 |

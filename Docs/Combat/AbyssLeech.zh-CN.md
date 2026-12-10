@@ -261,6 +261,7 @@ montage 上的 notify，待机声在 `Enemy Audio` 组件上 —— 见 [CombatA
 | **转身对着玩家** | 它不能动但要能转。`Anchor` 的 `bAnchorRotation` 已经关了（朝向交给 AI），`AbilityRotationRate` 也是抄的水母蛋，但**没在游戏里验过** —— 第一次进 Combat Lab 先看这个 |
 | **物理资产** | `AbyssLeech_Crust_PhysicsAsset` 还是导进来的样子；`AbyssLeech_Acontia_PhysicsAsset` 可以直接删（装饰件碰撞已经关了，它现在不起作用） |
 | **装饰个体 / 群落** | `BP_AbyssLeech_Deco`、`BP_AbyssLeech_Colony` 和那套低面数资产都没开始 |
+| **中途刷出来** | 已经会从水滩里钻出来（先冒 Base Goo，再钻出身体，见 [SpawnEmerge.zh-CN.md](SpawnEmerge.zh-CN.md)），关卡里摆的不钻。想让它开局藏着、到时候钻出来：放进一个勾了 `Start Hidden` 的战斗区（种子，见 [EncounterClear.zh-CN.md](EncounterClear.zh-CN.md) 1.5 节）。还没在游戏里试过渊蛭的种子，只试过蛋 |
 
 ---
 

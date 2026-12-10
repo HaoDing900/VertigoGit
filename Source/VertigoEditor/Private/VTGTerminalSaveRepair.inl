@@ -171,6 +171,29 @@ struct FVTGTerminalSaveRegression
   Save->HandleActorDestroyed(Manager);
   check(Save->DestroyedActorIds.Num()==1);           // neither of those was recorded
 
+  // VTGNoSaveDestroy: a story beat may remove it, but a load must bring it back.
+  FActorSpawnParameters TaggedParams;TaggedParams.Name=TEXT("VTG_NoSaveDestroyProbe");
+  TaggedParams.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+  auto* Tagged=World->SpawnActor<AActor>(AActor::StaticClass(),FTransform::Identity,TaggedParams);check(Tagged);
+  Tagged->SetFlags(RF_WasLoaded);
+  check(Save->ShouldTrackDestruction(Tagged));       // untagged: remembered like any other
+  Tagged->Tags.Add(UVTGSaveCoordinator::NoSaveDestroyTag);
+  check(!Save->ShouldTrackDestruction(Tagged));
+  Save->HandleActorDestroyed(Tagged);
+  check(!Save->DestroyedActorIds.Contains(Save->ResolveSaveId(Tagged)));
+  Tagged->Destroy();
+  // The Blueprint node: decided per call, not per actor.
+  FActorSpawnParameters NodeParams;NodeParams.Name=TEXT("VTG_DestroyNoSaveNodeProbe");
+  NodeParams.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+  auto* ViaNode=World->SpawnActor<AActor>(AActor::StaticClass(),FTransform::Identity,NodeParams);check(ViaNode);
+  ViaNode->SetFlags(RF_WasLoaded);
+  const FName ViaNodeId=Save->ResolveSaveId(ViaNode);
+  UVTGLevelStatics::DestroyActorNoSave(ViaNode);
+  check(ViaNode->IsActorBeingDestroyed());
+  Save->HandleActorDestroyed(ViaNode);              // what the world's destroy handler would do
+  check(!Save->DestroyedActorIds.Contains(ViaNodeId));
+  UVTGLevelStatics::DestroyActorNoSave(nullptr);    // harmless
+
   // Dead counts as destroyed. HandleDeath only sets CombatState, so without this a killed enemy stood
   // back up unhurt after a load - which is exactly the "dead vs alive" distinction the save must keep.
   FActorSpawnParameters Corpse;Corpse.Name=TEXT("VTG_DeadEnemyProbe");
@@ -208,7 +231,7 @@ struct FVTGTerminalSaveRegression
   Probe->Destroy();
   Save->DestroyedActorIds.Reset();
   Manager->Destroy();
-  UE_LOG(LogTemp,Display,TEXT("DESTRUCTION TRACKING PASS: a map-placed actor with no interface is recorded and stays destroyed across a load; the player pawn and level managers are never recorded; a dead combat actor is recorded as destroyed and a live one is not."));
+  UE_LOG(LogTemp,Display,TEXT("DESTRUCTION TRACKING PASS: a map-placed actor with no interface is recorded and stays destroyed across a load; the player pawn, level managers and actors tagged VTGNoSaveDestroy are never recorded; a dead combat actor is recorded as destroyed and a live one is not."));
  }
 
  static void SaveGate(UWorld* World,APawn* Pawn,UVTGSaveCoordinator* Save)
@@ -338,6 +361,7 @@ struct FVTGTerminalSaveRegression
   if(SaveGateOnly)
   {
    SaveGate(World,Pawn,Save);
+   DestructionTracking(World,Pawn,Save);   // cheap, and the full run stops earlier on terminal input timing
    World->DestroyWorld(false);GEngine->DestroyWorldContext(World);return;
   }
   auto* Health=FindFProperty<FNumericProperty>(Pawn->GetClass(),TEXT("Health"));check(Health&&Health->IsInteger());

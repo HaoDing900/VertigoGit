@@ -144,6 +144,36 @@ class VERTIGO_API AVTGEncounter : public AActor
     UPROPERTY(BlueprintAssignable, Category = "Encounter")
     FVTGEncounterCleared OnCleared;
 
+    /**
+     * Seed (种子): the listed enemies are placed now but wait hidden - not seen, no collision, not hittable,
+     * AI held, no fight started - until woken, then come out of the ground (their SpawnEmerge row; one without
+     * a row just appears). Woken by Wake After clearing, or by calling Wake Enemies (any trigger or event).
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Encounter|Seed")
+    bool bStartHidden = false;
+
+    /** With Start Hidden: wake when this other encounter is cleared. Empty: only Wake Enemies wakes them. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category = "Encounter|Seed", meta = (EditCondition = "bStartHidden"))
+    TObjectPtr<AVTGEncounter> WakeAfter;
+
+    /**
+     * Seconds after Wake After clears, so its clear effect has played out first. Not used when that clear was
+     * silent (a reload where it was already done): then they are simply there, without the show.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Encounter|Seed", meta = (EditCondition = "bStartHidden", ClampMin = "0", ForceUnits = "s"))
+    float WakeDelay = 1.5f;
+
+    /** Bring the hidden enemies out now, with their come-out-of-the-ground show. Nothing if already awake. */
+    UFUNCTION(BlueprintCallable, Category = "Encounter|Seed")
+    void WakeEnemies();
+
+    /** False while Start Hidden enemies are still waiting. */
+    UFUNCTION(BlueprintPure, Category = "Encounter|Seed")
+    bool IsAwake() const { return bAwake; }
+
+    /** Cleared with the last kill seen in play (false: silently, e.g. it was already over when the map loaded). */
+    bool WasClearedLive() const { return bClearedLive; }
+
     /** Replace Enemies with every damageable, non-dummy pawn inside Area. */
     UFUNCTION(CallInEditor, Category = "Encounter")
     void GatherEnemiesInArea();
@@ -168,6 +198,7 @@ class VERTIGO_API AVTGEncounter : public AActor
     /** True when the clear was seen live and the effect was asked for (false when it was cleared silently). */
     bool DidPlayEffect() const { return bPlayedEffect; }
 
+    virtual void PostInitializeComponents() override;
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
 
@@ -178,7 +209,11 @@ class VERTIGO_API AVTGEncounter : public AActor
     TMap<TWeakObjectPtr<AActor>, FVector> LastCenter;
     bool bCleared = false;
     bool bPlayedEffect = false;
+    bool bClearedLive = false;
+    bool bAwake = true;
+    double WakeAt = -1.0;
     void Clear(AActor* LastEnemy, const FVector& Focus, bool bSeenKill);
+    void Wake(bool bShow);
 };
 
 /**

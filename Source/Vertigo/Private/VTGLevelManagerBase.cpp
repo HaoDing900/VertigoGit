@@ -15,6 +15,9 @@
 #include "Combat/VTGCombatStatics.h"
 #include "VTGMailReadingComponent.h"
 #include "NarrativeComponent.h"
+#include "VTGSubStageStart.h"
+#include "VTGPIEStart.h"
+#include "Components/CapsuleComponent.h"
 
 bool AVTGLevelManagerBase::DeferEncounterUntilDialogueEnds(UNarrativeComponent* Narrative,FName ResumeEvent)
 {
@@ -87,6 +90,11 @@ FName AVTGLevelManagerBase::GetActiveStage() const
 	const UVTGGameInstanceBase* StageGI = StageWorld ? StageWorld->GetGameInstance<UVTGGameInstanceBase>() : nullptr;
 	// Only a direct PIE launch may use the designer override. Explicit travel
 	// and save loading keep their stage for the remainder of that game session.
+#if WITH_EDITOR
+	// The toolbar's pick wins over the BPLM's own TestStage: it is the one you can see next to Play.
+	if (const FVTGPIEStart& Pick = FVTGPIEStart::Get(); !Pick.Stage.IsNone() && Pick.AppliesTo(StageWorld))
+		return Pick.Stage;
+#endif
 	if (bOverrideStageForTesting && StageWorld && StageWorld->WorldType == EWorldType::PIE
 		&& (!StageGI || !StageGI->HasExplicitStage()))
 	{
@@ -126,6 +134,15 @@ void AVTGLevelManagerBase::BeginPlay()
    if (bRestoreInFlight || bEncounterResumePending)
     Save->OnSlotLoaded.AddUniqueDynamic(this, &AVTGLevelManagerBase::HandleEncounterSlotLoaded);
   }
+#if WITH_EDITOR
+ // Toolbar sub-stage: set it the way a load would, before anything reads it.
+ if (const FVTGPIEStart& Pick = FVTGPIEStart::Get();
+     !bRestoreInFlight && !bEncounterResumePending && !Pick.SubStage.IsNone() && Pick.AppliesTo(GetWorld()))
+ {
+  SubStage = Pick.SubStage;
+  bPIESubStageJump = true;
+ }
+#endif
  // Armed on every path: a normal arrival fires from here next tick, and a restore that ends without
  // ever broadcasting still gets its setup instead of silently losing it.
  GetWorldTimerManager().SetTimerForNextTick(this, &AVTGLevelManagerBase::PollLevelReadyAfterRestore);
@@ -218,7 +235,16 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
  if (bLevelReadyFired) return;
  bLevelReadyFired = true;
  // Readable from the event itself, so one-time beats can branch without the caller passing a pin.
- bEnteredFromLoad = bFromLoad;
+ // A toolbar sub-stage counts as a load: that is what it stands in for.
+ bEnteredFromLoad = bFromLoad || bPIESubStageJump;
+ // Before the Hard Initiate, so it already finds her where the sub-stage starts. A combat checkpoint
+ // resume is left alone: it has its own respawn point and moves her itself.
+ if (!bEncounterResumePending && ((bFromLoad && !SubStage.IsNone()) || bPIESubStageJump))
+  PlacePlayerForSubStage();
+#if WITH_EDITOR
+ else if (FVTGPIEStart::Get().bFromViewport && FVTGPIEStart::Get().AppliesTo(GetWorld()) && !bEncounterResumePending)
+  PlacePlayerForSubStage();
+#endif
  // Melee weapons belong to the level: she walks in with her fists and finds one on the way. Here
  // rather than in each level's own hard initiate, because every level wants it and a level that
  // forgot would quietly inherit the last one's hammer. Never on a load - a save taken holding the
@@ -231,6 +257,34 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
   *GetName(), HardInitiateEvent.IsNone() ? TEXT("(none set)") : *HardInitiateEvent.ToString(), bFromLoad,
   *GetActiveStage().ToString(), SubStage.IsNone() ? TEXT("(none)") : *SubStage.ToString(),
   bRan ? TEXT("called") : TEXT("NOT CALLED"));
+}
+
+void AVTGLevelManagerBase::PlacePlayerForSubStage()
+{
+ UWorld* World = GetWorld();
+#if WITH_EDITOR
+ // "Start at the editor camera": the camera's spot, dropped onto whatever floor is below it.
+ if (const FVTGPIEStart& Pick = FVTGPIEStart::Get(); Pick.bFromViewport && Pick.AppliesTo(World))
+ {
+  FVector Spot = Pick.Viewport.GetLocation();
+  APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0);
+  FHitResult Hit;
+  FCollisionQueryParams Params(TEXT("VTGPIEViewportStart"), false, Pawn);
+  if (World->LineTraceSingleByChannel(Hit, Spot, Spot - FVector(0, 0, 20000), ECC_Visibility, Params))
+  {
+   const auto* Character = Cast<ACharacter>(Pawn);
+   const float HalfHeight = Character ? Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 88.f;
+   Spot = Hit.Location + FVector(0, 0, HalfHeight + 2.f);
+  }
+  AVTGSubStageStart::PlacePlayer(World, FTransform(Pick.Viewport.Rotator(), Spot));
+  return;
+ }
+#endif
+ if (const AVTGSubStageStart* Start = AVTGSubStageStart::Find(World, SubStage))
+  AVTGSubStageStart::PlacePlayer(World, Start->GetActorTransform());
+ else
+  UE_LOG(LogTemp, Display, TEXT("VTG LEVEL %s: no enabled VTG Sub-Stage Start for %s - player stays where the save put her"),
+   *GetName(), *SubStage.ToString());
 }
 
 bool AVTGLevelManagerBase::RunHardInitiate()

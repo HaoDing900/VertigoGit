@@ -16,6 +16,10 @@
 #include "Private/VTGCameraRatio.h"
 #include "Private/VTGCutsceneAudioDetails.h"
 #include "Private/VTGBowerbirdTrace.h"
+#include "Private/VTGMontageHitboxPreview.h"
+#include "Private/VTGLevelHealth.h"
+#include "Private/VTGPIEStartToolbar.h"
+#include "Private/VTGEventTier.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -75,6 +79,10 @@ void FVertigoEditorModule::StartupModule()
  VTGAssetDisplayLocalizationDetails::Startup();
  VTGSequenceInspector::Startup();
  VTGSubtitleEditor::Startup();
+ VTGMontageHitboxPreview::Startup();
+ VTGLevelHealth::Startup();
+ VTGPIEStartToolbar::Startup();
+ VTGEventTier::Startup();
 	FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
 	PropertyModule.RegisterCustomClassLayout(NAME_LevelManagerClass, FOnGetDetailCustomizationInstance::CreateStatic(&FVTGLevelManagerDetails::MakeInstance));
 	PropertyModule.RegisterCustomPropertyTypeLayout("VTGSlide", FOnGetPropertyTypeCustomizationInstance::CreateStatic(&FVTGSlideDetails::MakeInstance));
@@ -107,6 +115,10 @@ void FVertigoEditorModule::ShutdownModule()
  VTGAssetDisplayLocalizationDetails::Shutdown();
  VTGSequenceInspector::Shutdown();
  VTGSubtitleEditor::Shutdown();
+ VTGMontageHitboxPreview::Shutdown();
+ VTGEventTier::Shutdown();
+ VTGPIEStartToolbar::Shutdown();
+ VTGLevelHealth::Shutdown();
  if(MeleeTraceTicker.IsValid())FTSTicker::GetCoreTicker().RemoveTicker(MeleeTraceTicker);
 	if (FModuleManager::Get().IsModuleLoaded("PropertyEditor"))
 	{

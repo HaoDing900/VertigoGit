@@ -4,6 +4,7 @@
 #include "Camera/CameraShakeBase.h"
 #include "Combat/VTGCombatStatics.h"
 #include "Combat/VTGEncounter.h"
+#include "Combat/VTGSpawnEmerge.h"
 #include "Combat/VTGTrainingDummy.h"
 #include "Engine/DataTable.h"
 #include "Engine/Engine.h"
@@ -259,6 +260,75 @@ int32 Tests()
                TEXT("a second one while playing is refused"));
         Clear->Stop();
         Expect(!Clear->IsPlaying() && FMath::IsNearlyEqual(Dilation(), 1.f), TEXT("Stop gives time back"));
+    }
+    // 10. Seed: Start Hidden enemies wait out of the fight until the room before is cleared, then come out.
+    {
+        auto Seeded = [&](TArray<TObjectPtr<AActor>> List, AVTGEncounter* After) {
+            auto* E = World->SpawnActorDeferred<AVTGEncounter>(AVTGEncounter::StaticClass(), FTransform::Identity, nullptr, nullptr,
+                                                               ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+            E->Enemies = MoveTemp(List);
+            E->bStartHidden = true;
+            E->WakeAfter = After;
+            E->WakeDelay = 0.f;
+            E->FinishSpawning(FTransform::Identity);
+            // A level runs this for every actor before any BeginPlay; this hand-made world never initializes actors.
+            if (!World->AreActorsInitialized())
+                E->PostInitializeComponents();
+            return E;
+        };
+        auto Asleep = [](AVTGEncounterTestEnemy* X) {
+            const auto* S = X->FindComponentByClass<UVTGSpawnEmergeComponent>();
+            return S && S->IsAsleep() && X->IsHidden() && !X->GetActorEnableCollision() && !X->CanBeDamaged() &&
+                   X->Life->CombatTrigger == 2 && !UVTGCombatStatics::CanBeLockedOn(X);
+        };
+        auto Awake = [](AVTGEncounterTestEnemy* X) {
+            const auto* S = X->FindComponentByClass<UVTGSpawnEmergeComponent>();
+            return S && !S->IsAsleep() && !X->IsHidden() && X->GetActorEnableCollision() && X->CanBeDamaged() &&
+                   X->Life->CombatTrigger == 0 && UVTGCombatStatics::CanBeLockedOn(X);
+        };
+        auto* First = Enemy(FVector(300, 0, 0));
+        auto* Room1 = Encounter(TEXT("Light"));
+        Room1->Enemies = {First};
+        auto* W1 = Enemy(FVector(800, 0, 0));
+        auto* W2 = Enemy(FVector(900, 0, 0));
+        auto* Room2 = Seeded({W1, W2}, Room1);
+        Expect(Asleep(W1) && Asleep(W2) && !Room2->IsAwake(), TEXT("seeded enemies start hidden, untouchable, unlockable, fight held"));
+        Room1->Evaluate();
+        Room2->Tick(0.f);
+        Room2->Evaluate();
+        Expect(Asleep(W1) && !Room2->IsCleared() && Room2->GetEnemiesLeft() == 2, TEXT("asleep they still count, and nothing wakes them early"));
+        Kill(First);
+        Room1->Evaluate();
+        Room2->Tick(0.f);
+        Room2->Tick(0.f);
+        Expect(Room1->IsCleared() && Room1->WasClearedLive() && Awake(W1) && Awake(W2) && Room2->IsAwake(),
+               TEXT("the room before cleared: they wake with everything restored"));
+        Expect(W1->Life->bFighting && W2->Life->bFighting, TEXT("an After Spawn fighter that woke joins the fight"));
+        Finish();
+        Kill(W1);
+        Kill(W2);
+        Room2->Evaluate();
+        Expect(Room2->IsCleared(), TEXT("and their room clears as usual"));
+        Finish();
+
+        // Loaded with the room before already won: no show, they are simply there.
+        auto* Gone = Enemy(FVector(300, 0, 0));
+        auto* Won = Encounter(TEXT("Light"));
+        Won->Enemies = {Gone};
+        Gone->Destroy();
+        Won->Evaluate();
+        auto* Q = Enemy(FVector(800, 0, 0));
+        auto* Later = Seeded({Q}, Won);
+        Later->Tick(0.f);
+        Expect(!Won->WasClearedLive() && Awake(Q) && Later->IsAwake(), TEXT("a room won before loading wakes them quietly at once"));
+
+        // No Wake After: only a call wakes them.
+        auto* R = Enemy(FVector(800, 0, 0));
+        auto* Manual = Seeded({R}, nullptr);
+        Manual->Tick(0.f);
+        Expect(Asleep(R), TEXT("without Wake After they wait"));
+        Manual->WakeEnemies();
+        Expect(Awake(R) && R->Life->bFighting, TEXT("Wake Enemies brings them out"));
     }
 
     GEngine->DestroyWorldContext(World);

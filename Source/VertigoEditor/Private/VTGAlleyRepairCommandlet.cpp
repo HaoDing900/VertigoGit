@@ -18,6 +18,7 @@
 #include "VTGAlleyRepair.inl"
 #include "VTGAlleyVerify.inl"
 #include "VTGMailEntryRepair.inl"
+#include "VTGLevelStatics.h"
 #include "VTGTerminalSaveRepair.inl"
 #include "VTGTerminalInteractionRepair.inl"
 #include "VTGPlaytestRepair.inl"

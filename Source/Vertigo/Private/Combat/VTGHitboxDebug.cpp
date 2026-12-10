@@ -2,6 +2,7 @@
 
 #include "Combat/VTGCombatStatics.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SphereComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/World.h"
@@ -115,6 +116,11 @@ void UVTGHitboxDebug::DrawHitboxComponent(UPrimitiveComponent* Component, EVTGHi
 	}
 	// Everything else is drawn from its own collision bounds, which is what the trace will use anyway.
 	const FBoxSphereBounds Bounds = Component->CalcBounds(Component->GetComponentTransform());
+	if (Component->IsA<USphereComponent>())
+	{
+		DrawHitboxSphere(Component, Kind, Bounds.Origin, Bounds.SphereRadius, Seconds, bActive);
+		return;
+	}
 	DrawDebugBox(Component->GetWorld(), Bounds.Origin, Bounds.BoxExtent, FQuat::Identity,
 	             HitboxKindColour(Kind, bActive).ToFColor(true), false, Seconds > 0.f ? Seconds : -1.f, 0,
 	             bActive ? 2.f : 1.f);
@@ -159,6 +165,11 @@ void UVTGHitboxDebugSubsystem::Tick(float DeltaTime)
 	static const UClass* AbilityBase = LoadClass<AActor>(nullptr, VTGHitbox::AbilityBaseClass);
 	if (!AbilityBase)
 		return;
+	// BP_Ability_Hitbox and friends do not hit with their own shapes: at BeginPlay they gather the boss's
+	// components whose tag matches the ability (e.g. "head") into the base class's Hitboxes array and trace
+	// those while CanDealDamage is set. Those shapes belong to the boss, so they are drawn from the array.
+	static const FArrayProperty* HitboxesProp = AbilityBase ? FindFProperty<FArrayProperty>(AbilityBase, TEXT("Hitboxes")) : nullptr;
+	static const FBoolProperty* DealingProp = AbilityBase ? FindFProperty<FBoolProperty>(AbilityBase, TEXT("CanDealDamage")) : nullptr;
 	for (TActorIterator<AActor> It(World); It; ++It)
 	{
 		AActor* Ability = *It;
@@ -168,6 +179,14 @@ void UVTGHitboxDebugSubsystem::Tick(float DeltaTime)
 			if (auto* Shape = Cast<UPrimitiveComponent>(Component);
 			    Shape && Shape->GetCollisionEnabled() != ECollisionEnabled::NoCollision)
 				UVTGHitboxDebug::DrawHitboxComponent(Shape, EVTGHitboxKind::EnemyAttack);
+		const auto* Objects = HitboxesProp ? CastField<FObjectPropertyBase>(HitboxesProp->Inner) : nullptr;
+		if (!Objects)
+			continue;
+		const bool bDealing = DealingProp && DealingProp->GetPropertyValue_InContainer(Ability);
+		FScriptArrayHelper Array(HitboxesProp, HitboxesProp->ContainerPtrToValuePtr<void>(Ability));
+		for (int32 i = 0; i < Array.Num(); ++i)
+			if (auto* Shape = Cast<UPrimitiveComponent>(Objects->GetObjectPropertyValue(Array.GetRawPtr(i))))
+				UVTGHitboxDebug::DrawHitboxComponent(Shape, EVTGHitboxKind::EnemyAttack, 0.f, bDealing);
 	}
 #endif
 }

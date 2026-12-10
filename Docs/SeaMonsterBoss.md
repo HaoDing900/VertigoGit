@@ -8,7 +8,8 @@
 
 | 资产 | 作用 |
 |---|---|
-| `BP_Boss_SeaMonster` | Boss 本体，父类 `BP_Boss_Base`，模型 `EggProducer` |
+| `BP_Boss_SeaMonster` | 只是个重定向，指向真正的 Boss `BP_Boss_SeaMonster_L3Sewer`（父类 `BP_Boss_Base`，模型 `EggProducer`） |
+| `BP_Boss_SeaMonster_CombatLab` | L3Sewer 的子蓝图，给 CombatLab1 用：看到就进战（见下文"进战"） |
 | `BP_SeaMonster_Egg` | 海怪蛋（被召唤的小怪），父类 `BP_Boss_Base`，模型 `Sea_Monster_Egg1` |
 | `DT_SeaMonster_Phases` | 两行阶段数据：`SeaMonster_P1`（Boss）、`SeaMonsterEgg_P1`（蛋）。**招式数值都在这里调** |
 | `BT_BossAI_Stationary` | 原地不动的行为树：沿用 Toolkit 的 `Try Activate Ability` 服务和 InCombat 判断，只转身朝向目标，没有 MoveTo / 绕圈 / EQS |
@@ -22,14 +23,16 @@
 
 | 招式 | Toolkit 能力 | 触发距离 | 说明 |
 |---|---|---|---|
-| 顶人 Headbutt | `BP_Ability_Hitbox`（tag `head`） | 0–4.2m | 头部两个碰撞球（`spine_006`/`spine_004`），伤害窗口 0.85–1.5s（采样头骨运动得出），击退 |
+| 顶人 Headbutt | `BP_Ability_Hitbox`（tag `head`） | **0–2.4m，只在 Sa 在它正前方（±45°）时出** | 挥击：打人的是头上两个球 `HeadHitbox`（`spine_006`，85cm）/ `NeckHitbox`（`spine_004`，75cm），只有头扫过的地方挨打。两个球都勾了 **Absolute Scale**——眼巢的骨头是 100 倍，以前没勾，球实际是 85 米/75 米，伤害窗口一开整个房间都挨打（2026-12-09 才发现，就是「不知道哪来的」的原因）。击退，对 Sa 是重击。动画 `EggProducer_attack_headbuttUpdate`（2026-12-09 用户重做的，旧的 `EggProducer_attack` 现在只有吐酸在用）：0.42–0.79s 头往**左后**蓄力，0.79–1.10s 从左后方甩过左边、正前、到右前方 53°，头离身体中心 130–160cm，正前方够到 ~215cm（`VTG.Reach Boss_SeaMonster head` 实测）。触发条件按这个定：Boss 不转身，正前方是它每次都打得到的地方；站在它右边和背后打不到，也不会出这招。伤害窗口 **0.79–1.10s**。`AM_EggProducer_Headbutt`（24fps）上的表现，按时间：头顶红色预警 0–0.79s（到甩出为止）；0.12s 起酸性光环 `NS_AuraFX_Acid`（播到甩完 1.10s，挂在身体中间的骨头 `spine_003` 上并跟着它动——notify 的 `Socket Name` + `bFollowSocket`；`spine_003` 也是它自己受击特效用的骨头）；0.71s（甩出前 2 帧）头上的酸液飞溅 `NS_AcidSplash_Med1`。声音：吼 0.35、挥 0.79、砸 0.84。可被打断：0–0.79、1.22s 以后。在 montage 编辑器里能直接看到两个球（见 [CombatLevelNote](CombatLevelNote.md) 的 hitbox 叠加层） |
 | 释放毒气 Toxic Gas | `BP_Ability_Area` + `BP_DamageType_Poison` | 0–9m | 以 Boss 为中心半径 **4.84m**（相位表 `Modifier.X` = 484，2026-12-08 从 645 缩到 75%），地面有预警圈，中毒持续 5 秒。**只改这一个数**：烟雾大小（`VTGAttackEffectNotify` 按 半径÷223 缩放）和烟雾持续伤害范围都读它。`-run=VTGEyedNest` 查看/`-Apply` 写 |
-| 召唤海怪蛋 Spawn Eggs | `BP_Ability_SpawnEggs` | 0–11m | 一次 3 颗，冷却 15 秒，生成在 Boss 前方可到达的地面上 |
+| 召唤海怪蛋 Spawn Eggs | `BP_Ability_SpawnEggs` | 0–11m | 一次 3 颗，冷却 18 秒（用户 2026-12-08 调的），生成在 Sa 周围的地面上。起手时 **Boss 正下方的地面**下**黏雨**（`AM_EggProducer_SpawnEggs` 0.05s 的 `VTGAttackEffect` notify：`NS_GooRain`、`bOnGround`（Boss 是悬空的，从它的位置往下找地面）、`ActiveSeconds` 1.05 = 蛋出来后再下 0.4 秒；这个特效本身会循环，是 notify 到时间就停止生成，不用改资产）。蛋从地上的水滩里钻出来，见 [Combat/SpawnEmerge.zh-CN.md](Combat/SpawnEmerge.zh-CN.md) |
+| 吐酸 AcidSpit | `BP_Ability_Projectile` | 4.5–36m | 对 Sa 是普通击。**头顶红色预警**：`AM_EggProducer_AcidSpit` 上的 `VTG Attack Warning` 窗口 0–0.85s（起手到酸液出口），拖两头就能改。Boss 的 `EnemyFeedback` 勾了 `bWarnOnlyWhereMarked`：**只有标了这个窗口的招才预警**：吐酸和顶人有，毒气、下蛋现在不预警，想要就给那个 montage 也拖一个窗口 |
 | 蛋：毒气爆发 Gas Burst | `BP_Ability_Area` + Poison | 0–2.8m | 蛋只在玩家靠近时喷毒，60 血 |
 
 - 原地不动：行为树没有移动任务，移动速度全 0；胶囊体在导航网格上挖空（NavArea_Null），蛋不会生成在 Boss 身下。
 - 召唤蛋 / 毒气共用的 `EggProducer_added_animation_choking` 的 root 骨骼会平移约 37，放完再弹回；Root Motion 没开，所以胶囊不动、模型在地上“滑”。已在这个动画上勾 **Force Root Lock**（只有这两个 montage 引用它）。以后给 Boss 换动画，先看 root 骨骼有没有位移，有就同样勾上。
-- 进战：`On Sight`（视野 30m，70°）。
+- 进战：L3Sewer 开局**打不动**，`CombatTrigger` = `Take Damage`，由关卡脚本（入场对白那里的 `StartBossEncounter`）开战。所以把它摆进别的地图，它永远不会打。
+- **CombatLab 版** `BP_Boss_SeaMonster_CombatLab`：L3Sewer 的**子蓝图**，只改三处——看到玩家就进战（`On Sight`，视野 30m、70°）、开局能打、死了不写下水道通关记录（`bEndsSewerCombatOnDeath` 关掉）。招式、失衡、毒气半径全跟着 L3Sewer 走，改 L3Sewer 就是两个一起改。`CombatLab1` 里摆的是它。`-run=VTGEyedNest -Lab` 查看，`-Lab -Apply` 重建并把 CombatLab1 里的旧 Boss 换掉。
 - Boss 死亡时（`OnBossDeath`）场上所有蛋一起死。
 - 血量 1000、攻击力 10（伤害 = 攻击力 × 表里的 DamageMultiplier）。
 
@@ -128,7 +131,7 @@ Toolkit 自带的 `WB_BossHealth` 只在它的 Demo 玩家里创建，`BP_Player
 | Cue | 内容 | 用在 |
 |---|---|---|
 | `SC_EggMother_Roar` | 男声低吼 ×2 随机，音高 0.5–0.58，**同时最多 1 个**（降调后约 6 秒长，连续放招不会叠） | 顶人蓄力 0.35s、召唤 0.1s、毒气 0.1s |
-| `SC_EggMother_Swing` / `SC_EggMother_Slam` | 挥动呼啸（降调）/ 低频冲击 | 顶人 0.85s / 0.9s（伤害窗口开始） |
+| `SC_EggMother_Swing` / `SC_EggMother_Slam` | 挥动呼啸（降调）/ 低频冲击 | 顶人 0.79s / 0.84s（伤害窗口开始） |
 | `SC_EggMother_Gas` | 中段漏气，音高 0.7–0.8（约 3 秒，和毒气喷发的时长一致） | 毒气 0.6s |
 | `SC_EggMother_EggDrop` | 湿击，降调 | 召唤 0.7s（蛋出现） |
 | `SC_EggMother_Hurt` | 低吼，音量 0.55，**同时最多 1 个**（连击不会叠成一片） | 受击 |

@@ -48,7 +48,7 @@
 | `DischargePosture` | `40.000000` | C++ 默认 | Posture taken from every enemy in reach, once each. |
 | `DischargeDamage` | `0.000000` | C++ 默认 | Health taken from each, through the engine's damage path. |
 | `DischargeDamageType` | `BP_DamageType_Default_C` | C++ 默认 | The type DischargeDamage and ArcDamage are dealt as - it is what enemies read as how hard they were hit. |
-| `DischargeHitStop` | `0.000000` | C++ 默认 | Freeze on her and on everything the burst reached, like a landed hit's. |
+| `DischargeHitStop` | `0.160000` | C++ 默认 | Freeze on her and on everything the burst reached: a tier of its own, above her heaviest blow's |
 | `DischargeCameraPunch` | `1.000000` | C++ 默认 | The camera's FOV punch, in the same units as a landed hit's. |
 | `DischargeShake` | `Sudden_Cam_Shake_Slight_C` | C++ 默认 | The third tier of camera shake: every landed hit shakes Sudden_Cam_Shake_Slight at 0. |
 | `DischargeShakeScale` | `0.450000` | C++ 默认 |  |
@@ -62,6 +62,7 @@
 | `bLeakageArc` | `True` | C++ 默认 | While leaking, a blow she dodges takes ArcPosture off whoever threw it. |
 | `ArcPosture` | `10.000000` | C++ 默认 | Posture taken from the attacker, once per dodge. |
 | `ArcDamage` | `0.000000` | C++ 默认 | Health taken from the attacker, once per dodge. |
+| `ArcHitStop` | `0.060000` | C++ 默认 | Freeze on the attacker an arc stung, about a light hit's. |
 | `ArcCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpArc")` | C++ 默认 | Played on the attacker an arc stung. |
 
 *Combat|Perfect Dodge*
@@ -267,20 +268,21 @@
 
 不含 `/Game/AI/BossAIToolkit` 和 `/Game/Resource` 下的样例 —— 那些是工具箱自带的参考素材，不是这个游戏的敌人。
 
-按命名约定找到 **10** 个。「VTG 组件」为 `—` 的，战斗行为全在蓝图或行为树里，没有可在这里列出的 C++ 旋钮。
+按命名约定找到 **11** 个。「VTG 组件」为 `—` 的，战斗行为全在蓝图或行为树里，没有可在这里列出的 C++ 旋钮。
 
 | 敌人 | 父类 | VTG 组件 | 路径 |
 |---|---|---|---|
 | [BP_Boss_SeaMonster_BackUp](#bp_boss_seamonster_backup) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_BackUp` |
+| [BP_Boss_SeaMonster_CombatLab](#bp_boss_seamonster_combatlab) | `BP_Boss_SeaMonster_L3Sewer_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_CombatLab` |
 | [BP_Boss_SeaMonster_L3Sewer](#bp_boss_seamonster_l3sewer) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer` |
 | [BP_Boss_StrandedStarSpine](#bp_boss_strandedstarspine) | `BP_Boss_Base_C` | `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/StrandedStarspine/BP_Boss_StrandedStarSpine` |
-| [BP_Enm_AbyssLeech](#bp_enm_abyssleech) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech` |
-| [BP_Enm_AbyssLeech_Crust](#bp_enm_abyssleech_crust) | `BP_Enm_AbyssLeech_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech_Crust` |
+| [BP_Enm_AbyssLeech](#bp_enm_abyssleech) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech` |
+| [BP_Enm_AbyssLeech_Crust](#bp_enm_abyssleech_crust) | `BP_Enm_AbyssLeech_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech_Crust` |
 | [BP_Enm_BarFighter](#bp_enm_barfighter) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter` |
 | [BP_Enm_SteetGoon3_Brosky](#bp_enm_steetgoon3_brosky) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/StreetGoons/BP_Enm_SteetGoon3_Brosky` |
 | [BP_Enm_StreetGoon1Misto](#bp_enm_streetgoon1misto) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon1Misto` |
 | [BP_Enm_StreetGoon2Nara](#bp_enm_streetgoon2nara) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara` |
-| [BP_SeaMonster_Egg](#bp_seamonster_egg) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGEggKillReporterComponent`, `VTGEggChargeComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_SeaMonster_Egg` |
+| [BP_SeaMonster_Egg](#bp_seamonster_egg) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGEggKillReporterComponent`, `VTGEggChargeComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_SeaMonster_Egg` |
 
 ### BP_Boss_SeaMonster_BackUp
 
@@ -375,6 +377,7 @@
 | `WarningHeight` | `25.000000` | C++ 默认 | Above the top of the owner's capsule. |
 | `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
 | `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `False` | C++ 默认 | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
 
 **组件 `BPC_Boss_Behavior_C`**
 
@@ -509,6 +512,270 @@
 | `HideDuringDodge` | `False` | C++ 默认 | Should the AI's mesh be hidden when dodging? |
 | `Directional Dodges` | `()` | C++ 默认 |  |
 
+### BP_Boss_SeaMonster_CombatLab
+
+**组件 `VTGBossHealthBarComponent`**
+
+*Boss Health Bar*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DisplayName` | `NSLOCTEXT("VTG.Enemies", "EyedBroodnest", "Eyed Broodnest")` | **蓝图**（C++ 默认 ``） | Name shown above the bar. |
+| `BarClass` | `WBP_BossHealthBar_C` | **蓝图**（C++ 默认 `None`） |  |
+| `HideDelayAfterDeath` | `2.500000` | C++ 默认 | Seconds the emptied bar stays up after the boss dies. |
+| `ViewportZOrder` | `10` | C++ 默认 |  |
+
+*Boss Health Bar|Caustics*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `CausticOverlayMaterial` | `M_BossHealth_CausticHUD` | **蓝图**（C++ 默认 `None`） | Optional translucent material over the remaining health; configured per boss. |
+| `CausticOverlayOpacity` | `0.650000` | **蓝图**（C++ 默认 `0.400000`） |  |
+
+*Boss Health Bar|Source*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `HealthProperty` | `Health` | C++ 默认 | Property names on the health source component (numeric, numeric, bool). |
+| `MaxHealthProperty` | `MaxHealth` | C++ 默认 |  |
+| `InCombatProperty` | `InCombat` | C++ 默认 |  |
+
+**组件 `VTGEnemyAudioComponent`**
+
+*Enemy Audio|Music*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MusicTrackId` | `SewerBoss` | **蓝图**（C++ 默认 `None`） | Row name in the shared combat-music table (Project Settings -> Vertigo -> VTG Combat Music). |
+| `CombatMusic` | `None` | C++ 默认 | Set directly instead of MusicTrackId. |
+| `MusicVolume` | `0.600000` | C++ 默认 |  |
+| `MusicFadeInTime` | `2.000000` | C++ 默认 |  |
+| `MusicFadeOutTime` | `3.000000` | C++ 默认 |  |
+| `MusicHoldAfterDeath` | `1.500000` | C++ 默认 | Seconds the music keeps playing after the kill before it fades. |
+
+*Enemy Audio|Death*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DeathSound` | `SC_EggMother_Death` | **蓝图**（C++ 默认 `None`） |  |
+
+*Enemy Audio|Idle*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `IdleSound` | `None` | C++ 默认 | A murmur now and then (a random gap between IdleGapMin and IdleGapMax) while it is alive and out of combat; once the fight is on, |
+| `IdleVolume` | `1.000000` | C++ 默认 |  |
+| `IdleGapMin` | `6.000000` | C++ 默认 | Random gap between two idle sounds, in seconds. |
+| `IdleGapMax` | `12.000000` | C++ 默认 |  |
+
+*Enemy Audio|Source*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `HealthProperty` | `Health` | C++ 默认 | Property names on the health source component (numeric, numeric, bool). |
+| `MaxHealthProperty` | `MaxHealth` | C++ 默认 |  |
+| `InCombatProperty` | `InCombat` | C++ 默认 |  |
+
+**组件 `VTGEnemyFeedbackComponent`**
+
+*Feedback*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DisplayName` | `NSLOCTEXT("", "DA411B864E95F64276D74EB198486EC4", "目孵巢 (Eyed Broodnest)")` | **蓝图**（C++ 默认 ``） |  |
+| `HitEffect` | `NS_BulletHit_Cyan_Med1` | **蓝图**（C++ 默认 `None`） |  |
+| `DeathEffect` | `None` | C++ 默认 |  |
+| `HitReactionMontage` | `AM_EggProducer_GotHit` | **蓝图**（C++ 默认 `None`） |  |
+| `HitReactionMinInterval` | `0.200000` | C++ 默认 |  |
+| `HitEffectSocketName` | `spine_003` | **蓝图**（C++ 默认 `None`） | Hit effect on this socket of the mesh. |
+| `HitEffectOffset` | `(X=0.000000,Y=0.000000,Z=35.000000)` | C++ 默认 | Where the hit effect plays when no socket is set, in cm in the actor's own frame (X ahead, Z up). |
+| `DeathEffectOffset` | `(X=0.000000,Y=0.000000,Z=0.000000)` | C++ 默认 | Where the death effect plays, in cm in the actor's own frame (X ahead, Z up). |
+
+*Combat*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `bEndsSewerCombatOnDeath` | `False` | C++ 默认 |  |
+
+*Feedback|Attack Warning*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `WarningEffect` | `NS_Basic_Impact_Red` | **蓝图**（C++ 默认 `None`） | The alarm over its head while an attack is winding up - the same one the Egg's charge raises, |
+| `WarningHeight` | `25.000000` | C++ 默认 | Above the top of the owner's capsule. |
+| `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
+| `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `True` | **蓝图**（C++ 默认 `False`） | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
+
+**组件 `VTGAnchoredBossComponent`**
+
+*Hanging Boss*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `bAnchorEnabled` | `True` | C++ 默认 |  |
+| `bAnchorRotation` | `True` | C++ 默认 | Off: hold the position only and leave rotation alone, so the AI can still turn the body to its target. |
+| `bFollowerMeshesUseLeaderPose` | `True` | C++ 默认 | A creature built from several meshes on one skeleton - a body, a shell, a frill - drives the extra |
+| `MaxYaw` | `80.000000` | C++ 默认 |  |
+| `MaxPitch` | `35.000000` | C++ 默认 |  |
+| `AimSpeed` | `5.000000` | C++ 默认 |  |
+
+*Variation*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `YawJitterComponents` | `` | C++ 默认 | A little difference between one placed instance and the next, so a row of them does not look stamped |
+| `OptionalComponents` | `` | C++ 默认 | These may also be left out entirely - shown with this chance, hidden (and their collision off) otherwise. |
+| `OptionalChance` | `0.700000` | C++ 默认 |  |
+
+**组件 `VTGPostureComponent`**
+
+*Posture*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `EnemyType` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_EnemyTypes.DT_EnemyTypes'",RowName="SewerBoss")` | **蓝图**（C++ 默认 `()`） | Which kind of enemy this is: a row of DT_EnemyTypes. |
+
+*Armor*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `bStartArmored` | `False` | C++ 默认 | This one is wearing its crust: the row's Armor bar is drained before the posture bar, once, for good. |
+| `CrustComponents` | `` | C++ 默认 | Components to hide when the shell shatters, by name: the crust mesh and anything attached to it. |
+
+**组件 `BPC_Boss_Behavior_C`**
+
+*GeneralSettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `BossName` | `"Sea Monster"` | **蓝图**（C++ 默认 `Boss Name`） | The display name of this boss AI. |
+| `Phases` | `((PhaseID_2_D0CFBC9A474FBE1E22C731B4DBE47B44="SeaMonster_P1"))` | **蓝图**（C++ 默认 `((PhaseID_2_D0CFBC9A474FBE1E22C731B4DBE47B44="Sample_01"))`） | The IDs and triggers for the boss's phases. |
+| `CurrentPhaseIndex` | `0` | C++ 默认 |  |
+| `CurrentPhaseName` | `None` | C++ 默认 |  |
+| `InitialState` | `NewEnumerator0` | C++ 默认 | The initial non-combat state of the AI |
+| `CombatTrigger` | `NewEnumerator1` | **蓝图**（C++ 默认 `NewEnumerator0`） | When should the AI enter the combat state? |
+| `AutoResetDistance` | `5000.000000` | C++ 默认 | Max distance from start location before the AI resets its combat state and restores health. |
+| `PatrolType` | `NewEnumerator0` | C++ 默认 | How the AI behaves when patroling the spline. |
+| `PatrolRoute` | `None` | C++ 默认 | Reference to the patrol route actor. |
+| `PhasesTable` | `DT_SeaMonster_Phases` | **蓝图**（C++ 默认 `DT_SamplePhases`） | Data table containing the phases for this boss AI |
+| `BehaviorTree` | `BT_BossAI_Stationary` | **蓝图**（C++ 默认 `BT_BossAI`） | Behavior Tree to be run by the AI controller for this boss. |
+| `UseDeathAnim` | `False` | **蓝图**（C++ 默认 `True`） | Should the AI play the death animation when dead? |
+| `DeathAnim` | `AM_Death` | **蓝图**（C++ 默认 `None`） | The death animation to play when UseDeathAnim is true. |
+| `AIStorageClass` | `BP_BossAIStorage_C` | C++ 默认 | The class of the actor where we store different actors and information that the AI can interact with. |
+| `DebugMode` | `False` | C++ 默认 | Show different debug shapes and information for the boss. |
+
+*AbilitySettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `CurrentAbility` | `None` | C++ 默认 | Current ability reference |
+| `CurrentAbilityInfo` | `(Damage_79_045879CF4A32CEC479823994B9FB52C2=(DamageMultiplier_21_2BE0669940D6E9EE92E4A78F5FC7C18D=1.000000,CC_Duration_17_CC8B04D1487B6CEE7FCC3C99DC150045=0.500000,LaunchStrength_31_CBB84A8F4999CD8CE36D3A84BB6B7528=1.000000,HitType_34_50C865354B7B19A57B87129FB9E80E9F=NewEnumerator2),Targeting_80_C3E0562A42DA13AB69A88191173DAD2E=(MaxDistance_10_DB850DAD4E3F0E316EDA76876616FD4B=300.000000),Modifier_68_9F6259774C70A5FB7DE538BB3C951747=(X=1.000000,Y=1.000000,Z=1.000000),Visuals_81_5964BD6B4A908F26C2F56A918B7FB6A2=(),Duration_34_815036DA4DADC4EB735F1FBEEAD1C940=1.000000)` | C++ 默认 | Current ability info |
+| `Abilities` | `` | C++ 默认 | The abilities for the boss's current phase |
+| `AbilityCooldowns` | `` | C++ 默认 | Array containing ability cooldown timers |
+| `MinAbilityInterval` | `0.800000` | **蓝图**（C++ 默认 `0.100000`） | Minimum time before the AI can try using any ability again. |
+| `MaxAbilityInterval` | `2.000000` | **蓝图**（C++ 默认 `3.000000`） | Maximum time before the AI can try using any ability again. |
+| `CurrentCombo` | `0` | C++ 默认 | Current combo index in the current ability |
+| `PlayingAbility` | `False` | C++ 默认 | Is the boss playing an ability? |
+| `ActiveAbilities` | `` | C++ 默认 |  |
+| `InterruptedBy` | `` | **蓝图**（C++ 默认 `(NewEnumerator2)`） | What types of attacks can interrupt AI abilities and make them play hit reacts. |
+| `ShowTelegraphs` | `True` | **蓝图**（C++ 默认 `False`） | Show ability telegraphs when available? |
+| `DebugAbilityIndex` | `-1` | C++ 默认 | Make the AI use a certain ability based on the index in it's phase. |
+| `TargetTags_Enemy` | `("Player")` | C++ 默认 | Actors with these tags are considered as enemies and can be targeted with such abilities. |
+| `TargetTags_Friendly` | `("Minion")` | C++ 默认 | Actors with these tags are considered friendly and can be targeted with such abilities |
+| `TargetSearchRadius` | `3000.000000` | **蓝图**（C++ 默认 `5000.000000`） | How far away can the AI search for ability targets. |
+| `AbilityExecutionOrder` | `` | C++ 默认 | Optional: Activates abilities based on their order in this array. |
+| `AbilityExecutionIndex` | `0` | C++ 默认 |  |
+| `FriendlyFire` | `False` | **蓝图**（C++ 默认 `True`） | Should the AI be able to damage allies (actors that have a tag similar to the TargetTags_Friendly) |
+
+*Default*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `HitReacts` | `()` | C++ 默认 |  |
+| `CharacterRef` | `None` | C++ 默认 |  |
+| `ControllerRef` | `None` | C++ 默认 |  |
+| `TargetActor` | `None` | C++ 默认 |  |
+| `ShuffledArray` | `` | C++ 默认 |  |
+| `CurrentAction` | `NewEnumerator0` | C++ 默认 |  |
+| `StartLocation` | `(X=0.000000,Y=0.000000,Z=0.000000)` | C++ 默认 |  |
+| `TargetLocation` | `(X=0.000000,Y=0.000000,Z=0.000000)` | C++ 默认 |  |
+| `ControlRotation` | `(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)` | C++ 默认 |  |
+| `OnPhaseChange` | `()` | C++ 默认 |  |
+| `HasAbility` | `False` | C++ 默认 |  |
+| `AIStorageRef` | `None` | C++ 默认 |  |
+| `InCombat` | `False` | C++ 默认 |  |
+| `PatrolSplineIndex` | `0` | C++ 默认 |  |
+| `PatrolDirection` | `False` | C++ 默认 |  |
+| `EQSContextActor` | `None` | C++ 默认 |  |
+| `IsAlive` | `True` | C++ 默认 | Is this boss AI alive? |
+| `Telegraphs` | `` | C++ 默认 |  |
+| `Resetting` | `False` | C++ 默认 |  |
+| `IntroDelay` | `0.000000` | C++ 默认 |  |
+| `OnPhaseChangeEnd` | `()` | C++ 默认 |  |
+| `OnUseAbility` | `()` | C++ 默认 |  |
+| `OnEndAbility` | `()` | C++ 默认 |  |
+| `OnDodge` | `()` | C++ 默认 |  |
+| `OnBossDeath` | `()` | C++ 默认 |  |
+| `OnCombatStateChange` | `()` | C++ 默认 |  |
+
+*MovementSettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `RotateBeforeMoving` | `False` | **蓝图**（C++ 默认 `True`） | Should the AI rotate first to face the target before moving to it? |
+| `OrientToMovement` | `False` | C++ 默认 |  |
+| `AbilityRotationRate` | `0.000000` | **蓝图**（C++ 默认 `540.000000`） | How fast the AI can rotate when it wants to use an ability. |
+| `InitialMoveSpeed` | `0.000000` | **蓝图**（C++ 默认 `150.000000`） | Initial non-combat movement speed |
+| `CombatMoveSpeed` | `0.000000` | **蓝图**（C++ 默认 `600.000000`） | In-combat movement speed |
+| `StrafeMoveSpeed` | `0.000000` | **蓝图**（C++ 默认 `150.000000`） | Strafing movement speed. |
+| `WanderDistance` | `500.000000` | C++ 默认 | When Initial state is set to wander, how far away the AI can wander around. |
+| `InitialRotationRate` | `0.000000` | **蓝图**（C++ 默认 `90.000000`） | Initial non-combat rotation rate. |
+| `CombatRotationRate` | `0.000000` | **蓝图**（C++ 默认 `270.000000`） | In-combat rotation rate |
+| `UseAimOffset` | `False` | C++ 默认 | Should the AI use Aim Offsets that are set up in the Anim BP |
+| `CircleStrafe` | `False` | **蓝图**（C++ 默认 `True`） | Strafe around the target while waiting for the next ability? |
+| `DesiredRange` | `0.000000` | C++ 默认 | If enemy gets to within this range, the boss will try to move away to maintain this range. |
+| `CurrentMovementMode` | `MOVE_None` | C++ 默认 |  |
+| `MinFlyHeight` | `800.000000` | C++ 默认 | Minimum height the AI can fly to in world space. |
+| `MaxFlyHeight` | `99999.000000` | C++ 默认 | Maximum height the AI can fly to in world space. |
+
+*AttributeSettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `Health` | `700.000000` | **蓝图**（C++ 默认 `2500.000000`） | Current health of the AI |
+| `MaxHealth` | `700.000000` | **蓝图**（C++ 默认 `2500.000000`） | Maximum health of the AI |
+| `ShowHealthBar` | `True` | C++ 默认 | Should the Boss HP bar be shown? |
+| `Posture` | `1000.000000` | **蓝图**（C++ 默认 `100.000000`） | The current stagger amount of the AI. |
+| `MaxPosture` | `1000.000000` | **蓝图**（C++ 默认 `100.000000`） | The maximum stagger amount of the AI. |
+| `AttackPower` | `10.000000` | **蓝图**（C++ 默认 `50.000000`） | The base damage of the AI. |
+| `StunDuration` | `4.000000` | **蓝图**（C++ 默认 `6.000000`） | Self stun duration when posture is 0. |
+| `HealthVisDistance` | `3000.000000` | C++ 默认 | Minimum distance between Player and Boss for the HP bar to show up |
+| `HealthVisOnCombat` | `True` | **蓝图**（C++ 默认 `False`） | If true, only show the health bar when boss is in combat |
+
+*BlockSettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `CanBlock` | `False` | C++ 默认 | Can the AI block attacks? |
+| `BlockingAngle` | `45.000000` | C++ 默认 | The angle of blocking attacks, 0 is the center of the AI and blocks nothing. |
+| `UseHitboxBlocker` | `False` | C++ 默认 | Should we use the BlockerTag to block using hitboxes instead of angles? |
+| `BlockerTag` | `None` | C++ 默认 | When set, finds a component on the AI with this tag and uses that to block attacks. |
+
+*DodgeSettings*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `CanDodge` | `False` | C++ 默认 | Can the AI dodge attacks? |
+| `DodgeDuration` | `0.500000` | C++ 默认 | The duration of the dodge action. |
+| `DodgeCooldown` | `10.000000` | C++ 默认 | After dodging, how long before the AI can dodge again. |
+| `ShouldDodge` | `False` | C++ 默认 |  |
+| `DodgeConditions` | `(NewEnumerator1,NewEnumerator2)` | C++ 默认 | When should the AI try to dodge, if it is available. |
+| `DodgeDistance` | `250.000000` | C++ 默认 | How far away the AI can dodge towards. |
+| `RotateToDodge` | `False` | C++ 默认 | Should the AI rotate towards the dodge location? |
+| `HideDuringDodge` | `False` | C++ 默认 | Should the AI's mesh be hidden when dodging? |
+| `Directional Dodges` | `()` | C++ 默认 |  |
+
 ### BP_Boss_SeaMonster_L3Sewer
 
 **组件 `VTGBossHealthBarComponent`**
@@ -598,10 +865,11 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `WarningEffect` | `None` | C++ 默认 | The alarm over its head while an attack is winding up - the same one the Egg's charge raises, |
+| `WarningEffect` | `NS_Basic_Impact_Red` | **蓝图**（C++ 默认 `None`） | The alarm over its head while an attack is winding up - the same one the Egg's charge raises, |
 | `WarningHeight` | `25.000000` | C++ 默认 | Above the top of the owner's capsule. |
 | `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
 | `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `True` | **蓝图**（C++ 默认 `False`） | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
 
 **组件 `VTGAnchoredBossComponent`**
 
@@ -992,6 +1260,7 @@
 | `WarningHeight` | `15.000000` | **蓝图**（C++ 默认 `25.000000`） | Above the top of the owner's capsule. |
 | `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
 | `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `False` | C++ 默认 | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
 
 **组件 `VTGEnemyIdentityComponent`**
 
@@ -1038,6 +1307,14 @@
 |---|---|---|---|
 | `bStartArmored` | `False` | C++ 默认 | This one is wearing its crust: the row's Armor bar is drained before the posture bar, once, for good. |
 | `CrustComponents` | `` | C++ 默认 | Components to hide when the shell shatters, by name: the crust mesh and anything attached to it. |
+
+**组件 `VTGSpawnEmergeComponent`**
+
+*Spawn*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `Style` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_SpawnEmerge.DT_SpawnEmerge'",RowName="LeechGoo")` | **蓝图**（C++ 默认 `()`） | Row of DT_SpawnEmerge. |
 
 **组件 `BPC_Boss_Behavior_C`**
 
@@ -1257,6 +1534,7 @@
 | `WarningHeight` | `15.000000` | **蓝图**（C++ 默认 `25.000000`） | Above the top of the owner's capsule. |
 | `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
 | `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `False` | C++ 默认 | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
 
 **组件 `VTGEnemyIdentityComponent`**
 
@@ -1303,6 +1581,14 @@
 |---|---|---|---|
 | `bStartArmored` | `True` | **蓝图**（C++ 默认 `False`） | This one is wearing its crust: the row's Armor bar is drained before the posture bar, once, for good. |
 | `CrustComponents` | `("Crust")` | **蓝图**（C++ 默认 ``） | Components to hide when the shell shatters, by name: the crust mesh and anything attached to it. |
+
+**组件 `VTGSpawnEmergeComponent`**
+
+*Spawn*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `Style` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_SpawnEmerge.DT_SpawnEmerge'",RowName="LeechGoo")` | **蓝图**（C++ 默认 `()`） | Row of DT_SpawnEmerge. |
 
 **组件 `BPC_Boss_Behavior_C`**
 
@@ -1630,6 +1916,7 @@
 | `WarningHeight` | `25.000000` | C++ 默认 | Above the top of the owner's capsule. |
 | `WarningScale` | `4.000000` | C++ 默认 | A system built for a bullet hole is too small to read as a telegraph across a room. |
 | `WarningPulseSeconds` | `0.220000` | C++ 默认 | Re-fired this often, which reads as an alarm rather than one puff. |
+| `bWarnOnlyWhereMarked` | `False` | C++ 默认 | On: only montages carrying a "VTG Attack Warning" window warn, exactly there. |
 
 **组件 `VTGEnemyIdentityComponent`**
 
@@ -1743,6 +2030,14 @@
 |---|---|---|---|
 | `bStartArmored` | `False` | C++ 默认 | This one is wearing its crust: the row's Armor bar is drained before the posture bar, once, for good. |
 | `CrustComponents` | `` | C++ 默认 | Components to hide when the shell shatters, by name: the crust mesh and anything attached to it. |
+
+**组件 `VTGSpawnEmergeComponent`**
+
+*Spawn*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `Style` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_SpawnEmerge.DT_SpawnEmerge'",RowName="EggGoo")` | **蓝图**（C++ 默认 `()`） | Row of DT_SpawnEmerge. |
 
 **组件 `BPC_Boss_Behavior_C`**
 
@@ -2361,10 +2656,10 @@
 
 | 招式 | ability 类 | 伤害乘数 | **实际伤害** | 射程 Min/Max | `Modifier` | 持续 | 冷却 | 起手延迟 |
 |---|---|---|---|---|---|---|---|---|
-| **Toxic Gas** | `BP_Ability_Area_C` | `1.200000` | **12**（`BP_Boss_SeaMonster_BackUp`）<br>**12**（`BP_Boss_SeaMonster_L3Sewer`）<br>**12**（`BP_SeaMonster_Egg`） | 0.000000 / 900.000000 | `(X=484.030000,Y=1.000000,Z=1.000000)` | 4.000000 | 11.111111 | 0.600000 |
-| **Spawn Eggs** | `BP_Ability_SpawnEggs_C` | `0.000000` | 不造成伤害<br>不造成伤害<br>不造成伤害 | 0.000000 / 1100.000000 | `(X=3.000000,Y=1.000000,Z=1.000000)` | 3.500000 | 10.000000 | 0.000000 |
-| **AcidSpit** | `BP_Ability_Projectile_C` | `1.125000` | **11.25**（`BP_Boss_SeaMonster_BackUp`）<br>**11.25**（`BP_Boss_SeaMonster_L3Sewer`）<br>**11.25**（`BP_SeaMonster_Egg`） | 450.000000 / 3600.000000 | `(X=1.000000,Y=0.000000,Z=0.000000)` | 3.000000 | 7.000000 | 0.000000 |
-| **Headbutt** | `BP_Ability_Hitbox_C` | `2.250000` | **22.5**（`BP_Boss_SeaMonster_BackUp`）<br>**22.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**22.5**（`BP_SeaMonster_Egg`） | 0.000000 / 420.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 2.700000 | 3.000000 | 0.000000 |
+| **Toxic Gas** | `BP_Ability_Area_C` | `1.200000` | **12**（`BP_Boss_SeaMonster_BackUp`）<br>**12**（`BP_Boss_SeaMonster_CombatLab`）<br>**12**（`BP_Boss_SeaMonster_L3Sewer`）<br>**12**（`BP_SeaMonster_Egg`） | 0.000000 / 900.000000 | `(X=484.030000,Y=1.000000,Z=1.000000)` | 4.000000 | 11.111111 | 0.600000 |
+| **Spawn Eggs** | `BP_Ability_SpawnEggs_C` | `0.000000` | 不造成伤害<br>不造成伤害<br>不造成伤害<br>不造成伤害 | 0.000000 / 1100.000000 | `(X=3.000000,Y=1.000000,Z=1.000000)` | 3.500000 | 18.000000 | 0.000000 |
+| **AcidSpit** | `BP_Ability_Projectile_C` | `1.125000` | **11.25**（`BP_Boss_SeaMonster_BackUp`）<br>**11.25**（`BP_Boss_SeaMonster_CombatLab`）<br>**11.25**（`BP_Boss_SeaMonster_L3Sewer`）<br>**11.25**（`BP_SeaMonster_Egg`） | 450.000000 / 3600.000000 | `(X=1.000000,Y=0.000000,Z=0.000000)` | 3.000000 | 7.000000 | 0.000000 |
+| **Headbutt** | `BP_Ability_Hitbox_C` | `2.250000` | **22.5**（`BP_Boss_SeaMonster_BackUp`）<br>**22.5**（`BP_Boss_SeaMonster_CombatLab`）<br>**22.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**22.5**（`BP_SeaMonster_Egg`） | 0.000000 / 240.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 2.700000 | 3.000000 | 0.000000 |
 
 每招的伤害类型 / 受击类型 / 击飞力 / CC 以及 DoT（`Damage.Duration` 与 `Damage.PerTickMultiplier`）也在同一行里，上面的表没全列 —— 在编辑器里展开那一行看。
 
@@ -2372,7 +2667,7 @@
 
 | 招式 | ability 类 | 伤害乘数 | **实际伤害** | 射程 Min/Max | `Modifier` | 持续 | 冷却 | 起手延迟 |
 |---|---|---|---|---|---|---|---|---|
-| **Gas Burst** | `BP_Ability_Area_C` | `0.350000` | **3.5**（`BP_Boss_SeaMonster_BackUp`）<br>**3.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**3.5**（`BP_SeaMonster_Egg`） | 0.000000 / 200.000000 | `(X=180.000000,Y=1.000000,Z=1.000000)` | 3.300000 | 6.000000 | 0.800000 |
+| **Gas Burst** | `BP_Ability_Area_C` | `0.350000` | **3.5**（`BP_Boss_SeaMonster_BackUp`）<br>**3.5**（`BP_Boss_SeaMonster_CombatLab`）<br>**3.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**3.5**（`BP_SeaMonster_Egg`） | 0.000000 / 200.000000 | `(X=180.000000,Y=1.000000,Z=1.000000)` | 3.300000 | 6.000000 | 0.800000 |
 
 每招的伤害类型 / 受击类型 / 击飞力 / CC 以及 DoT（`Damage.Duration` 与 `Damage.PerTickMultiplier`）也在同一行里，上面的表没全列 —— 在编辑器里展开那一行看。
 

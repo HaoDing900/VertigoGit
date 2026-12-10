@@ -7,11 +7,15 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Combat/VTGCombatPresentation.h"
+#include "Combat/VTGCombatStatics.h"
+#include "Combat/VTGEncounter.h"
 #include "Combat/VTGStateCue.h"
 #include "Engine/DataTable.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformTime.h"
@@ -294,4 +298,238 @@ static struct FVTGDodgeShotsDriver
         });
     }
 } GVTGDodgeShotsDriver;
+
+/** Run any console command N seconds from now. -ExecCmds runs before the level has loaded; this waits it out. */
+static FAutoConsoleCommand GVTGAfter(
+    TEXT("VTG.After"), TEXT("VTG.After <seconds> <command...>: run the command that many seconds from now (real time)."),
+    FConsoleCommandWithArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args)
+        {
+            if (Args.Num() < 2)
+                return;
+            const double Due = FPlatformTime::Seconds() + FCString::Atod(*Args[0]);
+            const FString Command = FString::Join(TArrayView<const FString>(Args).RightChop(1), TEXT(" "));
+            FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Due, Command](float)
+            {
+                if (FPlatformTime::Seconds() < Due)
+                    return true;
+                if (GEngine && GEngine->GameViewport && GEngine->GameViewport->GetWorld())
+                    GEngine->Exec(GEngine->GameViewport->GetWorld(), *Command);
+                return false;
+            }));
+        }));
+
+/** Make an enemy play a montage now (its notifies fire; the toolkit ability behind it does not run). */
+static FAutoConsoleCommandWithWorldAndArgs GVTGPlayMontage(
+    TEXT("VTG.PlayMontage"), TEXT("VTG.PlayMontage <class name part> <montage path>: the first such actor plays it"),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            if (Args.Num() < 2)
+                return;
+            FString Path = Args[1];
+            if (!Path.Contains(TEXT(".")))
+                Path += TEXT(".") + FPaths::GetBaseFilename(Path);
+            auto* Montage = LoadObject<UAnimMontage>(nullptr, *Path);
+            for (TActorIterator<ACharacter> It(World); It && Montage; ++It)
+                if (It->GetClass()->GetName().Contains(Args[0]))
+                {
+                    UE_LOG(LogTemp, Display, TEXT("[VTGPlayMontage] %s plays %s: %.2fs"), *It->GetName(), *Montage->GetName(), It->PlayAnimMontage(Montage));
+                    return;
+                }
+            UE_LOG(LogTemp, Warning, TEXT("[VTGPlayMontage] no montage %s or no actor '%s'"), *Path, *Args[0]);
+        }));
+
+/** Screenshot into Scripts/TrailPreview/shots/<name>.png (the engine's own 'shot' writes nothing in -game runs here). */
+static FAutoConsoleCommand GVTGShot(
+    TEXT("VTG.Shot"), TEXT("VTG.Shot <name>: screenshot into Scripts/TrailPreview/shots/<name>.png"),
+    FConsoleCommandWithArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args)
+        {
+            FScreenshotRequest::RequestScreenshot(
+                FPaths::ProjectDir() / FString::Printf(TEXT("Scripts/TrailPreview/shots/%s.png"), Args.IsEmpty() ? TEXT("shot") : *Args[0]), false, false);
+        }));
+
+/**
+ * Spawn an enemy on the floor in front of where the camera looks - spawned during play, so it comes out of the
+ * ground (UVTGSpawnEmergeComponent) the way summoned ones do. 'shots' screenshots it into Scripts/TrailPreview/emerge.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GVTGSummon(
+    TEXT("VTG.Summon"),
+    TEXT("VTG.Summon <Blueprint path, e.g. /Game/Characters/Monster/SeaMonsterBoss/BP_SeaMonster_Egg> [distance cm = 450] [angle=deg right of view] [shots]"),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            APawn* Pawn = UGameplayStatics::GetPlayerPawn(World, 0);
+            if (!Pawn || Args.IsEmpty())
+                return;
+            FString Path = Args[0];
+            if (!Path.Contains(TEXT(".")))
+                Path += TEXT(".") + FPaths::GetBaseFilename(Path) + TEXT("_C");
+            UClass* Class = LoadClass<AActor>(nullptr, *Path);
+            if (!Class)
+            {
+                UE_LOG(LogTemp, Warning, TEXT("[VTGSummon] no class %s"), *Path);
+                return;
+            }
+            const float Distance = Args.Num() > 1 && FCString::IsNumeric(*Args[1]) ? FCString::Atof(*Args[1]) : 450.f;
+            float Angle = 0.f; // degrees to the right of the view, so the player is not standing in front of it
+            for (const FString& Arg : Args)
+                if (Arg.StartsWith(TEXT("angle=")))
+                    Angle = FCString::Atof(*Arg.RightChop(6));
+            const FRotator View = Pawn->GetController() ? Pawn->GetController()->GetControlRotation() : Pawn->GetActorRotation();
+            const FVector Ahead = Pawn->GetActorLocation() + FRotator(0, View.Yaw + Angle, 0).Vector() * Distance;
+            FHitResult Ground;
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(VTGSummon), false, Pawn);
+            if (!World->LineTraceSingleByChannel(Ground, Ahead + FVector(0, 0, 200), Ahead - FVector(0, 0, 800), ECC_Visibility, Query))
+            {
+                UE_LOG(LogTemp, Warning, TEXT("[VTGSummon] no floor in front"));
+                return;
+            }
+            float Half = 100.f;
+            if (const auto* Character = Cast<ACharacter>(Class->GetDefaultObject()))
+                Half = Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 3.f;
+            FActorSpawnParameters Spawn;
+            Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+            AActor* Spawned = World->SpawnActor<AActor>(Class, Ground.ImpactPoint + FVector(0, 0, Half), FRotator(0, View.Yaw + 180.f, 0), Spawn);
+            UE_LOG(LogTemp, Display, TEXT("[VTGSummon] %s at %s"), *GetNameSafe(Spawned), *Ground.ImpactPoint.ToCompactString());
+            if (!Spawned || !Args.Contains(TEXT("shots")))
+                return;
+            const FString Name = FPaths::GetBaseFilename(Path).Replace(TEXT("_C"), TEXT(""));
+            const double Started = FPlatformTime::Seconds();
+            FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Started, Name, Shot = 0](float) mutable
+            {
+                static const double Times[] = {.05, .3, .6, .9, 1.2, 1.6, 2.2};
+                if (FPlatformTime::Seconds() - Started >= Times[Shot])
+                {
+                    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir() / FString::Printf(TEXT("Scripts/TrailPreview/emerge/%s_%d.png"), *Name, Shot), false, false);
+                    ++Shot;
+                }
+                return Shot < UE_ARRAY_COUNT(Times);
+            }));
+        }));
+
+/**
+ * Put the player in front of the first actor whose class name contains the text, facing it, then log the actor's
+ * InCombat (any component that has one) 3 s later. For checking that an enemy starts its fight when it sees you.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GVTGGoTo(
+    TEXT("VTG.GoTo"), TEXT("VTG.GoTo <class name part> [distance cm = 700]: stand in front of that actor, facing it; logs its InCombat 3 s later."),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            APawn* Pawn = UGameplayStatics::GetPlayerPawn(World, 0);
+            if (!Pawn || Args.IsEmpty())
+                return;
+            AActor* Target = nullptr;
+            for (TActorIterator<AActor> It(World); It && !Target; ++It)
+                if (*It != Pawn && It->GetClass()->GetName().Contains(Args[0]))
+                    Target = *It;
+            if (!Target)
+            {
+                UE_LOG(LogTemp, Warning, TEXT("[VTGGoTo] no actor of a class containing '%s'"), *Args[0]);
+                return;
+            }
+            const float Distance = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 700.f;
+            FVector At = Target->GetActorLocation() + Target->GetActorForwardVector().GetSafeNormal2D() * Distance;
+            At.Z += 100.f;
+            const FRotator Facing = (Target->GetActorLocation() - At).GetSafeNormal2D().Rotation();
+            Pawn->TeleportTo(At, Facing);
+            if (AController* C = Pawn->GetController())
+                C->SetControlRotation(Facing);
+            UE_LOG(LogTemp, Display, TEXT("[VTGGoTo] player at %s in front of %s (at %s)"), *At.ToCompactString(), *Target->GetName(), *Target->GetActorLocation().ToCompactString());
+            TWeakObjectPtr<AActor> Weak(Target);
+            const double Due = FPlatformTime::Seconds() + 3.0;
+            FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Due](float)
+            {
+                if (FPlatformTime::Seconds() < Due)
+                    return true;
+                if (AActor* A = Weak.Get())
+                    for (UActorComponent* Component : A->GetComponents())
+                        if (const auto* Flag = FindFProperty<FBoolProperty>(Component->GetClass(), TEXT("InCombat")))
+                            UE_LOG(LogTemp, Display, TEXT("[VTGGoTo] %s InCombat=%d hittable=%d"), *A->GetName(),
+                                   Flag->GetPropertyValue_InContainer(Component), A->CanBeDamaged());
+                return false;
+            }));
+        }));
+
+/**
+ * Try the seed on what is already in the map: every actor whose class name contains the part goes into a new
+ * Start Hidden encounter (they vanish), and VTG.Wake brings every waiting encounter's enemies out.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GVTGSeed(
+    TEXT("VTG.Seed"), TEXT("VTG.Seed <class name part>: hide those enemies in a new Start Hidden encounter (wake with VTG.Wake)"),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            if (Args.IsEmpty() || !World)
+                return;
+            TArray<TObjectPtr<AActor>> Found;
+            for (TActorIterator<APawn> It(World); It; ++It)
+                if (It->GetClass()->GetName().Contains(Args[0]) && UVTGCombatStatics::IsAlive(*It))
+                    Found.Add(*It);
+            auto* Seed = World->SpawnActorDeferred<AVTGEncounter>(AVTGEncounter::StaticClass(), FTransform::Identity, nullptr, nullptr,
+                                                                  ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+            Seed->Enemies = Found;
+            Seed->bStartHidden = true;
+            Seed->FinishSpawning(FTransform::Identity);
+            UE_LOG(LogTemp, Display, TEXT("[VTGSeed] %d '%s' asleep"), Found.Num(), *Args[0]);
+        }));
+
+/**
+ * Measure a hitbox while a move plays: every frame for N seconds, log where each component with that tag is
+ * relative to its actor (flat distance, angle off the actor's forward, height) and its traced radius, then the
+ * farthest it reached. For sizing a move's trigger range to what it can actually hit.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GVTGReach(
+    TEXT("VTG.Reach"), TEXT("VTG.Reach <class name part> <component tag> [seconds = 3]: log that hitbox's distance/angle/radius every frame"),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateLambda(
+        [](const TArray<FString>& Args, UWorld* World)
+        {
+            if (Args.Num() < 2 || !World)
+                return;
+            AActor* Target = nullptr;
+            for (TActorIterator<APawn> It(World); It && !Target; ++It)
+                if (It->GetClass()->GetName().Contains(Args[0]))
+                    Target = *It;
+            if (!Target)
+                return;
+            UE_LOG(LogTemp, Display, TEXT("[VTGReach] %s scale %s"), *Target->GetName(), *Target->GetActorScale3D().ToCompactString());
+            const double Until = FPlatformTime::Seconds() + (Args.Num() > 2 ? FCString::Atof(*Args[2]) : 3.f);
+            const double Started = FPlatformTime::Seconds();
+            TWeakObjectPtr<AActor> Weak(Target);
+            const FName Tag(*Args[1]);
+            FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Tag, Until, Started, Far = 0.f](float) mutable
+            {
+                AActor* A = Weak.Get();
+                if (!A || FPlatformTime::Seconds() > Until)
+                {
+                    UE_LOG(LogTemp, Display, TEXT("[VTGReach] farthest edge %.0f cm"), Far);
+                    return false;
+                }
+                FString Line;
+                for (UActorComponent* C : A->GetComponentsByTag(UPrimitiveComponent::StaticClass(), Tag))
+                {
+                    const auto* Shape = CastChecked<UPrimitiveComponent>(C);
+                    const FBoxSphereBounds B = Shape->CalcBounds(Shape->GetComponentTransform());
+                    const FVector Local = A->GetActorTransform().InverseTransformPositionNoScale(B.Origin);
+                    const float Flat = FVector2D(Local.X, Local.Y).Size();
+                    Far = FMath::Max(Far, Flat + float(B.SphereRadius));
+                    Line += FString::Printf(TEXT(" %s d%.0f a%.0f z%.0f r%.0f"), *C->GetName(), Flat,
+                                            FMath::RadiansToDegrees(FMath::Atan2(Local.Y, Local.X)), Local.Z, B.SphereRadius);
+                }
+                UE_LOG(LogTemp, Display, TEXT("[VTGReach] %.2f%s"), FPlatformTime::Seconds() - Started, *Line);
+                return true;
+            }));
+        }));
+
+static FAutoConsoleCommandWithWorld GVTGWake(
+    TEXT("VTG.Wake"), TEXT("VTG.Wake: every Start Hidden encounter still waiting brings its enemies out"),
+    FConsoleCommandWithWorldDelegate::CreateLambda(
+        [](UWorld* World)
+        {
+            for (TActorIterator<AVTGEncounter> It(World); It; ++It)
+                if (!It->IsAwake())
+                    It->WakeEnemies();
+        }));
 #endif

@@ -17,6 +17,8 @@ public class VertigoEditor : ModuleRules
         PrivateDependencyModuleNames.Add("ToolMenus");
         PrivateDependencyModuleNames.Add("WorkspaceMenuStructure");
         PrivateDependencyModuleNames.Add("GraphEditor");
+        PrivateDependencyModuleNames.Add("MessageLog");
+        PrivateDependencyModuleNames.Add("LevelEditor");
         PrivateDependencyModuleNames.Add("InventorySystemX");
         PrivateDependencyModuleNames.Add("NarrativeDialogueEditor");
         PrivateDependencyModuleNames.Add("NarrativeQuestEditor");

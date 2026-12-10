@@ -240,9 +240,9 @@ Event Hard Initiate
 
 <h3>整段不让手动存档：<code>Set Manual Save Blocked</code></h3>
 
-<p>有些段落没法从任意一刻重建 —— 典型是黑市小巷，它 <code>Destroy Actor</code> 很多，而<strong>被销毁的 actor 会进
-存档、读档时再销毁一次，hard initiate 还原不回来</strong>。与其把每个销毁都改成可逆，不如不让玩家在
-那段里存档。</p>
+<p>有些段落没法从任意一刻重建 —— 典型是黑市小巷，它 <code>Destroy Actor</code> 很多，而<strong>普通 <code>Destroy Actor</code>
+删掉的会进存档、读档时再删一次，hard initiate 还原不回来</strong>（改用 <code>Destroy Actor (No Save)</code> 就可以还原）。
+与其把每个销毁都改成可逆，不如不让玩家在那段里存档。</p>
 
 <pre><code>段落开始 → Set Manual Save Blocked (True)
 段落结束 → Set Manual Save Blocked (False)</code></pre>
@@ -267,6 +267,192 @@ Event Hard Initiate
 
 <p>日志过滤 <code>VTG LEVEL</code> 能看到每次开关；运行时也能在 BPLM 的 Details 里看 <code>b Manual Save Blocked</code>。</p>
 
+<h3>存档记的是「结果」，不是「事件」</h3>
+
+<table>
+
+<tr><th>会进存档</th><th>不会进存档</th></tr>
+
+<tr><td>BPLM 上你自己声明的变量（全部）</td><td>「某个事件发生过」这件事本身</td></tr>
+
+<tr><td>Sa 的位置</td><td>灯的颜色、collision 开没开、材质 / MPC 参数、actor 显隐和位置</td></tr>
+
+<tr><td>Narrative 的对话进度</td><td><code>Do Once</code> / <code>Gate</code> / <code>FlipFlop</code> 的状态</td></tr>
+
+<tr><td>销毁名单（<code>Destroy Actor (No Save)</code> 删的除外）</td><td></td></tr>
+
+</table>
+
+<p>所以只有一条规矩：<strong>事件造成的、看得见或碰得到的变化，都要能在 Hard Initiate 里由一个变量还原出来。</strong></p>
+
+<pre><code>对话 / 事件里：  门能开 = true → 灯变绿 → 打开 collision A
+Hard Initiate：  门能开? → 灯变绿 → 打开 collision A</code></pre>
+
+<p>对话改的是 BPLM 上的变量，变量会进存档，所以读档回来它是对的；灯和 collision 不进存档，
+得靠 Hard Initiate 按那个变量再设一次。</p>
+
+<p>手动存档不会采样当前世界：它<strong>整份复制最近一份自动存档</strong>（剧情检查点或战斗检查点），
+所以变量、位置、销毁名单永远是同一刻的。</p>
+
+<h3>只在这个 stage / sub-stage 里删：<code>Destroy Actor (No Save)</code></h3>
+
+<table>
+
+<tr><th>节点</th><th>进不进存档</th><th>读档后</th><th>用在</th></tr>
+
+<tr><td><code>Destroy Actor</code></td><td>进</td><td>永远不回来，<strong>哪怕读的是删之前的检查点</strong></td><td>打死的敌人、捡走的道具</td></tr>
+
+<tr><td><strong><code>Destroy Actor (No Save)</code></strong></td><td>不进</td><td>回来</td><td>只在这个 stage / sub-stage 里不要的东西</td></tr>
+
+</table>
+
+<p>是<strong>每次调用</strong>决定的，不是每个 actor：同一个 actor 可以在这里暂时删、在别处永久删。</p>
+
+<p>读档后它会回来，所以「读档后它该不该在」要由 Hard Initiate 决定：</p>
+
+<pre><code>事件里：       Destroy Actor (No Save)(箱子) → Set bHallBoxRemoved = true
+Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)</code></pre>
+
+<p>不加 Hard Initiate 那一步，读档后箱子会回来挡路——体检会用灰色提醒你。</p>
+
+<p>（底层是给 actor 加 <code>VTGNoSaveDestroy</code> tag 再删。也可以在关卡里直接给 actor 加这个 tag，
+那它<strong>每次</strong>被删都不进存档。）</p>
+
+<h3><code>Story Checkpoint</code> 放在演出<strong>之后</strong></h3>
+
+<p>自动存档不会在过场、对话、战斗里写，它会等到第一个安全的时刻。所以：</p>
+
+<pre><code>✗ Story Checkpoint("L3.Hall") → 播过场（过场里用普通 Destroy Actor 删箱子）
+   存档等过场结束才写：sub-stage 是过场之前，销毁名单和变量却是过场之后
+   读档 → 按 L3.Hall 重播过场 → 箱子已经没了
+
+✓ 播过场 → 过场结束 → Story Checkpoint("L3.AfterHall")</code></pre>
+
+<h3>Sub-stage 出生点：<code>VTG Sub-Stage Start</code></h3>
+
+<p>读档回到一个 sub-stage 时，Sa 该站哪 —— 不用再在还原链里手写 <code>Set Actor Location / Rotation</code>。</p>
+
+<ol>
+
+<li>Place Actors 里搜 <strong>VTG Sub-Stage Start</strong>，拖进关卡</li>
+
+<li>Details 里 <code>Sub Stage</code> 下拉选名字（名单从 Hard Initiate 的 sub-stage switch 里读）</li>
+
+<li>黄色胶囊 = Sa 站的位置，箭头 = 她和镜头朝哪</li>
+
+</ol>
+
+<table>
+
+<tr><th>什么时候生效</th><th>什么时候<strong>不</strong>动她</th></tr>
+
+<tr><td>读档，存档的 sub-stage 和它一样</td><td>正常进图、正常走到这个 sub-stage</td></tr>
+
+<tr><td>工具栏选了这个 sub-stage 再按 Play</td><td>战斗检查点复活（有自己的复活点）</td></tr>
+
+<tr><td></td><td>这个 sub-stage 没有出生点 → 留在存档时站的地方</td></tr>
+
+<tr><td></td><td><code>Enabled</code> 关掉（默认开）→ 当它不存在</td></tr>
+
+</table>
+
+<ul>
+
+<li>在 <strong>Hard Initiate 之前</strong>放好，所以 Hard Initiate 里看到的就是到位的 Sa</li>
+
+<li>游戏里看不见、没有碰撞</li>
+
+<li>同一个 sub-stage 摆了两个开着的 → 体检报红</li>
+
+</ul>
+
+<h3>工具栏：从哪个 stage / sub-stage 开始 Play</h3>
+
+<p>Play 按钮旁边两个下拉：</p>
+
+<table>
+
+<tr><th>下拉</th><th>选项</th><th>效果</th></tr>
+
+<tr><td><strong>Stage</strong></td><td>默认 / Hard Initiate 里 stage switch 的每个 case</td><td>这次 Play 用这个 stage。比 BPLM 上的 <code>TestStage</code> 优先</td></tr>
+
+<tr><td><strong>Sub</strong></td><td>Default / 这个 stage 下面的 sub-stage</td><td>当成读了这个检查点的档：<code>Did Enter From Load</code> = true，Sa 放到出生点</td></tr>
+
+<tr><td>Sub 里的「从编辑器镜头位置出生」</td><td>开 / 关</td><td>Sa 放到编辑器镜头正下方的地面上，朝向跟镜头。比出生点优先</td></tr>
+
+</table>
+
+<ul>
+
+<li>名单每次点开都现读 BPLM 的蓝图，加了 case 不用重启</li>
+
+<li>没有出生点的 sub-stage 后面会写「（没有出生点）」</li>
+
+<li>选择存在本机编辑器设置里、按地图分开记，<strong>不进地图文件、不会被提交</strong></li>
+
+<li><strong>只管 PIE 进的第一张图</strong>。Open Level 之后、读档之后就不管了（和 <code>TestStage</code> 一样）</li>
+
+<li>打包版本里这段代码不存在</li>
+
+</ul>
+
+<h3>关卡体检（按 Play 时自动跑）</h3>
+
+<p>上面这些规矩漏了都<strong>不会报编译错误</strong>，所以交给工具：每次按 Play，自动检查当前地图里每个 BPLM
+（连同它的父蓝图），结果放在 <strong>Message Log → VTG Level Health</strong>。每条后面有「跳到节点」。</p>
+
+<table>
+
+<tr><th>颜色</th><th>意思</th><th>查什么</th></tr>
+
+<tr><td>红（必须修）</td><td>一定错</td><td>sub-stage 的 Switch 没接 Default；Hard Initiate 里读 stage 的 Switch 没接 Default；检查点名字重复或为空（<code>Story Checkpoint</code> 和 <code>Save Flag Checkpoint</code> 一起算）；同一个 sub-stage 有两个开着的出生点</td></tr>
+
+<tr><td>黄（多半要修）</td><td>偶尔是故意的</td><td><code>Do Once</code> / <code>DoN</code> / <code>Gate</code> / <code>MultiGate</code> / <code>FlipFlop</code></td></tr>
+
+<tr><td>灰（去看一眼）</td><td>工具猜的，可能误报</td><td>事件里用普通 <code>Destroy Actor</code> 删东西（是不是该换成 No Save？）；事件里 <code>Destroy Actor (No Save)</code> 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到</td></tr>
+
+</table>
+
+<ul>
+
+<li><strong>只有红的会打扰你</strong>：自动弹出 Message Log，屏幕上出一行红字。黄和灰只在 Message Log 里</li>
+
+<li><strong>消音</strong>：看过一条、确认没问题，就在那个节点上右键加注释，写 <code>VTG:OK</code>（大小写都行），以后不再报</li>
+
+<li>灰色那条只看同一个 BPLM 里的 Hard Initiate 和 BeginPlay（顺着调用进自己的函数和自定义事件）。</li>
+
+</ul>
+
+<p>  对话资产里改的东西它看不到</p>
+
+<ul>
+
+<li>针对玩家的移动 / collision 不报（Sa 的位置本来就进存档）</li>
+
+<li>不按 Play 也能跑：控制台 <code>VTG.LevelHealth</code></li>
+
+<li>出生点那几条后面是「选中」，点了在关卡里选中它、镜头飞过去</li>
+
+</ul>
+
+<h3>事件分档：大 / 中 / 小</h3>
+
+<p>BPLM 里事件多了分不清主次：在 Custom Event 上右键 → <strong>Event Tier</strong>。</p>
+
+<table>
+
+<tr><th>档</th><th>样子</th></tr>
+
+<tr><td>大</td><td>金色标题 + 右上角大金点</td></tr>
+
+<tr><td>中</td><td>右上角银点</td></tr>
+
+<tr><td>小（默认）</td><td>不变</td></tr>
+
+</table>
+
+<p>只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。</p>
+
 <h3>怎么确认它在工作</h3>
 
 <p>日志过滤 <code>VTG LEVEL</code>，两行里都有 <code>subStage=</code>：</p>
@@ -285,7 +471,10 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 
 <p>和 hard initiate 同一条命令：<code>-run=VTGAlleyRepair -HardInitiate</code>。
 覆盖：默认是 None、没有协调器也照样记下、空名字被拒且不擦掉已有值、进得了进度快照、
-读档后在 hard initiate 跑之前就位、老存档读出 None。</p>
+读档后在 hard initiate 跑之前就位、老存档读出 None。
+出生点：读档到 sub-stage 时 Sa 和镜头朝向到位；正常进图、战斗检查点、没有出生点、出生点关掉时都不动她
+（打印 <code>SUB-STAGE START PASS</code>）。
+工具栏的下拉和事件分档是编辑器界面，没有无头回归，要在编辑器里点一下看。</p>
 
 <hr />
 
@@ -306,6 +495,14 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 <tr><td><code>-run=VTGBPLMInitiate -Dump</code></td><td>把每个 BPLM 的整张 event graph 按 exec 链打出来，只读</td></tr>
 
 <tr><td><code>-run=VTGBPLMInitiate -Apply</code></td><td>把还没转的 BPLM 转成范本形状；已经转过的只补 Default 警告</td></tr>
+
+<tr><td><code>-run=VTGLevelHealth</code></td><td>关卡体检，扫 <code>In_Level</code> 下所有 BPLM（只看蓝图，不知道 actor 有没有 tag）</td></tr>
+
+<tr><td><code>-run=VTGLevelHealth -Map=&lt;地图路径&gt;</code></td><td>体检某张图里摆着的 BPLM，actor 引用会解析到实际的 actor；另外打印 <code>STAGE TREE</code>（工具栏下拉会列出的东西）和出生点检查</td></tr>
+
+<tr><td><code>-run=VTGLevelHealth -SelfTest</code></td><td>体检的回归，打印 <code>LEVEL HEALTH TESTS PASSED</code> 和 <code>SUB-STAGE START TESTS PASSED</code></td></tr>
+
+<tr><td><code>-run=VTGAlleyRepair -SaveGateOnly</code></td><td>存档门禁 + 销毁记录回归（含 <code>Destroy Actor (No Save)</code>）</td></tr>
 
 </table>
 
@@ -394,11 +591,12 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 <p>L2 的真实入口是酒吧的对话资产 <code>L2_Bar_NPC</code>，里面是
 <code>Open Level with Stage(L2_StreetOutsideBar, Stage_BarStreet_L2)</code>。</p>
 
-<p>PIE 直接进图想要 stage，用 BPLM 上的 <code>bOverrideStageForTesting</code> + <code>TestStage</code>。
-它<strong>只在 PIE、且没人显式传过 stage 时</strong>生效，不可能影响正常流程或打包版本。</p>
+<p>PIE 直接进图想要 stage，用 Play 旁边的 <strong>Stage 下拉</strong>（见上面「工具栏」）。BPLM 上的
+<code>bOverrideStageForTesting</code> + <code>TestStage</code> 还在，下拉选了就以下拉为准。
+两者都<strong>只在 PIE、且没人显式传过 stage 时</strong>生效，不可能影响正常流程或打包版本。</p>
 
 <blockquote>
-<p><strong>PIE 里存的档不要当数据用。</strong> <code>TestStage</code> 不写 <code>GI-&gt;CurrentStage</code>，所以 <code>Meta.Stage</code> 存下来还是
+<p><strong>PIE 里存的档不要当数据用。</strong> 下拉和 <code>TestStage</code> 都不写 <code>GI-&gt;CurrentStage</code>，所以 <code>Meta.Stage</code> 存下来还是
 None；而且读档会无条件把 <code>bHasExplicitStage</code> 设成 true，从那一刻起 <code>TestStage</code> 覆盖就失效了。
 <strong>验证存读请走正常流程。</strong></p>
 </blockquote>
