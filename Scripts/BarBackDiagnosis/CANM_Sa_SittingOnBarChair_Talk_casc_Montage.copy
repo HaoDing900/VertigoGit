@@ -1,0 +1,22 @@
+Begin Object Class=/Script/Engine.AnimMontage Name="CANM_Sa_SittingOnBarChair_Talk_casc_Montage" ExportPath="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc_Montage.CANM_Sa_SittingOnBarChair_Talk_casc_Montage'"
+   Begin Object Class=/Script/Engine.AnimDataModel Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc_Montage.CANM_Sa_SittingOnBarChair_Talk_casc_Montage:AnimDataModel'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfo Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc_Montage.CANM_Sa_SittingOnBarChair_Talk_casc_Montage:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc_Montage.CANM_Sa_SittingOnBarChair_Talk_casc_Montage:AnimDataModel'"
+      NumberOfFrames=220000
+      NumberOfKeys=220001
+   End Object
+   Begin Object Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc_Montage.CANM_Sa_SittingOnBarChair_Talk_casc_Montage:SceneThumbnailInfo_0'"
+   End Object
+   CompositeSections(0)=(SectionName="Default",LinkedMontage="/Script/Engine.AnimMontage'CANM_Sa_SittingOnBarChair_Talk_casc_Montage'",SegmentIndex=0,SegmentLength=3.666667,LinkedSequence="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc.CANM_Sa_SittingOnBarChair_Talk_casc'")
+   SlotAnimTracks(0)=(AnimTrack=(AnimSegments=((AnimReference="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/Sa/CANM_Sa_SittingOnBarChair_Talk_casc.CANM_Sa_SittingOnBarChair_Talk_casc'",CachedPlayLength=3.666667,AnimEndTime=3.666667))))
+   bEnableAutoBlendOut=False
+   CommonTargetFrameRate=(Numerator=30)
+   SequenceLength=3.666667
+   bLoop=True
+   AnimNotifyTracks(0)=(TrackName="1",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000))
+   DataModelInterface=AnimDataModel'CANM_Sa_SittingOnBarChair_Talk_casc_Montage:AnimDataModel'
+   Skeleton="/Script/Engine.Skeleton'/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton'"
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfo'SceneThumbnailInfo_0'"
+End Object

@@ -1,0 +1,126 @@
+Begin Object Class=/Script/Engine.Blueprint Name="BPI_CineAnmInterface" ExportPath="/Script/Engine.Blueprint'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface'"
+   Begin Object Class=/Script/Engine.EdGraph Name="SetBaseIdle" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="SetIsCutscene" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="SetHeadLookTarget" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfo Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="SetBaseIdle_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle_MERGED'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle_MERGED.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="SetIsCutscene_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene_MERGED'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene_MERGED.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="SetHeadLookTarget_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget_MERGED'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget_MERGED.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Name="SetBaseIdle" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetBaseIdle")
+         bIsEditable=True
+         NodeGuid=F4FF66F541B11FBBC1381686FA4FD187
+         CustomProperties Pin (PinId=3B606B5042D1D9C984D0B697A508A074,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=E5A07E2C49170D6BD20B04A7CE97CD9F,PinName="NewIdle",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequence'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="NewIdle",PinType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequence'"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle.K2Node_FunctionEntry_0'"
+      GraphGuid=6F3C3546412408B9C5C32AB438ACACA3
+   End Object
+   Begin Object Name="SetIsCutscene" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetIsCutscene")
+         bIsEditable=True
+         NodeGuid=5C5FE3CA4F5F2E60846E81864BB61FF3
+         CustomProperties Pin (PinId=3C405B6846C99A035958B3A50C75962D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=AB4A75734D3977D71C2FDC85DA82CF0B,PinName="IsCutscene",Direction="EGPD_Output",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="IsCutscene",PinType=(PinCategory="bool"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene.K2Node_FunctionEntry_0'"
+      GraphGuid=03AE67694CC68323C8CD5AB357AC6346
+   End Object
+   Begin Object Name="SetHeadLookTarget" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetHeadLookTarget")
+         bIsEditable=True
+         NodeGuid=D4E25D6042600294C92E8CA42AEEC344
+         CustomProperties Pin (PinId=95A2894A42FD7A183E664082A8057D2E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=7922B8FE41AF0BA825CB2CB8D7C7179A,PinName="LookTarget",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="LookTarget",PinType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget.K2Node_FunctionEntry_0'"
+      GraphGuid=5BE6F03F49F925CE0422A5841ABDEAF0
+   End Object
+   Begin Object Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Name="SetBaseIdle_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle_MERGED'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle_MERGED.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetBaseIdle")
+         bIsEditable=True
+         NodeGuid=F4FF66F541B11FBBC1381686FA4FD187
+         CustomProperties Pin (PinId=3B606B5042D1D9C984D0B697A508A074,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=E5A07E2C49170D6BD20B04A7CE97CD9F,PinName="NewIdle",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequence'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="NewIdle",PinType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.AnimSequence'"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle_MERGED.K2Node_FunctionEntry_0'"
+      GraphGuid=6F3C3546412408B9C5C32AB438ACACA3
+   End Object
+   Begin Object Name="SetIsCutscene_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene_MERGED'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene_MERGED.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetIsCutscene")
+         bIsEditable=True
+         NodeGuid=5C5FE3CA4F5F2E60846E81864BB61FF3
+         CustomProperties Pin (PinId=3C405B6846C99A035958B3A50C75962D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=AB4A75734D3977D71C2FDC85DA82CF0B,PinName="IsCutscene",Direction="EGPD_Output",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="IsCutscene",PinType=(PinCategory="bool"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene_MERGED.K2Node_FunctionEntry_0'"
+      GraphGuid=03AE67694CC68323C8CD5AB357AC6346
+   End Object
+   Begin Object Name="SetHeadLookTarget_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget_MERGED'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget_MERGED.K2Node_FunctionEntry_0'"
+         ExtraFlags=201457664
+         FunctionReference=(MemberName="SetHeadLookTarget")
+         bIsEditable=True
+         NodeGuid=D4E25D6042600294C92E8CA42AEEC344
+         CustomProperties Pin (PinId=95A2894A42FD7A183E664082A8057D2E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=7922B8FE41AF0BA825CB2CB8D7C7179A,PinName="LookTarget",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="LookTarget",PinType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'"),DesiredPinDirection=EGPD_Output)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget_MERGED.K2Node_FunctionEntry_0'"
+      GraphGuid=5BE6F03F49F925CE0422A5841ABDEAF0
+   End Object
+   ParentClass="/Script/CoreUObject.Class'/Script/CoreUObject.Interface'"
+   BlueprintType=BPTYPE_Interface
+   BlueprintSystemVersion=2
+   FunctionGraphs(0)="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetBaseIdle'"
+   FunctionGraphs(1)="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetIsCutscene'"
+   FunctionGraphs(2)="/Script/Engine.EdGraph'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget'"
+   CategorySorting(0)=""
+   LastEditedDocuments(0)=(EditedObjectPath="/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SetHeadLookTarget",SavedViewOffset=(X=-450.953247,Y=-431.124969),SavedZoomAmount=1.000000)
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfo'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface:SceneThumbnailInfo_0'"
+   GeneratedClass="/Script/Engine.BlueprintGeneratedClass'/Game/Characters/BPI_CineAnmInterface.BPI_CineAnmInterface_C'"
+   bLegacyNeedToPurgeSkelRefs=False
+   BlueprintGuid=677DE8EB44AA703A2BA8F7B3CF582C94
+End Object

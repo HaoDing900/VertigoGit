@@ -1,0 +1,27 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MM_Bowerbird_Jacket" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Characters/BowerBird/MM_Bowerbird_Jacket.MM_Bowerbird_Jacket'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MM_Bowerbird_JacketEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Characters/BowerBird/MM_Bowerbird_Jacket.MM_Bowerbird_Jacket:MM_Bowerbird_JacketEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Characters/BowerBird/MM_Bowerbird_Jacket.MM_Bowerbird_Jacket:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MM_Bowerbird_JacketEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Characters/BowerBird/MM_Bowerbird_Jacket.MM_Bowerbird_Jacket:MM_Bowerbird_JacketEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Characters/BowerBird/MM_Bowerbird_Jacket.MM_Bowerbird_Jacket:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=BED378F54DF750E64E46A79DA4188ACE
+   Parent="/Script/Engine.Material'/Game/Characters/VTGCharacterShader/MM_VTGChara_RimLightShadowMap.MM_VTGChara_RimLightShadowMap'"
+   bHasStaticPermutationResource=True
+   ScalarParameterValues(0)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="PBR Mask"),ParameterValue="/Script/Engine.Texture2D'/Game/Resource/PureWhite.PureWhite'",ExpressionGUID=5CFBFD6B418B803EA4B55A8273BC9A42)
+   TextureParameterValues(1)=(ParameterInfo=(Name="Base Colour"),ParameterValue="/Script/Engine.Texture2D'/Game/Characters/BowerBird/Texture/BB_Bomber2_Base_color.BB_Bomber2_Base_color'",ExpressionGUID=D9A80C0F4171792CFCCF33B41176182D)
+   TextureParameterValues(2)=(ParameterInfo=(Name="Normal"),ParameterValue="/Script/Engine.Texture2D'/Game/Characters/BowerBird/Texture/Bomber_Normal.Bomber_Normal'",ExpressionGUID=03A0921D41D195BB41DE6DBA373222DD)
+   TextureParameterValues(3)=(ParameterInfo=(Name="Shine Map B/W (Metallic)"),ParameterValue="/Script/Engine.Texture2D'/Game/Cyberpunk_Gigapack/Textures/BuildingTrim/T_BuildingConcrete01_B.T_BuildingConcrete01_B'",ExpressionGUID=3EA1DE1248A77C55F92B3FA92BCDBF98)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Masked,OpacityMaskClipValue=0.333300)
+   StaticParametersRuntime=(StaticSwitchParameters=((Value=True,ParameterInfo=(Name="CustomMetallic?"),bOverride=True,ExpressionGUID=FEC803CF46129BF35FD8C9B57EC4C170),(Value=True,ParameterInfo=(Name="CustomRoughness?"),bOverride=True,ExpressionGUID=D69FFED54912270A7431889A43CA5926),(Value=True,ParameterInfo=(Name="Invert PBRMask?(ForEmi)"),bOverride=True,ExpressionGUID=48AF865540953C1BF1CC76AC2DD8DACA),(Value=True,ParameterInfo=(Name="RimLight?"),bOverride=True,ExpressionGUID=688223BC435CDA4AA7AE0F8BF5456E84),(Value=True,ParameterInfo=(Name="Use Normal Map?"),bOverride=True,ExpressionGUID=8F3B683F4C726D34CF5F51A4771A5D12),(Value=True,ParameterInfo=(Name="Use PBR?(Emi"),bOverride=True,ExpressionGUID=3A1216C8469BA1C043F54CAD2E97CF54),(Value=True,ParameterInfo=(Name="Use PBR?(Rough/Metallic)"),bOverride=True,ExpressionGUID=C7BF734B4A64B7C1AC2D8CBC21BE1E47)))
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MM_Bowerbird_JacketEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="BB_Bomber2_Base_color",TextureReference="/Game/Characters/BowerBird/Texture/BB_Bomber2_Base_color.BB_Bomber2_Base_color")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="Bomber_Normal",TextureReference="/Game/Characters/BowerBird/Texture/Bomber_Normal.Bomber_Normal")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_BuildingConcrete01_B",TextureReference="/Game/Cyberpunk_Gigapack/Textures/BuildingTrim/T_BuildingConcrete01_B.T_BuildingConcrete01_B")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=FD70AD59486FFED922217891FDC609C4
+End Object

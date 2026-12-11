@@ -1,0 +1,44 @@
+Using bundled DotNet SDK version: 6.0.302
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" VertigoEditor Win64 Development "-Project=G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Hao\AppData\Local\UnrealBuildTool\Log.txt
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+Invalidating makefile for VertigoEditor (working set of source files changed)
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Total of 0 written
+Reflection code generated for VertigoEditor in 0.9312308 seconds
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGLevelManagerBase.cpp, VTGSaveCoordinator.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VTGBlackMarketCombatCommandlet.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+------ Building 13 action(s) started ------
+[1/13] Compile [x64] Module.Vertigo.4.cpp
+[2/13] Compile [x64] VTGLevelManagerBase.cpp
+[3/13] Compile [x64] VTGL2FightRepairCommandlet.cpp
+[4/13] Compile [x64] VTGBlackMarketCombatCommandlet.cpp
+[5/13] Compile [x64] VTGHUDUnificationCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGHUDUnificationCommandlet.cpp(106): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[6/13] Compile [x64] VTGSaveCoordinator.cpp
+[7/13] Compile [x64] VTGAlleyRepairCommandlet.cpp
+[8/13] Link [x64] UnrealEditor-VertigoEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.exp
+[9/13] Compile [x64] Module.Vertigo.6.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(27): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(38): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[10/13] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[11/13] Link [x64] UnrealEditor-Vertigo.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+[12/13] Link [x64] UnrealEditor-VertigoEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+[13/13] WriteMetadata VertigoEditor.target
+Total time in Parallel executor: 10.85 seconds
+Total execution time: 13.49 seconds

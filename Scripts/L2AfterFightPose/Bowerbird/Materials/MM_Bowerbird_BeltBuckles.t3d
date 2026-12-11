@@ -1,0 +1,27 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MM_Bowerbird_BeltBuckles" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Characters/BowerBird/MM_Bowerbird_BeltBuckles.MM_Bowerbird_BeltBuckles'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MM_Bowerbird_BeltBucklesEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Characters/BowerBird/MM_Bowerbird_BeltBuckles.MM_Bowerbird_BeltBuckles:MM_Bowerbird_BeltBucklesEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Characters/BowerBird/MM_Bowerbird_BeltBuckles.MM_Bowerbird_BeltBuckles:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MM_Bowerbird_BeltBucklesEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Characters/BowerBird/MM_Bowerbird_BeltBuckles.MM_Bowerbird_BeltBuckles:MM_Bowerbird_BeltBucklesEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Characters/BowerBird/MM_Bowerbird_BeltBuckles.MM_Bowerbird_BeltBuckles:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=6538175242543E9ED707548DFEB334B3
+   Parent="/Script/Engine.Material'/Game/Characters/VTGCharacterShader/MM_VTGChara_RimLightShadowMap.MM_VTGChara_RimLightShadowMap'"
+   bHasStaticPermutationResource=True
+   ScalarParameterValues(0)=(ParameterInfo=(Name="Rim Light_Intensity"),ParameterValue=2.000000,ExpressionGUID=4835CE7F4561354283CF92B578B7BE26)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="PBR Mask"),ParameterValue="/Script/Engine.Texture2D'/Game/Resource/PureWhite.PureWhite'",ExpressionGUID=5CFBFD6B418B803EA4B55A8273BC9A42)
+   TextureParameterValues(1)=(ParameterInfo=(Name="Base Colour"),ParameterValue="/Script/Engine.Texture2D'/Game/Characters/BowerBird/Texture/BB_BeltsNBuckels_Base_color.BB_BeltsNBuckels_Base_color'",ExpressionGUID=D9A80C0F4171792CFCCF33B41176182D)
+   TextureParameterValues(2)=(ParameterInfo=(Name="Shine Map B/W (Metallic)"),ParameterValue="/Script/Engine.Texture2D'/Game/Characters/BowerBird/Texture/BB_BeltsNBuckels_Metallic.BB_BeltsNBuckels_Metallic'",ExpressionGUID=3EA1DE1248A77C55F92B3FA92BCDBF98)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Masked,OpacityMaskClipValue=0.333300)
+   StaticParametersRuntime=(StaticSwitchParameters=((Value=True,ParameterInfo=(Name="CustomMetallic?"),bOverride=True,ExpressionGUID=FEC803CF46129BF35FD8C9B57EC4C170),(Value=True,ParameterInfo=(Name="RimLight?"),bOverride=True,ExpressionGUID=688223BC435CDA4AA7AE0F8BF5456E84),(Value=True,ParameterInfo=(Name="Use PBR?(Emi"),bOverride=True,ExpressionGUID=3A1216C8469BA1C043F54CAD2E97CF54)))
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MM_Bowerbird_BeltBucklesEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="BB_BeltsNBuckels_Base_color",TextureReference="/Game/Characters/BowerBird/Texture/BB_BeltsNBuckels_Base_color.BB_BeltsNBuckels_Base_color")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="BB_BeltsNBuckels_Metallic",TextureReference="/Game/Characters/BowerBird/Texture/BB_BeltsNBuckels_Metallic.BB_BeltsNBuckels_Metallic")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="White",TextureReference="/Bridge/MSPresets/MSTextures/White.White")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=5B4967C9484A0F7BE4E20489BFADD8C7
+End Object

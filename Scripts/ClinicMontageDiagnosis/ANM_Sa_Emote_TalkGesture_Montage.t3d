@@ -1,0 +1,16 @@
+Begin Object Class=/Script/Engine.AnimMontage Name="ANM_Sa_Emote_TalkGesture_Montage" ExportPath="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/EmoteNGestures/ANM_Sa_Emote_TalkGesture_Montage.ANM_Sa_Emote_TalkGesture_Montage'"
+   Begin Object Class=/Script/Engine.AnimDataModel Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Sa/Anm/EmoteNGestures/ANM_Sa_Emote_TalkGesture_Montage.ANM_Sa_Emote_TalkGesture_Montage:AnimDataModel'"
+   End Object
+   Begin Object Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Sa/Anm/EmoteNGestures/ANM_Sa_Emote_TalkGesture_Montage.ANM_Sa_Emote_TalkGesture_Montage:AnimDataModel'"
+      NumberOfFrames=38000
+      NumberOfKeys=38001
+   End Object
+   CompositeSections(0)=(SectionName="Default",LinkedMontage="/Script/Engine.AnimMontage'ANM_Sa_Emote_TalkGesture_Montage'",SegmentIndex=0,SegmentLength=0.633333,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/EmoteNGestures/ANM_Sa_Emote_TalkGesture.ANM_Sa_Emote_TalkGesture'")
+   SlotAnimTracks(0)=(SlotName="UpperWithFacial",AnimTrack=(AnimSegments=((AnimReference="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/EmoteNGestures/ANM_Sa_Emote_TalkGesture.ANM_Sa_Emote_TalkGesture'",CachedPlayLength=0.633333,AnimEndTime=0.633333))))
+   CommonTargetFrameRate=(Numerator=30)
+   SequenceLength=0.633333
+   RateScale=0.500000
+   AnimNotifyTracks(0)=(TrackName="1",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000))
+   DataModelInterface=AnimDataModel'ANM_Sa_Emote_TalkGesture_Montage:AnimDataModel'
+   Skeleton="/Script/Engine.Skeleton'/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton'"
+End Object

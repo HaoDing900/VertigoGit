@@ -1,0 +1,70 @@
+Begin Object Class=/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C Name="BP_FightingAreaCollision_C_1" ExportPath="/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1'"
+   Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.DefaultSceneRoot'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Box" Archetype="/Script/Engine.BoxComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:Box_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box'"
+   End Object
+   Begin Object Class=/Script/Engine.ChildActorComponent Name="B_SquareZoneRed_Decal" Archetype="/Script/Engine.ChildActorComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:B_SquareZoneRed_Decal_GEN_VARIABLE'" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.B_SquareZoneRed_Decal'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Box1" Archetype="/Script/Engine.BoxComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:Box1_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box1'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Box2" Archetype="/Script/Engine.BoxComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:Box2_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box2'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Box3" Archetype="/Script/Engine.BoxComponent'/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision.BP_FightingAreaCollision_C:Box3_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box3'"
+   End Object
+   Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.DefaultSceneRoot'"
+      RelativeLocation=(X=-352.794100,Y=2140.897591,Z=158.314511)
+      RelativeScale3D=(X=0.912754,Y=0.959524,Z=0.959524)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Box" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="DefaultSceneRoot"
+      RelativeLocation=(X=-13.909649,Y=-666.245042,Z=250.000001)
+      RelativeScale3D=(X=22.284103,Y=1.000000,Z=11.435830)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="B_SquareZoneRed_Decal" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.B_SquareZoneRed_Decal'"
+      AttachParent="DefaultSceneRoot"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Box1" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box1'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="DefaultSceneRoot"
+      RelativeLocation=(X=-651.774954,Y=-0.000022,Z=167.858120)
+      RelativeScale3D=(X=0.242302,Y=20.210110,Z=6.705059)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Box2" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box2'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="DefaultSceneRoot"
+      RelativeLocation=(X=666.378123,Y=-0.000002,Z=212.536326)
+      RelativeScale3D=(X=0.565291,Y=20.736504,Z=8.539865)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Box3" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_C_1.Box3'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="DefaultSceneRoot"
+      RelativeLocation=(X=-0.000002,Y=123.364020,Z=559.292345)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Box3="Box3"
+   Box2="Box2"
+   Box1="Box1"
+   B_SquareZoneRed_Decal="B_SquareZoneRed_Decal"
+   Box="Box"
+   DefaultSceneRoot="DefaultSceneRoot"
+   RootComponent="DefaultSceneRoot"
+   ActorLabel="BP_FightingAreaCollision"
+End Object

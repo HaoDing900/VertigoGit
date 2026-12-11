@@ -1,0 +1,125 @@
+Log started at 10/17/2026 19:05:22 (2026-10-18T00:05:22Z)
+No config file at C:\Users\Hao\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\Hao\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Log file: G:\Epic\Unreal projects\VertigoGit\Scripts\SewerFollowup\build.log
+
+Setting temp directory to 'C:\Users\Hao\AppData\Local\Temp\UnrealBuildTool\bfefd05e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.16299.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.16299.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.00000.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.16299.0, Version_AutoSdk=10.0.18362.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+Command line: G:\Epic\UE_5.3\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll VertigoEditor Win64 Development "-Project=G:/Epic/Unreal projects/VertigoGit/Vertigo.uproject" -WaitMutex "-Log=G:/Epic/Unreal projects/VertigoGit/Scripts/SewerFollowup/build.log"
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+UnrealHeaderTool needs to run because SavedTimestamp is older than HeaderFileTimestamp (G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h) for module Vertigo
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+Total of 2 written
+Reflection code generated for VertigoEditor in 0.9263249 seconds
+Module.Vertigo.1.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 19:03:03
+VTGSewerAcidPolishCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:07
+VTGSewerAttackBalanceCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:02
+VTGLevelManagerBase.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:02
+VTGStoryCombatLockCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:55
+VTGSewerBossRefinementCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:05
+VTGSewerFollowupCommandlet.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGSewerFollowupCommandlet.cpp is newer than the last execution of the action: 10/17/2026 19:05:19 vs 10/17/2026 19:03:04
+VTGCombatPolishCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:10
+VTGHUDUnificationCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:09
+VTGSewerGasLifetimeCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 19:03:05
+VTGCombatPolishPreview.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:03
+VTGCombatPolishTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:08
+VTGSewerEncounterComponent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:07:59
+VTGSmokeHazard.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\Combat\VTGSmokeHazard.cpp is newer than the last execution of the action: 10/17/2026 19:04:56 vs 10/17/2026 19:03:04
+VTGStoryCombatLock.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:07:59
+VTGSewerBossSyncCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:04
+Module.Vertigo.5.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:06
+VTGActionHUDCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:08:05
+VTGCombatComponent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGCombatPresentation.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 14:07:59
+VTGCombatPresentation.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\Combat\VTGCombatPresentation.cpp is newer than the last execution of the action: 10/17/2026 19:05:19 vs 10/17/2026 19:03:04
+Module.Vertigo.4.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Public\Combat\VTGSmokeHazard.h is newer than the last execution of the action: 10/17/2026 19:05:18 vs 10/17/2026 19:03:04
+UnrealEditor-Vertigo.lib: Prerequisite Module.Vertigo.1.cpp is produced by outdated action.
+UnrealEditor-Vertigo.dll: Prerequisite Module.Vertigo.1.cpp is produced by outdated action.
+UnrealEditor-VertigoEditor.lib: Prerequisite VTGActionHUDCommandlet.cpp is produced by outdated action.
+UnrealEditor-VertigoEditor.dll: Prerequisite VTGActionHUDCommandlet.cpp is produced by outdated action.
+VertigoEditor.target: Prerequisite UnrealEditor-Vertigo.dll is produced by outdated action.
+Checking for live coding mutex: Global\LiveCoding_G++Epic+UE_5.3+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Binaries\Win64\UnrealEditor-Vertigo.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Binaries\Win64\UnrealEditor-VertigoEditor.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGLevelManagerBase.cpp, VTGCombatComponent.cpp, VTGCombatPresentation.cpp, VTGCombatPresentationPreview.cpp, VTGSewerBossPresentation.cpp, VTGSewerEncounterComponent.cpp, VTGSmokeHazard.cpp, VTGStoryCombatLock.cpp, VTGLoadingBlackoutPreview.cpp, VTGMediaLoadingPageSystem.cpp, VTGDisplayLocalizationLibrary.cpp, VTGHintLayer.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VertigoEditor.cpp, VTGAssetDisplayLocalizationDetails.cpp, VTGAssetDisplayLocalizationTests.cpp, VTGBPLMRatesCommandlet.cpp, VTGCombatPolishPreview.cpp, VTGDisplayLocalizationCommandlet.cpp, VTGJawMovementCommandlet.cpp, VTGLoadingTransitionTests.cpp, VTGManualLocalization.cpp, VTGNPCJawMovement.cpp, VTGSewerAcidPolishCommandlet.cpp, VTGSewerAttackBalanceCommandlet.cpp, VTGSewerBossSyncCommandlet.cpp, VTGSewerEncounterCommandlet.cpp, VTGSewerFollowupCommandlet.cpp, VTGSewerGasLifetimeCommandlet.cpp, VTGStoryCombatLockCommandlet.cpp
+[Adaptive Build] Excluded from Narrative unity file: AnimNode_NarrativeJaw.cpp, Dialogue.cpp, DialogueJaw.cpp, DialogueSM.cpp, NarrativeJawComponent.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Adding event matcher: CompileEventMatcher
+Adding event matcher: LinkEventMatcher
+Adding event matcher: MicrosoftEventMatcher
+Adding event matcher: XoreaxEventMatcher
+------ Building 26 action(s) started ------
+[1/26] Compile [x64] VTGSewerEncounterComponent.cpp
+[2/26] Compile [x64] VTGStoryCombatLock.cpp
+[3/26] Compile [x64] Module.Vertigo.1.cpp
+[4/26] Compile [x64] VTGLevelManagerBase.cpp
+[5/26] Compile [x64] VTGCombatComponent.cpp
+[6/26] Compile [x64] Module.Vertigo.4.cpp
+[7/26] Compile [x64] VTGSewerAttackBalanceCommandlet.cpp
+[8/26] Compile [x64] VTGCombatPresentation.cpp
+[9/26] Compile [x64] VTGSmokeHazard.cpp
+[10/26] Compile [x64] VTGSewerFollowupCommandlet.cpp
+[11/26] Compile [x64] VTGCombatPolishPreview.cpp
+[12/26] Compile [x64] VTGHUDUnificationCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGHUDUnificationCommandlet.cpp(106): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[13/26] Compile [x64] VTGCombatPolishCommandlet.cpp
+[14/26] Compile [x64] VTGStoryCombatLockCommandlet.cpp
+[15/26] Compile [x64] VTGCombatPolishTests.cpp
+[16/26] Compile [x64] VTGSewerBossSyncCommandlet.cpp
+[17/26] Compile [x64] VTGActionHUDCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGActionHUDCommandlet.cpp(95): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[18/26] Compile [x64] VTGSewerBossRefinementCommandlet.cpp
+[19/26] Compile [x64] Module.Vertigo.5.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(27): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(38): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[20/26] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[21/26] Link [x64] UnrealEditor-Vertigo.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+[22/26] Compile [x64] VTGSewerGasLifetimeCommandlet.cpp
+[23/26] Compile [x64] VTGSewerAcidPolishCommandlet.cpp
+[24/26] Link [x64] UnrealEditor-VertigoEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.exp
+[25/26] Link [x64] UnrealEditor-VertigoEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+[26/26] WriteMetadata VertigoEditor.target
+Total time in Parallel executor: 14.70 seconds
+Total execution time: 16.70 seconds
+WriteFileIfChanged() wrote 0 changed files of 0 requested writes.
+Timeline:
+
+[ 0.000]
+[ 0.000](+16.702) <unknown>
+[16.702]

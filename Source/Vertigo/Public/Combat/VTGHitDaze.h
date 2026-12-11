@@ -8,18 +8,35 @@
  * What the dazed screen looks like after a hit that knocks the sense out of her (a heavy hit, 重击).
  * How long it lasts is the hit-table row's Daze; this is only the look, one set for every weight.
  *
- * Measured off "being hit heavy.mp4" (30 fps): on the frame the blow lands the picture cuts to black and
- * white with a heavy dark vignette, the camera is a little closer, and over the next second it gets
- * softer and doubled; then colour snaps straight back.
+ * Timing measured off "being hit heavy.mp4" (30 fps): on the frame the blow lands the picture cuts to a
+ * drained, dark-edged look, the camera is a little closer, and over the next second it gets softer and
+ * doubled; then colour snaps straight back. The colour is split toned - bright parts warm red, dark parts
+ * cold cyan - with a glow on the lights, for a stunned rather than a flat black-and-white feel.
+ * All of it is colour grading plus the bloom the engine already runs every frame: no extra pass.
  */
 USTRUCT(BlueprintType)
 struct VERTIGO_API FVTGHitDazeLook
 {
     GENERATED_BODY()
 
-    /** 0 = black and white, 1 = untouched. */
+    /** 0 = black and white, 1 = untouched. A little colour left lets the tints below read. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze", meta = (ClampMin = "0", ClampMax = "1"))
-    float Saturation = 0.f;
+    float Saturation = .25f;
+    /** Colour multiplied into the bright parts. White = no tint. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze")
+    FLinearColor HighlightTint = FLinearColor(1.4f, .85f, .78f);
+    /** Colour multiplied into the middle tones - most of the picture. A light warm tint, so the red reaches past the brightest spots. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze")
+    FLinearColor MidtoneTint = FLinearColor(1.12f, .96f, .95f);
+    /** Colour multiplied into the dark parts. White = no tint. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze")
+    FLinearColor ShadowTint = FLinearColor(.75f, 1.05f, 1.15f);
+    /** Colour added to the dark parts, so black itself leans cyan instead of staying black. Keep tiny. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze")
+    FLinearColor ShadowLift = FLinearColor(0.f, .012f, .018f, 0.f);
+    /** Bloom intensity while dazed - the glow round the lights (engine default 0.675). 0: leave bloom alone. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze", meta = (ClampMin = "0", ClampMax = "8"))
+    float Bloom = 2.5f;
     /** Post-process vignette intensity while dazed (the engine's own default is 0.4). */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Daze", meta = (ClampMin = "0", ClampMax = "2"))
     float Vignette = 1.1f;

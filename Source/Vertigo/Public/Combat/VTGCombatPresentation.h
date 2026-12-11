@@ -658,7 +658,7 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     /** Off leaves the shove, the blood and the camera and skips the animation. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Combat|Hit Reaction|Montages") bool bPlayHitReactMontage = true;
     /**
-     * The dazed screen a hit can leave: black and white, dark edges, out of focus, drifting. Played for the
+     * The dazed screen a hit can leave: drained red-and-cyan colour, glowing lights, dark edges, out of focus, drifting. Played for the
      * hit-table row's Daze seconds (only Heavy has any by default). Preview: console VTG.PreviewHeavyHit.
      */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Combat|Hit Reaction|Daze") FVTGHitDazeLook DazeLook;

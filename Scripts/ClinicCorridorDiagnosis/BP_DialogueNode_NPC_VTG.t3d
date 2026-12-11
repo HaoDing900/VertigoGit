@@ -1,0 +1,34 @@
+Begin Object Class=/Script/Engine.Blueprint Name="BP_DialogueNode_NPC_VTG" ExportPath="/Script/Engine.Blueprint'/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG'"
+   Begin Object Class=/Script/Engine.EdGraph Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG:EventGraph'"
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="ExecuteUbergraph_BP_DialogueNode_NPC_VTG" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG:ExecuteUbergraph_BP_DialogueNode_NPC_VTG'"
+   End Object
+   Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG:EventGraph'"
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      bAllowDeletion=False
+      GraphGuid=EA4ECF8A4F82BF0C1470ED84CAD377DE
+   End Object
+   Begin Object Name="ExecuteUbergraph_BP_DialogueNode_NPC_VTG" ExportPath="/Script/Engine.EdGraph'/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG:ExecuteUbergraph_BP_DialogueNode_NPC_VTG'"
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      GraphGuid=47300CB946B61CAD3A60FD8DF2662949
+   End Object
+   ParentClass="/Script/CoreUObject.Class'/Script/Narrative.DialogueNode_NPC'"
+   BlueprintSystemVersion=2
+   UbergraphPages(0)="/Script/Engine.EdGraph'EventGraph'"
+   NewVariables(0)=(VarName="CharacterImg",VarGuid=7D83DFB24C23F90022F337AF96A584FE,VarType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Texture2D'"),FriendlyName="Character Img",Category=NSLOCTEXT("KismetSchema", "Default", "Default"),PropertyFlags=5)
+   NewVariables(1)=(VarName="showPortrait",VarGuid=2E9508A24AF16F0EECA4BAB11CB7AB91,VarType=(PinCategory="bool"),FriendlyName="Show Portrait",Category=NSLOCTEXT("KismetSchema", "Default", "Default"),PropertyFlags=5)
+   NewVariables(2)=(VarName="showUI",VarGuid=AB7B85C047F83A067F2A8AB97C9944CE,VarType=(PinCategory="bool"),FriendlyName="Show UI",Category=NSLOCTEXT("KismetSchema", "Default", "Default"),PropertyFlags=5)
+   CategorySorting(0)="Default"
+   CategorySorting(1)="Details - NPC Dialogue Node"
+   CategorySorting(2)="Details - Dialogue Node"
+   CategorySorting(3)="Dialogue Line"
+   CategorySorting(4)="Dialogue"
+   CategorySorting(5)="Details"
+   CategorySorting(6)="Debug"
+   CategorySorting(7)="Details - Dialogue Editor"
+   CategorySorting(8)="Events & Conditions"
+   LastEditedDocuments(0)=(EditedObjectPath="/Game/Narrative/Core/BP_DialogueNode_NPC_VTG.BP_DialogueNode_NPC_VTG:EventGraph",SavedZoomAmount=1.000000)
+   GeneratedClass="/Script/Engine.BlueprintGeneratedClass'BP_DialogueNode_NPC_VTG_C'"
+   bLegacyNeedToPurgeSkelRefs=False
+   BlueprintGuid=769CC8DE48B378CE3312FD9BE879052A
+End Object

@@ -1,0 +1,513 @@
+Begin Object Class=/Script/LevelSequence.LevelSequence Name="LS_L2BarAfterFight" ExportPath="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight'"
+   Begin Object Class=/Script/Engine.Blueprint Name="LS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.Blueprint'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP'"
+      Begin Object Class=/Script/Engine.EdGraph Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.EventGraph'"
+      End Object
+      Begin Object Class=/Script/Engine.EdGraph Name="Sequencer Events" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events'"
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CustomEvent Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CustomEvent_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CallFunction_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CallFunction_1'"
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTools.MovieSceneEventBlueprintExtension Name="MovieSceneEventBlueprintExtension_0" ExportPath="/Script/MovieSceneTools.MovieSceneEventBlueprintExtension'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.MovieSceneEventBlueprintExtension_0'"
+      End Object
+      Begin Object Class=/Script/Engine.EdGraph Name="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP'"
+         Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP.K2Node_FunctionEntry_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_0'"
+         End Object
+      End Object
+      Begin Object Class=/Script/Engine.EdGraph Name="ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP'"
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CustomEvent Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CustomEvent_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_1'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_FunctionEntry_0'"
+         End Object
+      End Object
+      Begin Object Class=/Script/Engine.EdGraph Name="SequenceEvent" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent'"
+         Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent.K2Node_FunctionEntry_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent.K2Node_CallFunction_0'"
+         End Object
+      End Object
+      Begin Object Class=/Script/Engine.EdGraph Name="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED'"
+         Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED.K2Node_FunctionEntry_0'"
+         End Object
+         Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED.K2Node_CallFunction_0'"
+         End Object
+      End Object
+   End Object
+   Begin Object Class=/Script/MovieScene.MovieScene Name="MovieScene_0" ExportPath="/Script/MovieScene.MovieScene'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0'"
+      Begin Object Class=/Script/MovieScene.MovieSceneNodeGroupCollection Name="NodeGroupCollection" Archetype="/Script/MovieScene.MovieSceneNodeGroupCollection'/Script/MovieScene.Default__MovieScene:NodeGroupCollection'" ExportPath="/Script/MovieScene.MovieSceneNodeGroupCollection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.NodeGroupCollection'"
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneEventTrack Name="MovieSceneEventTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneEventTriggerSection Name="MovieSceneEventTriggerSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneEventTriggerSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneEventTriggerSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneAudioTrack Name="MovieSceneAudioTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneAudioSection Name="MovieSceneAudioSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneAudioSection Name="MovieSceneAudioSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneAudioSection Name="MovieSceneAudioSection_2" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneAudioSection Name="MovieSceneAudioSection_3" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneAudioSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotTrack Name="MovieSceneCinematicShotTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotSection Name="MovieSceneCinematicShotSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotSection Name="MovieSceneCinematicShotSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotSection Name="MovieSceneCinematicShotSection_2" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotSection Name="MovieSceneCinematicShotSection_3" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotTrack Name="MovieSceneCinematicShotTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCinematicShotSection Name="MovieSceneCinematicShotSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCinematicShotSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFadeTrack Name="MovieSceneFadeTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFadeTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFadeSection Name="MovieSceneFadeSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFadeSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFadeSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFadeSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+   End Object
+   Begin Object Class=/Script/MovieScene.MovieSceneMetaData Name="MovieSceneMetaData_0" Archetype="/Script/MovieScene.MovieSceneMetaData'/Script/LevelSequence.Default__LevelSequence:MovieSceneMetaData_0'" ExportPath="/Script/MovieScene.MovieSceneMetaData'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieSceneMetaData_0'"
+   End Object
+   Begin Object Name="LS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.Blueprint'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP'"
+      Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.EventGraph'"
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         bAllowDeletion=False
+         GraphGuid=224215684E9118753AB2F38872D5D3CA
+      End Object
+      Begin Object Name="Sequencer Events" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events'"
+         Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CustomEvent_0'"
+            CustomFunctionName="SequenceEvent"
+            NodePosY=256
+            NodeGuid=B7CF42BB428891FFFD87CF9CFFA00084
+            CustomProperties Pin (PinId=371054D3457C22571CAFFAB7C12EF1A2,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight_DirectorBP_C'",MemberName="SequenceEvent",MemberGuid=B7CF42BB428891FFFD87CF9CFFA00084),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=FAD85E8A4E5B974B45A4F68E02D5D12E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 A5EEE24B4EF267718D5F788C2AE01F9E,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CallFunction_0'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+            NodePosX=176
+            NodePosY=256
+            NodeGuid=81B6D5004C8E94C25648BE87D30B0F2E
+            CustomProperties Pin (PinId=A5EEE24B4EF267718D5F788C2AE01F9E,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CustomEvent_0 FAD85E8A4E5B974B45A4F68E02D5D12E,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=31150E3B428B0E406347F4A8182004AC,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_1 03B44D9E4C00DB9F06E5ABB7A07D8452,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D6A0190640C4BBA921194EA77E6A69A9,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Script/Engine.Default__GameplayStatics",PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=796E900340FEE5BA0BA5ACBA10735152,PinName="WorldContextObject",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=84490F6B4E2ECE3E428C3CBC14BDF255,PinName="ActorClass",PinType.PinCategory="class",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=True,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=BAFFB39E41D20B5BD4F8BB9C5533DB3B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_1 7959D0C04DADB15161E23CAC0238408D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CallFunction_1'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="FadeConfigured")
+            NodePosX=512
+            NodePosY=224
+            NodeGuid=82234D47402EEBCDF7C86DBEF9AE8561
+            CustomProperties Pin (PinId=03B44D9E4C00DB9F06E5ABB7A07D8452,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 31150E3B428B0E406347F4A8182004AC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D940F2FA4EC12CB359572FBB26080868,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=7959D0C04DADB15161E23CAC0238408D,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 BAFFB39E41D20B5BD4F8BB9C5533DB3B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=79D22A8D4BDDB361D43573A245202F07,PinName="TimeBeforeKill",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="3.000000",AutogeneratedDefaultValue="0.000000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D0E3483B43483D5CC0657A96BDD5BD8C,PinName="HoldDurationUntilFade",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.000000",AutogeneratedDefaultValue="0.000000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=0EAFDA664B7C8C10F497819347295336,PinName="FadeDuration",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="1.500000",AutogeneratedDefaultValue="1.500000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=054827AA42AED109E3BC1A8D685F5767,PinName="DisableFade",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="false",AutogeneratedDefaultValue="false",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=A030A9894AD1D3B6DD330C8106144604,PinName="ReverseFadeOnAppear",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="true",AutogeneratedDefaultValue="false",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=89F0349546E7EC6B3A556EB8EA810F13,PinName="ZOrder",PinType.PinCategory="int",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="100",AutogeneratedDefaultValue="100",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=DE5335B145B5830E1EC0C2AD0CC9A23B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         Nodes(0)="/Script/BlueprintGraph.K2Node_CustomEvent'K2Node_CustomEvent_0'"
+         Nodes(1)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_0'"
+         Nodes(2)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_1'"
+         GraphGuid=7E32F53247A2E1168B0B46A394B81F08
+      End Object
+      Begin Object Name="MovieSceneEventBlueprintExtension_0" ExportPath="/Script/MovieSceneTools.MovieSceneEventBlueprintExtension'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.MovieSceneEventBlueprintExtension_0'"
+         EventSections(0)="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0'"
+      End Object
+      Begin Object Name="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP.K2Node_FunctionEntry_0'"
+            MetaData=(Category=NSLOCTEXT("MovieSceneDirectorBlueprintUtils", "DefaultCategory", "Sequencer Event Endpoints"))
+            ExtraFlags=134348800
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP")
+            NodeGuid=0B332C0D422B54BBA04AF78652D58F70
+            CustomProperties Pin (PinId=A9007B894FF4C16A7C3C398B47AC07B5,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 268F7D5C44C914DF32E9A5BC0BE93D62,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent",bSelfContext=True)
+            NodePosX=400
+            NodePosY=-16
+            NodeGuid=B6F9D41F4EB52865743403A792A86578
+            CustomProperties Pin (PinId=268F7D5C44C914DF32E9A5BC0BE93D62,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionEntry_0 A9007B894FF4C16A7C3C398B47AC07B5,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=22FA785E42A7A39C94B8E6AF079A11C8,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=EBD134F04672208A3C80C68E2E8B1482,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="self",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+         Nodes(1)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_0'"
+         bEditable=False
+         GraphGuid=6976338841CD312FCB87B7ADA5A79B5B
+      End Object
+      Begin Object Name="ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP'"
+         Begin Object Name="K2Node_CustomEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CustomEvent_0'"
+            CustomFunctionName="SequenceEvent"
+            NodePosY=256
+            NodeGuid=B7CF42BB428891FFFD87CF9CFFA00084
+            CustomProperties Pin (PinId=371054D3457C22571CAFFAB7C12EF1A2,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight_DirectorBP_C'",MemberName="SequenceEvent",MemberGuid=B7CF42BB428891FFFD87CF9CFFA00084),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=FAD85E8A4E5B974B45A4F68E02D5D12E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 A5EEE24B4EF267718D5F788C2AE01F9E,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_0'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",MemberName="GetActorOfClass")
+            NodePosX=176
+            NodePosY=256
+            NodeGuid=81B6D5004C8E94C25648BE87D30B0F2E
+            CustomProperties Pin (PinId=A5EEE24B4EF267718D5F788C2AE01F9E,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CustomEvent_0 FAD85E8A4E5B974B45A4F68E02D5D12E,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=31150E3B428B0E406347F4A8182004AC,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_1 03B44D9E4C00DB9F06E5ABB7A07D8452,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D6A0190640C4BBA921194EA77E6A69A9,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.GameplayStatics'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Script/Engine.Default__GameplayStatics",PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=796E900340FEE5BA0BA5ACBA10735152,PinName="WorldContextObject",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=84490F6B4E2ECE3E428C3CBC14BDF255,PinName="ActorClass",PinType.PinCategory="class",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Actor'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=True,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=BAFFB39E41D20B5BD4F8BB9C5533DB3B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_1 7959D0C04DADB15161E23CAC0238408D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_1" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_CallFunction_1'"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",MemberName="FadeConfigured")
+            NodePosX=512
+            NodePosY=224
+            NodeGuid=82234D47402EEBCDF7C86DBEF9AE8561
+            CustomProperties Pin (PinId=03B44D9E4C00DB9F06E5ABB7A07D8452,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 31150E3B428B0E406347F4A8182004AC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D940F2FA4EC12CB359572FBB26080868,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=7959D0C04DADB15161E23CAC0238408D,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Vertigo.VTGLevelManagerBase'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 BAFFB39E41D20B5BD4F8BB9C5533DB3B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=79D22A8D4BDDB361D43573A245202F07,PinName="TimeBeforeKill",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="3.000000",AutogeneratedDefaultValue="0.000000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=D0E3483B43483D5CC0657A96BDD5BD8C,PinName="HoldDurationUntilFade",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.000000",AutogeneratedDefaultValue="0.000000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=0EAFDA664B7C8C10F497819347295336,PinName="FadeDuration",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="1.500000",AutogeneratedDefaultValue="1.500000",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=054827AA42AED109E3BC1A8D685F5767,PinName="DisableFade",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="false",AutogeneratedDefaultValue="false",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=A030A9894AD1D3B6DD330C8106144604,PinName="ReverseFadeOnAppear",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="true",AutogeneratedDefaultValue="false",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=89F0349546E7EC6B3A556EB8EA810F13,PinName="ZOrder",PinType.PinCategory="int",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="100",AutogeneratedDefaultValue="100",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=DE5335B145B5830E1EC0C2AD0CC9A23B,PinName="ReturnValue",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP.K2Node_FunctionEntry_0'"
+            CustomGeneratedFunctionName="ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP"
+            FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+            NodePosX=-2000
+            NodePosY=-2000
+            bIsIntermediateNode=True
+            NodeGuid=42C29FA449105D82B3634D85D4107D58
+            CustomProperties Pin (PinId=7FADC1B640D5EC8FBFB65F9E6C91F51A,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=835C0EC64A217039DFE2808D3A72D537,PinName="EntryPoint",PinToolTip="Entry Point\nInteger\n\nThe entry point to start code execution at.",Direction="EGPD_Output",PinType.PinCategory="int",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0",AutogeneratedDefaultValue="0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         Nodes(0)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_1'"
+         Nodes(1)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_0'"
+         Nodes(2)="/Script/BlueprintGraph.K2Node_CustomEvent'K2Node_CustomEvent_0'"
+         Nodes(3)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+         GraphGuid=2D78CCE54DBE716AD82C8DA3BE402CE3
+      End Object
+      Begin Object Name="SequenceEvent" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent.K2Node_FunctionEntry_0'"
+            CustomGeneratedFunctionName="SequenceEvent"
+            NodePosX=-200
+            NodePosY=-2000
+            bIsIntermediateNode=True
+            NodeGuid=EB2053E04D72B9CA692D57B856EB1610
+            CustomProperties Pin (PinId=991512FC43E0BF87D54936BD5B22A604,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 BC80AF774B2F42E5885A1497856F101F,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="ExecuteUbergraph_LS_L2BarAfterFight_DirectorBP",bSelfContext=True)
+            NodePosX=300
+            NodePosY=-2000
+            bIsIntermediateNode=True
+            NodeGuid=8EB646394F856FA8A535EA95EA374C1B
+            CustomProperties Pin (PinId=BC80AF774B2F42E5885A1497856F101F,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionEntry_0 991512FC43E0BF87D54936BD5B22A604,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=6381C27A4C5AC19301462BB3356211C9,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=EFF8CCBF45F8416530B690A45666FA35,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="self",PinType.PinSubCategoryObject="/Script/Engine.BlueprintGeneratedClass'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.SKEL_LS_L2BarAfterFight_DirectorBP_C'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=2073F6C74ADF36EEC49A7EB78846CAF7,PinName="EntryPoint",PinType.PinCategory="int",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0",AutogeneratedDefaultValue="0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+         Nodes(1)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_0'"
+         GraphGuid=ED49B2054D676102316F9EB366D9F779
+      End Object
+      Begin Object Name="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED'"
+         Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED.K2Node_FunctionEntry_0'"
+            MetaData=(Category=NSLOCTEXT("MovieSceneDirectorBlueprintUtils", "DefaultCategory", "Sequencer Event Endpoints"))
+            ExtraFlags=134348800
+            FunctionReference=(MemberName="SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP")
+            NodeGuid=0B332C0D422B54BBA04AF78652D58F70
+            CustomProperties Pin (PinId=A9007B894FF4C16A7C3C398B47AC07B5,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 268F7D5C44C914DF32E9A5BC0BE93D62,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Begin Object Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP_MERGED.K2Node_CallFunction_0'"
+            FunctionReference=(MemberName="SequenceEvent",bSelfContext=True)
+            NodePosX=400
+            NodePosY=-16
+            NodeGuid=B6F9D41F4EB52865743403A792A86578
+            CustomProperties Pin (PinId=268F7D5C44C914DF32E9A5BC0BE93D62,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionEntry_0 A9007B894FF4C16A7C3C398B47AC07B5,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=22FA785E42A7A39C94B8E6AF079A11C8,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+            CustomProperties Pin (PinId=EBD134F04672208A3C80C68E2E8B1482,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinType.PinCategory="object",PinType.PinSubCategory="self",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         End Object
+         Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+         Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+         Nodes(1)="/Script/BlueprintGraph.K2Node_CallFunction'K2Node_CallFunction_0'"
+         bEditable=False
+         GraphGuid=6976338841CD312FCB87B7ADA5A79B5B
+      End Object
+      ParentClass="/Script/CoreUObject.Class'/Script/LevelSequence.LevelSequenceDirector'"
+      BlueprintSystemVersion=2
+      UbergraphPages(0)="/Script/Engine.EdGraph'EventGraph'"
+      UbergraphPages(1)="/Script/Engine.EdGraph'Sequencer Events'"
+      CategorySorting(0)="Cinematics"
+      CategorySorting(1)="Sequencer Events"
+      LastEditedDocuments(0)=(EditedObjectPath="/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.EventGraph",SavedZoomAmount=1.000000)
+      LastEditedDocuments(1)=(EditedObjectPath="/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events",SavedViewOffset=(X=222.806065,Y=188.305702),SavedZoomAmount=1.000000)
+      Extensions(0)="/Script/MovieSceneTools.MovieSceneEventBlueprintExtension'MovieSceneEventBlueprintExtension_0'"
+      GeneratedClass="/Script/Engine.BlueprintGeneratedClass'LS_L2BarAfterFight_DirectorBP_C'"
+      bLegacyNeedToPurgeSkelRefs=False
+      BlueprintGuid=3BDF51D14C3F64D7E9F0CDAE1E60C220
+   End Object
+   Begin Object Name="MovieScene_0" ExportPath="/Script/MovieScene.MovieScene'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0'"
+      Begin Object Name="NodeGroupCollection" ExportPath="/Script/MovieScene.MovieSceneNodeGroupCollection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.NodeGroupCollection'"
+      End Object
+      Begin Object Name="MovieSceneEventTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0'"
+         Begin Object Name="MovieSceneEventTriggerSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseOutFunction'"
+            End Object
+            EventChannel=(KeyTimes=((Value=604000)),KeyValues=((Ptrs=(Function="/Script/CoreUObject.Function'LS_L2BarAfterFight_DirectorBP_C:SequenceEvent__ENTRYPOINTLS_L2BarAfterFight_DirectorBP'"),WeakEndpoint="/Script/BlueprintGraph.K2Node_CustomEvent'LS_L2BarAfterFight:LS_L2BarAfterFight_DirectorBP.Sequencer Events.K2Node_CustomEvent_0'")))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneEventTrack_0.MovieSceneEventTriggerSection_0.EaseOutFunction')
+            bIsLocked=True
+            Signature=DDEC7F324DADB8593A16E5B99E1DCB69
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'MovieSceneEventTriggerSection_0'"
+         DisplayName=NSLOCTEXT("FEventTrackEditor", "TrackName", "Events")
+         EvaluationFieldGuid=B2B404C84EFBD0FFC6E814AD38C79F73
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneEventTriggerSection'MovieSceneEventTriggerSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=B2B404C84EFBD0FFC6E814AD38C79F73
+      End Object
+      Begin Object Name="MovieSceneAudioTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0'"
+         Begin Object Name="MovieSceneAudioSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseOutFunction'"
+            End Object
+            Sound="/Script/Engine.SoundWave'/Game/SFX/0InLevel/CutsceneSFX_L2StreetFight.CutsceneSFX_L2StreetFight'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_0.EaseOutFunction',bManualEaseOut=True,ManualEaseOutDuration=7200)
+            SectionRange=Inclusive:-8000:Exclusive:140000
+            bIsLocked=True
+            Signature=AB6E05DF49069F3555386C8E9CC56782
+         End Object
+         Begin Object Name="MovieSceneAudioSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseOutFunction'"
+            End Object
+            Sound="/Script/Engine.SoundWave'/Game/SFX/0InLevel/CutsceneSFX_L2StreetFight.CutsceneSFX_L2StreetFight'"
+            StartFrameOffset=(Value=144000)
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_1.EaseOutFunction')
+            SectionRange=Inclusive:108800:Exclusive:121600
+            RowIndex=1
+            bIsActive=False
+            Signature=AC8FFD294CBE615A7E6290891A504EBF
+         End Object
+         Begin Object Name="MovieSceneAudioSection_2" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseOutFunction'"
+            End Object
+            Sound="/Script/Engine.SoundWave'/Game/SFX/0InLevel/CutsceneSFX_L2StreetFight.CutsceneSFX_L2StreetFight'"
+            StartFrameOffset=(Value=192800)
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseInFunction',bManualEaseIn=True,ManualEaseInDuration=48800,EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_2.EaseOutFunction',bManualEaseOut=True,ManualEaseOutDuration=16000)
+            SectionRange=Inclusive:166400:Exclusive:516800
+            RowIndex=2
+            bIsLocked=True
+            Signature=175E3E234918A922FFED0B9976821C1E
+         End Object
+         Begin Object Name="MovieSceneAudioSection_3" ExportPath="/Script/MovieSceneTracks.MovieSceneAudioSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseOutFunction'"
+            End Object
+            Sound="/Script/Engine.SoundWave'/Game/SFX/0InLevel/CutsceneSFX_L2StreetFight.CutsceneSFX_L2StreetFight'"
+            StartFrameOffset=(Value=548800)
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneAudioTrack_0.MovieSceneAudioSection_3.EaseOutFunction')
+            SectionRange=Inclusive:512000:Exclusive:668000
+            RowIndex=3
+            bIsLocked=True
+            Signature=FE257B614D6B1C664E2EFEA40B9121CD
+         End Object
+         AudioSections(0)="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_0'"
+         AudioSections(1)="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_1'"
+         AudioSections(2)="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_2'"
+         AudioSections(3)="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_3'"
+         DisplayName=NSLOCTEXT("FAudioTrackEditor", "AudioTrackName", "Audio")
+         EvaluationFieldGuid=084F2108460DA9EC40C6629CDBCB8E59
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_0'",Range=(LowerBound=(Type=Inclusive,Value=(Value=-8000)),UpperBound=(Type=Exclusive,Value=(Value=140000))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_2'",Range=(LowerBound=(Type=Inclusive,Value=(Value=166400)),UpperBound=(Type=Exclusive,Value=(Value=516800))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneAudioSection'MovieSceneAudioSection_3'",Range=(LowerBound=(Type=Inclusive,Value=(Value=512000)),UpperBound=(Type=Exclusive,Value=(Value=668000))),ForcedTime=(Value=-2147483648))))
+         Signature=084F2108460DA9EC40C6629CDBCB8E59
+      End Object
+      Begin Object Name="MovieSceneCinematicShotTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0'"
+         Begin Object Name="MovieSceneCinematicShotSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseOutFunction'"
+            End Object
+            SubSequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_0.EaseOutFunction')
+            SectionRange=Inclusive:0:Exclusive:140800
+            bIsLocked=True
+            BlendType=(bIsValid=True)
+            Signature=2B6ECED2449490685E75338C67090474
+         End Object
+         Begin Object Name="MovieSceneCinematicShotSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseOutFunction'"
+            End Object
+            Parameters=(StartFrameOffset=(Value=141600),TimeScale=0.100000)
+            SubSequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_1.EaseOutFunction')
+            SectionRange=Inclusive:140800:Exclusive:167200
+            RowIndex=2
+            bIsLocked=True
+            BlendType=(bIsValid=True)
+            Signature=D405AD6245DB87CEE106B98C0B85ABC2
+         End Object
+         Begin Object Name="MovieSceneCinematicShotSection_2" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseOutFunction'"
+            End Object
+            Parameters=(StartFrameOffset=(Value=416800))
+            SubSequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_2.EaseOutFunction')
+            SectionRange=Inclusive:447200:Exclusive:604000
+            RowIndex=1
+            bIsLocked=True
+            BlendType=(bIsValid=True)
+            Signature=F294C2364D0FCBDED90BCAA278452D01
+         End Object
+         Begin Object Name="MovieSceneCinematicShotSection_3" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseOutFunction'"
+            End Object
+            Parameters=(StartFrameOffset=(Value=161600))
+            SubSequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarStreet_AfterFight_Animation.FLS_L2BarStreet_AfterFight_Animation'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_0.MovieSceneCinematicShotSection_3.EaseOutFunction')
+            SectionRange=Inclusive:167200:Exclusive:423200
+            RowIndex=3
+            bIsLocked=True
+            BlendType=(bIsValid=True)
+            Signature=2DF234FA4087DB5738415C968A949AF2
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_0'"
+         Sections(1)="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_2'"
+         Sections(2)="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_1'"
+         Sections(3)="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_3'"
+         EvaluationFieldGuid=033AD6CD4DC3F581158100A9A1274AB2
+         EvaluationFieldVersion=2
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_0'",Range=(LowerBound=(Type=Inclusive),UpperBound=(Type=Exclusive,Value=(Value=140800))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_1'",Range=(LowerBound=(Type=Inclusive,Value=(Value=140800)),UpperBound=(Type=Exclusive,Value=(Value=167200))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_3'",Range=(LowerBound=(Type=Inclusive,Value=(Value=167200)),UpperBound=(Type=Exclusive,Value=(Value=423200))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_2'",Range=(LowerBound=(Type=Inclusive,Value=(Value=447200)),UpperBound=(Type=Exclusive,Value=(Value=604000))),ForcedTime=(Value=-2147483648))))
+         Signature=033AD6CD4DC3F581158100A9A1274AB2
+      End Object
+      Begin Object Name="MovieSceneCinematicShotTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1'"
+         Begin Object Name="MovieSceneCinematicShotSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseOutFunction'"
+            End Object
+            SubSequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/FLS_L2BarbackFlashback_Bowerbird.FLS_L2BarbackFlashback_Bowerbird'"
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneCinematicShotTrack_1.MovieSceneCinematicShotSection_0.EaseOutFunction')
+            SectionRange=Inclusive:423200:Exclusive:447200
+            bIsLocked=True
+            BlendType=(bIsValid=True)
+            Signature=70556D06441F473C9FE022BFBA8689B4
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_0'"
+         EvaluationFieldGuid=B7CCB64A4AAC7C86D53EDDAA603EA835
+         EvaluationFieldVersion=2
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneCinematicShotSection'MovieSceneCinematicShotSection_0'",Range=(LowerBound=(Type=Inclusive,Value=(Value=423200)),UpperBound=(Type=Exclusive,Value=(Value=447200))),ForcedTime=(Value=-2147483648))))
+         Signature=B7CCB64A4AAC7C86D53EDDAA603EA835
+      End Object
+      Begin Object Name="MovieSceneFadeTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFadeTrack'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0'"
+         Begin Object Name="MovieSceneFadeSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFadeSection'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(Times=((Value=-8000),(),(Value=444800),(Value=447200),(Value=448800),(Value=454400),(Value=473600),(Value=481600),(Value=492800),(Value=493600),(Value=600000),(Value=604000)),Values=((Value=1.000000),(),(),(Value=1.000000),(Value=1.000000),(),(Value=0.540000),(),(Value=1.000000),(),(),(Value=1.318123)),bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'LS_L2BarAfterFight:MovieScene_0.MovieSceneFadeTrack_0.MovieSceneFadeSection_0.EaseOutFunction')
+            Signature=3B3E42BC42E200C1245F37BA2B3F4858
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFadeSection'MovieSceneFadeSection_0'"
+         EvaluationFieldGuid=74E1FCB1418A336D23C0DC9D4C23A851
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFadeSection'MovieSceneFadeSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=74E1FCB1418A336D23C0DC9D4C23A851
+      End Object
+      Tracks(0)="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'MovieSceneCinematicShotTrack_0'"
+      Tracks(1)="/Script/MovieSceneTracks.MovieSceneCinematicShotTrack'MovieSceneCinematicShotTrack_1'"
+      Tracks(2)="/Script/MovieSceneTracks.MovieSceneFadeTrack'MovieSceneFadeTrack_0'"
+      Tracks(3)="/Script/MovieSceneTracks.MovieSceneEventTrack'MovieSceneEventTrack_0'"
+      Tracks(4)="/Script/MovieSceneTracks.MovieSceneAudioTrack'MovieSceneAudioTrack_0'"
+      PlaybackRange=Inclusive:-8000:Exclusive:613600
+      TickResolution=(Numerator=24000)
+      DisplayRate=(Numerator=30)
+      EditorData=(ExpansionStates=(("MovieSceneCinematicShotTrack_0", (bExpanded=False)),("MovieSceneCinematicShotTrack", (bExpanded=False)),("MovieSceneCinematicShotTrack_1", (bExpanded=False)),("MovieSceneFadeTrack_0", (bExpanded=False)),("MovieSceneEventTrack_0", (bExpanded=False)),("MovieSceneCinematicShotTrack_2", (bExpanded=False)),("MovieSceneAudioTrack_0", ()),("MovieSceneAudioTrack", (bExpanded=False)),("MovieSceneAudioTrack_1", (bExpanded=False)),("MovieSceneAudioTrack_2", (bExpanded=False))),ViewStart=-21.117169,ViewEnd=56.561175,WorkStart=-50.023985,WorkEnd=70.634314)
+      Signature=D34FC78E475F45D9BD0A1FB97FF5E0B5
+   End Object
+   Begin Object Name="MovieSceneMetaData_0" ExportPath="/Script/MovieScene.MovieSceneMetaData'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarAfterFight.LS_L2BarAfterFight:MovieSceneMetaData_0'"
+      Author="Hao"
+      Created=2026.08.15-15.25.22
+   End Object
+   MovieScene="/Script/MovieScene.MovieScene'MovieScene_0'"
+   DirectorBlueprint="/Script/Engine.Blueprint'LS_L2BarAfterFight_DirectorBP'"
+   DirectorClass="/Script/Engine.BlueprintGeneratedClass'LS_L2BarAfterFight_DirectorBP_C'"
+   MetaDataObjects(0)="MovieSceneMetaData_0"
+   MetaDataObjects.RemoveIndex(1)
+   Signature=D542DC5E48BF6E844317E9B6DEE82E9C
+End Object

@@ -1,0 +1,28 @@
+Begin Object Class=/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C Name="BP_1CameraLockAutoTrigger_C_8" ExportPath="/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8'"
+   Begin Object Class=/Script/Engine.BillboardComponent Name="icon" Archetype="/Script/Engine.BillboardComponent'/Game/Blueprints/BP_0CameraLockPoint.BP_0CameraLockPoint_C:icon_GEN_VARIABLE'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.icon'"
+   End Object
+   Begin Object Class=/Script/Engine.CameraComponent Name="CameraComponent" Archetype="/Script/Engine.CameraComponent'/Game/Blueprints/BP_1CameraLockAutoTrigger.Default__BP_1CameraLockAutoTrigger_C:CameraComponent'" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.CameraComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.SceneComponent Name="SceneComponent" Archetype="/Script/Engine.SceneComponent'/Game/Blueprints/BP_1CameraLockAutoTrigger.Default__BP_1CameraLockAutoTrigger_C:SceneComponent'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.SceneComponent'"
+   End Object
+   Begin Object Name="icon" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.icon'"
+      AttachParent="SceneComponent"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="CameraComponent" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.CameraComponent'"
+      AttachParent="SceneComponent"
+   End Object
+   Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_1CameraLockAutoTrigger_C_8.SceneComponent'"
+      RelativeLocation=(X=1694.746892,Y=1269.892520,Z=371.086827)
+      RelativeRotation=(Pitch=-8.600000,Yaw=-135.800002,Roll=0.000000)
+   End Object
+   icon="icon"
+   _____CAMERA ID_="l4poster1"
+   CameraComponent="CameraComponent"
+   SceneComponent="SceneComponent"
+   RootComponent="SceneComponent"
+   ActorLabel="BP_1CameraLockAutoTrigger_Poster"
+   BlueprintCreatedComponents(0)="icon"
+End Object

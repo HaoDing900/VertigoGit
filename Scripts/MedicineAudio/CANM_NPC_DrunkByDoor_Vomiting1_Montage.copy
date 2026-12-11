@@ -1,0 +1,35 @@
+Begin Object Class=/Script/Engine.AnimMontage Name="CANM_NPC_DrunkByDoor_Vomiting1_Montage" ExportPath="/Script/Engine.AnimMontage'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage'"
+   Begin Object Class=/Script/Engine.AnimDataModel Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:AnimDataModel'"
+   End Object
+   Begin Object Class=/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/Notify_Puke.Notify_Puke_C Name="Notify_Puke_C_0" ExportPath="/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/Notify_Puke.Notify_Puke_C'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:Notify_Puke_C_0'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfo Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Class=/Script/Engine.AnimNotify_PlaySound Name="AnimNotify_PlaySound_0" ExportPath="/Script/Engine.AnimNotify_PlaySound'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:AnimNotify_PlaySound_0'"
+   End Object
+   Begin Object Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:AnimDataModel'"
+      NumberOfFrames=472000
+      NumberOfKeys=472001
+   End Object
+   Begin Object Name="Notify_Puke_C_0" ExportPath="/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/Notify_Puke.Notify_Puke_C'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:Notify_Puke_C_0'"
+   End Object
+   Begin Object Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Name="AnimNotify_PlaySound_0" ExportPath="/Script/Engine.AnimNotify_PlaySound'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_NPC_DrunkByDoor_Vomiting1_Montage.CANM_NPC_DrunkByDoor_Vomiting1_Montage:AnimNotify_PlaySound_0'"
+      Sound="/Script/Engine.SoundWave'/Game/SFX/0InLevel/Bar/SFX_DrunkVomit.SFX_DrunkVomit'"
+      bFollow=True
+   End Object
+   CompositeSections(0)=(SectionName="Default",LinkedMontage="/Script/Engine.AnimMontage'CANM_NPC_DrunkByDoor_Vomiting1_Montage'",SegmentIndex=0,SegmentLength=7.866667,LinkedSequence="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_DrunkByDoor_Vomiting1.CANM_DrunkByDoor_Vomiting1'")
+   SlotAnimTracks(0)=(AnimTrack=(AnimSegments=((AnimReference="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_DrunkByDoor_Vomiting1.CANM_DrunkByDoor_Vomiting1'",CachedPlayLength=7.866667,AnimEndTime=7.866667))))
+   CommonTargetFrameRate=(Numerator=30)
+   Notifies(0)=(NotifyName="PlaySound",Notify="/Script/Engine.AnimNotify_PlaySound'AnimNotify_PlaySound_0'",Guid=74D606584FE5C7CE8D3D8C8BAB95EAC5,TrackIndex=2,LinkedMontage="/Script/Engine.AnimMontage'CANM_NPC_DrunkByDoor_Vomiting1_Montage'",SegmentIndex=0,SegmentLength=7.866667,LinkValue=1.740000,LinkedSequence="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_DrunkByDoor_Vomiting1.CANM_DrunkByDoor_Vomiting1'")
+   Notifies(1)=(NotifyName="Notify_Puke_C",Notify="/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/Notify_Puke.Notify_Puke_C'Notify_Puke_C_0'",Guid=8BAF5A72429081430D3BE4ABB991E941,TrackIndex=1,LinkedMontage="/Script/Engine.AnimMontage'CANM_NPC_DrunkByDoor_Vomiting1_Montage'",SegmentIndex=0,SegmentLength=7.866667,LinkValue=1.848310,LinkedSequence="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L2Bar/ANM/CANM_DrunkByDoor_Vomiting1.CANM_DrunkByDoor_Vomiting1'")
+   SequenceLength=7.866667
+   bLoop=True
+   AnimNotifyTracks(0)=(TrackName="1",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000))
+   AnimNotifyTracks(1)=(TrackName="puke",TrackColor=(R=0.900000,G=0.900000,B=0.900000,A=0.900000))
+   AnimNotifyTracks(2)=(TrackName="Vomit_SFX")
+   DataModelInterface=AnimDataModel'CANM_NPC_DrunkByDoor_Vomiting1_Montage:AnimDataModel'
+   Skeleton="/Script/Engine.Skeleton'/Game/Resource/FixedCamera/Demo/Characters/Mannequins/Meshes/UE5_Import_SK_Mannequin.UE5_Import_SK_Mannequin'"
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfo'SceneThumbnailInfo_0'"
+End Object

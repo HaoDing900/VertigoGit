@@ -1,0 +1,538 @@
+Begin Object Class=/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C Name="BP_Player_Sa_C_1" ExportPath="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1'"
+   Begin Object Class=/Script/UMG.WidgetComponent Name="HealthBar" Archetype="/Script/UMG.WidgetComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:HealthBar_GEN_VARIABLE'" ExportPath="/Script/UMG.WidgetComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.HealthBar'"
+   End Object
+   Begin Object Class=/Script/InventorySystemX.WeaponBase_ISX Name="WeaponBase_ISX" Archetype="/Script/InventorySystemX.WeaponBase_ISX'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:WeaponBase_ISX_GEN_VARIABLE'" ExportPath="/Script/InventorySystemX.WeaponBase_ISX'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponBase_ISX'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGPlayerProgressComponent Name="VTGPlayerProgress" Archetype="/Script/Vertigo.VTGPlayerProgressComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:VTGPlayerProgress_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGPlayerProgressComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.VTGPlayerProgress'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGPlayerPresentationComponent Name="CombatPresentation" Archetype="/Script/Vertigo.VTGPlayerPresentationComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:CombatPresentation_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGPlayerPresentationComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CombatPresentation'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGPlayerAudioComponent Name="PlayerAudio" Archetype="/Script/Vertigo.VTGPlayerAudioComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:PlayerAudio_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGPlayerAudioComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.PlayerAudio'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGOutfitSwapComponent Name="VTGOutfitSwap(ClothChange)" Archetype="/Script/Vertigo.VTGOutfitSwapComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:VTGOutfitSwap(ClothChange)_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGOutfitSwapComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.VTGOutfitSwap(ClothChange)'"
+   End Object
+   Begin Object Class=/Script/Engine.TimelineComponent Name="SlowMo_Curve" ExportPath="/Script/Engine.TimelineComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.SlowMo_Curve'"
+   End Object
+   Begin Object Class=/Game/Resource/StealthSystem/Player/Components/TagManagerComponent.TagManagerComponent_C Name="TagManagerComponent" Archetype="/Game/Resource/StealthSystem/Player/Components/TagManagerComponent.TagManagerComponent_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:TagManagerComponent_GEN_VARIABLE'" ExportPath="/Game/Resource/StealthSystem/Player/Components/TagManagerComponent.TagManagerComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.TagManagerComponent'"
+   End Object
+   Begin Object Class=/Game/Resource/StealthSystem/Player/Components/StealthComponent.StealthComponent_C Name="StealthComponent" Archetype="/Game/Resource/StealthSystem/Player/Components/StealthComponent.StealthComponent_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:StealthComponent_GEN_VARIABLE'" ExportPath="/Game/Resource/StealthSystem/Player/Components/StealthComponent.StealthComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StealthComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="WeaponDirection" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:WeaponDirection_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponDirection'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="Weapon_BrassKnuckle_R" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Weapon_BrassKnuckle_R_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Weapon_BrassKnuckle_R'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="Weapon_BrassKnuckle_L" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Weapon_BrassKnuckle_L_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Weapon_BrassKnuckle_L'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMesh_HandR" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:StaticMesh_HandR_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StaticMesh_HandR'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMesh_HandL" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:StaticMesh_HandL_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StaticMesh_HandL'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="MeleeWeapon" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:MeleeWeapon_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MeleeWeapon'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="GunMagazine" Archetype="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:GunMagazine_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.GunMagazine'"
+   End Object
+   Begin Object Class=/Script/Engine.SpringArmComponent Name="CameraBoom" Archetype="/Script/Engine.SpringArmComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:SpringArmComponent_0__A9892D03'" ExportPath="/Script/Engine.SpringArmComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CameraBoom'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="WeaponMesh" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:WeaponMesh_GEN_VARIABLE'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponMesh'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="Outline" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Outline_GEN_VARIABLE'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline'"
+      Begin Object Class=/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C Name="PPABP_Sa_C_0" ExportPath="/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline.PPABP_Sa_C_0'"
+      End Object
+      Begin Object Class=/Game/Characters/Sa/ABP_Sa.ABP_Sa_C Name="ABP_Sa_C_0" ExportPath="/Game/Characters/Sa/ABP_Sa.ABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline.ABP_Sa_C_0'"
+      End Object
+   End Object
+   Begin Object Class=/Game/Inventory/PyroInventory_OldVer/Inventory_CQB/Pyro_AC_Inventory_May.Pyro_AC_Inventory_May_C Name="Pyro_AC_Inventory" Archetype="/Game/Inventory/PyroInventory_OldVer/Inventory_CQB/Pyro_AC_Inventory_May.Pyro_AC_Inventory_May_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Pyro_AC_Inventory_GEN_VARIABLE'" ExportPath="/Game/Inventory/PyroInventory_OldVer/Inventory_CQB/Pyro_AC_Inventory_May.Pyro_AC_Inventory_May_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Pyro_AC_Inventory'"
+   End Object
+   Begin Object Class=/Script/Engine.PostProcessComponent Name="Post" Archetype="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Post_GEN_VARIABLE'" ExportPath="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Post'"
+   End Object
+   Begin Object Class=/Script/Engine.PostProcessComponent Name="NightVision" Archetype="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:NightVision_GEN_VARIABLE'" ExportPath="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.NightVision'"
+   End Object
+   Begin Object Class=/Script/Engine.PawnNoiseEmitterComponent Name="PawnNoiseEmitter" Archetype="/Script/Engine.PawnNoiseEmitterComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:PawnNoiseEmitter_GEN_VARIABLE'" ExportPath="/Script/Engine.PawnNoiseEmitterComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.PawnNoiseEmitter'"
+   End Object
+   Begin Object Class=/Script/Narrative.NarrativeComponent Name="Narrative" Archetype="/Script/Narrative.NarrativeComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Narrative_GEN_VARIABLE'" ExportPath="/Script/Narrative.NarrativeComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Narrative'"
+   End Object
+   Begin Object Class=/Script/MotionWarping.MotionWarpingComponent Name="MotionWarping" Archetype="/Script/MotionWarping.MotionWarpingComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:MotionWarping_GEN_VARIABLE'" ExportPath="/Script/MotionWarping.MotionWarpingComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MotionWarping'"
+   End Object
+   Begin Object Class=/Script/InventorySystemX.InventoryComponent Name="Inventory(C++)" Archetype="/Script/InventorySystemX.InventoryComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Inventory(C++)_GEN_VARIABLE'" ExportPath="/Script/InventorySystemX.InventoryComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Inventory(C++)'"
+   End Object
+   Begin Object Class=/Script/CinematicCamera.CineCameraComponent Name="MailCamera" Archetype="/Script/CinematicCamera.CineCameraComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:MailCamera_GEN_VARIABLE'" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MailCamera'"
+   End Object
+   Begin Object Class=/Script/Engine.ChildActorComponent Name="Terminal" Archetype="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Terminal_GEN_VARIABLE'" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Terminal'"
+   End Object
+   Begin Object Class=/Script/Engine.ChildActorComponent Name="BP_Weapon_StunGun_May" Archetype="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:BP_Weapon_StunGun_May_GEN_VARIABLE'" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.BP_Weapon_StunGun_May'"
+   End Object
+   Begin Object Class=/Script/Engine.CapsuleComponent Name="Substitute Collision" Archetype="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Substitute Collision_GEN_VARIABLE'" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision'"
+   End Object
+   Begin Object Class=/Script/Engine.CameraComponent Name="Player_FollowCamera" Archetype="/Script/Engine.CameraComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Player_FollowCamera_GEN_VARIABLE'" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Player_FollowCamera'"
+   End Object
+   Begin Object Class=/Game/AI/BossAIToolkit/Blueprints/BPC_StatusEffects.BPC_StatusEffects_C Name="BPC_StatusEffects" Archetype="/Game/AI/BossAIToolkit/Blueprints/BPC_StatusEffects.BPC_StatusEffects_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:BPC_StatusEffects_GEN_VARIABLE'" ExportPath="/Game/AI/BossAIToolkit/Blueprints/BPC_StatusEffects.BPC_StatusEffects_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.BPC_StatusEffects'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Substitute Collision3" Archetype="/Script/Engine.BoxComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Substitute Collision3_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision3'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Substitute Collision2" Archetype="/Script/Engine.BoxComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Substitute Collision2_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision2'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Substitute Collision1" Archetype="/Script/Engine.BoxComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Substitute Collision1_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision1'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="InventoryXCollision" Archetype="/Script/Engine.BoxComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:InventoryXCollision_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.InventoryXCollision'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="ThrowLocation" Archetype="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:ThrowLocation_GEN_VARIABLE'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.ThrowLocation'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow2(LaserDirection)" Archetype="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Arrow2(LaserDirection)_GEN_VARIABLE'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow2(LaserDirection)'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow1(LineTraceRef)" Archetype="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:Arrow1(LineTraceRef)_GEN_VARIABLE'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow1(LineTraceRef)'"
+   End Object
+   Begin Object Class=/InventorySystemX/InventorySystemX/Components/AC_SaveLoadComponent.AC_SaveLoadComponent_C Name="AC_SaveLoadComponent" Archetype="/InventorySystemX/InventorySystemX/Components/AC_SaveLoadComponent.AC_SaveLoadComponent_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:AC_SaveLoadComponent_GEN_VARIABLE'" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_SaveLoadComponent.AC_SaveLoadComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_SaveLoadComponent'"
+   End Object
+   Begin Object Class=/InventorySystemX/InventorySystemX/Components/AC_PlayerInteractionComponent.AC_PlayerInteractionComponent_C Name="AC_PlayerInteractionComponent" Archetype="/InventorySystemX/InventorySystemX/Components/AC_PlayerInteractionComponent.AC_PlayerInteractionComponent_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:AC_PlayerInteractionComponent_GEN_VARIABLE'" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_PlayerInteractionComponent.AC_PlayerInteractionComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_PlayerInteractionComponent'"
+   End Object
+   Begin Object Class=/InventorySystemX/Modules/Notes/Components/AC_NotesComponent.AC_NotesComponent_C Name="AC_NotesComponent" Archetype="/InventorySystemX/Modules/Notes/Components/AC_NotesComponent.AC_NotesComponent_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:AC_NotesComponent_GEN_VARIABLE'" ExportPath="/InventorySystemX/Modules/Notes/Components/AC_NotesComponent.AC_NotesComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_NotesComponent'"
+   End Object
+   Begin Object Class=/InventorySystemX/InventorySystemX/Components/AC_Inventory_HUD_Component.AC_Inventory_HUD_Component_C Name="AC_Inventory_HUD_Component" Archetype="/InventorySystemX/InventorySystemX/Components/AC_Inventory_HUD_Component.AC_Inventory_HUD_Component_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:AC_Inventory_HUD_Component_GEN_VARIABLE'" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_Inventory_HUD_Component.AC_Inventory_HUD_Component_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_Inventory_HUD_Component'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="CharacterMesh0" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharacterMesh0'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0'"
+      Begin Object Class=/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C Name="PPABP_Sa_C_0" ExportPath="/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0.PPABP_Sa_C_0'"
+      End Object
+      Begin Object Class=/Game/Characters/Sa/ABP_Sa.ABP_Sa_C Name="ABP_Sa_C_0" ExportPath="/Game/Characters/Sa/ABP_Sa.ABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0.ABP_Sa_C_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.CharacterMovementComponent Name="CharMoveComp" Archetype="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharMoveComp'" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharMoveComp'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow" Archetype="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:Arrow'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow'"
+   End Object
+   Begin Object Class=/Script/Engine.CapsuleComponent Name="CollisionCylinder" Archetype="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CollisionCylinder'" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CollisionCylinder'"
+   End Object
+   Begin Object Name="HealthBar" ExportPath="/Script/UMG.WidgetComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.HealthBar'"
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="WeaponBase_ISX" ExportPath="/Script/InventorySystemX.WeaponBase_ISX'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponBase_ISX'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="VTGPlayerProgress" ExportPath="/Script/Vertigo.VTGPlayerProgressComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.VTGPlayerProgress'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="CombatPresentation" ExportPath="/Script/Vertigo.VTGPlayerPresentationComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CombatPresentation'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="PlayerAudio" ExportPath="/Script/Vertigo.VTGPlayerAudioComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.PlayerAudio'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="VTGOutfitSwap(ClothChange)" ExportPath="/Script/Vertigo.VTGOutfitSwapComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.VTGOutfitSwap(ClothChange)'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="SlowMo_Curve" ExportPath="/Script/Engine.TimelineComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.SlowMo_Curve'"
+      TheTimeline=(LengthMode=TL_TimelineLength,Length=0.300000,InterpFloats=((FloatCurve="/Script/Engine.CurveFloat'/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C:CurveFloat_0'",TrackName="TimeScale",FloatPropertyName="SlowMo_Curve_TimeScale_EF67A7F444BCCB36823A6FBD8D7DCD6E")),TimelinePostUpdateFunc=BP_Player_Sa_C_1.SlowMo_Curve__UpdateFunc,TimelineFinishedFunc=BP_Player_Sa_C_1.SlowMo_Curve__FinishedFunc,PropertySetObject="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1'",DirectionPropertyName="SlowMo_Curve__Direction_EF67A7F444BCCB36823A6FBD8D7DCD6E")
+      bIgnoreTimeDilation=True
+      bNetAddressable=True
+      CreationMethod=UserConstructionScript
+   End Object
+   Begin Object Name="TagManagerComponent" ExportPath="/Game/Resource/StealthSystem/Player/Components/TagManagerComponent.TagManagerComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.TagManagerComponent'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="StealthComponent" ExportPath="/Game/Resource/StealthSystem/Player/Components/StealthComponent.StealthComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StealthComponent'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="WeaponDirection" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponDirection'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_r"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Weapon_BrassKnuckle_R" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Weapon_BrassKnuckle_R'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_r"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Weapon_BrassKnuckle_L" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Weapon_BrassKnuckle_L'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_l"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="StaticMesh_HandR" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StaticMesh_HandR'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_r"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="StaticMesh_HandL" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.StaticMesh_HandL'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_l"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="MeleeWeapon" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MeleeWeapon'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_l"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="GunMagazine" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.GunMagazine'"
+      StaticMeshImportVersion=1
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_l"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="CameraBoom" ExportPath="/Script/Engine.SpringArmComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CameraBoom'"
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="WeaponMesh" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.WeaponMesh'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_r"
+      PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Outline" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline'"
+      Begin Object Name="PPABP_Sa_C_0" ExportPath="/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline.PPABP_Sa_C_0'"
+      End Object
+      Begin Object Name="ABP_Sa_C_0" ExportPath="/Game/Characters/Sa/ABP_Sa.ABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Outline.ABP_Sa_C_0'"
+         AnimGraphNode_ModifyBone_6=()
+         AnimGraphNode_BlendSpacePlayer_3=()
+         AnimGraphNode_ModifyBone_5=(Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=-15.000000),Alpha=0.000000)
+         AnimGraphNode_SequencePlayer_4=()
+         AnimGraphNode_BlendSpacePlayer_2=()
+         AnimGraphNode_SequencePlayer_3=(Sequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Loco/Sa_am_Stand_Idle_02.Sa_am_Stand_Idle_02'")
+         AnimGraphNode_ModifyBone_2=()
+         AnimGraphNode_ModifyBone_1=()
+         AnimGraphNode_ModifyBone=()
+         As Sa="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1'"
+         MovementComponent="CharMoveComp"
+         R Orientation Angle=-90.000000
+         B Orientation Angle=-180.000000
+         L Orientation Angle=90.000000
+         TimeUntilNextBlink=2.000000
+         FaceScaleDelta=1.000000
+      End Object
+      AttachParent="CharacterMesh0"
+      PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Pyro_AC_Inventory" ExportPath="/Game/Inventory/PyroInventory_OldVer/Inventory_CQB/Pyro_AC_Inventory_May.Pyro_AC_Inventory_May_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Pyro_AC_Inventory'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Post" ExportPath="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Post'"
+      AttachParent="Player_FollowCamera"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="NightVision" ExportPath="/Script/Engine.PostProcessComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.NightVision'"
+      AttachParent="Player_FollowCamera"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="PawnNoiseEmitter" ExportPath="/Script/Engine.PawnNoiseEmitterComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.PawnNoiseEmitter'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Narrative" ExportPath="/Script/Narrative.NarrativeComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Narrative'"
+      OnNarrativeDataTaskCompleted=(Narrative.NarrativeDataTaskCompleted)
+      OnQuestBranchCompleted=(Narrative.QuestBranchCompleted)
+      OnQuestNewState=(Narrative.QuestNewState)
+      OnQuestTaskProgressChanged=(Narrative.QuestTaskProgressMade)
+      OnQuestSucceeded=(Narrative.QuestSucceeded)
+      OnQuestFailed=(Narrative.QuestFailed)
+      OnQuestStarted=(Narrative.QuestStarted)
+      OnQuestForgotten=(Narrative.QuestForgotten)
+      OnBeginSave=(Narrative.BeginSave)
+      OnSaveComplete=(Narrative.SaveComplete)
+      OnBeginLoad=(Narrative.BeginLoad)
+      OnLoadComplete=(Narrative.LoadComplete)
+      OnDialogueBegan=(Narrative.DialogueBegan,BP_Player_Sa_C_1.BndEvt__BP_Player_May_Action_Narrative_K2Node_ComponentBoundEvent_0_OnDialogueBegan__DelegateSignature)
+      OnDialogueFinished=(Narrative.DialogueFinished,BP_Player_Sa_C_1.BndEvt__BP_Player_Sa_Narrative_K2Node_ComponentBoundEvent_1_OnDialogueFinished__DelegateSignature)
+      OnNPCDialogueLineFinished=(BP_Player_Sa_C_1.BndEvt__BP_Player_Sa_Narrative_K2Node_ComponentBoundEvent_3_NPCDialogueLineFinished__DelegateSignature)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="MotionWarping" ExportPath="/Script/MotionWarping.MotionWarpingComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MotionWarping'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Inventory(C++)" ExportPath="/Script/InventorySystemX.InventoryComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Inventory(C++)'"
+      OnEquipmentSlotChanged_Server=(BP_Player_Sa_C_1.BndEvt__BP_Player_May_Action_Inventory(C++)_K2Node_ComponentBoundEvent_2_OnEquipmentSlotChanged_Server__DelegateSignature)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="MailCamera" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.MailCamera'"
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Terminal" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Terminal'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="hand_lSocket"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="BP_Weapon_StunGun_May" ExportPath="/Script/Engine.ChildActorComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.BP_Weapon_StunGun_May'"
+      AttachParent="WeaponDirection"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Substitute Collision" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Player_FollowCamera" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Player_FollowCamera'"
+      AttachParent="CameraBoom"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="BPC_StatusEffects" ExportPath="/Game/AI/BossAIToolkit/Blueprints/BPC_StatusEffects.BPC_StatusEffects_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.BPC_StatusEffects'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Substitute Collision3" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision3'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="head_x"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Substitute Collision2" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision2'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="root_x"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Substitute Collision1" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Substitute Collision1'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CharacterMesh0"
+      AttachSocketName="spine_03_x"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="InventoryXCollision" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.InventoryXCollision'"
+      AttachParent="CharacterMesh0"
+      RelativeLocation=(X=0.000002,Y=80.915417,Z=98.998943)
+      RelativeScale3D=(X=2.652500,Y=1.522071,Z=1.644304)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="ThrowLocation" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.ThrowLocation'"
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Arrow2(LaserDirection)" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow2(LaserDirection)'"
+      AttachParent="CharacterMesh0"
+      AttachSocketName="c_index1_base_r"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Arrow1(LineTraceRef)" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow1(LineTraceRef)'"
+      AttachParent="BP_Weapon_StunGun_May"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="AC_SaveLoadComponent" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_SaveLoadComponent.AC_SaveLoadComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_SaveLoadComponent'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="AC_PlayerInteractionComponent" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_PlayerInteractionComponent.AC_PlayerInteractionComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_PlayerInteractionComponent'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="AC_NotesComponent" ExportPath="/InventorySystemX/Modules/Notes/Components/AC_NotesComponent.AC_NotesComponent_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_NotesComponent'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="AC_Inventory_HUD_Component" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_Inventory_HUD_Component.AC_Inventory_HUD_Component_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.AC_Inventory_HUD_Component'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="CharacterMesh0" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0'"
+      Begin Object Name="PPABP_Sa_C_0" ExportPath="/Game/Characters/Sa/PPABP_Sa.PPABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0.PPABP_Sa_C_0'"
+         AnimGraphNode_RigidBody=()
+      End Object
+      Begin Object Name="ABP_Sa_C_0" ExportPath="/Game/Characters/Sa/ABP_Sa.ABP_Sa_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharacterMesh0.ABP_Sa_C_0'"
+         AnimGraphNode_ModifyBone_6=()
+         AnimGraphNode_BlendSpacePlayer_3=()
+         AnimGraphNode_ModifyBone_5=(Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=-15.000000),Alpha=0.000000)
+         AnimGraphNode_SequencePlayer_4=()
+         AnimGraphNode_BlendSpacePlayer_2=()
+         AnimGraphNode_SequencePlayer_3=(Sequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Loco/Sa_am_Stand_Idle_02.Sa_am_Stand_Idle_02'")
+         AnimGraphNode_ModifyBone_2=()
+         AnimGraphNode_ModifyBone_1=()
+         AnimGraphNode_ModifyBone=()
+         As Sa="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1'"
+         MovementComponent="CharMoveComp"
+         R Orientation Angle=-90.000000
+         B Orientation Angle=-180.000000
+         L Orientation Angle=90.000000
+         TimeUntilNextBlink=2.000000
+         FaceScaleDelta=1.000000
+      End Object
+      CastShadow=False
+      AttachParent="CollisionCylinder"
+      PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+   End Object
+   Begin Object Name="CharMoveComp" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CharMoveComp'"
+      WalkableFloorZ=0.710000
+      NavAgentProps=(AgentRadius=35.000000,AgentHeight=180.000000)
+   End Object
+   Begin Object Name="Arrow" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.Arrow'"
+      AttachParent="CollisionCylinder"
+   End Object
+   Begin Object Name="CollisionCylinder" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1.CollisionCylinder'"
+      RelativeLocation=(X=4215.178633,Y=1218.660198,Z=251.351968)
+      RelativeRotation=(Pitch=0.000000,Yaw=-180.819012,Roll=0.000000)
+      ComponentVelocity=(X=713080.597893,Y=-277663.801360,Z=-432.549866)
+   End Object
+   Weapon_BrassKnuckle_L="Weapon_BrassKnuckle_L"
+   Weapon_BrassKnuckle_R="Weapon_BrassKnuckle_R"
+   PlayerAudio="PlayerAudio"
+   CombatPresentation="CombatPresentation"
+   MeleeWeapon="MeleeWeapon"
+   StaticMesh_HandL="StaticMesh_HandL"
+   MotionWarping="MotionWarping"
+   HealthBar="HealthBar"
+   InventoryXCollision="InventoryXCollision"
+   "VTGOutfitSwap(ClothChange)"="VTGOutfitSwap(ClothChange)"
+   VTGPlayerProgress="VTGPlayerProgress"
+   Terminal="Terminal"
+   MailCamera="MailCamera"
+   Substitute Collision3="Substitute Collision3"
+   AC_SaveLoadComponent="AC_SaveLoadComponent"
+   AC_NotesComponent="AC_NotesComponent"
+   GunMagazine="GunMagazine"
+   WeaponMesh="WeaponMesh"
+   "Arrow1(LineTraceRef)"="Arrow1(LineTraceRef)"
+   BP_Weapon_StunGun_May="BP_Weapon_StunGun_May"
+   Narrative="Narrative"
+   BPC_StatusEffects="BPC_StatusEffects"
+   "Arrow2(LaserDirection)"="Arrow2(LaserDirection)"
+   WeaponBase_ISX="WeaponBase_ISX"
+   NightVision="NightVision"
+   Substitute Collision="Substitute Collision"
+   AC_PlayerInteractionComponent="AC_PlayerInteractionComponent"
+   "Inventory(C++)"="Inventory(C++)"
+   AC_Inventory_HUD_Component="AC_Inventory_HUD_Component"
+   Substitute Collision2="Substitute Collision2"
+   Substitute Collision1="Substitute Collision1"
+   Outline="Outline"
+   WeaponDirection="WeaponDirection"
+   ThrowLocation="ThrowLocation"
+   StaticMesh_HandR="StaticMesh_HandR"
+   Post="Post"
+   TagManagerComponent="TagManagerComponent"
+   PawnNoiseEmitter="PawnNoiseEmitter"
+   StealthComponent="StealthComponent"
+   Player_FollowCamera="Player_FollowCamera"
+   Pyro_AC_Inventory="Pyro_AC_Inventory"
+   CameraBoom="CameraBoom"
+   SlowMo_Curve="/Script/Engine.TimelineComponent'SlowMo_Curve'"
+   Mesh="CharacterMesh0"
+   CharacterMovement="CharMoveComp"
+   CapsuleComponent="CollisionCylinder"
+   ArrowComponent="Arrow"
+   AutoPossessPlayer=Player0
+   SpawnCollisionHandlingMethod=AlwaysSpawn
+   RootComponent="CollisionCylinder"
+   ActorLabel="BP_Player_Sa"
+   BlueprintCreatedComponents(0)="CameraBoom"
+   BlueprintCreatedComponents(1)="Player_FollowCamera"
+   BlueprintCreatedComponents(2)="Post"
+   BlueprintCreatedComponents(3)="NightVision"
+   BlueprintCreatedComponents(4)="Pyro_AC_Inventory"
+   BlueprintCreatedComponents(5)="StealthComponent"
+   BlueprintCreatedComponents(6)="PawnNoiseEmitter"
+   BlueprintCreatedComponents(7)="TagManagerComponent"
+   BlueprintCreatedComponents(8)="StaticMesh_HandR"
+   BlueprintCreatedComponents(9)="ThrowLocation"
+   BlueprintCreatedComponents(10)="WeaponDirection"
+   BlueprintCreatedComponents(11)="BP_Weapon_StunGun_May"
+   BlueprintCreatedComponents(12)="Arrow1(LineTraceRef)"
+   BlueprintCreatedComponents(13)="Outline"
+   BlueprintCreatedComponents(14)="Substitute Collision1"
+   BlueprintCreatedComponents(15)="Substitute Collision2"
+   BlueprintCreatedComponents(16)="AC_Inventory_HUD_Component"
+   BlueprintCreatedComponents(17)="Inventory(C++)"
+   BlueprintCreatedComponents(18)="AC_PlayerInteractionComponent"
+   BlueprintCreatedComponents(19)="Substitute Collision"
+   BlueprintCreatedComponents(20)="WeaponBase_ISX"
+   BlueprintCreatedComponents(21)="Arrow2(LaserDirection)"
+   BlueprintCreatedComponents(22)="BPC_StatusEffects"
+   BlueprintCreatedComponents(23)="Narrative"
+   BlueprintCreatedComponents(24)="WeaponMesh"
+   BlueprintCreatedComponents(25)="GunMagazine"
+   BlueprintCreatedComponents(26)="AC_NotesComponent"
+   BlueprintCreatedComponents(27)="AC_SaveLoadComponent"
+   BlueprintCreatedComponents(28)="Substitute Collision3"
+   BlueprintCreatedComponents(29)="MailCamera"
+   BlueprintCreatedComponents(30)="Terminal"
+   BlueprintCreatedComponents(31)="VTGPlayerProgress"
+   BlueprintCreatedComponents(32)="VTGOutfitSwap(ClothChange)"
+   BlueprintCreatedComponents(33)="InventoryXCollision"
+   BlueprintCreatedComponents(34)="HealthBar"
+   BlueprintCreatedComponents(35)="MotionWarping"
+   BlueprintCreatedComponents(36)="StaticMesh_HandL"
+   BlueprintCreatedComponents(37)="MeleeWeapon"
+   BlueprintCreatedComponents(38)="CombatPresentation"
+   BlueprintCreatedComponents(39)="PlayerAudio"
+   BlueprintCreatedComponents(40)="Weapon_BrassKnuckle_R"
+   BlueprintCreatedComponents(41)="Weapon_BrassKnuckle_L"
+   BlueprintCreatedComponents(42)="/Script/Engine.TimelineComponent'SlowMo_Curve'"
+End Object

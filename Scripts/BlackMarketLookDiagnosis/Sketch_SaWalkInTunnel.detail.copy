@@ -1,0 +1,675 @@
+Begin Object Class=/Script/LevelSequence.LevelSequence Name="Sketch_SaWalkInTunnel" ExportPath="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel'"
+   Begin Object Class=/Script/MovieScene.MovieScene Name="MovieScene_0" ExportPath="/Script/MovieScene.MovieScene'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0'"
+      Begin Object Class=/Script/MovieScene.MovieSceneNodeGroupCollection Name="NodeGroupCollection" Archetype="/Script/MovieScene.MovieSceneNodeGroupCollection'/Script/MovieScene.Default__MovieScene:NodeGroupCollection'" ExportPath="/Script/MovieScene.MovieSceneNodeGroupCollection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.NodeGroupCollection'"
+      End Object
+      Begin Object Class=/Game/Characters/Sa/BP_PositionRefSa.BP_PositionRefSa_C Name="BP_PositionRefSa_C_2" ExportPath="/Game/Characters/Sa/BP_PositionRefSa.BP_PositionRefSa_C'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2'"
+         Begin Object Class=/Script/Engine.CapsuleComponent Name="CollisionCylinder" Archetype="/Script/Engine.CapsuleComponent'/Game/Characters/Sa/BP_PositionRefSa.Default__BP_PositionRefSa_C:CollisionCylinder'" ExportPath="/Script/Engine.CapsuleComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CollisionCylinder'"
+         End Object
+         Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow" Archetype="/Script/Engine.ArrowComponent'/Game/Characters/Sa/BP_PositionRefSa.Default__BP_PositionRefSa_C:Arrow'" ExportPath="/Script/Engine.ArrowComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.Arrow'"
+         End Object
+         Begin Object Class=/Script/Engine.CharacterMovementComponent Name="CharMoveComp" Archetype="/Script/Engine.CharacterMovementComponent'/Game/Characters/Sa/BP_PositionRefSa.Default__BP_PositionRefSa_C:CharMoveComp'" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CharMoveComp'"
+         End Object
+         Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="CharacterMesh0" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/Characters/Sa/BP_PositionRefSa.Default__BP_PositionRefSa_C:CharacterMesh0'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CharacterMesh0'"
+         End Object
+      End Object
+      Begin Object Class=/Script/CinematicCamera.CineCameraActor Name="CineCameraActor_0" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0'"
+         Begin Object Class=/Script/Engine.SceneComponent Name="SceneComponent" Archetype="/Script/Engine.SceneComponent'/Script/CinematicCamera.Default__CineCameraActor:SceneComponent'" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0.SceneComponent'"
+         End Object
+         Begin Object Class=/Script/CinematicCamera.CineCameraComponent Name="CameraComponent" Archetype="/Script/CinematicCamera.CineCameraComponent'/Script/CinematicCamera.Default__CineCameraActor:CameraComponent'" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0.CameraComponent'"
+         End Object
+      End Object
+      Begin Object Class=/Script/CinematicCamera.CineCameraActor Name="CineCameraActor_1" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1'"
+         Begin Object Class=/Script/Engine.SceneComponent Name="SceneComponent" Archetype="/Script/Engine.SceneComponent'/Script/CinematicCamera.Default__CineCameraActor:SceneComponent'" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1.SceneComponent'"
+         End Object
+         Begin Object Class=/Script/CinematicCamera.CineCameraComponent Name="CameraComponent" Archetype="/Script/CinematicCamera.CineCameraComponent'/Script/CinematicCamera.Default__CineCameraActor:CameraComponent'" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1.CameraComponent'"
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformTrack Name="MovieScene3DTransformTrack_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformSection Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformTrack Name="MovieScene3DTransformTrack_1" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformSection Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformTrack Name="MovieScene3DTransformTrack_2" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformSection Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformTrack Name="MovieScene3DTransformTrack_3" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieScene3DTransformSection Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieScene3DTransformSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneVisibilityTrack Name="MovieSceneVisibilityTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneVisibilityTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0'"
+         Begin Object Class=/Script/MovieScene.MovieSceneBoolSection Name="MovieSceneBoolSection_0" ExportPath="/Script/MovieScene.MovieSceneBoolSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneBoolSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneBoolSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneCameraCutTrack Name="MovieSceneCameraCutTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCameraCutSection Name="MovieSceneCameraCutSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCameraCutSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCameraCutSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseOutFunction'"
+            End Object
+         End Object
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneCameraCutSection Name="MovieSceneCameraCutSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCameraCutSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneCameraCutSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_2" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_3" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_4" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_5" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatTrack Name="MovieSceneFloatTrack_6" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneFloatSection Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneFloatSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneMaterialParameterCollectionTrack Name="MovieSceneMaterialParameterCollectionTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneMaterialParameterCollectionTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneParameterSection Name="MovieSceneParameterSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneParameterSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneParameterSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneParameterSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack Name="MovieSceneSkeletalAnimationTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneSkeletalAnimationSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneSkeletalAnimationSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack Name="MovieSceneSkeletalAnimationTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1'"
+         Begin Object Class=/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneSkeletalAnimationSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieSceneTracks.Default__MovieSceneSkeletalAnimationSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieScene.MovieSceneSpawnTrack Name="MovieSceneSpawnTrack_0" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0'"
+         Begin Object Class=/Script/MovieScene.MovieSceneSpawnSection Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieScene.MovieSceneSpawnTrack Name="MovieSceneSpawnTrack_1" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1'"
+         Begin Object Class=/Script/MovieScene.MovieSceneSpawnSection Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+      Begin Object Class=/Script/MovieScene.MovieSceneSpawnTrack Name="MovieSceneSpawnTrack_2" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2'"
+         Begin Object Class=/Script/MovieScene.MovieSceneSpawnSection Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0'"
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseInFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseInFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Class=/Script/MovieScene.MovieSceneBuiltInEasingFunction Name="EaseOutFunction" Archetype="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Script/MovieScene.Default__MovieSceneSpawnSection:EaseOutFunction'" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+         End Object
+      End Object
+   End Object
+   Begin Object Class=/Script/MovieScene.MovieSceneMetaData Name="MovieSceneMetaData_0" Archetype="/Script/MovieScene.MovieSceneMetaData'/Script/LevelSequence.Default__LevelSequence:MovieSceneMetaData_0'" ExportPath="/Script/MovieScene.MovieSceneMetaData'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieSceneMetaData_0'"
+   End Object
+   Begin Object Name="MovieScene_0" ExportPath="/Script/MovieScene.MovieScene'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0'"
+      Begin Object Name="NodeGroupCollection" ExportPath="/Script/MovieScene.MovieSceneNodeGroupCollection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.NodeGroupCollection'"
+      End Object
+      Begin Object Name="BP_PositionRefSa_C_2" ExportPath="/Game/Characters/Sa/BP_PositionRefSa.BP_PositionRefSa_C'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2'"
+         Begin Object Name="CollisionCylinder" ExportPath="/Script/Engine.CapsuleComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CollisionCylinder'"
+            BodyInstance=(CollisionEnabled=QueryAndPhysics,MaxAngularVelocity=3599.999756)
+            OnComponentBeginOverlap=(CharMoveComp.CapsuleTouched)
+            RelativeLocation=(X=4807.579422,Y=1529.558630,Z=250.574537)
+            ComponentVelocity=(X=-53655.233012,Y=-97808.053474,Z=-1323.465535)
+            PhysicsVolumeChangedDelegate=(CharMoveComp.PhysicsVolumeChanged)
+         End Object
+         Begin Object Name="Arrow" ExportPath="/Script/Engine.ArrowComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.Arrow'"
+            AttachParent="CollisionCylinder"
+         End Object
+         Begin Object Name="CharMoveComp" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CharMoveComp'"
+            WalkableFloorZ=0.710000
+            bForceNextFloorCheck=False
+            LastUpdateRotation=(X=0.002938,Y=0.019545,Z=-0.148600,W=0.988700)
+            LastUpdateLocation=(X=4873.944824,Y=1870.268799,Z=250.574553)
+            NavAgentProps=(AgentRadius=34.000000,AgentHeight=176.000000)
+         End Object
+         Begin Object Name="CharacterMesh0" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2.CharacterMesh0'"
+            AttachParent="CollisionCylinder"
+            RelativeLocation=(X=299.103472,Y=77.971062,Z=-76.968531)
+            RelativeRotation=(Pitch=0.000000,Yaw=-89.999999,Roll=0.000000)
+            PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+         End Object
+         Mesh="CharacterMesh0"
+         CharacterMovement="CharMoveComp"
+         CapsuleComponent="CollisionCylinder"
+         BasedMovement=(BaseID=10)
+         BaseTranslationOffset=(X=299.103472,Y=77.971062,Z=-76.968531)
+         BaseRotationOffset=(X=-0.000000,Y=-0.000000,Z=-0.707107,W=0.707107)
+         bReplayRewindable=True
+         SpawnCollisionHandlingMethod=AlwaysSpawn
+         Instigator="/Game/Characters/Sa/BP_PositionRefSa.BP_PositionRefSa_C'Sketch_SaWalkInTunnel:MovieScene_0.BP_PositionRefSa_C_2'"
+         RootComponent="CollisionCylinder"
+         ActorLabel="BP_PositionRefSa1"
+         Tags(2)="SequencerActor"
+      End Object
+      Begin Object Name="CineCameraActor_0" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0'"
+         Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0.SceneComponent'"
+            RelativeLocation=(X=4365.683798,Y=1226.846764,Z=359.317158)
+            RelativeRotation=(Pitch=-3.199900,Yaw=31.800022,Roll=0.000000)
+            ComponentVelocity=(X=-135.640470,Y=-84.100181,Z=8.923718)
+         End Object
+         Begin Object Name="CameraComponent" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_0.CameraComponent'"
+            CurrentFocusDistance=100000.000000
+            FieldOfView=37.497356
+            AspectRatio=1.777778
+            AttachParent="SceneComponent"
+         End Object
+         CameraComponent="CameraComponent"
+         SceneComponent="SceneComponent"
+         bReplayRewindable=True
+         RootComponent="SceneComponent"
+         ActorLabel="CineCameraActor3"
+         Tags(0)="SequencerActor"
+      End Object
+      Begin Object Name="CineCameraActor_1" ExportPath="/Script/CinematicCamera.CineCameraActor'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1'"
+         Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1.SceneComponent'"
+            RelativeLocation=(X=4560.621322,Y=1300.127068,Z=298.904614)
+            RelativeRotation=(Pitch=0.600100,Yaw=43.000018,Roll=0.000000)
+            ComponentVelocity=(X=-41968.650986,Y=-48684.017895,Z=2352.056184)
+         End Object
+         Begin Object Name="CameraComponent" ExportPath="/Script/CinematicCamera.CineCameraComponent'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.CineCameraActor_1.CameraComponent'"
+            CurrentFocusDistance=100000.000000
+            FieldOfView=37.497356
+            AspectRatio=1.777778
+            AttachParent="SceneComponent"
+         End Object
+         CameraComponent="CameraComponent"
+         SceneComponent="SceneComponent"
+         bReplayRewindable=True
+         RootComponent="SceneComponent"
+         ActorLabel="Cine Camera Actor (2)"
+         Tags(0)="SequencerActor"
+      End Object
+      Begin Object Name="MovieScene3DTransformTrack_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+            Translation(0)=(Times=((Value=63200),(Value=74400)),Values=((Value=4873.944824),(Value=5254.715332)),DefaultValue=4873.944708,TickResolution=(Numerator=24000))
+            Translation(1)=(Times=((Value=63200),(Value=74400)),Values=((Value=1870.268799),(Value=2344.642090)),DefaultValue=1870.268852,TickResolution=(Numerator=24000))
+            Translation(2)=(Times=((Value=63200),(Value=74400)),Values=((Value=254.895920),(Value=261.603638)),DefaultValue=254.895914,TickResolution=(Numerator=24000))
+            Rotation(0)=(Times=((Value=63200),(Value=74400)),Values=((Value=0.000000),(Value=0.186715)),DefaultValue=0.000000,TickResolution=(Numerator=24000))
+            Rotation(1)=(Times=((Value=63200),(Value=74400)),Values=((Value=-2.264946),(Value=-2.257240)),DefaultValue=-2.264945,TickResolution=(Numerator=24000))
+            Rotation(2)=(Times=((Value=63200),(Value=74400)),Values=((Value=-17.094923),(Value=285.736603)),DefaultValue=280.799188,TickResolution=(Numerator=24000))
+            Scale(0)=(Times=((Value=63200),(Value=74400)),Values=((Value=1.000000),(Value=1.000000)),TickResolution=(Numerator=24000))
+            Scale(1)=(Times=((Value=63200),(Value=74400)),Values=((Value=1.000000),(Value=1.000000)),TickResolution=(Numerator=24000))
+            Scale(2)=(Times=((Value=63200),(Value=74400)),Values=((Value=1.000000),(Value=1.000000)),TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_0.MovieScene3DTransformSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=F4124D9A4058B1FBD8FABFB3584F2DD0
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'"
+         EvaluationFieldGuid=163218A8402A3C7D52C8C899C2F52B72
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=163218A8402A3C7D52C8C899C2F52B72
+      End Object
+      Begin Object Name="MovieScene3DTransformTrack_1" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+            Translation(0)=(DefaultValue=4366.814144,TickResolution=(Numerator=24000))
+            Translation(1)=(DefaultValue=1227.547605,TickResolution=(Numerator=24000))
+            Translation(2)=(DefaultValue=359.242793,TickResolution=(Numerator=24000))
+            Rotation(0)=(DefaultValue=0.000000,TickResolution=(Numerator=24000))
+            Rotation(1)=(DefaultValue=-3.199900,TickResolution=(Numerator=24000))
+            Rotation(2)=(DefaultValue=31.800022,TickResolution=(Numerator=24000))
+            Scale(0)=(TickResolution=(Numerator=24000))
+            Scale(1)=(TickResolution=(Numerator=24000))
+            Scale(2)=(TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_1.MovieScene3DTransformSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=3ECA7B7F4C4F454D1DCA9694F2B5F3D9
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'"
+         EvaluationFieldGuid=A07B654E488204336825DD918971DC04
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=A07B654E488204336825DD918971DC04
+      End Object
+      Begin Object Name="MovieScene3DTransformTrack_2" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+            Translation(0)=(DefaultValue=5409.368624,TickResolution=(Numerator=24000))
+            Translation(1)=(DefaultValue=1682.225277,TickResolution=(Numerator=24000))
+            Translation(2)=(DefaultValue=159.647687,TickResolution=(Numerator=24000))
+            Rotation(0)=(TickResolution=(Numerator=24000))
+            Rotation(1)=(TickResolution=(Numerator=24000))
+            Rotation(2)=(DefaultValue=60.000000,TickResolution=(Numerator=24000))
+            Scale(0)=(DefaultValue=1.400000,TickResolution=(Numerator=24000))
+            Scale(1)=(DefaultValue=1.400000,TickResolution=(Numerator=24000))
+            Scale(2)=(DefaultValue=1.400000,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_2.MovieScene3DTransformSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=949860684461EE8137D3F38732589DEC
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'"
+         EvaluationFieldGuid=BA3237FF4E1A09FA4C924F8C3B1777DE
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=BA3237FF4E1A09FA4C924F8C3B1777DE
+      End Object
+      Begin Object Name="MovieScene3DTransformTrack_3" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3'"
+         Begin Object Name="MovieScene3DTransformSection_0" ExportPath="/Script/MovieSceneTracks.MovieScene3DTransformSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseOutFunction'"
+            End Object
+            Translation(0)=(DefaultValue=5169.092895,TickResolution=(Numerator=24000))
+            Translation(1)=(DefaultValue=1860.912642,TickResolution=(Numerator=24000))
+            Translation(2)=(DefaultValue=252.684669,TickResolution=(Numerator=24000))
+            Rotation(0)=(DefaultValue=0.000000,TickResolution=(Numerator=24000))
+            Rotation(1)=(DefaultValue=9.800100,TickResolution=(Numerator=24000))
+            Rotation(2)=(DefaultValue=39.400018,TickResolution=(Numerator=24000))
+            Scale(0)=(TickResolution=(Numerator=24000))
+            Scale(1)=(TickResolution=(Numerator=24000))
+            Scale(2)=(TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieScene3DTransformTrack_3.MovieScene3DTransformSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=B53C21334BDCB3D0DAD1499B1A71CF4B
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'"
+         EvaluationFieldGuid=42B8B1C24E5D78D71B23B3A24CFB4921
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieScene3DTransformSection'MovieScene3DTransformSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=42B8B1C24E5D78D71B23B3A24CFB4921
+      End Object
+      Begin Object Name="MovieSceneVisibilityTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneVisibilityTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0'"
+         Begin Object Name="MovieSceneBoolSection_0" ExportPath="/Script/MovieScene.MovieSceneBoolSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseOutFunction'"
+            End Object
+            BoolCurve=(bHasDefaultValue=True)
+            bIsExternallyInverted=True
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneVisibilityTrack_0.MovieSceneBoolSection_0.EaseOutFunction')
+            Signature=62E8148346449A61194A7D9122C80092
+         End Object
+         UniqueTrackName="bHidden"
+         PropertyBinding=(PropertyName="bHidden",PropertyPath="bHidden",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieScene.MovieSceneBoolSection'MovieSceneBoolSection_0'"
+         DisplayName=NSLOCTEXT("UObjectDisplayNames", "Actor:bHidden", "Actor Hidden In Game")
+         EvaluationFieldGuid=6EFF5E914F6FE8CE66912DA1BAD1CC95
+         EvaluationField=(Entries=((Section="/Script/MovieScene.MovieSceneBoolSection'MovieSceneBoolSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=6EFF5E914F6FE8CE66912DA1BAD1CC95
+      End Object
+      Begin Object Name="MovieSceneCameraCutTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0'"
+         Begin Object Name="MovieSceneCameraCutSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseOutFunction'"
+            End Object
+            CameraBindingID=(Guid=FEC4E5644EA0731E88870B88FA8D2D90,ResolveParentIndex=0)
+            InitialCameraCutTransform=(Rotation=(X=-0.007649,Y=0.026853,Z=0.273853,W=0.961366),Translation=(X=4366.814144,Y=1227.547605,Z=359.242793))
+            bHasInitialCameraCutTransform=True
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_0.EaseOutFunction')
+            SectionRange=Inclusive:0:Exclusive:64800
+            BlendType=(bIsValid=True)
+            Signature=66456F914FE289BF8B3B9FB7E60B5134
+         End Object
+         Begin Object Name="MovieSceneCameraCutSection_1" ExportPath="/Script/MovieSceneTracks.MovieSceneCameraCutSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseOutFunction'"
+            End Object
+            CameraBindingID=(Guid=8039B68644332CA98E8DFBB84B100624,ResolveParentIndex=0)
+            InitialCameraCutTransform=(Rotation=(X=0.028794,Y=-0.080418,Z=0.335863,W=0.938030),Translation=(X=5169.092895,Y=1860.912642,Z=252.684669))
+            bHasInitialCameraCutTransform=True
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneCameraCutTrack_0.MovieSceneCameraCutSection_1.EaseOutFunction')
+            SectionRange=Inclusive:64800:Exclusive:120000
+            BlendType=(bIsValid=True)
+            Signature=61D35CBD44BC596D5BBDC9B34309F873
+         End Object
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneCameraCutSection'MovieSceneCameraCutSection_0'"
+         Sections(1)="/Script/MovieSceneTracks.MovieSceneCameraCutSection'MovieSceneCameraCutSection_1'"
+         EvaluationFieldGuid=3E7D91C44963B061257D5EBC0286CC7A
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneCameraCutSection'MovieSceneCameraCutSection_0'",Range=(LowerBound=(Type=Inclusive),UpperBound=(Type=Exclusive,Value=(Value=64800))),ForcedTime=(Value=-2147483648)),(Section="/Script/MovieSceneTracks.MovieSceneCameraCutSection'MovieSceneCameraCutSection_1'",Range=(LowerBound=(Type=Inclusive,Value=(Value=64800)),UpperBound=(Type=Exclusive,Value=(Value=120000))),ForcedTime=(Value=-2147483648))))
+         Signature=3E7D91C44963B061257D5EBC0286CC7A
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=34.577309,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=555FE6A3401ED4BC2B9A5ABDFBE3192A
+         End Object
+         UniqueTrackName="CurrentFocalLength"
+         PropertyBinding=(PropertyName="CurrentFocalLength",PropertyPath="CurrentFocalLength",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:CurrentFocalLength", "Current Focal Length")
+         EvaluationFieldGuid=373204A34E28C90FF5E40A9810095F73
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=373204A34E28C90FF5E40A9810095F73
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(Times=((Value=23200)),Values=((Value=1640.587891)),DefaultValue=1640.587891,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=A77B788C4B309DA8B7977983E7ADF134
+         End Object
+         UniqueTrackName="FocusSettings.ManualFocusDistance"
+         PropertyBinding=(PropertyName="ManualFocusDistance",PropertyPath="FocusSettings.ManualFocusDistance",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=LOCGEN_FORMAT_ORDERED(NSLOCTEXT("PropertyTrackEditor", "DisplayTextStructFormat", "{0} ({1})"), NSLOCTEXT("UObjectDisplayNames", "CameraFocusSettings:ManualFocusDistance", "Manual Focus Distance"), NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:FocusSettings", "Focus Settings"))
+         EvaluationFieldGuid=2E0A77034FE221C50977CE956A86C668
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=2E0A77034FE221C50977CE956A86C668
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_2" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=2.800000,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=70E1E3F14AA65F792417A18DB5D3620C
+         End Object
+         UniqueTrackName="CurrentAperture"
+         PropertyBinding=(PropertyName="CurrentAperture",PropertyPath="CurrentAperture",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:CurrentAperture", "Current Aperture")
+         EvaluationFieldGuid=53467AEA4BBA0606CBFE66AB4E44422C
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=53467AEA4BBA0606CBFE66AB4E44422C
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_3" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=35.000000,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=D6C1E65C49EFF51F94316EA1B7E6066C
+         End Object
+         UniqueTrackName="CurrentFocalLength"
+         PropertyBinding=(PropertyName="CurrentFocalLength",PropertyPath="CurrentFocalLength",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:CurrentFocalLength", "Current Focal Length")
+         EvaluationFieldGuid=6F54A9F44D8846A17CEA468CD3D28178
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=6F54A9F44D8846A17CEA468CD3D28178
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_4" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=482.119537,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_4.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=08B973C149503AFBA943CEB9A891C6DB
+         End Object
+         UniqueTrackName="FocusSettings.ManualFocusDistance"
+         PropertyBinding=(PropertyName="ManualFocusDistance",PropertyPath="FocusSettings.ManualFocusDistance",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=LOCGEN_FORMAT_ORDERED(NSLOCTEXT("PropertyTrackEditor", "DisplayTextStructFormat", "{0} ({1})"), NSLOCTEXT("UObjectDisplayNames", "CameraFocusSettings:ManualFocusDistance", "Manual Focus Distance"), NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:FocusSettings", "Focus Settings"))
+         EvaluationFieldGuid=51C40F0A4D79051CEF6F35B6B0C2B2F2
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=51C40F0A4D79051CEF6F35B6B0C2B2F2
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_5" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=2.800000,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_5.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=2D760DFC4B14F801770E63A6629310D2
+         End Object
+         UniqueTrackName="CurrentAperture"
+         PropertyBinding=(PropertyName="CurrentAperture",PropertyPath="CurrentAperture",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=NSLOCTEXT("UObjectDisplayNames", "CineCameraComponent:CurrentAperture", "Current Aperture")
+         EvaluationFieldGuid=6F30E2BB4D96B232A95D3399259947D4
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=6F30E2BB4D96B232A95D3399259947D4
+      End Object
+      Begin Object Name="MovieSceneFloatTrack_6" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6'"
+         Begin Object Name="MovieSceneFloatSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneFloatSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseOutFunction'"
+            End Object
+            FloatCurve=(DefaultValue=11.400000,bHasDefaultValue=True,TickResolution=(Numerator=24000))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneFloatTrack_6.MovieSceneFloatSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            Signature=BCA9940548BA720C294980ACAADA27A0
+         End Object
+         UniqueTrackName="PostProcessSettings.AutoExposureBias"
+         PropertyBinding=(PropertyName="AutoExposureBias",PropertyPath="PostProcessSettings.AutoExposureBias",bCanUseClassLookup=True)
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'"
+         DisplayName=LOCGEN_FORMAT_ORDERED(NSLOCTEXT("PropertyTrackEditor", "DisplayTextStructFormat", "{0} ({1})"), NSLOCTEXT("UObjectDisplayNames", "PostProcessSettings:AutoExposureBias", "Exposure Compensation"), NSLOCTEXT("UObjectDisplayNames", "CameraComponent:PostProcessSettings", "Post Process Settings"))
+         EvaluationFieldGuid=962C9D5B47BA80E9A8E92CB450C2E70D
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneFloatSection'MovieSceneFloatSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=962C9D5B47BA80E9A8E92CB450C2E70D
+      End Object
+      Begin Object Name="MovieSceneMaterialParameterCollectionTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneMaterialParameterCollectionTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0'"
+         Begin Object Name="MovieSceneParameterSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneParameterSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseOutFunction'"
+            End Object
+            ScalarParameterNamesAndCurves(0)=(ParameterName="ShadowIntensity(-1Dark+1Light)Df2",ParameterCurve=(Times=((Value=63200)),Values=((Value=2.865996)),DefaultValue=2.865996,bHasDefaultValue=True,TickResolution=(Numerator=24000)))
+            ScalarParameterNamesAndCurves(1)=(ParameterName="Shadow Depth(0to1)Df0.44",ParameterCurve=(Times=((Value=63200),(Value=74400)),Values=((Value=0.942726),(Value=-0.127599)),DefaultValue=-0.127599,bHasDefaultValue=True,TickResolution=(Numerator=24000)))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneMaterialParameterCollectionTrack_0.MovieSceneParameterSection_0.EaseOutFunction')
+            SectionRange=Open:0:Open:0
+            BlendType=(bIsValid=True)
+            Signature=6F91581A434DCCE4133B8C88D473B3F0
+         End Object
+         MPC="/Script/Engine.MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"
+         Sections(0)="/Script/MovieSceneTracks.MovieSceneParameterSection'MovieSceneParameterSection_0'"
+         DisplayName=NSLOCTEXT("", "0FA27DE44BD53E4D0B6D7BB96F5574D1", "Player_LightColor")
+         EvaluationFieldGuid=3F34C77F4634DFBC574EF79BFC66415A
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneParameterSection'MovieSceneParameterSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=3F34C77F4634DFBC574EF79BFC66415A
+      End Object
+      Begin Object Name="MovieSceneSkeletalAnimationTrack_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0'"
+         Begin Object Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            End Object
+            Params=(Animation="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Turn/ANM_Sa_LookBack.ANM_Sa_LookBack'",Weight=(TickResolution=(Numerator=24000)))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_0.MovieSceneSkeletalAnimationSection_0.EaseOutFunction',bManualEaseOut=True,ManualEaseOutDuration=98400)
+            SectionRange=Inclusive:0:Exclusive:109600
+            Signature=9216CA65450EA5591182BBB953CCFBCF
+         End Object
+         AnimationSections(0)="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'MovieSceneSkeletalAnimationSection_0'"
+         EvaluationFieldGuid=BCFF151E46EA70C4DBEF4A9690459395
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'MovieSceneSkeletalAnimationSection_0'",Range=(LowerBound=(Type=Inclusive),UpperBound=(Type=Exclusive,Value=(Value=109600))),ForcedTime=(Value=-2147483648))))
+         Signature=BCFF151E46EA70C4DBEF4A9690459395
+      End Object
+      Begin Object Name="MovieSceneSkeletalAnimationTrack_1" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1'"
+         Begin Object Name="MovieSceneSkeletalAnimationSection_0" ExportPath="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseOutFunction'"
+            End Object
+            Params=(Animation="/Script/Engine.AnimSequence'/Game/LevelNSequence/In_Level/L4BlackMarket/ANM/ANM_L4_Sa_LookBackInDisbelief.ANM_L4_Sa_LookBackInDisbelief'",Weight=(TickResolution=(Numerator=24000)))
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseInFunction',bManualEaseIn=True,ManualEaseInDuration=47200,EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSkeletalAnimationTrack_1.MovieSceneSkeletalAnimationSection_0.EaseOutFunction')
+            SectionRange=Inclusive:19200:Exclusive:121201
+            Signature=9432E03B4840598D2FC52CAEB59D716B
+         End Object
+         AnimationSections(0)="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'MovieSceneSkeletalAnimationSection_0'"
+         EvaluationFieldGuid=3B960A8542C50CC59A118E9CF6C48DBE
+         EvaluationField=(Entries=((Section="/Script/MovieSceneTracks.MovieSceneSkeletalAnimationSection'MovieSceneSkeletalAnimationSection_0'",Range=(LowerBound=(Type=Inclusive,Value=(Value=19200)),UpperBound=(Type=Exclusive,Value=(Value=121201))),ForcedTime=(Value=-2147483648))))
+         Signature=3B960A8542C50CC59A118E9CF6C48DBE
+      End Object
+      Begin Object Name="MovieSceneSpawnTrack_0" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0'"
+         Begin Object Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_0.MovieSceneSpawnSection_0.EaseOutFunction')
+            Signature=C4FDC151483CCC16FC2656954D997198
+         End Object
+         Sections(0)="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'"
+         ObjectGuid=FEC4E5644EA0731E88870B88FA8D2D90
+         EvaluationFieldGuid=C03835C7421E6E4B43D5E7B8C343F8A5
+         EvaluationField=(Entries=((Section="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=C03835C7421E6E4B43D5E7B8C343F8A5
+      End Object
+      Begin Object Name="MovieSceneSpawnTrack_1" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1'"
+         Begin Object Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_1.MovieSceneSpawnSection_0.EaseOutFunction')
+            Signature=F8C8F98246077F7E88EAD8B7A3C94CF5
+         End Object
+         Sections(0)="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'"
+         ObjectGuid=582DCF1F44FBD4298DC2ACA9F164F93D
+         EvaluationFieldGuid=5B908D8F4F16CA5546DD38A669F003B2
+         EvaluationField=(Entries=((Section="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=5B908D8F4F16CA5546DD38A669F003B2
+      End Object
+      Begin Object Name="MovieSceneSpawnTrack_2" ExportPath="/Script/MovieScene.MovieSceneSpawnTrack'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2'"
+         Begin Object Name="MovieSceneSpawnSection_0" ExportPath="/Script/MovieScene.MovieSceneSpawnSection'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0'"
+            Begin Object Name="EaseInFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseInFunction'"
+            End Object
+            Begin Object Name="EaseOutFunction" ExportPath="/Script/MovieScene.MovieSceneBuiltInEasingFunction'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseOutFunction'"
+            End Object
+            Easing=(EaseIn=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseInFunction',EaseOut=MovieSceneBuiltInEasingFunction'Sketch_SaWalkInTunnel:MovieScene_0.MovieSceneSpawnTrack_2.MovieSceneSpawnSection_0.EaseOutFunction')
+            Signature=B0A408904AC23AF2ECC753B072020ED0
+         End Object
+         Sections(0)="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'"
+         ObjectGuid=8039B68644332CA98E8DFBB84B100624
+         EvaluationFieldGuid=0BCF7EFC4B089591FFFAE5919360C4B8
+         EvaluationField=(Entries=((Section="/Script/MovieScene.MovieSceneSpawnSection'MovieSceneSpawnSection_0'",ForcedTime=(Value=-2147483648))))
+         Signature=0BCF7EFC4B089591FFFAE5919360C4B8
+      End Object
+      Spawnables(0)=(Guid=FEC4E5644EA0731E88870B88FA8D2D90,Name="Cine Camera Actor",ObjectTemplate="/Script/CinematicCamera.CineCameraActor'CineCameraActor_0'",ChildPossessables=(BD654C0C48BB23C2F339C8957424126B))
+      Spawnables(1)=(bNetAddressableName=True,Guid=582DCF1F44FBD4298DC2ACA9F164F93D,Name="BP_PositionRefSa",ObjectTemplate="/Game/Characters/Sa/BP_PositionRefSa.BP_PositionRefSa_C'BP_PositionRefSa_C_2'",ChildPossessables=(BC690B6C4E305BD22D20C6A7C3A6C3B5))
+      Spawnables(2)=(Guid=8039B68644332CA98E8DFBB84B100624,Name="Cine Camera Actor (2)",ObjectTemplate="/Script/CinematicCamera.CineCameraActor'CineCameraActor_1'",ChildPossessables=(4042A3914B9D1C0D05E9B5A5627238C7))
+      Possessables(0)=(Guid=BC690B6C4E305BD22D20C6A7C3A6C3B5,Name="CharacterMesh0",PossessedObjectClass="/Script/Engine.SkeletalMeshComponent",ParentGuid=582DCF1F44FBD4298DC2ACA9F164F93D)
+      Possessables(1)=(Guid=BD654C0C48BB23C2F339C8957424126B,Name="CameraComponent",PossessedObjectClass="/Script/CinematicCamera.CineCameraComponent",ParentGuid=FEC4E5644EA0731E88870B88FA8D2D90)
+      Possessables(2)=(Guid=92671B2341D9179BB774BF8923570BA5,Name="SM_Sofa_3",PossessedObjectClass="/Script/Engine.StaticMeshActor")
+      Possessables(3)=(Guid=4042A3914B9D1C0D05E9B5A5627238C7,Name="CameraComponent",PossessedObjectClass="/Script/CinematicCamera.CineCameraComponent",ParentGuid=8039B68644332CA98E8DFBB84B100624)
+      ObjectBindings(0)=(ObjectGuid=BC690B6C4E305BD22D20C6A7C3A6C3B5,BindingName="CharacterMesh0",Tracks=("/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'MovieSceneSkeletalAnimationTrack_0'","/Script/MovieSceneTracks.MovieSceneSkeletalAnimationTrack'MovieSceneSkeletalAnimationTrack_1'"))
+      ObjectBindings(1)=(ObjectGuid=FEC4E5644EA0731E88870B88FA8D2D90,BindingName="CineCameraActor2",Tracks=("/Script/MovieSceneTracks.MovieScene3DTransformTrack'MovieScene3DTransformTrack_1'","/Script/MovieScene.MovieSceneSpawnTrack'MovieSceneSpawnTrack_0'"))
+      ObjectBindings(2)=(ObjectGuid=BD654C0C48BB23C2F339C8957424126B,BindingName="CameraComponent",Tracks=("/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_0'","/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_1'","/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_2'"))
+      ObjectBindings(3)=(ObjectGuid=92671B2341D9179BB774BF8923570BA5,BindingName="SM_Sofa_3",Tracks=("/Script/MovieSceneTracks.MovieScene3DTransformTrack'MovieScene3DTransformTrack_2'","/Script/MovieSceneTracks.MovieSceneVisibilityTrack'MovieSceneVisibilityTrack_0'"))
+      ObjectBindings(4)=(ObjectGuid=582DCF1F44FBD4298DC2ACA9F164F93D,BindingName="BP_PositionRefSa",Tracks=("/Script/MovieSceneTracks.MovieScene3DTransformTrack'MovieScene3DTransformTrack_0'","/Script/MovieScene.MovieSceneSpawnTrack'MovieSceneSpawnTrack_1'"))
+      ObjectBindings(5)=(ObjectGuid=8039B68644332CA98E8DFBB84B100624,BindingName="CineCameraActor2",Tracks=("/Script/MovieSceneTracks.MovieScene3DTransformTrack'MovieScene3DTransformTrack_3'","/Script/MovieScene.MovieSceneSpawnTrack'MovieSceneSpawnTrack_2'"))
+      ObjectBindings(6)=(ObjectGuid=4042A3914B9D1C0D05E9B5A5627238C7,BindingName="CameraComponent",Tracks=("/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_3'","/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_4'","/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_5'","/Script/MovieSceneTracks.MovieSceneFloatTrack'MovieSceneFloatTrack_6'"))
+      Tracks(0)="/Script/MovieSceneTracks.MovieSceneMaterialParameterCollectionTrack'MovieSceneMaterialParameterCollectionTrack_0'"
+      CameraCutTrack="/Script/MovieSceneTracks.MovieSceneCameraCutTrack'MovieSceneCameraCutTrack_0'"
+      PlaybackRange=Inclusive:0:Exclusive:120000
+      TickResolution=(Numerator=24000)
+      DisplayRate=(Numerator=30)
+      EditorData=(ExpansionStates=(("47686E974A9F78AADCB0EC9A14745136.MovieScene3DTransformTrack_0", (bExpanded=False)),("47686E974A9F78AADCB0EC9A14745136.BC690B6C4E305BD22D20C6A7C3A6C3B5.MovieSceneSkeletalAnimationTrack_0", (bExpanded=False)),("FEC4E5644EA0731E88870B88FA8D2D90.MovieScene3DTransformTrack_1", (bExpanded=False)),("FEC4E5644EA0731E88870B88FA8D2D90.BD654C0C48BB23C2F339C8957424126B.MovieSceneFloatTrack_0", (bExpanded=False)),("FEC4E5644EA0731E88870B88FA8D2D90.BD654C0C48BB23C2F339C8957424126B.MovieSceneFloatTrack_1", (bExpanded=False)),("FEC4E5644EA0731E88870B88FA8D2D90.BD654C0C48BB23C2F339C8957424126B.MovieSceneFloatTrack_2", (bExpanded=False)),("FEC4E5644EA0731E88870B88FA8D2D90.MovieSceneSpawnTrack_0", (bExpanded=False)),("MovieSceneCameraCutTrack_0", (bExpanded=False)),("92671B2341D9179BB774BF8923570BA5.MovieScene3DTransformTrack_2", (bExpanded=False)),("92671B2341D9179BB774BF8923570BA5.MovieSceneVisibilityTrack_0", (bExpanded=False)),("47686E974A9F78AADCB0EC9A14745136.BC690B6C4E305BD22D20C6A7C3A6C3B5.MovieSceneSkeletalAnimationTrack_1", (bExpanded=False)),("MovieSceneMaterialParameterCollectionTrack_0", ()),("582DCF1F44FBD4298DC2ACA9F164F93D.MovieSceneSpawnTrack_1", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.MovieScene3DTransformTrack_3", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.4042A3914B9D1C0D05E9B5A5627238C7.MovieSceneFloatTrack_3", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.4042A3914B9D1C0D05E9B5A5627238C7.MovieSceneFloatTrack_4", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.4042A3914B9D1C0D05E9B5A5627238C7.MovieSceneFloatTrack_5", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.MovieSceneSpawnTrack_2", (bExpanded=False)),("8039B68644332CA98E8DFBB84B100624.4042A3914B9D1C0D05E9B5A5627238C7.MovieSceneFloatTrack_6", (bExpanded=False)),("582DCF1F44FBD4298DC2ACA9F164F93D.MovieScene3DTransformTrack_0", ()),("582DCF1F44FBD4298DC2ACA9F164F93D.MovieScene3DTransformTrack_0.Rotation", ())),ViewStart=-0.500000,ViewEnd=5.500000,WorkStart=-0.500000,WorkEnd=5.500000)
+      Signature=8DB3BDAC4F0BADCABE4B1AB7E92FFEE3
+   End Object
+   Begin Object Name="MovieSceneMetaData_0" ExportPath="/Script/MovieScene.MovieSceneMetaData'/Game/LevelNSequence/In_Level/L4BlackMarket/Sketch/Sketch_SaWalkInTunnel.Sketch_SaWalkInTunnel:MovieSceneMetaData_0'"
+      Author="Hao"
+      Created=2026.10.02-03.54.38
+   End Object
+   MovieScene="/Script/MovieScene.MovieScene'MovieScene_0'"
+   BindingReferences=(BindingIdToReferences=((BC690B6C4E305BD22D20C6A7C3A6C3B5, (References=((ObjectPath="CharacterMesh0")))),(BD654C0C48BB23C2F339C8957424126B, (References=((ObjectPath="CameraComponent")))),(92671B2341D9179BB774BF8923570BA5, (References=((ExternalObjectPath="/Game/ThirdPerson/Maps/Street/BlackMarketEntrance.BlackMarketEntrance:PersistentLevel.StaticMeshActor_768")))),(4042A3914B9D1C0D05E9B5A5627238C7, (References=((ObjectPath="CameraComponent"))))))
+   MetaDataObjects(0)="MovieSceneMetaData_0"
+   MetaDataObjects.RemoveIndex(1)
+   Signature=FE72F279408C076F29A0E0A77B5B3783
+End Object

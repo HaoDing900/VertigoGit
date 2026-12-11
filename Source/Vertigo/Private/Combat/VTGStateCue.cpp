@@ -72,7 +72,7 @@ void KeepOnActorClock(UNiagaraComponent* Effect, AActor* On, bool bFollow, float
  * uses. Each copy is told how long is left, so a looping system put on a flicker still stops on time.
  * Following copies keep the first one's place relative to the anchor, so the flicker moves with the actor.
  */
-void Flicker(UNiagaraSystem* System, AActor* On, USceneComponent* Anchor, FName Socket, bool bFollow, const FVector& At,
+void SpawnFlicker(UNiagaraSystem* System, AActor* On, USceneComponent* Anchor, FName Socket, bool bFollow, const FVector& At,
              const FRotator& Facing, float Scale, float Interval, float Seconds)
 {
     const FTransform Base = bFollow && Anchor ? Anchor->GetSocketTransform(Socket) : FTransform::Identity;
@@ -208,7 +208,7 @@ bool PlayCueRow(AActor* On, const FDataTableRowHandle& Cue, const FVector* AtPoi
         if (Spawned && (Row->Seconds > 0.f || bFollow))
             KeepOnActorClock(Spawned, On, bFollow, Row->Seconds);
         if (Spawned && Row->FlickerInterval > 0.f && Row->Seconds > Row->FlickerInterval)
-            Flicker(Effect, On, Anchor, Socket, bFollow, At, Facing, Row->EffectScale, Row->FlickerInterval, Row->Seconds);
+            SpawnFlicker(Effect, On, Anchor, Socket, bFollow, At, Facing, Row->EffectScale, Row->FlickerInterval, Row->Seconds);
         if (Kept && Spawned)
             Kept->Add(Spawned);
     }

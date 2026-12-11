@@ -1,0 +1,28 @@
+Begin Object Class=/Game/Blueprints/BP_0CameraLockPoint.BP_0CameraLockPoint_C Name="BP_0CameraLockPoint_C_14" ExportPath="/Game/Blueprints/BP_0CameraLockPoint.BP_0CameraLockPoint_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14'"
+   Begin Object Class=/Script/Engine.BillboardComponent Name="icon" Archetype="/Script/Engine.BillboardComponent'/Game/Blueprints/BP_0CameraLockPoint.BP_0CameraLockPoint_C:icon_GEN_VARIABLE'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.icon'"
+   End Object
+   Begin Object Class=/Script/Engine.CameraComponent Name="CameraComponent" Archetype="/Script/Engine.CameraComponent'/Game/Blueprints/BP_0CameraLockPoint.Default__BP_0CameraLockPoint_C:CameraComponent'" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.CameraComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.SceneComponent Name="SceneComponent" Archetype="/Script/Engine.SceneComponent'/Game/Blueprints/BP_0CameraLockPoint.Default__BP_0CameraLockPoint_C:SceneComponent'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.SceneComponent'"
+   End Object
+   Begin Object Name="icon" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.icon'"
+      AttachParent="SceneComponent"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="CameraComponent" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.CameraComponent'"
+      AttachParent="SceneComponent"
+   End Object
+   Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BP_0CameraLockPoint_C_14.SceneComponent'"
+      RelativeLocation=(X=4407.206063,Y=1018.518477,Z=612.142413)
+      RelativeRotation=(Pitch=-43.600001,Yaw=109.200002,Roll=0.000000)
+   End Object
+   icon="icon"
+   _____CAMERA ID_="AlleyBB"
+   CameraComponent="CameraComponent"
+   SceneComponent="SceneComponent"
+   RootComponent="SceneComponent"
+   ActorLabel="BP_0CameraLockPoint_AlleyBB1"
+   BlueprintCreatedComponents(0)="icon"
+End Object

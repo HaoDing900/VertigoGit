@@ -366,6 +366,43 @@ Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)</code></pre
 
 </ul>
 
+<h3>一次性 trigger 读档后别再响：<code>Gone In Sub-Stages</code></h3>
+
+<p>Smart 系列 actor（<code>BPA_0SmartTrigger</code>、<code>BPA_SmartProp</code>、<code>BPA_StageBlockingVolume</code>、<code>BP_0CameraLockPoint</code>、
+<code>BP_0ISXInteractiveCollision</code>，以及它们的子蓝图）在 Details 的 <strong>Sub-Stage</strong> 栏里有一个列表 <code>Gone In Sub-Stages</code>。</p>
+
+<p><strong>为什么要它：</strong> 这些 actor 触发后不会删掉自己，<code>Do Once</code> 只是把它锁住，而锁住的状态不进存档。
+所以读档后<strong>每个 trigger 都会重新醒过来</strong>：</p>
+
+<table>
+
+<tr><th>读档回到</th><th>不填列表</th><th>填了列表</th></tr>
+
+<tr><td>trigger 所在的那一段</td><td>醒着，可以重走一遍 ✅</td><td>同左（这一段不要写进列表）</td></tr>
+
+<tr><td>后面的段</td><td>醒着，玩家走回去一踩，<strong>事件重播</strong> ❌</td><td>写在列表里的段：它自己消失 ✅</td></tr>
+
+</table>
+
+<p><strong>怎么填：</strong> 写<strong>它被用掉之后</strong>的那些 sub-stage 名字。比如 Hall 里的开场 trigger：</p>
+
+<pre><code>Gone In Sub-Stages: L3.AfterHall, L3.Boss</code></pre>
+
+<ul>
+
+<li>消失走的是 <code>Destroy Actor (No Save)</code>，不进存档</li>
+
+<li>正常进图不会触发；读档、战斗检查点复活、工具栏选 Sub 都会</li>
+
+<li>在 Hard Initiate 之前处理，Hard Initiate 里看到的已经是删完的样子</li>
+
+<li>名字打错或改过名 → 体检报灰色</li>
+
+</ul>
+
+<p>另外，这 5 个父蓝图里的 <code>Destroy if Not on Stage</code>（不在这个 stage 就删掉自己）也改用 <code>Destroy Actor (No Save)</code> 了，
+函数名没变。不在这个 stage 只是这次用不上，不该进存档。</p>
+
 <h3>工具栏：从哪个 stage / sub-stage 开始 Play</h3>
 
 <p>Play 按钮旁边两个下拉：</p>
@@ -409,7 +446,7 @@ Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)</code></pre
 
 <tr><td>黄（多半要修）</td><td>偶尔是故意的</td><td><code>Do Once</code> / <code>DoN</code> / <code>Gate</code> / <code>MultiGate</code> / <code>FlipFlop</code></td></tr>
 
-<tr><td>灰（去看一眼）</td><td>工具猜的，可能误报</td><td>事件里用普通 <code>Destroy Actor</code> 删东西（是不是该换成 No Save？）；事件里 <code>Destroy Actor (No Save)</code> 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到</td></tr>
+<tr><td>灰（去看一眼）</td><td>工具猜的，可能误报</td><td>事件里用普通 <code>Destroy Actor</code> 删东西（是不是该换成 No Save？）；事件里 <code>Destroy Actor (No Save)</code> 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到；<code>Gone In Sub-Stages</code> 里的名字找不到</td></tr>
 
 </table>
 
@@ -443,15 +480,16 @@ Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)</code></pre
 
 <tr><th>档</th><th>样子</th></tr>
 
-<tr><td>大</td><td>金色标题 + 右上角大金点</td></tr>
+<tr><td>大</td><td>标题变成更亮的粉红 + 右上角粉色大点</td></tr>
 
-<tr><td>中</td><td>右上角银点</td></tr>
+<tr><td>中</td><td>右上角浅灰小点</td></tr>
 
 <tr><td>小（默认）</td><td>不变</td></tr>
 
 </table>
 
-<p>只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。</p>
+<p>只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。
+点像注释气泡一样不跟着图缩小：拉远时在屏幕上大小基本不变，拉得很远时稍微变大一点（最多 1.1 倍），方便远看找事件。</p>
 
 <h3>怎么确认它在工作</h3>
 
@@ -473,6 +511,7 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 覆盖：默认是 None、没有协调器也照样记下、空名字被拒且不擦掉已有值、进得了进度快照、
 读档后在 hard initiate 跑之前就位、老存档读出 None。
 出生点：读档到 sub-stage 时 Sa 和镜头朝向到位；正常进图、战斗检查点、没有出生点、出生点关掉时都不动她
+<code>Gone In Sub-Stages</code>：列了读档所在段的 actor 消失且不进存档，只列了后面段的、空列表的、正常进图时都不动
 （打印 <code>SUB-STAGE START PASS</code>）。
 工具栏的下拉和事件分档是编辑器界面，没有无头回归，要在编辑器里点一下看。</p>
 
@@ -501,6 +540,8 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 <tr><td><code>-run=VTGLevelHealth -Map=&lt;地图路径&gt;</code></td><td>体检某张图里摆着的 BPLM，actor 引用会解析到实际的 actor；另外打印 <code>STAGE TREE</code>（工具栏下拉会列出的东西）和出生点检查</td></tr>
 
 <tr><td><code>-run=VTGLevelHealth -SelfTest</code></td><td>体检的回归，打印 <code>LEVEL HEALTH TESTS PASSED</code> 和 <code>SUB-STAGE START TESTS PASSED</code></td></tr>
+
+<tr><td><code>-run=VTGSubStageScope</code></td><td>检查 5 个 Smart 父蓝图还带着 <code>Gone In Sub-Stages</code>、stage 过滤用的是 No Save。运行时按名字找这个列表，改名会静默失效，所以改这几个蓝图后跑一下。<code>-Apply</code> = 补上（要先关编辑器）</td></tr>
 
 <tr><td><code>-run=VTGAlleyRepair -SaveGateOnly</code></td><td>存档门禁 + 销毁记录回归（含 <code>Destroy Actor (No Save)</code>）</td></tr>
 

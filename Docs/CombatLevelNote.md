@@ -226,7 +226,7 @@ Sa 的 `Event Point Damage` 把伤害类型 Cast 到工具箱的 `BI_DamageType`
 ### 2. 被打的手感看伤害类型，不看伤害量 —— 受击表
 
 主角被打分三档：**重击**（巨大的东西砸中，如下水道 Boss 的头槌）、**普通击**（一拳、蛋的冲撞、下水道 Boss 的酸液）、**轻击**（毒雾）。
-每档一行：击退、硬直、受击无敌、镜头 FOV 冲击 / 拉近 / 震屏、**眩晕画面秒数 `Daze`**（只有重击有：黑白+暗角+失焦+镜头拉近晃动，样子在 Combat|Hit Reaction|Daze 的 `DazeLook`，控制台 `VTG.PreviewHeavyHit` 预览）。轻击硬直为 0 = 不播受击、不打断连招。
+每档一行：击退、硬直、受击无敌、镜头 FOV 冲击 / 拉近 / 震屏、**眩晕画面秒数 `Daze`**（只有重击有：去色+亮处发红暗处发青+光晕+暗角+失焦+镜头拉近晃动，样子在 Combat|Hit Reaction|Daze 的 `DazeLook`，控制台 `VTG.PreviewHeavyHit` 预览）。轻击硬直为 0 = 不播受击、不打断连招。
 伤害量只管扣血。
 
 **哪一招算哪档**由它的伤害类型查表：`HitWeights` 里的条目覆盖该类型和它的子类；
@@ -532,7 +532,7 @@ commandlet 是这个项目的标准手段：只读检查、带备份的资产改
 
 **改了资产或加了敌人/招式，重跑两张生成表**：`-run=VTGCombatRegistry` 和 `-run=VTGBalance`。
 
-其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGEncounter`（战斗区 + 打完收尾，见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md)）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGEyedNest`（下水道 Boss 眼巢：毒气半径，一个数带动伤害圈、预警圈、烟雾大小和持续伤害范围；`-Lab` 管 CombatLab 版眼巢 `BP_Boss_SeaMonster_CombatLab`，看到就进战；`-Apply` 还会补酸液的预警窗口、下蛋前的黏雨）、`VTGSpawnEmerge`（建两张出生表、给蛋和渊蛭挂钻出来的组件，只补缺的）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
+其他战斗工具：`VTGTrainingDummy`（练招木桩 + 锁定/战斗开关的拆分）、`VTGEncounter`（战斗区 + 打完收尾，见 [Combat/EncounterClear.zh-CN.md](Combat/EncounterClear.zh-CN.md)）、`VTGCombatAudio`（打击声/风声/闪避声，自带检查）、`VTGEnemyAggro`（人类敌人的顿帧/出招间隔/霸体/全息）、`VTGAbyssLeech`（渊蛭：外甲条、montage 判定窗口、武器打甲倍数，见 [Combat/AbyssLeech.zh-CN.md](Combat/AbyssLeech.zh-CN.md)）、`VTGSmallLeech`（大渊蛭身边的小渊蛭：摆放、便宜血、LOD，见 [Combat/SmallLeech.zh-CN.md](Combat/SmallLeech.zh-CN.md)）、`VTGEyedNest`（下水道 Boss 眼巢：毒气半径，一个数带动伤害圈、预警圈、烟雾大小和持续伤害范围；`-Lab` 管 CombatLab 版眼巢 `BP_Boss_SeaMonster_CombatLab`，看到就进战；`-Apply` 还会补酸液的预警窗口、下蛋前的黏雨）、`VTGSpawnEmerge`（建两张出生表、给蛋和渊蛭挂钻出来的组件，只补缺的）、`VTGCombatTune`、`VTGCombatLab`、`VTGHitReact`、`VTGFistWind`、
 `VTGGoonDamage`、`VTGAbilityWarn`、`VTGSewerCombat`、
 `VTGCombatPolish`、`VTGCombatSewerPolish`。多数支持 `-Inspect`（只读）/
 `-Apply`（写），写之前备份到 `Scripts/<Pass>/Backup/`。

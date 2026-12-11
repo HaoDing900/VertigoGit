@@ -1,0 +1,47 @@
+Using bundled DotNet SDK version: 6.0.302
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" VertigoEditor Win64 Development "-Project=G:/Epic/Unreal projects/VertigoGit/Vertigo.uproject" -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Hao\AppData\Local\UnrealBuildTool\Log.txt
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+Invalidating makefile for VertigoEditor (source file added)
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Total of 1 written
+Reflection code generated for VertigoEditor in 4.0748502 seconds
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGMailReadingComponent.cpp, VTGCameraLookAnimInstance.cpp, VTGCutsceneAudio.cpp, VTGNarrativeAudio.cpp, VTGPlayerAudioComponent.cpp, VTGResponseAudioSubsystem.cpp, VTGResponseLockedBackdrop.cpp, VTGResponseTransition.cpp, VTGSewerAudioPreview.cpp, VTGSpatialLoopComponent.cpp, VTGUIFeedbackLibrary.cpp, VTGFistWindComponent.cpp, VTGSewerEncounterComponent.cpp, VTGSmokeHazard.cpp, VTGSmartTriggerComponent.cpp, VTGDialogueStartCondition.cpp, VTGSaveCoordinator.cpp, VTGActionHUD.cpp, VTGBossHealthBarComponent.cpp, VTGSequenceDialogue.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VertigoEditor.cpp, VTGAptWindowEggRepair.cpp, VTGAudioMaintenanceCommandlet.cpp, VTGBlackMarketFollowupCommandlet.cpp, VTGCameraRatio.cpp, VTGCameraRatioTests.cpp, VTGCombatPolishCommandlet.cpp, VTGCombatSewerPolishCommandlet.cpp, VTGCombatSewerPolishTests.cpp, VTGCorvosSequenceRegression.cpp, VTGCutsceneAudioDetails.cpp, VTGCutsceneAudioTests.cpp, VTGCyanOrderFlow.cpp, VTGDialogueBlipCommandlet.cpp, VTGDialogueDodgeReset.cpp, VTGEggDialogueRepair.cpp, VTGFistWindCommandlet.cpp, VTGFistWindTests.cpp, VTGFootstepSurfaceTests.cpp, VTGIndependentAudioTests.cpp, VTGLevelAudioCommandlet.cpp, VTGLevelAudioTests.cpp, VTGMailSequencePolishCommandlet.cpp, VTGMailSequencePolishTests.cpp, VTGManualLocalization.cpp, VTGPauseMenuPolish.cpp, VTGPoliceContractProbe.cpp, VTGPoliceFootsteps.cpp, VTGRecoveryHUDCommandlet.cpp, VTGResponseTransitionTests.cpp, VTGSaBlinkCommandlet.cpp, VTGSaFootstepPolish.cpp, VTGSequenceInspector.cpp, VTGSewerAudioCommandlet.cpp, VTGSewerAudioTests.cpp, VTGSewerCombatCommandlet.cpp, VTGSewerFollowupCommandlet.cpp, VTGSewerLiveInputTest.cpp, VTGSmartTriggerTests.cpp, VTGSpatialAudioTests.cpp, VTGSubtitlePreview.cpp, VTGUIFeedbackCommandlet.cpp, VTGWindEnhancementTests.cpp
+[Adaptive Build] Excluded from Narrative unity file: Dialogue.cpp, DialogueBlip.cpp, DialogueJaw.cpp, NarrativeBlipLibrary.cpp, NarrativeComponent.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+------ Building 21 action(s) started ------
+[1/21] Compile [x64] VTGPlayerAudioComponent.cpp
+[2/21] Compile [x64] VTGSewerAudioTests.cpp
+[3/21] Compile [x64] VTGAudioMaintenanceCommandlet.cpp
+[4/21] Compile [x64] VTGSewerAudioPreview.cpp
+[5/21] Compile [x64] Module.Vertigo.4.cpp
+[6/21] Compile [x64] VTGSaFootstepPolish.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGSaFootstepPolish.cpp(101): error C2039: "Reset": ���� "TSharedRef<IDetailsView,ESPMode::ThreadSafe>" �ĳ�Ա
+G:\Epic\UE_5.3\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(163): note: �μ���TSharedRef<IDetailsView,ESPMode::ThreadSafe>��������
+[7/21] Compile [x64] VTGFootstepSurfaceTests.cpp
+[8/21] Compile [x64] VTGDialogueDodgeReset.cpp
+[9/21] Compile [x64] VTGMailSequencePolishCommandlet.cpp
+[10/21] Compile [x64] VTGSewerAudioCommandlet.cpp
+[11/21] Compile [x64] VTGUIFeedbackCommandlet.cpp
+[12/21] Compile [x64] VTGLevelAudioCommandlet.cpp
+[13/21] Compile [x64] VTGCombatSewerPolishCommandlet.cpp
+[14/21] Compile [x64] VTGCutsceneAudioDetails.cpp
+[15/21] Compile [x64] VTGPoliceFootsteps.cpp
+[16/21] Compile [x64] Module.Vertigo.6.cpp
+[17/21] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[18/21] Link [x64] UnrealEditor-Vertigo.dll
+LINK : fatal error LNK1104: �޷����ļ���G:\Epic\Unreal projects\VertigoGit\Binaries\Win64\UnrealEditor-Vertigo.dll��
+Total time in Parallel executor: 8.39 seconds
+Total execution time: 14.63 seconds

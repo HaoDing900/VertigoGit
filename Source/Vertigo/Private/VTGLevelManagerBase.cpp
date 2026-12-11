@@ -237,6 +237,11 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
  // Readable from the event itself, so one-time beats can branch without the caller passing a pin.
  // A toolbar sub-stage counts as a load: that is what it stands in for.
  bEnteredFromLoad = bFromLoad || bPIESubStageJump;
+ // Actors that list this sub-stage under Gone In Sub-Stages belong to an earlier part of the level
+ // (one-shot triggers mostly): rebuilt here, they would fire again. Combat resumes included - the
+ // fight happens inside the sub-stage, so the same things are already behind the player.
+ if ((bFromLoad || bPIESubStageJump) && !SubStage.IsNone())
+  AVTGSubStageStart::RemoveActorsGoneIn(GetWorld(), SubStage);
  // Before the Hard Initiate, so it already finds her where the sub-stage starts. A combat checkpoint
  // resume is left alone: it has its own respawn point and moves her itself.
  if (!bEncounterResumePending && ((bFromLoad && !SubStage.IsNone()) || bPIESubStageJump))

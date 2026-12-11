@@ -1,0 +1,24 @@
+Begin Object Class=/Script/Engine.AnimMontage Name="AM_EggProducer_GotHit" ExportPath="/Script/Engine.AnimMontage'/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_GotHit.AM_EggProducer_GotHit'"
+   Begin Object Class=/Script/Engine.AnimDataModel Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_GotHit.AM_EggProducer_GotHit:AnimDataModel'"
+   End Object
+   Begin Object Class=/Script/Engine.AnimNotify_PlaySound Name="AnimNotify_PlaySound_0" ExportPath="/Script/Engine.AnimNotify_PlaySound'/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_GotHit.AM_EggProducer_GotHit:AnimNotify_PlaySound_0'"
+   End Object
+   Begin Object Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_GotHit.AM_EggProducer_GotHit:AnimDataModel'"
+      NumberOfFrames=67500
+      NumberOfKeys=67501
+   End Object
+   Begin Object Name="AnimNotify_PlaySound_0" ExportPath="/Script/Engine.AnimNotify_PlaySound'/Game/Characters/Monster/SeaMonsterBoss/Montages/AM_EggProducer_GotHit.AM_EggProducer_GotHit:AnimNotify_PlaySound_0'"
+      Sound="/Script/Engine.SoundCue'/Game/Characters/Monster/SeaMonsterBoss/Audio/SC_EggMother_Hurt.SC_EggMother_Hurt'"
+      bFollow=True
+   End Object
+   BlendIn=(BlendTime=0.200000)
+   BlendOut=(BlendTime=0.300000)
+   CompositeSections(0)=(SectionName="Default",LinkedMontage="/Script/Engine.AnimMontage'AM_EggProducer_GotHit'",SegmentIndex=0,SegmentLength=1.125000,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Monster/EggProducer/ANM/EggProducer_GotHit.EggProducer_GotHit'")
+   SlotAnimTracks(0)=(AnimTrack=(AnimSegments=((AnimReference="/Script/Engine.AnimSequence'/Game/Characters/Monster/EggProducer/ANM/EggProducer_GotHit.EggProducer_GotHit'",CachedPlayLength=1.125000,AnimEndTime=1.125000))))
+   CommonTargetFrameRate=(Numerator=24)
+   Notifies(0)=(NotifyName="PlaySound",Notify="/Script/Engine.AnimNotify_PlaySound'AnimNotify_PlaySound_0'",Guid=EABFD8934E56ECC01E61C0BAA49E0698,LinkedMontage="/Script/Engine.AnimMontage'AM_EggProducer_GotHit'",SegmentIndex=0,SegmentLength=1.125000,LinkValue=0.050000,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Monster/EggProducer/ANM/EggProducer_GotHit.EggProducer_GotHit'")
+   SequenceLength=1.125000
+   AnimNotifyTracks(0)=(TrackName="1")
+   DataModelInterface=AnimDataModel'AM_EggProducer_GotHit:AnimDataModel'
+   Skeleton="/Script/Engine.Skeleton'/Game/Characters/Monster/EggProducer/egg_producer_Skeleton.egg_producer_Skeleton'"
+End Object

@@ -1,0 +1,156 @@
+Using bundled DotNet SDK version: 6.0.302
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" VertigoEditor Win64 Development "-Project=G:/Epic/Unreal projects/VertigoGit/Vertigo.uproject" -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Hao\AppData\Local\UnrealBuildTool\Log.txt
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+Invalidating makefile for VertigoEditor (source file added)
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Total of 13 written
+Reflection code generated for VertigoEditor in 5.2603052 seconds
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGMailReadingComponent.cpp, VTGCameraLookAnimInstance.cpp, VTGCutsceneAudio.cpp, VTGNarrativeAudio.cpp, VTGPlayerAudioComponent.cpp, VTGResponseAudioSubsystem.cpp, VTGResponseLockedBackdrop.cpp, VTGResponseTransition.cpp, VTGSewerAudioPreview.cpp, VTGSpatialLoopComponent.cpp, VTGUIFeedbackLibrary.cpp, VTGFistWindComponent.cpp, VTGSmokeHazard.cpp, VTGSmartTriggerComponent.cpp, VTGDialogueStartCondition.cpp, VTGSaveCoordinator.cpp, VTGActionHUD.cpp, VTGSequenceDialogue.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VertigoEditor.cpp, VTGAptWindowEggRepair.cpp, VTGAudioMaintenanceCommandlet.cpp, VTGBlackMarketFollowupCommandlet.cpp, VTGCameraRatio.cpp, VTGCameraRatioTests.cpp, VTGCombatPolishCommandlet.cpp, VTGCutsceneAudioDetails.cpp, VTGCutsceneAudioTests.cpp, VTGCyanOrderFlow.cpp, VTGDialogueBlipCommandlet.cpp, VTGEggDialogueRepair.cpp, VTGFistWindCommandlet.cpp, VTGFistWindTests.cpp, VTGFootstepSurfaceTests.cpp, VTGIndependentAudioTests.cpp, VTGLevelAudioCommandlet.cpp, VTGLevelAudioTests.cpp, VTGMailSequencePolishCommandlet.cpp, VTGMailSequencePolishTests.cpp, VTGManualLocalization.cpp, VTGRecoveryHUDCommandlet.cpp, VTGResponseTransitionTests.cpp, VTGSaBlinkCommandlet.cpp, VTGSequenceInspector.cpp, VTGSewerAudioCommandlet.cpp, VTGSewerAudioTests.cpp, VTGSewerCombatCommandlet.cpp, VTGSewerFollowupCommandlet.cpp, VTGSewerLiveInputTest.cpp, VTGSmartTriggerTests.cpp, VTGSpatialAudioTests.cpp, VTGSubtitlePreview.cpp, VTGUIFeedbackCommandlet.cpp
+[Adaptive Build] Excluded from Narrative unity file: Dialogue.cpp, DialogueBlip.cpp, DialogueJaw.cpp, NarrativeBlipLibrary.cpp, NarrativeComponent.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+------ Building 66 action(s) started ------
+[1/66] Compile [x64] Module.Vertigo.1.cpp
+[2/66] Compile [x64] DialogueBlip.cpp
+[3/66] Compile [x64] Module.Narrative.2.cpp
+[4/66] Compile [x64] Module.Narrative.3.cpp
+[5/66] Compile [x64] NarrativeComponent.cpp
+[6/66] Compile [x64] VTGSaveCoordinator.cpp
+[7/66] Compile [x64] Dialogue.cpp
+[8/66] Compile [x64] Module.Narrative.4.cpp
+G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\AnimNode_NarrativeJaw.cpp(50): warning C4996: 'FAnimExtractContext::FAnimExtractContext': FAnimExtractContext construct with float-based time value is deprecated, use other signature Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[9/66] Link [x64] UnrealEditor-Narrative.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.exp
+[10/66] Compile [x64] Module.Vertigo.5.cpp
+[11/66] Compile [x64] VTGSequenceDialogue.cpp
+[12/66] Link [x64] UnrealEditor-Narrative.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.exp
+[13/66] Compile [x64] VTGSpatialLoopComponent.cpp
+[14/66] Compile [x64] VTGSmartTriggerComponent.cpp
+[15/66] Compile [x64] Module.Vertigo.3.cpp
+[16/66] Compile [x64] VTGMailReadingComponent.cpp
+[17/66] Compile [x64] Module.Vertigo.4.cpp
+[18/66] Compile [x64] VTGResponseTransition.cpp
+[19/66] Compile [x64] VTGResponseAudioSubsystem.cpp
+[20/66] Compile [x64] Module.Vertigo.7.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(27): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(38): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[21/66] Compile [x64] VTGNarrativeAudio.cpp
+[22/66] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[23/66] Compile [x64] VTGCinematicRegressionFixture.gen.cpp
+[24/66] Compile [x64] VTGClinicFixTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGClinicFixTests.cpp(45): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[25/66] Compile [x64] VTGClinicButtonFlowTests.cpp
+[26/66] Compile [x64] VertigoEditor.init.gen.cpp
+[27/66] Link [x64] UnrealEditor-Vertigo.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+[28/66] Compile [x64] VTGClinicButtonFlowTestComponent.gen.cpp
+[29/66] Compile [x64] VTGResponseTransitionTests.cpp
+[30/66] Compile [x64] Module.NarrativeDialogueEditor.cpp
+[31/66] Compile [x64] VTGSequenceMontageTests.cpp
+[32/66] Link [x64] UnrealEditor-NarrativeDialogueEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.exp
+[33/66] Compile [x64] Module.NarrativeQuestEditor.cpp
+[34/66] Link [x64] UnrealEditor-NarrativeQuestEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.exp
+[35/66] Link [x64] UnrealEditor-NarrativeDialogueEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.exp
+[36/66] Compile [x64] VTGCinematicRegression.cpp
+[37/66] Link [x64] UnrealEditor-NarrativeQuestEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.exp
+[38/66] Compile [x64] VTGIndependentAudioTests.cpp
+[39/66] Compile [x64] VTGSmartTriggerTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGSmartTriggerTests.cpp(34): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[40/66] Compile [x64] VTGBlackMarketQuestScanCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGBlackMarketQuestScanCommandlet.cpp(94): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[41/66] Compile [x64] VTGAptWindowEggRepair.cpp
+[42/66] Compile [x64] VTGBlackMarketFollowupCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGBlackMarketFollowupCommandlet.cpp(195): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[43/66] Compile [x64] VTGEggDialogueRepair.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGEggDialogueRepair.cpp(41): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[44/66] Compile [x64] VTGJawMovementCommandlet.cpp
+[45/66] Compile [x64] VTGDialogueBlipCommandlet.cpp
+[46/66] Compile [x64] VTGCutsceneAudioDetails.cpp
+[47/66] Compile [x64] VTGSequenceSkipCheckCommandlet.cpp
+[48/66] Compile [x64] VTGMailSequencePolishCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(19): error C3535: �޷��Ƶ���auto *��������(���ݡ�ElementType��)
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(19): error C2440: ����ʼ����: �޷��ӡ�ElementType��ת��Ϊ��int *��
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(19): note: û�п�����ִ�и�ת�����û������ת��������������޷����ø������
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(19): error C2440: ��return��: �޷��ӡ�int *��ת��Ϊ��UEdGraphNode *��
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(19): note: ָ������Ͳ����; ת����Ҫ reinterpret_cast��C ��ʽǿ��ת�����Բ���ŵĺ�����ʽǿ��ת��
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(53): error C3535: �޷��Ƶ���auto *��������(���ݡ�ElementType��)
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(53): error C2440: ����ʼ����: �޷��ӡ�ElementType��ת��Ϊ��int *��
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(53): note: û�п�����ִ�и�ת�����û������ת��������������޷����ø������
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(64): error C3535: �޷��Ƶ���auto *��������(���ݡ�ElementType��)
+        with
+        [
+            ElementType=TObjectPtr<UEdGraph>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(64): error C2440: ����ʼ����: �޷��ӡ�ElementType��ת��Ϊ��int *��
+        with
+        [
+            ElementType=TObjectPtr<UEdGraph>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(64): note: û�п�����ִ�и�ת�����û������ת��������������޷����ø������
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(64): error C2440: ��=��: �޷��ӡ�int *��ת��Ϊ��UEdGraph *��
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(64): note: ָ������Ͳ����; ת����Ҫ reinterpret_cast��C ��ʽǿ��ת�����Բ���ŵĺ�����ʽǿ��ת��
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(66): error C3535: �޷��Ƶ���auto *��������(���ݡ�ElementType��)
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(66): error C2440: ����ʼ����: �޷��ӡ�ElementType��ת��Ϊ��int *��
+        with
+        [
+            ElementType=TObjectPtr<UEdGraphNode>
+        ]
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(66): note: û�п�����ִ�и�ת�����û������ת��������������޷����ø������
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(73): error C2171: �������!������Ӧ��������Ϊ��void���Ĳ�����
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(73): error C2451: ����Ϊ��void������������ʽ��Ч
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGMailSequencePolishCommandlet.cpp(73): note: void ���͵ı���ʽ����ת��Ϊ��������
+[49/66] Compile [x64] VTGSpatialAudioTests.cpp
+[50/66] Compile [x64] VTGMailSequencePolishTests.cpp
+[51/66] Compile [x64] VTGDialoguePlaybackTest.gen.cpp
+[52/66] Compile [x64] VTGSoapTVExample.cpp
+[53/66] Compile [x64] VTGClinicPlacementTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGClinicPlacementTests.cpp(27): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[54/66] Compile [x64] VTGMailSequencePolishCommandlet.gen.cpp
+[55/66] Compile [x64] VTGExportSlideshowNodesCommandlet.cpp
+[56/66] Compile [x64] VTGSewerLiveInputTest.cpp
+[57/66] Compile [x64] VTGMailFlowCommandlet.cpp
+[58/66] Compile [x64] VTGNPCJawMovement.cpp
+[59/66] Compile [x64] VTGHintIntegrationCommandlet.cpp
+[60/66] Compile [x64] VTGAlleyRepairCommandlet.cpp
+[61/66] Compile [x64] VTGMailReadingTests.cpp
+[62/66] Compile [x64] VTGCyanOrderFlow.cpp
+[63/66] Compile [x64] VTGDialogueHistoryTest.cpp
+Total time in Parallel executor: 45.62 seconds
+Total execution time: 52.97 seconds

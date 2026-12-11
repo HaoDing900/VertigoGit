@@ -1,0 +1,105 @@
+Begin Object Class=/Script/LevelSequence.LevelSequenceActor Name="LevelSequenceActor_1" ExportPath="/Script/LevelSequence.LevelSequenceActor'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1'"
+   Begin Object Class=/Script/Engine.SceneComponent Name="SceneComp" Archetype="/Script/Engine.SceneComponent'/Script/LevelSequence.Default__LevelSequenceActor:SceneComp'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.SceneComp'"
+   End Object
+   Begin Object Class=/Script/Engine.BillboardComponent Name="Sprite" Archetype="/Script/Engine.BillboardComponent'/Script/LevelSequence.Default__LevelSequenceActor:Sprite'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.Sprite'"
+   End Object
+   Begin Object Class=/Script/MovieScene.MovieSceneBindingOverrides Name="BindingOverrides" Archetype="/Script/MovieScene.MovieSceneBindingOverrides'/Script/LevelSequence.Default__LevelSequenceActor:BindingOverrides'" ExportPath="/Script/MovieScene.MovieSceneBindingOverrides'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.BindingOverrides'"
+   End Object
+   Begin Object Class=/Script/LevelSequence.LevelSequenceBurnInOptions Name="BurnInOptions" Archetype="/Script/LevelSequence.LevelSequenceBurnInOptions'/Script/LevelSequence.Default__LevelSequenceActor:BurnInOptions'" ExportPath="/Script/LevelSequence.LevelSequenceBurnInOptions'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.BurnInOptions'"
+   End Object
+   Begin Object Class=/Script/LevelSequence.DefaultLevelSequenceInstanceData Name="InstanceData" Archetype="/Script/LevelSequence.DefaultLevelSequenceInstanceData'/Script/LevelSequence.Default__LevelSequenceActor:InstanceData'" ExportPath="/Script/LevelSequence.DefaultLevelSequenceInstanceData'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.InstanceData'"
+   End Object
+   Begin Object Class=/Script/LevelSequence.LevelSequencePlayer Name="AnimationPlayer" Archetype="/Script/LevelSequence.LevelSequencePlayer'/Script/LevelSequence.Default__LevelSequenceActor:AnimationPlayer'" ExportPath="/Script/LevelSequence.LevelSequencePlayer'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.AnimationPlayer'"
+   End Object
+   Begin Object Name="SceneComp" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.SceneComp'"
+      RelativeLocation=(X=849.626553,Y=1559.578636,Z=183.795463)
+   End Object
+   Begin Object Name="Sprite" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.Sprite'"
+      AttachParent="SceneComp"
+   End Object
+   Begin Object Name="BindingOverrides" ExportPath="/Script/MovieScene.MovieSceneBindingOverrides'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.BindingOverrides'"
+   End Object
+   Begin Object Name="BurnInOptions" ExportPath="/Script/LevelSequence.LevelSequenceBurnInOptions'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.BurnInOptions'"
+   End Object
+   Begin Object Name="InstanceData" ExportPath="/Script/LevelSequence.DefaultLevelSequenceInstanceData'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.InstanceData'"
+   End Object
+   Begin Object Name="AnimationPlayer" ExportPath="/Script/LevelSequence.LevelSequencePlayer'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.LevelSequenceActor_1.AnimationPlayer'"
+      OnPlay=(LevelSequenceActor_1.ShowBurnin)
+      OnPlayReverse=(LevelSequenceActor_1.ShowBurnin)
+      OnStop=(LevelSequenceActor_1.HideBurnin)
+   End Object
+   LevelSequenceAsset="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/MainMenu/LS_MainMenu_SaSitToStand.LS_MainMenu_SaSitToStand'"
+   RootComponent="SceneComp"
+   ActorLabel="LS_MainMenu_SaSitToStand"
+End Object
+Begin Object Class=/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C Name="BP_Cine_Sa_C_1" ExportPath="/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1'"
+   Begin Object Class=/Script/Engine.CapsuleComponent Name="CollisionCylinder" Archetype="/Script/Engine.CapsuleComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CollisionCylinder'" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CollisionCylinder'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow" Archetype="/Script/Engine.ArrowComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:Arrow'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Arrow'"
+   End Object
+   Begin Object Class=/Script/Engine.CharacterMovementComponent Name="CharMoveComp" Archetype="/Script/Engine.CharacterMovementComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CharMoveComp'" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CharMoveComp'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="CharacterMesh0" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/Characters/Sa/BP_Cine_Sa.Default__BP_Cine_Sa_C:CharacterMesh0'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CharacterMesh0'"
+   End Object
+   Begin Object Class=/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C Name="AC_ActorInteractionComponent" Archetype="/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'/Game/Characters/BP_StillNPC.BP_StillNPC_C:AC_ActorInteractionComponent_GEN_VARIABLE'" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.AC_ActorInteractionComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="Outline" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C:Outline_GEN_VARIABLE'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Outline'"
+   End Object
+   Begin Object Class=/Script/Engine.SphereComponent Name="Sphere" Archetype="/Script/Engine.SphereComponent'/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C:Sphere_GEN_VARIABLE'" ExportPath="/Script/Engine.SphereComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Sphere'"
+   End Object
+   Begin Object Class=/Script/Engine.StaticMeshComponent Name="Cube(CollideWithISX)" Archetype="/Script/Engine.StaticMeshComponent'/Game/Characters/Sa/BP_Cine_Sa.BP_Cine_Sa_C:Cube(CollideWithISX)_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Cube(CollideWithISX)'"
+   End Object
+   Begin Object Name="CollisionCylinder" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CollisionCylinder'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      RelativeLocation=(X=973.538759,Y=1816.341413,Z=235.185030)
+      RelativeRotation=(Pitch=3.509445,Yaw=289.951366,Roll=-2.192002)
+      ComponentVelocity=(X=0.002768,Y=6907.222952,Z=-203.659790)
+   End Object
+   Begin Object Name="Arrow" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Arrow'"
+      AttachParent="CollisionCylinder"
+   End Object
+   Begin Object Name="CharMoveComp" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CharMoveComp'"
+      GravityScale=1.000000
+      WalkableFloorZ=0.710000
+      NavAgentProps=(AgentRadius=88.036697,AgentHeight=189.040329)
+   End Object
+   Begin Object Name="CharacterMesh0" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.CharacterMesh0'"
+      AttachParent="CollisionCylinder"
+      PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+   End Object
+   Begin Object Name="AC_ActorInteractionComponent" ExportPath="/InventorySystemX/InventorySystemX/Components/AC_ActorInteractionComponent.AC_ActorInteractionComponent_C'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.AC_ActorInteractionComponent'"
+      OnInteract_Server=(BP_Cine_Sa_C_1.BndEvt__BP_StillNPC_AC_ActorInteractionComponent_K2Node_ComponentBoundEvent_0_OnInteract_Server__DelegateSignature)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Outline" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Outline'"
+      AttachParent="CharacterMesh0"
+      PrimaryComponentTick=(EndTickGroup=TG_PostPhysics)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Sphere" ExportPath="/Script/Engine.SphereComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Sphere'"
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Cube(CollideWithISX)" ExportPath="/Script/Engine.StaticMeshComponent'/Game/ThirdPerson/Maps/MainMenu/M_MainMenu.M_MainMenu:PersistentLevel.BP_Cine_Sa_C_1.Cube(CollideWithISX)'"
+      BodyInstance=(MaxAngularVelocity=3599.999756)
+      AttachParent="CollisionCylinder"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Sphere="Sphere"
+   Outline="Outline"
+   AC_ActorInteractionComponent="AC_ActorInteractionComponent"
+   "Cube(CollideWithISX)"="Cube(CollideWithISX)"
+   Mesh="CharacterMesh0"
+   CharacterMovement="CharMoveComp"
+   CapsuleComponent="CollisionCylinder"
+   RootComponent="CollisionCylinder"
+   ActorLabel="BP_Cine_Sa"
+End Object

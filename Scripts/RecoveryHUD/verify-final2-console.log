@@ -1,0 +1,285 @@
+[2026.10.24-05.33.54:468][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.10.24-05.33.54:693][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.10.24-05.33.54:693][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.10.24-05.33.54:728][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.10.24-05.33.54:728][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.10.24-05.33.54:728][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.10.24-05.33.54:728][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.10.24-05.33.54:728][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.10.24-05.33.54:728][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.10
+[2026.10.24-05.33.54:728][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+[2026.10.24-05.33.54:728][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.6.dll
+[2026.10.24-05.33.54:729][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.7.dll
+[2026.10.24-05.33.54:729][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.8.dll
+[2026.10.24-05.33.54:730][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.9.dll
+[2026.10.24-05.33.54:730][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.10.dll
+[2026.10.24-05.33.54:730][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTC'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXT'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'AndroidClient'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTCClient'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXTClient'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2Client'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_Multi'
+[2026.10.24-05.33.54:742][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_MultiClient'
+[2026.10.24-05.33.54:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOS'
+[2026.10.24-05.33.54:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOSClient'
+[2026.10.24-05.33.54:748][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Linux'
+[2026.10.24-05.33.54:748][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxEditor'
+[2026.10.24-05.33.54:748][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxServer'
+[2026.10.24-05.33.54:748][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxClient'
+[2026.10.24-05.33.54:750][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64'
+[2026.10.24-05.33.54:750][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64Server'
+[2026.10.24-05.33.54:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64Client'
+[2026.10.24-05.33.54:753][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Mac'
+[2026.10.24-05.33.54:753][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacEditor'
+[2026.10.24-05.33.54:753][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacServer'
+[2026.10.24-05.33.54:753][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacClient'
+[2026.10.24-05.33.54:755][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOS'
+[2026.10.24-05.33.54:755][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOSClient'
+[2026.10.24-05.33.54:760][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.10.24-05.33.54:760][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.10.24-05.33.54:760][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.10.24-05.33.54:760][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.10.24-05.33.54:760][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.10.24-05.33.54:765][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.10.24-05.33.54:805][  0]LogDerivedDataCache: Display: Memory: Max Cache Size: -1 MB
+[2026.10.24-05.33.54:840][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (2383 MiB)
+[2026.10.24-05.33.54:846][  0]LogDerivedDataCache: Display: C:/Users/Hao/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.03ms. RandomReadSpeed=1656.02MBs, RandomWriteSpeed=194.53MBs. Assigned SpeedClass 'Local'
+[2026.10.24-05.33.54:847][  0]LogShaderCompilers: Display: Using Local Shader Compiler with 13 workers.
+[2026.10.24-05.33.55:637][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../Unreal projects/VertigoGit/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.10.24-05.33.55:637][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.24-05.33.56:001][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.10.24-05.33.56:172][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.10.24-05.33.56:172][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.10.24-05.33.56:172][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.10.24-05.33.56:174][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.10.24-05.33.56:174][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.10.24-05.33.56:364][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.10.24-05.33.56:364][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../Unreal projects/VertigoGit/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.10.24-05.33.56:364][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.10.24-05.34.04:087][  0]LogDerivedDataCache: Display: C:/Users/Hao/AppData/Local/UnrealEngine/Common/DerivedDataCache: Cache put found non-deterministic value with new hash 455d504e44b312d786efb2090eb490fea70e648f and existing hash 4bd50740263e83ef77415dd00177a87ad98eb84f for GlobalShaderMap/d4bf61b16ede435b1313fa465f0f1a752ad588c5 from 'GlobalShaderMap [PCD3D_SM6, /Engine/Private/DeferredLightPixelShaders.usf]'
+[2026.10.24-05.34.04:164][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.10.24-05.34.04:164][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.10.24-05.34.04:164][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.10.24-05.34.04:164][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.10.24-05.34.04:324][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.10.24-05.34.04:324][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.10.24-05.34.04:475][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.10.24-05.34.04:476][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 1 ms
+[2026.10.24-05.34.04:481][  0]Input_ISX: Warning: Input_ISX module has been loaded
+[2026.10.24-05.34.04:495][  0]LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.10.24-05.34.04:681][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.10.24-05.34.06:578][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.24-05.34.06:578][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.10.24-05.34.07:046][  0]LogFabLauncher: Display: FabLauncher (version 0.5.0) active
+[2026.10.24-05.34.07:513][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeNotification.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:513][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Transparent.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:514][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:514][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:514][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeMenuHeader.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:514][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButtonHovered.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:515][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Vignette.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:515][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_MenuBackground.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:515][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHintText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:516][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:516][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:516][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:516][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHover.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:534][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_Body.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:534][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/WBP_NarrativeButton_DialogueOption.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:535][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestJournalQuest.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:535][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_ColorSpill.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:535][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SpeakerToTarget.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:535][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_Blueprint_Anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestTask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_layer_not_visible.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestBranch.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultDialogueNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:536][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:537][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_Narrative3Overlay.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:537][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_SpeakerSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:537][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Unchecked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:537][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:537][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Completion_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:538][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_CloseIcon.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:538][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SoundGenericIcon_1_64x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:538][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_Grad.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:538][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultQuestNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:538][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Error_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:539][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_DialogueOptionSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:539][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/ActionIcon64x64.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:539][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeDialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:539][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold_Font.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:539][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_title_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:540][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Checked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:540][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_NarrativeDefaultUIRichText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:540][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_name_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:540][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeQuestUpdate.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:540][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:541][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_checked_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:541][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:541][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_desc_line_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:541][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:541][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:542][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Regular.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:542][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-SemiBold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:542][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/MI_ProgressCircle.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:542][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/T_CircularMask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:542][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/T_IconHoldMask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:543][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/M_ProgressCircle.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:543][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Icons/T_Marker_Generic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:543][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:543][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-LightItalic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:543][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-BoldItalic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:544][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Regular.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:544][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Light.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:544][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Bold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.07:544][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/EnvArt/Tunnel/L2Tunnel/M_MovingTunnel.uasset is too old. Min Version: 214  Package Version: 0
+[2026.10.24-05.34.07:565][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/ControllerData/DT_NarrativeInputActions.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.08:774][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.10.24-05.34.08:999][  0]LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.10.24-05.34.10:113][  0]LogUObjectGlobals: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\AdvWeaponLaser\Meshes\SM_Aiming_Laser_01.uasset: Failed to load '/Game/AdvWeaponLaser/Materials/AH-PEQ17/M_AH-PEQ17': Can't find file.
+[2026.10.24-05.34.10:113][  0]LogLinker: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\AdvWeaponLaser\Meshes\SM_Aiming_Laser_01.uasset: VerifyImport: Failed to load package for import object 'Package /Game/AdvWeaponLaser/Materials/AH-PEQ17/M_AH-PEQ17'
+[2026.10.24-05.34.10:709][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor found in object K2Node_CallFunction_6.
+[2026.10.24-05.34.10:709][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.RaisedSuspicion found in object K2Node_CallFunction_7.
+[2026.10.24-05.34.10:711][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_5.
+[2026.10.24-05.34.10:711][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_10.
+[2026.10.24-05.34.10:711][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_6.
+[2026.10.24-05.34.10:712][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Spotted found in object K2Node_CallFunction_18.
+[2026.10.24-05.34.10:716][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Blue found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.10.24-05.34.10:717][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Yellow found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.10.24-05.34.10:717][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Red found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.10.24-05.34.12:632][  0]LogBlueprint: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Characters\NPC\Bolt\ABP_Bolt.uasset: [Compiler] Transform (Modify) Bone - Bone: root  - No components to modify selected.  Either Rotation, Translation, or Scale should be set to something other than Ignore
+[2026.10.24-05.34.18:419][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose.Manny_calf_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_anim.Manny_calf_l_anim 8E2B50DD07CBD0EC07FCDD7DE6C03CCF vs CC78212CC2D05F60DB49B336943F61D9
+[2026.10.24-05.34.18:426][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose.Manny_calf_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_anim.Manny_calf_r_anim 7894484DF77F696ECE86F5E48B21970F vs 8FE1687880D683625E543FF1464725DB
+[2026.10.24-05.34.18:433][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose.Manny_clavicle_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_anim.Manny_clavicle_l_anim 6CEA229F225BD38F08A7E79F1708B2C3 vs 85F8EF1345C47A8C9C76736EC7A3FE90
+[2026.10.24-05.34.18:440][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose.Manny_clavicle_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_anim.Manny_clavicle_r_anim 5011953F65839BC59E3AB711A254A94E vs ADA1E6650A76F8713148B97EF6AF9A89
+[2026.10.24-05.34.18:447][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose.Manny_foot_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_anim.Manny_foot_l_anim E1CD278520DDF4FB187D1CBC17C34C12 vs 27DE3409653F529F13DE46FBC2B19C83
+[2026.10.24-05.34.18:454][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose.Manny_foot_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_anim.Manny_foot_r_anim 9B48B63BBAECCB8F6D4567982FCD3450 vs 73E77D69CA585135BF157B81788D5D86
+[2026.10.24-05.34.18:460][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose.Manny_hand_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_anim.Manny_hand_l_anim 9B42FC91272EF6C74D20196D6DFE60F4 vs AB6FD63C9D139264C0008EDBECC735F0
+[2026.10.24-05.34.18:466][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose.Manny_hand_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_anim.Manny_hand_r_anim 23D2F7543DE7F7C42CEDA5C43C0F6FB1 vs 93329CC316356DE7E397D2DEB2E3AFD1
+[2026.10.24-05.34.18:473][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose.Manny_lowerarm_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim.Manny_lowerarm_l_anim C5886899902BFF210DE43F818588A597 vs 011865FD95B823CF80CFFC7D480E61C6
+[2026.10.24-05.34.18:480][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose.Manny_lowerarm_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_anim.Manny_lowerarm_r_anim 875F291D3A6E3ECDAF9BE4BCE6F094DD vs 1BB05015D9BFA1ECD7E35B013381E1BD
+[2026.10.24-05.34.18:487][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose.Manny_thigh_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_anim.Manny_thigh_l_anim 44456FC574BD040D2281CA549C0C8191 vs 4CB65F0128C1D0D989355D4955DCE16F
+[2026.10.24-05.34.18:493][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose.Manny_thigh_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_anim.Manny_thigh_r_anim 364BC1D823C760EAFC55654DBF9144FE vs E90CD50BD93DFBC0B3D7B8B240DA9861
+[2026.10.24-05.34.18:500][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose.Manny_upperarm_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_anim.Manny_upperarm_l_anim E74586CE1E5E44B3F8048DBFC7950641 vs 664563D92C58772CAB9EEAD42C191D1A
+[2026.10.24-05.34.18:506][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose.Manny_upperarm_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_anim.Manny_upperarm_r_anim 63B9CCF17675B52E40416075E3A9DDE3 vs 9AAB8175306B1E429602738D99BAB05C
+[2026.10.24-05.34.19:042][  0]LogMaterial: Display: Missing cached shadermap for M_GrossEgg1b in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4cd646d3951d37f13280256c565548e633559fa5), compiling. 
+[2026.10.24-05.34.19:109][  0]LogMaterial: Display: Missing cached shadermap for M_GrossEgg_plane in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 06b03a20a42f4f12afbc9660dd34dd9d728c420a), compiling. 
+[2026.10.24-05.34.19:147][  0]LogMaterial: Display: Missing cached shadermap for M_GrossEgg in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 496bf6c28dbc54f458176a2123860cb1598c2d0e), compiling. 
+[2026.10.24-05.34.19:634][  0]LogMaterial: Display: Missing cached shadermap for M_MonsterEgg in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 08d4b2fb3f4fb5e319ec66fe0ca092225a847d7c), compiling. 
+[2026.10.24-05.34.19:713][  0]LogMaterial: Display: Missing cached shadermap for MI_Metal_Rusty_01 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 10fcbb22991d17db0c3cb7f2a0ae562f2493f427), compiling. 
+[2026.10.24-05.34.19:936][  0]LogMaterial: Display: Missing cached shadermap for M_FashionableGlass1 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1ba3ee6ca492088257a0bfdf7ba917f078932830), compiling. 
+[2026.10.24-05.34.19:995][  0]LogMaterial: Display: Missing cached shadermap for M_FashionableGlass in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 760a44bdbadf45c111aadb2975ba2a7f22ff242f), compiling. 
+[2026.10.24-05.34.20:618][  0]LogStaticMesh: Display: Waiting for static meshes to be ready 0/1 (/Game/AI/BossAIToolkit/Demo/FX/Meshes/Hero_Specific/SM_Sevarog_Hand_Frame1) ...
+[2026.10.24-05.34.20:657][  0]LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar_Montage.ANM_StrandedStarSpine_8Roar_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 3.833333 is out-of-sync with the represented AnimationSequence its length 3.916667 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar.ANM_StrandedStarSpine_8Roar). Please up-date the segment and resave.
+[2026.10.24-05.34.20:658][  0]LogAnimMontage: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Characters\Monster\StrandedStarspine\Anm\ANM_StrandedStarSpine_3VomitBomb_Montage1.uasset: Branching Point 'Notify_Damage_C' overlaps with 'Notify_Execute_C' at time: 3.458863. One of them will not get triggered!
+[2026.10.24-05.34.20:658][  0]LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk_Montage.ANM_StrandedStarSpine_2CanonAtk_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 7.291667 is out-of-sync with the represented AnimationSequence its length 7.875000 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk.ANM_StrandedStarSpine_2CanonAtk). Please up-date the segment and resave.
+[2026.10.24-05.34.21:951][  0]AnimBlueprintLog: Warning: SLOTNODE: 'FaceSlot' in animation instance class ABP_Sa_C already exists. Remove duplicates from the animation graph for this class.
+[2026.10.24-05.34.21:955][  0]AnimBlueprintLog: Warning: SLOTNODE: 'FaceSlot' in animation instance class ABP_Sa_C already exists. Remove duplicates from the animation graph for this class.
+[2026.10.24-05.34.21:960][  0]LogUIActionRouter: Display: Found 0 derived classes when attemping to create action router (CommonUIActionRouterBase)
+[2026.10.24-05.34.21:961][  0]LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.10.24-05.34.21:964][  0]LogTemp: Display: RECOVERY diagnostic visible=1 fraction=0.003118 start=0.366570 instance=0 interrupted=0 position=0.370000 attacking=1 move=0
+[2026.10.24-05.34.21:965][  0]LogTemp: Display: RECOVERY TEST PASS damage-end start; real montage-position progress; clock delta/play-rate changes cannot fake progress
+[2026.10.24-05.34.21:965][  0]LogTemp: Display: RECOVERY TEST PASS natural blend-out stays visible; interrupted attack hides immediately
+[2026.10.24-05.34.21:965][  0]LogTemp: Display: RECOVERY TEST PASS dodge, death and cinematic visibility cancel presentation
+[2026.10.24-05.34.21:965][  0]LogTemp: Display: RECOVERY TEST PASS full pulse only after actual unlock; fades out; no gameplay state modified by HUD
+[2026.10.24-05.34.31:476][  0]LogTemp: Display: RECOVERY_HUD_SUCCESS
+[2026.10.24-05.34.31:476][  0]LogInit: Display: 
+[2026.10.24-05.34.31:476][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.10.24-05.34.31:476][  0]LogInit: Display: -----------------------------------
+[2026.10.24-05.34.31:476][  0]LogInit: Display: Input_ISX: Warning: Input_ISX module has been loaded
+[2026.10.24-05.34.31:476][  0]LogInit: Display: LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.10.24-05.34.31:476][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Transparent.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:477][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeMenuHeader.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:477][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:477][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeNotification.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:477][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_MenuBackground.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:477][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:478][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:478][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:478][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHover.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:478][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButtonHovered.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:478][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:479][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Vignette.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:479][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHintText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:479][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_Body.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:479][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/WBP_NarrativeButton_DialogueOption.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:480][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestJournalQuest.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:480][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_ColorSpill.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:480][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SpeakerToTarget.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:480][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:480][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestTask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:481][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_Blueprint_Anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:481][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_layer_not_visible.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:481][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestBranch.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:481][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultDialogueNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:481][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:482][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_Narrative3Overlay.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:482][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_SpeakerSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:482][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Unchecked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:482][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:483][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Completion_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:483][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_CloseIcon.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:483][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SoundGenericIcon_1_64x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:483][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_Grad.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:483][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultQuestNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:484][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Error_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:484][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_DialogueOptionSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:484][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/ActionIcon64x64.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:484][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeDialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:485][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold_Font.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:485][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_title_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:485][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Checked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:485][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_NarrativeDefaultUIRichText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:485][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_name_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:486][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeQuestUpdate.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:486][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:486][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_checked_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:486][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:487][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_desc_line_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.10.24-05.34.31:487][  0]LogInit: Display: NOTE: Only first 50 warnings displayed.
+[2026.10.24-05.34.31:487][  0]LogInit: Display: 
+[2026.10.24-05.34.31:487][  0]LogInit: Display: Success - 0 error(s), 100 warning(s)
+[2026.10.24-05.34.31:487][  0]LogInit: Display: 
+
+Execution of commandlet took:  22.52 seconds
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: ================================================
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: === FShaderJobCache stats ===
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Total job queries 726, among them cache hits 0 (0.00%)
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Tracking 726 distinct input hashes that result in 393 distinct outputs (54.13%)
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: RAM used: 12.14 MiB of 3.20 GiB budget. Usage: 0.37%
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: === Shader Compilation stats ===
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Shaders Compiled: 726
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Jobs assigned 726, completed 726 (100%)
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Average time worker was idle: 1.81 s
+[2026.10.24-05.34.32:141][  0]LogShaderCompilers: Display: Time job spent in pending queue: average 4.27 s, longest 11.99 s
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Job execution time: average 2.70 s, max 7.87 s
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Job life time (pending + execution): average 6.96 s, max 12.20
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Shader code size: average 44.568 KiB, min 28.891 KiB, max 86.191 KiB
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 20.19 s
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Jobs were issued in 116 batches (only local compilation was used), average 6.26 jobs/batch
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Average processing rate: 35.96 jobs/sec
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Total thread time: 228.58 s
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Total thread preprocess time: 14.263 s
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Percentage time preprocessing: 6.24%
+[2026.10.24-05.34.32:142][  0]LogShaderCompilers: Display: Effective parallelization: 11.32 (times faster than compiling all shaders on one thread). Compare with number of workers: 12
+[2026.10.24-05.34.32:143][  0]LogShaderCompilers: Display: Top 5 most expensive shader types by average time:
+[2026.10.24-05.34.32:143][  0]LogShaderCompilers: Display:                                             FDeferredLightPS (compiled   96 times, average 0.91 sec, max 1.12 sec, min 0.62 sec)
+[2026.10.24-05.34.32:143][  0]LogShaderCompilers: Display:          TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQ (compiled    8 times, average 0.28 sec, max 0.40 sec, min 0.23 sec)
+[2026.10.24-05.34.32:143][  0]LogShaderCompilers: Display:                                             FDebugViewModePS (compiled   19 times, average 0.28 sec, max 0.39 sec, min 0.22 sec)
+[2026.10.24-05.34.32:143][  0]LogShaderCompilers: Display:        TBasePassPSFCachedPointIndirectLightingPolicySkylight (compiled   19 times, average 0.27 sec, max 0.38 sec, min 0.21 sec)
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display:  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQSkylight (compiled    8 times, average 0.27 sec, max 0.33 sec, min 0.25 sec)
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display: Top 5 shader types by total compile time:
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display:                                             FDeferredLightPS - 38.39% of total time (compiled   96 times, average 0.91 sec, max 1.12 sec, min 0.62 sec)
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display:                                          TDepthOnlyVS<false> - 3.35% of total time (compiled   32 times, average 0.24 sec, max 0.39 sec, min 0.17 sec)
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display:                                             FDebugViewModePS - 2.30% of total time (compiled   19 times, average 0.28 sec, max 0.39 sec, min 0.22 sec)
+[2026.10.24-05.34.32:144][  0]LogShaderCompilers: Display:        TBasePassPSFCachedPointIndirectLightingPolicySkylight - 2.27% of total time (compiled   19 times, average 0.27 sec, max 0.38 sec, min 0.21 sec)
+[2026.10.24-05.34.32:145][  0]LogShaderCompilers: Display:       TBasePassPSFCachedVolumeIndirectLightingPolicySkylight - 2.24% of total time (compiled   19 times, average 0.27 sec, max 0.38 sec, min 0.21 sec)
+[2026.10.24-05.34.32:145][  0]LogShaderCompilers: Display: ================================================
+[2026.10.24-05.34.32:172][  0]LogShaderCompilers: Display: Shaders left to compile 0
+[2026.10.24-05.34.32:691][  0]Input_ISX: Warning: Input_ISX module has been unloaded

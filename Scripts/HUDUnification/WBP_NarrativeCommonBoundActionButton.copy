@@ -1,0 +1,148 @@
+Begin Object Class=/Script/UMGEditor.WidgetBlueprint Name="WBP_NarrativeCommonBoundActionButton" ExportPath="/Script/UMGEditor.WidgetBlueprint'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton'"
+   Begin Object Class=/Script/UMG.WidgetTree Name="WidgetTree" Archetype="/Script/UMG.WidgetTree'/Script/UMGEditor.Default__WidgetBlueprint:WidgetTree'" ExportPath="/Script/UMG.WidgetTree'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree'"
+      Begin Object Class=/Script/CommonUI.CommonTextBlock Name="Text_ActionName" ExportPath="/Script/CommonUI.CommonTextBlock'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Text_ActionName'"
+      End Object
+      Begin Object Class=/Script/UMG.HorizontalBox Name="HorizontalBox_0" ExportPath="/Script/UMG.HorizontalBox'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0'"
+         Begin Object Class=/Script/UMG.HorizontalBoxSlot Name="HorizontalBoxSlot_2" ExportPath="/Script/UMG.HorizontalBoxSlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_2'"
+         End Object
+         Begin Object Class=/Script/UMG.HorizontalBoxSlot Name="HorizontalBoxSlot_3" ExportPath="/Script/UMG.HorizontalBoxSlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_3'"
+         End Object
+      End Object
+      Begin Object Class=/Script/UMG.Overlay Name="Overlay_27" ExportPath="/Script/UMG.Overlay'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Overlay_27'"
+         Begin Object Class=/Script/UMG.OverlaySlot Name="OverlaySlot_0" ExportPath="/Script/UMG.OverlaySlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Overlay_27.OverlaySlot_0'"
+         End Object
+      End Object
+      Begin Object Class=/NarrativeCommonUI/Widgets/WBP_NarrativeCommonActionWidget.WBP_NarrativeCommonActionWidget_C Name="InputActionWidget" ExportPath="/NarrativeCommonUI/Widgets/WBP_NarrativeCommonActionWidget.WBP_NarrativeCommonActionWidget_C'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.InputActionWidget'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_0'"
+      End Object
+      Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_1" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_1'"
+      End Object
+      Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_2" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_2'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="ExecuteUbergraph_WBP_NarrativeCommonBoundActionButton" ExportPath="/Script/Engine.EdGraph'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:ExecuteUbergraph_WBP_NarrativeCommonBoundActionButton'"
+   End Object
+   Begin Object Name="WidgetTree" ExportPath="/Script/UMG.WidgetTree'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree'"
+      Begin Object Name="Text_ActionName" ExportPath="/Script/CommonUI.CommonTextBlock'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Text_ActionName'"
+         Style="/Script/Engine.BlueprintGeneratedClass'/NarrativeCommonUI/Style/TextStyle_NarrativeButton.TextStyle_NarrativeButton_C'"
+         bStyleNoLongerNeedsConversion=True
+         Text=NSLOCTEXT("UMG", "TextBlockDefaultValue", "Text Block")
+         Font=(FontObject="/Script/Engine.Font'/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font.NotoSansSC-Medium_Font'",OutlineSettings=(OutlineSize=1),TypefaceFontName="Default",Size=18.000000)
+         ShadowOffset=(X=0.000000,Y=0.000000)
+         DisplayLabel="Text_ActionName"
+      End Object
+      Begin Object Name="HorizontalBox_0" ExportPath="/Script/UMG.HorizontalBox'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0'"
+         Begin Object Name="HorizontalBoxSlot_2" ExportPath="/Script/UMG.HorizontalBoxSlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_2'"
+            Padding=(Left=10.000000,Right=30.000000)
+            VerticalAlignment=VAlign_Center
+            Parent="/Script/UMG.HorizontalBox'WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0'"
+            Content="/Script/CommonUI.CommonTextBlock'WBP_NarrativeCommonBoundActionButton:WidgetTree.Text_ActionName'"
+         End Object
+         Begin Object Name="HorizontalBoxSlot_3" ExportPath="/Script/UMG.HorizontalBoxSlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0.HorizontalBoxSlot_3'"
+            Padding=(Left=10.000000)
+            HorizontalAlignment=HAlign_Left
+            VerticalAlignment=VAlign_Center
+            Parent="/Script/UMG.HorizontalBox'WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0'"
+            Content="/NarrativeCommonUI/Widgets/WBP_NarrativeCommonActionWidget.WBP_NarrativeCommonActionWidget_C'WBP_NarrativeCommonBoundActionButton:WidgetTree.InputActionWidget'"
+         End Object
+         Slots(0)="/Script/UMG.HorizontalBoxSlot'HorizontalBoxSlot_3'"
+         Slots(1)="/Script/UMG.HorizontalBoxSlot'HorizontalBoxSlot_2'"
+         bExpandedInDesigner=True
+      End Object
+      Begin Object Name="Overlay_27" ExportPath="/Script/UMG.Overlay'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Overlay_27'"
+         Begin Object Name="OverlaySlot_0" ExportPath="/Script/UMG.OverlaySlot'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.Overlay_27.OverlaySlot_0'"
+            HorizontalAlignment=HAlign_Center
+            VerticalAlignment=VAlign_Fill
+            Parent="/Script/UMG.Overlay'WBP_NarrativeCommonBoundActionButton:WidgetTree.Overlay_27'"
+            Content="/Script/UMG.HorizontalBox'WBP_NarrativeCommonBoundActionButton:WidgetTree.HorizontalBox_0'"
+         End Object
+         Slots(0)="/Script/UMG.OverlaySlot'OverlaySlot_0'"
+         bExpandedInDesigner=True
+      End Object
+      Begin Object Name="InputActionWidget" ExportPath="/NarrativeCommonUI/Widgets/WBP_NarrativeCommonActionWidget.WBP_NarrativeCommonActionWidget_C'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:WidgetTree.InputActionWidget'"
+         ProgressMaterialBrush=(ResourceObject="/Script/Engine.MaterialInstanceConstant'/NarrativeCommonUI/Materials/UI/ProgressCircle/ProgressCircle/MI_ProgressCircle.MI_ProgressCircle'")
+         ProgressMaterialParam="Alpha"
+         RenderTransform=(Scale=(X=1.400000,Y=1.400000))
+         DisplayLabel="InputActionWidget"
+      End Object
+      RootWidget="/Script/UMG.Overlay'Overlay_27'"
+   End Object
+   Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph'"
+      Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_0'"
+         EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="PreConstruct")
+         bOverrideFunction=True
+         EnabledState=Disabled
+         bCommentBubblePinned=True
+         bCommentBubbleVisible=True
+         NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+         NodeGuid=4CADA70D4CB72EA9114C74BB30B10EC2
+         CustomProperties Pin (PinId=015FDA6F4CB46374BF7D598422252E36,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="PreConstruct"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=5324144045BE643DF2B00983BF7B4A5C,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=C47AADA44BB18761F241118CFE7A284A,PinName="IsDesignTime",PinToolTip="Is Design Time\nBoolean",Direction="EGPD_Output",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="false",AutogeneratedDefaultValue="false",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="K2Node_Event_1" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_1'"
+         EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="Construct")
+         bOverrideFunction=True
+         NodePosY=208
+         EnabledState=Disabled
+         bCommentBubblePinned=True
+         bCommentBubbleVisible=True
+         NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+         NodeGuid=6F6FE493412EA91F4ABB7D996000104C
+         CustomProperties Pin (PinId=60E1CE6041BE1B28ADBCB9AFBBD54249,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="Construct"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=A6EC6A3043DE7101D98139A2365FB575,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="K2Node_Event_2" ExportPath="/Script/BlueprintGraph.K2Node_Event'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph.K2Node_Event_2'"
+         EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="Tick")
+         bOverrideFunction=True
+         NodePosY=416
+         EnabledState=Disabled
+         bCommentBubblePinned=True
+         bCommentBubbleVisible=True
+         NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+         NodeGuid=3AF8036343D2B2566F9CF7A9BB8F95D9
+         CustomProperties Pin (PinId=65FC0D544B106EF83A113FA950E4BCEA,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/UMG.UserWidget'",MemberName="Tick"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=F095250B4D863102A60E28B4469815AF,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=5D4DBB73495C249F9AFB6F84A26F3CE1,PinName="MyGeometry",PinToolTip="My Geometry\nGeometry Structure\n\nThe space allotted for this widget",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/SlateCore.Geometry'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=89A4E7584F8ABF263536928606644D56,PinName="InDeltaTime",PinToolTip="In Delta Time\nFloat (single-precision)\n\nReal time passed since last tick",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.0",AutogeneratedDefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_Event'K2Node_Event_0'"
+      Nodes(1)="/Script/BlueprintGraph.K2Node_Event'K2Node_Event_1'"
+      Nodes(2)="/Script/BlueprintGraph.K2Node_Event'K2Node_Event_2'"
+      bAllowDeletion=False
+      GraphGuid=7F8E0B8641ECF33A8CB6C4B0CC5EE878
+   End Object
+   Begin Object Name="ExecuteUbergraph_WBP_NarrativeCommonBoundActionButton" ExportPath="/Script/Engine.EdGraph'/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:ExecuteUbergraph_WBP_NarrativeCommonBoundActionButton'"
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      GraphGuid=24A2C373463DF185B2A8D6A137ECA1B8
+   End Object
+   ParentClass="/Script/CoreUObject.Class'/Script/CommonUI.CommonBoundActionButton'"
+   BlueprintSystemVersion=2
+   UbergraphPages(0)="/Script/Engine.EdGraph'EventGraph'"
+   CategorySorting(0)="Event Graph"
+   CategorySorting(1)="Text Block"
+   CategorySorting(2)="Common Button"
+   CategorySorting(3)="Layout"
+   CategorySorting(4)="Style"
+   CategorySorting(5)="Sound"
+   CategorySorting(6)="Locked"
+   CategorySorting(7)="Selection"
+   CategorySorting(8)="Input"
+   CategorySorting(9)="Events"
+   CategorySorting(10)="Appearance"
+   CategorySorting(11)="Interaction"
+   CategorySorting(12)="Performance"
+   CategorySorting(13)="Behavior"
+   CategorySorting(14)="Render Transform"
+   CategorySorting(15)="Localization"
+   CategorySorting(16)="Rendering"
+   CategorySorting(17)="Navigation"
+   LastEditedDocuments(0)=(EditedObjectPath="/NarrativeCommonUI/Widgets/WBP_NarrativeCommonBoundActionButton.WBP_NarrativeCommonBoundActionButton:EventGraph",SavedViewOffset=(X=-1048.764648,Y=-281.604980),SavedZoomAmount=1.000000)
+   GeneratedClass="/Script/UMG.WidgetBlueprintGeneratedClass'WBP_NarrativeCommonBoundActionButton_C'"
+   bLegacyNeedToPurgeSkelRefs=False
+   BlueprintGuid=4DAA27F948244FA1C0072AA9493C2F0E
+End Object

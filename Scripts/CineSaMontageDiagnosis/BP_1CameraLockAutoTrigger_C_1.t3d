@@ -1,0 +1,29 @@
+Begin Object Class=/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C Name="BP_1CameraLockAutoTrigger_C_1" ExportPath="/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1'"
+   Begin Object Class=/Script/Engine.SceneComponent Name="SceneComponent" Archetype="/Script/Engine.SceneComponent'/Game/Blueprints/BP_1CameraLockAutoTrigger.Default__BP_1CameraLockAutoTrigger_C:SceneComponent'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.SceneComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.CameraComponent Name="CameraComponent" Archetype="/Script/Engine.CameraComponent'/Game/Blueprints/BP_1CameraLockAutoTrigger.Default__BP_1CameraLockAutoTrigger_C:CameraComponent'" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.CameraComponent'"
+   End Object
+   Begin Object Class=/Script/Engine.BillboardComponent Name="icon" Archetype="/Script/Engine.BillboardComponent'/Game/Blueprints/BP_0CameraLockPoint.BP_0CameraLockPoint_C:icon_GEN_VARIABLE'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.icon'"
+   End Object
+   Begin Object Name="SceneComponent" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.SceneComponent'"
+      RelativeLocation=(X=737.870437,Y=6731.110698,Z=236.669211)
+      RelativeRotation=(Pitch=-15.536424,Yaw=-153.373299,Roll=-0.000000)
+   End Object
+   Begin Object Name="CameraComponent" ExportPath="/Script/Engine.CameraComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.CameraComponent'"
+      AttachParent="SceneComponent"
+   End Object
+   Begin Object Name="icon" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_1.icon'"
+      AttachParent="SceneComponent"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Look At Target="/Game/ThirdPerson/Blueprints/BP_Hammer.BP_Hammer_C'L_SewerUnderApartment:PersistentLevel.BP_Hammer_C_1'"
+   icon="icon"
+   _____CAMERA ID_="Hammer"
+   CameraComponent="CameraComponent"
+   SceneComponent="SceneComponent"
+   RootComponent="SceneComponent"
+   ActorLabel="BP_1CameraLockAutoTrigger_Hammer"
+   BlueprintCreatedComponents(0)="icon"
+End Object

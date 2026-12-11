@@ -89,7 +89,7 @@
 - 无敌时间（`Invincible`）比硬直多一点点，所以硬直里不会被一群敌人连着打。
 - 在哪调：`BP_Player_Sa` → `VTGPlayerPresentation` → Combat|Hit Table → `HeavyHit`；动画在 Combat|Hit Reaction|Montages → `HitReactHeavy`。
 
-- 重击还会放**眩晕画面**：画面一下变黑白、四周压暗、慢慢失焦带重影、镜头拉近一点并晃，`HeavyHit.Daze` 秒后（默认 1 秒，按参考片 `being hit heavy.mp4` 量的）一下恢复彩色。样子在 Combat|Hit Reaction|Daze → `DazeLook`（饱和度、暗角、亮度、失焦、色散、动态模糊、拉近、晃动幅度/速度、淡入淡出）。实现是相机 modifier（`UVTGHitDazeModifier`），叠在相机最后，不用还原任何东西。控制台 `VTG.PreviewHeavyHit` 原地试一下（加 `shots` 存截图到 `Scripts/TrailPreview/daze`）。
+- 重击还会放**眩晕画面**：画面一下去色、亮处发红暗处发青、灯有光晕、四周压暗、慢慢失焦带重影、镜头拉近一点并晃，`HeavyHit.Daze` 秒后（默认 1 秒，按参考片 `being hit heavy.mp4` 量的）一下恢复彩色。样子在 Combat|Hit Reaction|Daze → `DazeLook`（饱和度、高光色 HighlightTint、中间调色 MidtoneTint、暗部色 ShadowTint、暗部抬色 ShadowLift、光晕 Bloom、暗角、亮度、失焦、色散、动态模糊、拉近、晃动幅度/速度、淡入淡出）。实现是相机 modifier（`UVTGHitDazeModifier`），叠在相机最后，不用还原任何东西。控制台 `VTG.PreviewHeavyHit` 原地试一下（加 `shots` 存截图到 `Scripts/TrailPreview/daze`）。
 
 **现在的重击：只有下水道 Boss 的头槌。** 想让别的招也是重击，把它的伤害类型换成 `BP_DamageType_HeavyStrike`。
 

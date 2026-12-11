@@ -244,9 +244,21 @@ int32 SelfTest()
     PlaceStart(TEXT("Renamed.Away"));                                // matches nothing -> Look
     PlaceStart(NAME_None);                                           // none picked     -> Look
     check(Count(CheckStarts(World), ESeverity::Look) == 2 && Count(CheckStarts(World), ESeverity::Must) == 0);
+    // A smart actor's Gone In Sub-Stages: a known name is fine, a misspelt one is Look.
+    UBlueprint* SmartBP = FKismetEditorUtilities::CreateBlueprint(AActor::StaticClass(), GetTransientPackage(), TEXT("BPA_GoneInHealthProbe"),
+                                                                  BPTYPE_Normal, UBlueprint::StaticClass(), UBlueprintGeneratedClass::StaticClass());
+    FEdGraphPinType NameList;
+    NameList.PinCategory = UEdGraphSchema_K2::PC_Name;
+    NameList.ContainerType = EPinContainerType::Array;
+    check(FBlueprintEditorUtils::AddMemberVariable(SmartBP, AVTGSubStageStart::GoneInSubStagesProperty, NameList));
+    FKismetEditorUtilities::CompileBlueprint(SmartBP, EBlueprintCompileOptions::SkipGarbageCollection);
+    AActor* Smart = World->SpawnActor<AActor>(SmartBP->GeneratedClass, FTransform::Identity, Spawn);
+    *FindFProperty<FArrayProperty>(SmartBP->GeneratedClass, AVTGSubStageStart::GoneInSubStagesProperty)->ContainerPtrToValuePtr<TArray<FName>>(Smart) =
+        {TEXT("Day1.Hall"), TEXT("Day1.Hal")};
+    check(Count(CheckStarts(World), ESeverity::Look) == 3);
     World->DestroyWorld(false);
 
-    UE_LOG(LogTemp, Display, TEXT("SUB-STAGE START TESTS PASSED: stage cases and the sub-stage cases nested under them are gathered, loose ones under None; a duplicate enabled start is Must on both; a disabled one is ignored by Find and the checks; a sub-stage without a start, a start matching nothing, and a start with no name are Look."));
+    UE_LOG(LogTemp, Display, TEXT("SUB-STAGE START TESTS PASSED: stage cases and the sub-stage cases nested under them are gathered, loose ones under None; a duplicate enabled start is Must on both; a disabled one is ignored by Find and the checks; a sub-stage without a start, a start matching nothing, a start with no name, and a misspelt Gone In Sub-Stages entry are Look."));
     UE_LOG(LogTemp, Display, TEXT("LEVEL HEALTH TESTS PASSED: a sub-stage switch without Default, a stage switch without Default inside Hard Initiate (but not one filtering an ordinary event), and a repeated or empty checkpoint name are Must; Do Once is Likely; a destroy or visual change in an event that Hard Initiate does not redo is Look, and a destroy of a VTGNoSaveDestroy actor is not; a Destroy Actor (No Save) in an event is Look unless Hard Initiate destroys the same actor; VTG:OK silences a node; orphans and non-stage switches are ignored; red sorts first."));
     return 0;
 }

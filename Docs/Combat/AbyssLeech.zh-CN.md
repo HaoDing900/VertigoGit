@@ -187,6 +187,8 @@ montage 上的 notify，待机声在 `Enemy Audio` 组件上 —— 见 [CombatA
 在 Outliner 里改名不会变（改的是标签不是名字）；删了重新摆一只才会变。
 想在编辑器视口里直接看到每只的样子，在蓝图 Construction Script 里调一下 `Apply Variation` —— 它是确定的，视口里看到的就是游戏里的。
 
+**身边那圈小渊蛭**是 `LeechColony` 组件生成的，数量、距离、大小每只都不一样，见 [SmallLeech.zh-CN.md](SmallLeech.zh-CN.md)。
+
 > **Acontia 只随机出现，不转。** 一开始它也转过，看着别扭（它用 leader pose 跟着身体动，组件转了角度，
 > 等于在转过的坐标系里复制身体的姿势），2026-12-07 拿掉了。工具会把旧的 `Acontia` 那一项从
 > `YawJitterComponents` 里删掉，以后不会再加回去。

@@ -9,6 +9,11 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/EngineBaseTypes.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "Kismet2/BlueprintEditorUtils.h"
+#include "EdGraphSchema_K2.h"
+#include "Engine/BlueprintGeneratedClass.h"
+#include "Save/VTGSaveCoordinator.h"
 
 /**
  * The hard initiate contract: called exactly once per level entry, on every way in, including the
@@ -204,10 +209,32 @@ struct FVTGHardInitiateRegression
    FVTGLevelProgressRecord Elsewhere;Elsewhere.SubStage=TEXT("L5.NoMarker");
    Reset();Enter(&Elsewhere);                                                   // no marker for it
    check(Sa->GetActorLocation().IsNearlyZero(1.f));
+
+   // ---- Gone In Sub-Stages: a smart actor listing the loaded sub-stage removes itself, unsaved --
+   // A throwaway Blueprint with the same variable the five smart actor Blueprints carry.
+   UBlueprint* SmartBP=FKismetEditorUtilities::CreateBlueprint(AActor::StaticClass(),GetTransientPackage(),TEXT("BPA_GoneInProbe"),BPTYPE_Normal,UBlueprint::StaticClass(),UBlueprintGeneratedClass::StaticClass());
+   FEdGraphPinType Names;Names.PinCategory=UEdGraphSchema_K2::PC_Name;Names.ContainerType=EPinContainerType::Array;
+   check(FBlueprintEditorUtils::AddMemberVariable(SmartBP,AVTGSubStageStart::GoneInSubStagesProperty,Names));
+   FKismetEditorUtilities::CompileBlueprint(SmartBP,EBlueprintCompileOptions::SkipGarbageCollection);
+   auto* List=FindFProperty<FArrayProperty>(SmartBP->GeneratedClass,AVTGSubStageStart::GoneInSubStagesProperty);check(List);
+   auto PlaceSmart=[&](TArray<FName> Gone){
+    AActor* Actor=World->SpawnActor<AActor>(SmartBP->GeneratedClass,FTransform::Identity,Spawn);check(Actor);
+    *List->ContainerPtrToValuePtr<TArray<FName>>(Actor)=MoveTemp(Gone);
+    return Actor;
+   };
+   AActor* PassedTrigger=PlaceSmart({TEXT("L5.Corridor"),TEXT("L5.Boss")});   // used up before the corridor
+   AActor* LaterTrigger=PlaceSmart({TEXT("L5.Boss")});                         // still ahead in the corridor
+   AActor* PlainTrigger=PlaceSmart({});                                         // nothing filled in
+   Reset();Enter(nullptr);                                                      // normal arrival: nobody goes
+   check(IsValid(PassedTrigger)&&IsValid(LaterTrigger)&&IsValid(PlainTrigger));
+   Reset();Enter(&AtCorridor);
+   check(!IsValid(PassedTrigger)&&IsValid(LaterTrigger)&&IsValid(PlainTrigger));
+   check(PassedTrigger->ActorHasTag(UVTGSaveCoordinator::NoSaveDestroyTag));    // the save does not record it
+   check(AVTGSubStageStart::RemoveActorsGoneIn(World,NAME_None)==0);
   }
 
   World->DestroyWorld(false);GEngine->DestroyWorldContext(World);
-  UE_LOG(LogTemp,Display,TEXT("SUB-STAGE START PASS: loading at a sub-stage puts the possessed pawn on its enabled VTG Sub-Stage Start, body and control rotation facing its yaw; a normal arrival, a combat checkpoint resume, a sub-stage with no marker, and a marker switched off all leave her where she was."));
+  UE_LOG(LogTemp,Display,TEXT("SUB-STAGE START PASS: loading at a sub-stage puts the possessed pawn on its enabled VTG Sub-Stage Start, body and control rotation facing its yaw; a normal arrival, a combat checkpoint resume, a sub-stage with no marker, and a marker switched off all leave her where she was; an actor whose Gone In Sub-Stages lists the loaded sub-stage removes itself without being saved, while one listing only later sub-stages, one with an empty list, and every actor on a normal arrival stay."));
   UE_LOG(LogTemp,Display,TEXT("HARD INITIATE PASS: fires exactly once per level entry and not during BeginPlay; fires on a checkpoint resume that skips OnStageBegin, reporting DidEnterFromLoad; an unset name is a clean opt-out; a missing or parameterised name is refused rather than called; RunHardInitiate drives it by hand without disarming the one-shot; a sub-stage is recorded even when no autosave can be scheduled, rides the progress record, is readable by the time the hard initiate runs, and reads as None out of a save written before it existed. Not covered here: ordering against a live save restore's OnSlotLoaded, which needs the real coordinator."));
   return 0;
  }

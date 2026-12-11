@@ -1,0 +1,28 @@
+Begin Object Class=/Script/Engine.AnimMontage Name="Hammer_Attack_Infinite_1_Montage" ExportPath="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage'"
+   Begin Object Class=/Script/Engine.AnimDataModel Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:AnimDataModel'"
+   End Object
+   Begin Object Class=/Game/AI/BossAIToolkit/Blueprints/Notifies/Notify_Damage.Notify_Damage_C Name="Notify_Damage_C_0" ExportPath="/Game/AI/BossAIToolkit/Blueprints/Notifies/Notify_Damage.Notify_Damage_C'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:Notify_Damage_C_0'"
+   End Object
+   Begin Object Class=/Game/Characters/Sa/Anm/ANS_ComboWindow.ANS_ComboWindow_C Name="ANS_ComboWindow_C_0" ExportPath="/Game/Characters/Sa/Anm/ANS_ComboWindow.ANS_ComboWindow_C'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:ANS_ComboWindow_C_0'"
+   End Object
+   Begin Object Name="AnimDataModel" ExportPath="/Script/Engine.AnimDataModel'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:AnimDataModel'"
+      NumberOfFrames=182000
+      NumberOfKeys=182001
+   End Object
+   Begin Object Name="Notify_Damage_C_0" ExportPath="/Game/AI/BossAIToolkit/Blueprints/Notifies/Notify_Damage.Notify_Damage_C'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:Notify_Damage_C_0'"
+   End Object
+   Begin Object Name="ANS_ComboWindow_C_0" ExportPath="/Game/Characters/Sa/Anm/ANS_ComboWindow.ANS_ComboWindow_C'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage:ANS_ComboWindow_C_0'"
+   End Object
+   CompositeSections(0)=(SectionName="Default",LinkedMontage="/Script/Engine.AnimMontage'Hammer_Attack_Infinite_1_Montage'",SegmentIndex=0,SegmentLength=3.033333,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'")
+   SlotAnimTracks(0)=(AnimTrack=(AnimSegments=((AnimReference="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'",CachedPlayLength=3.033333,AnimEndTime=3.033333))))
+   BranchingPointMarkers(0)=(NotifyIndex=0,TriggerTime=0.965983)
+   BranchingPointMarkers(1)=(NotifyIndex=0,TriggerTime=1.313506,NotifyEventType=End)
+   BranchingPointStateNotifyIndices(0)=0
+   CommonTargetFrameRate=(Numerator=30)
+   Notifies(0)=(NotifyName="Notify_Damage_C",NotifyStateClass="/Game/AI/BossAIToolkit/Blueprints/Notifies/Notify_Damage.Notify_Damage_C'Notify_Damage_C_0'",Duration=0.347524,EndLink=(LinkedMontage="/Script/Engine.AnimMontage'Hammer_Attack_Infinite_1_Montage'",SegmentIndex=0,SegmentLength=3.033333,LinkValue=1.313506,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'"),Guid=C8DA3A224A2635436018EBB9812691A1,LinkedMontage="/Script/Engine.AnimMontage'Hammer_Attack_Infinite_1_Montage'",SegmentIndex=0,SegmentLength=3.033333,LinkValue=0.965983,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'")
+   Notifies(1)=(EndTriggerTimeOffset=-0.000100,NotifyName="ANS_ComboWindow_C",NotifyStateClass="/Game/Characters/Sa/Anm/ANS_ComboWindow.ANS_ComboWindow_C'ANS_ComboWindow_C_0'",Duration=0.893419,EndLink=(LinkedMontage="/Script/Engine.AnimMontage'Hammer_Attack_Infinite_1_Montage'",SegmentIndex=0,SegmentLength=3.033333,LinkValue=3.033333,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'"),Guid=33DCD869477B8D0F28380A951BEF79CC,LinkedMontage="/Script/Engine.AnimMontage'Hammer_Attack_Infinite_1_Montage'",SegmentIndex=0,SegmentLength=3.033333,LinkValue=2.139915,LinkedSequence="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1.Hammer_Attack_Infinite_1'")
+   SequenceLength=3.033333
+   AnimNotifyTracks(0)=(TrackName="1",TrackColor=(R=0.500000,G=0.500000,B=0.500000,A=1.000000))
+   DataModelInterface=AnimDataModel'Hammer_Attack_Infinite_1_Montage:AnimDataModel'
+   Skeleton="/Script/Engine.Skeleton'/Game/Characters/Sa/Sa_Rig3_Skeleton.Sa_Rig3_Skeleton'"
+End Object

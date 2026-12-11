@@ -44,6 +44,19 @@ class VERTIGO_API AVTGSubStageStart : public AActor
     /** Put player 0's pawn at Target: capsule centre at its location, body and camera facing its yaw. */
     static bool PlacePlayer(UWorld* World, const FTransform& Target);
 
+    /**
+     * The Blueprint variable (array of names) that the smart actors - triggers, props, blocking volumes,
+     * camera points, ISX collisions - carry: "Gone In Sub-Stages". When the level is rebuilt at one of
+     * the listed sub-stages, the actor removes itself without the save recording it, so a one-shot
+     * trigger from an earlier part of the level cannot fire a second time. Found by name because those
+     * actors are plain Blueprints; -run=VTGSubStageScope asserts the name is still there.
+     */
+    static const FName GoneInSubStagesProperty;
+
+    /** Removes (Destroy Actor (No Save)) every actor in World whose Gone In Sub-Stages lists SubStage.
+        Returns how many. */
+    static int32 RemoveActorsGoneIn(UWorld* World, FName SubStage);
+
 #if WITH_EDITOR
     /** Filled by the editor module, which can read Blueprint graphs. */
     static TFunction<TArray<FString>(const UWorld*)> SubStageOptionsProvider;

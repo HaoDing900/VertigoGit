@@ -12,6 +12,7 @@
 #include "UObject/ConstructorHelpers.h"
 #include "VTGGameInstanceBase.h"
 #include "VTGPIEStart.h"
+#include "VTGLevelStatics.h"
 
 #if WITH_EDITOR
 TFunction<TArray<FString>(const UWorld*)> AVTGSubStageStart::SubStageOptionsProvider;
@@ -85,6 +86,36 @@ AVTGSubStageStart* AVTGSubStageStart::Find(const UWorld* World, FName InSubStage
                 if (auto* Start = Cast<AVTGSubStageStart>(Actor); Start && Start->bEnabled && Start->SubStage == InSubStage)
                     return Start;
     return nullptr;
+}
+
+const FName AVTGSubStageStart::GoneInSubStagesProperty(TEXT("GoneInSubStages"));
+
+int32 AVTGSubStageStart::RemoveActorsGoneIn(UWorld* World, FName InSubStage)
+{
+    if (!World || InSubStage.IsNone()) return 0;
+    TArray<AActor*> Doomed;
+    for (const ULevel* Level : World->GetLevels())
+        if (Level)
+            for (AActor* Actor : Level->Actors)
+            {
+                if (!IsValid(Actor)) continue;
+                const auto* Array = FindFProperty<FArrayProperty>(Actor->GetClass(), GoneInSubStagesProperty);
+                if (!Array || !Array->Inner->IsA<FNameProperty>()) continue;
+                FScriptArrayHelper Names(Array, Array->ContainerPtrToValuePtr<void>(Actor));
+                for (int32 i = 0; i < Names.Num(); ++i)
+                    if (*reinterpret_cast<const FName*>(Names.GetRawPtr(i)) == InSubStage)
+                    {
+                        Doomed.Add(Actor);
+                        break;
+                    }
+            }
+    for (AActor* Actor : Doomed)
+    {
+        UE_LOG(LogTemp, Display, TEXT("VTG LEVEL sub-stage %s: %s is gone here (Gone In Sub-Stages) - removed, not saved"),
+               *InSubStage.ToString(), *Actor->GetName());
+        UVTGLevelStatics::DestroyActorNoSave(Actor);
+    }
+    return Doomed.Num();
 }
 
 bool AVTGSubStageStart::PlacePlayer(UWorld* World, const FTransform& Target)

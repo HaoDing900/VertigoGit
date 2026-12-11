@@ -1,5 +1,6 @@
 #include "Combat/VTGHitEffectNotify.h"
 #include "Combat/VTGPosture.h"
+#include "Combat/VTGSmallLeech.h"
 
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
@@ -113,7 +114,9 @@ bool UVTGHitEffectNotify::PlayFor(AActor* Attacker, const TArray<AActor*>& Targe
             OnPlayed.Broadcast(Bar, Target, At);
         }
         // What the target is made of (blood, rock...), from its enemy type: the same point, with or without a bar.
-        UVTGPostureComponent::PlayHitEffect(Target, Attacker, At, Toward);
+        if (!UVTGPostureComponent::PlayHitEffect(Target, Attacker, At, Toward))
+            if (auto* Small = Cast<AVTGSmallLeech>(Target))
+                Small->PlayHitEffectAt(At, Toward); // no posture bar: its own row (small cheap blood)
     }
     return bSpark;
 }

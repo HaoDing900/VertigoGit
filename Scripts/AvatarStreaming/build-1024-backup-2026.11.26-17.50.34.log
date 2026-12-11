@@ -1,0 +1,282 @@
+Log started at 11/26/2026 11:50:33 (2026-11-26T17:50:33Z)
+No config file at C:\Users\Hao\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\Hao\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Log file: G:\Epic\Unreal projects\VertigoGit\Scripts\AvatarStreaming\build-1024.log
+
+Setting temp directory to 'C:\Users\Hao\AppData\Local\Temp\UnrealBuildTool\bfefd05e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.16299.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.16299.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.00000.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.16299.0, Version_AutoSdk=10.0.18362.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+Command line: G:\Epic\UE_5.3\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll VertigoEditor Win64 Development "G:/Epic/Unreal projects/VertigoGit/Vertigo.uproject" -WaitMutex -NoHotReloadFromIDE "-log=G:/Epic/Unreal projects/VertigoGit/Scripts/AvatarStreaming/build-1024.log"
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+UnrealHeaderTool needs to run because SavedTimestamp is older than HeaderFileTimestamp (G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\NarrativeDialogueSettings.h) for module Narrative
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+Total of 9 written
+Reflection code generated for VertigoEditor in 0.9830316 seconds
+VTGMailReadingTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:39
+VTGSoapTVExample.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:36
+VTGClinicPlacementTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:40
+VTGL4DialogueRefreshTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:35
+VTGSpatialAudioTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:53
+VTGDialogueHistoryTest.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:58
+VTGStandaloneDebugCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:59
+VTGAlleyRepairCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:47
+VertigoEditor.init.gen.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\UnrealEditor\Inc\VertigoEditor\UHT\VertigoEditor.init.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:34
+Module.Vertigo.8.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:25
+VTGMailFlowCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:28
+VTGAptWindowEggRepair.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:31
+VTGMailSequencePolishTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:44
+Dialogue.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\Dialogue.cpp is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:39:30
+VTGSaveCoordinator.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:18
+DialogueBlip.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:12
+VTGPoliceFootsteps.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:36
+VTGPauseMenuPolish.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:40
+Module.Narrative.1.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\UnrealEditor\Inc\Narrative\UHT\Dialogue.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:11
+Module.Narrative.2.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\UnrealEditor\Inc\Narrative\UHT\Narrative.init.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:09
+VTGCombatSewerPolishTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:58
+VTGCorvosSequenceRegression.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:38
+Module.Narrative.3.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\UnrealEditor\Inc\Narrative\UHT\NarrativeDialogueSettings.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:09
+Module.Narrative.4.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:10
+VTGSequenceMontageTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:40
+VTGSewerFollowupCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:52
+VTGHintIntegrationCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:57
+Module.Vertigo.9.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:18
+VTGBarLocalizationProbe.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:23
+VTGBlackMarketFollowupCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:59
+VTGDialogueHistorySubsystem.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:21
+VTGCombatSewerPolishCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:35
+VTGLocalizationCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:33
+VTGManualLocalization.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:53
+DialogueJaw.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:09
+VTGPortraitsCommandlet.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGPortraitsCommandlet.cpp is newer than the last execution of the action: 11/26/2026 11:50:30 vs 11/26/2026 11:41:40
+DialoguePagination.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:12
+VTGPortraitsCommandlet.gen.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\UnrealEditor\Inc\VertigoEditor\UHT\VTGPortraitsCommandlet.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:48
+VTGSequenceSkipCheckCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:51
+VTGCinematicRegression.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:22
+NarrativeComponent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:09
+VTGBlackMarketQuestScanCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:46
+NarrativeDialogueSettings.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\NarrativeDialogueSettings.h is newer than the last execution of the action: 11/26/2026 11:49:59 vs 11/26/2026 11:38:08
+VTGDialogueLocalizationDetails.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:42
+VTGCyanOrderFlow.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:37
+VTGSequenceDialogue.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:13
+VTGDialogueLocalizationTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:54
+VTGPoliceContractProbe.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:32
+VTGDialoguePlaybackTest.gen.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\UnrealEditor\Inc\VertigoEditor\UHT\VTGDialoguePlaybackTest.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:22
+VTGSequenceSkipSubsystem.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:22
+VTGIndependentAudioTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:43
+VTGNoteInputTestFixture.gen.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\UnrealEditor\Inc\VertigoEditor\UHT\VTGNoteInputTestFixture.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:38
+VTGClinicFix.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:17
+VTGJawMovementCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:45
+VTGNoteInputTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:55
+VTGSewerBossIntroCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:45
+Module.NarrativeDialogueEditor.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:22
+VTGEggDialogueRepair.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:48
+VTGSmartTriggerTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:40
+VTGLevelManagerBase.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:13
+VTGClinicButtonFlowTestComponent.gen.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:52
+VTGRequestedRepairsTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:54
+VTGDialoguePagination.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:13
+Module.NarrativeQuestEditor.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:18
+VTGDialoguePaginationTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:37
+VTGNPCJawMovement.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:56
+VTGDialoguePlaybackIdentityTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:26
+Quest.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:09
+VTGDialogueBlipCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:33
+VTGShowInfoPageEvent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:17
+VTGSewerLiveInputTest.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:43
+VTGResponseTransitionTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:35
+VTGExportSlideshowNodesCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:27
+VTGClinicButtonFlowTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:28
+VTGEnsureQuestStateEvent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:14
+VTGCinematicRegressionFixture.gen.cpp: Prerequisite G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\UnrealEditor\Inc\VertigoEditor\UHT\VTGCinematicRegressionFixture.gen.cpp is newer than the last execution of the action: 11/26/2026 11:50:35 vs 11/26/2026 11:38:39
+QuestSM.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:09
+VTGSmartTriggerComponent.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:15
+VTGClinicFixCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:49
+VTGFakeManualSaveCheckCommandlet.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:31
+VTGClinicFixTests.cpp: Dependency G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Public\Dialogue.h is newer than the last execution of the action: 11/26/2026 11:50:00 vs 11/26/2026 11:38:43
+UnrealEditor-Vertigo.lib: Prerequisite Module.Vertigo.8.cpp is produced by outdated action.
+UnrealEditor-Vertigo.dll: Prerequisite Module.Vertigo.8.cpp is produced by outdated action.
+UnrealEditor-Narrative.lib: Prerequisite Dialogue.cpp is produced by outdated action.
+UnrealEditor-VertigoEditor.lib: Prerequisite VTGAlleyRepairCommandlet.cpp is produced by outdated action.
+UnrealEditor-VertigoEditor.dll: Prerequisite VTGAlleyRepairCommandlet.cpp is produced by outdated action.
+UnrealEditor-NarrativeDialogueEditor.lib: Prerequisite Module.NarrativeDialogueEditor.cpp is produced by outdated action.
+UnrealEditor-NarrativeQuestEditor.lib: Prerequisite Module.NarrativeQuestEditor.cpp is produced by outdated action.
+UnrealEditor-Narrative.dll: Prerequisite Dialogue.cpp is produced by outdated action.
+UnrealEditor-NarrativeQuestEditor.dll: Prerequisite Module.NarrativeQuestEditor.cpp is produced by outdated action.
+UnrealEditor-NarrativeDialogueEditor.dll: Prerequisite Module.NarrativeDialogueEditor.cpp is produced by outdated action.
+VertigoEditor.target: Prerequisite UnrealEditor-Vertigo.dll is produced by outdated action.
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Binaries\Win64\UnrealEditor-Narrative.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Binaries\Win64\UnrealEditor-NarrativeQuestEditor.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Binaries\Win64\UnrealEditor-NarrativeDialogueEditor.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Binaries\Win64\UnrealEditor-Vertigo.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Binaries\Win64\UnrealEditor-VertigoEditor.pdb
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib
+Deleting outdated item: G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGClinicFix.cpp, VTGGameInstanceBase.cpp, VTGLevelManagerBase.cpp, VTGMailReadingComponent.cpp, VTGAudioSettings.cpp, VTGMusicStartup.cpp, VTGSequenceAudioSystem.cpp, VTGSmartTriggerComponent.cpp, VTGLevelEntrySequenceComponent.cpp, VTGEnsureQuestStateEvent.cpp, VTGFakeManualSave.cpp, VTGSaveCoordinator.cpp, VTGTrueManualSave.cpp, VTGDialogueHistorySubsystem.cpp, VTGDialogueLanguageFonts.cpp, VTGDialoguePagination.cpp, VTGExitConfirmPage.cpp, VTGInfoInGamePage.cpp, VTGLanguageSettingsPage.cpp, VTGLocalizationSubsystem.cpp, VTGMainMenu.cpp, VTGMenuSubPage.cpp, VTGMouseSettings.cpp, VTGPauseMenu.cpp, VTGSequenceDialogue.cpp, VTGSequenceSkipSubsystem.cpp, VTGSettingsPage.cpp, VTGShowInfoPageEvent.cpp, VTGSubtitleTrack.cpp, VTGTerminalSaveLibrary.cpp, VTGTerminalSavePage.cpp, VTGWindowModeProbe.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VTGAlleyRepairCommandlet.cpp, VTGAssetDisplayLocalizationDetails.cpp, VTGAssetDisplayLocalizationTests.cpp, VTGBarLocalizationProbe.cpp, VTGClinicFixCommandlet.cpp, VTGClinicFixTests.cpp, VTGCorvosSequenceRegression.cpp, VTGCutsceneAudioDetails.cpp, VTGDialogueHistoryTest.cpp, VTGDialogueLocalizationTests.cpp, VTGDialoguePaginationTests.cpp, VTGEditableMenusCommandlet.cpp, VTGEntryComponentTools.cpp, VTGFakeManualSaveCheckCommandlet.cpp, VTGL4DialogueRefreshTests.cpp, VTGLevelAudioCommandlet.cpp, VTGLoadingPauseLocalizationCommandlet.cpp, VTGLoadingPauseLocalizationTests.cpp, VTGLoadingPIETest.cpp, VTGLoadingScreenCommandlet.cpp, VTGLocalizationCommandlet.cpp, VTGLocalizationTests.cpp, VTGMailReadingTests.cpp, VTGMainMenuFlowCommandlet.cpp, VTGManualLocalization.cpp, VTGMusicStartupFadeTests.cpp, VTGPauseExitPageCommandlet.cpp, VTGPauseMenuPolish.cpp, VTGPauseSettingsCommandlet.cpp, VTGPortraitsCommandlet.cpp, VTGQuestLocalizationDetails.cpp, VTGRequestedRepairsCommandlet.cpp, VTGRequestedRepairsProbe.cpp, VTGRequestedRepairsTests.cpp, VTGSaveDevMenu.cpp, VTGSharedSettingsCommandlet.cpp, VTGSmartTriggerTests.cpp, VTGStandaloneDebugCommandlet.cpp, VTGStoryGateAuditCommandlet.cpp, VTGSubtitleLocalizationTests.cpp
+[Adaptive Build] Excluded from Narrative unity file: Dialogue.cpp, DialogueBlip.cpp, DialogueJaw.cpp, DialoguePagination.cpp, NarrativeComponent.cpp, NarrativeDialogueSettings.cpp, Quest.cpp, QuestSM.cpp
+[Adaptive Build] Excluded from NarrativeQuestEditor unity file: QuestBlueprintCompiler.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Adding event matcher: CompileEventMatcher
+Adding event matcher: LinkEventMatcher
+Adding event matcher: MicrosoftEventMatcher
+Adding event matcher: XoreaxEventMatcher
+------ Building 92 action(s) started ------
+[1/92] Compile [x64] NarrativeDialogueSettings.cpp
+[2/92] Compile [x64] QuestSM.cpp
+[3/92] Compile [x64] Quest.cpp
+[4/92] Compile [x64] Module.Narrative.1.cpp
+[5/92] Compile [x64] Module.Narrative.2.cpp
+[6/92] Compile [x64] NarrativeComponent.cpp
+[7/92] Compile [x64] Module.Narrative.3.cpp
+[8/92] Compile [x64] Dialogue.cpp
+[9/92] Compile [x64] DialogueJaw.cpp
+[10/92] Compile [x64] Module.Narrative.4.cpp
+G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Source\Narrative\Private\AnimNode_NarrativeJaw.cpp(50): warning C4996: 'FAnimExtractContext::FAnimExtractContext': FAnimExtractContext construct with float-based time value is deprecated, use other signature Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[11/92] Compile [x64] DialogueBlip.cpp
+[12/92] Compile [x64] DialoguePagination.cpp
+[13/92] Link [x64] UnrealEditor-Narrative.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.exp
+[14/92] Link [x64] UnrealEditor-Narrative.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\Narrative\UnrealEditor-Narrative.sup.exp
+[15/92] Compile [x64] VTGEnsureQuestStateEvent.cpp
+[16/92] Compile [x64] VTGDialogueHistorySubsystem.cpp
+[17/92] Compile [x64] VTGShowInfoPageEvent.cpp
+[18/92] Compile [x64] VTGLevelManagerBase.cpp
+[19/92] Compile [x64] VTGSequenceDialogue.cpp
+[20/92] Compile [x64] VTGSaveCoordinator.cpp
+[21/92] Compile [x64] VTGDialoguePagination.cpp
+[22/92] Compile [x64] VTGSequenceSkipSubsystem.cpp
+[23/92] Compile [x64] Module.NarrativeQuestEditor.cpp
+[24/92] Link [x64] UnrealEditor-NarrativeQuestEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.exp
+[25/92] Compile [x64] VTGClinicFix.cpp
+[26/92] Compile [x64] VTGSmartTriggerComponent.cpp
+[27/92] Link [x64] UnrealEditor-NarrativeQuestEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeQuestEditor\UnrealEditor-NarrativeQuestEditor.sup.exp
+[28/92] Compile [x64] VTGIndependentAudioTests.cpp
+[29/92] Compile [x64] Module.NarrativeDialogueEditor.cpp
+[30/92] Link [x64] UnrealEditor-NarrativeDialogueEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.exp
+[31/92] Link [x64] UnrealEditor-NarrativeDialogueEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Plugins\Narrative\Intermediate\Build\Win64\x64\UnrealEditor\Development\NarrativeDialogueEditor\UnrealEditor-NarrativeDialogueEditor.sup.exp
+[32/92] Compile [x64] VTGDialogueLocalizationDetails.cpp
+[33/92] Compile [x64] VTGDialoguePaginationTests.cpp
+[34/92] Compile [x64] Module.Vertigo.9.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGMapLocationNode.cpp(71): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[35/92] Compile [x64] VTGMailReadingTests.cpp
+[36/92] Compile [x64] VTGPoliceFootsteps.cpp
+[37/92] Compile [x64] VTGStandaloneDebugCommandlet.cpp
+[38/92] Compile [x64] VTGClinicButtonFlowTestComponent.gen.cpp
+[39/92] Compile [x64] VTGMailSequencePolishTests.cpp
+[40/92] Compile [x64] VTGBarLocalizationProbe.cpp
+[41/92] Compile [x64] VTGL4DialogueRefreshTests.cpp
+[42/92] Compile [x64] VTGSequenceSkipCheckCommandlet.cpp
+[43/92] Compile [x64] VTGRequestedRepairsTests.cpp
+[44/92] Compile [x64] VTGLocalizationCommandlet.cpp
+[45/92] Compile [x64] Module.Vertigo.8.cpp
+[46/92] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[47/92] Compile [x64] VTGDialoguePlaybackTest.gen.cpp
+[48/92] Compile [x64] VertigoEditor.init.gen.cpp
+[49/92] Compile [x64] VTGAptWindowEggRepair.cpp
+[50/92] Link [x64] UnrealEditor-Vertigo.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+[51/92] Compile [x64] VTGClinicPlacementTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGClinicPlacementTests.cpp(27): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[52/92] Compile [x64] VTGCombatSewerPolishTests.cpp
+[53/92] Compile [x64] VTGSewerFollowupCommandlet.cpp
+[54/92] Compile [x64] VTGPoliceContractProbe.cpp
+[55/92] Compile [x64] VTGPortraitsCommandlet.gen.cpp
+[56/92] Compile [x64] VTGCorvosSequenceRegression.cpp
+[57/92] Compile [x64] VTGSewerLiveInputTest.cpp
+[58/92] Compile [x64] VTGClinicFixCommandlet.cpp
+[59/92] Compile [x64] VTGClinicFixTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGClinicFixTests.cpp(45): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[60/92] Compile [x64] VTGSequenceMontageTests.cpp
+[61/92] Compile [x64] VTGManualLocalization.cpp
+[62/92] Compile [x64] VTGNPCJawMovement.cpp
+[63/92] Compile [x64] VTGNoteInputTests.cpp
+[64/92] Compile [x64] VTGPortraitsCommandlet.cpp
+[65/92] Compile [x64] VTGCinematicRegression.cpp
+[66/92] Compile [x64] VTGDialogueHistoryTest.cpp
+[67/92] Compile [x64] VTGFakeManualSaveCheckCommandlet.cpp
+[68/92] Compile [x64] VTGCinematicRegressionFixture.gen.cpp
+[69/92] Compile [x64] VTGClinicButtonFlowTests.cpp
+[70/92] Compile [x64] VTGBlackMarketQuestScanCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGBlackMarketQuestScanCommandlet.cpp(94): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[71/92] Compile [x64] VTGEggDialogueRepair.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGEggDialogueRepair.cpp(41): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[72/92] Compile [x64] VTGDialogueLocalizationTests.cpp
+[73/92] Compile [x64] VTGExportSlideshowNodesCommandlet.cpp
+[74/92] Compile [x64] VTGMailFlowCommandlet.cpp
+[75/92] Compile [x64] VTGResponseTransitionTests.cpp
+[76/92] Compile [x64] VTGNoteInputTestFixture.gen.cpp
+[77/92] Compile [x64] VTGSmartTriggerTests.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGSmartTriggerTests.cpp(34): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[78/92] Compile [x64] VTGSewerBossIntroCommandlet.cpp
+[79/92] Compile [x64] VTGSpatialAudioTests.cpp
+[80/92] Compile [x64] VTGCombatSewerPolishCommandlet.cpp
+[81/92] Compile [x64] VTGPauseMenuPolish.cpp
+[82/92] Compile [x64] VTGDialoguePlaybackIdentityTests.cpp
+[83/92] Compile [x64] VTGDialogueBlipCommandlet.cpp
+[84/92] Compile [x64] VTGSoapTVExample.cpp
+[85/92] Compile [x64] VTGHintIntegrationCommandlet.cpp
+[86/92] Compile [x64] VTGBlackMarketFollowupCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGBlackMarketFollowupCommandlet.cpp(216): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGStreetFlowFix.inl(84): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGStreetCombatPresentation.inl(74): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[87/92] Compile [x64] VTGAlleyRepairCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGLeashedDiag.inl(295): warning C4996: 'UOverlaySlot::HorizontalAlignment': Direct access to HorizontalAlignment is deprecated. Please use the getter or setter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[88/92] Compile [x64] VTGJawMovementCommandlet.cpp
+[89/92] Compile [x64] VTGCyanOrderFlow.cpp
+[90/92] Link [x64] UnrealEditor-VertigoEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.exp
+[91/92] Link [x64] UnrealEditor-VertigoEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+[92/92] WriteMetadata VertigoEditor.target
+Total time in Parallel executor: 51.14 seconds
+Total execution time: 53.12 seconds
+WriteFileIfChanged() wrote 0 changed files of 0 requested writes.
+Timeline:
+
+[ 0.000]
+[ 0.000](+53.118) <unknown>
+[53.118]

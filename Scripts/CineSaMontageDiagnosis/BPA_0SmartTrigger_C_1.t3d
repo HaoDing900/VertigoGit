@@ -1,0 +1,30 @@
+Begin Object Class=/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C Name="BPA_0SmartTrigger_C_1" ExportPath="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BPA_0SmartTrigger_C_1'"
+   Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BPA_0SmartTrigger_C_1.DefaultSceneRoot'"
+   End Object
+   Begin Object Class=/Script/Engine.BoxComponent Name="Box(ChangeSizeHere)" Archetype="/Script/Engine.BoxComponent'/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C:Box(ChangeSizeHere)_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BPA_0SmartTrigger_C_1.Box(ChangeSizeHere)'"
+   End Object
+   Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BPA_0SmartTrigger_C_1.DefaultSceneRoot'"
+      RelativeLocation=(X=-482.889427,Y=6716.711159,Z=-138.569107)
+      RelativeScale3D=(X=0.246865,Y=1.000000,Z=1.000000)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Box(ChangeSizeHere)" ExportPath="/Script/Engine.BoxComponent'/Game/ThirdPerson/Maps/L_SewerUnderApartment.L_SewerUnderApartment:PersistentLevel.BPA_0SmartTrigger_C_1.Box(ChangeSizeHere)'"
+      OnComponentBeginOverlap=(BPA_0SmartTrigger_C_1.BndEvt__BPA_SmartTrigger_Box_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature)
+      AttachParent="DefaultSceneRoot"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   "Box(ChangeSizeHere)"="Box(ChangeSizeHere)"
+   DefaultSceneRoot="DefaultSceneRoot"
+   ActiveStage="L3Sewer"
+   TRIGGER ID="L3_FirstTimeSeeEgg"
+   Lock Cam on Trigger?=True
+   Lock Cam Point="/Game/Blueprints/BP_1CameraLockAutoTrigger.BP_1CameraLockAutoTrigger_C'L_SewerUnderApartment:PersistentLevel.BP_1CameraLockAutoTrigger_C_3'"
+   RootComponent="DefaultSceneRoot"
+   ActorLabel="BPA_0SmartTrigger"
+   BlueprintCreatedComponents(0)="DefaultSceneRoot"
+   BlueprintCreatedComponents(1)="Box(ChangeSizeHere)"
+End Object

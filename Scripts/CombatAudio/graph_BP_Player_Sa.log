@@ -1,0 +1,748 @@
+[2026.12.03-17.44.12:723][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.03-17.44.12:723][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.03-17.44.12:723][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.03-17.44.12:723][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.03-17.44.12:723][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.03-17.44.12:723][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.10
+[2026.12.03-17.44.12:723][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+[2026.12.03-17.44.12:723][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.6.dll
+[2026.12.03-17.44.12:723][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.7.dll
+[2026.12.03-17.44.12:723][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.8.dll
+[2026.12.03-17.44.12:724][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.9.dll
+[2026.12.03-17.44.12:724][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.10.dll
+[2026.12.03-17.44.12:724][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTC'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXT'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'AndroidClient'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ASTCClient'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_DXTClient'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_ETC2Client'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_Multi'
+[2026.12.03-17.44.12:735][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Android_MultiClient'
+[2026.12.03-17.44.12:738][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOS'
+[2026.12.03-17.44.12:738][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOSClient'
+[2026.12.03-17.44.12:740][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Linux'
+[2026.12.03-17.44.12:740][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxEditor'
+[2026.12.03-17.44.12:740][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxServer'
+[2026.12.03-17.44.12:740][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxClient'
+[2026.12.03-17.44.12:743][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64'
+[2026.12.03-17.44.12:743][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64Server'
+[2026.12.03-17.44.12:743][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxArm64Client'
+[2026.12.03-17.44.12:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Mac'
+[2026.12.03-17.44.12:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacEditor'
+[2026.12.03-17.44.12:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacServer'
+[2026.12.03-17.44.12:745][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacClient'
+[2026.12.03-17.44.12:747][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOS'
+[2026.12.03-17.44.12:747][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOSClient'
+[2026.12.03-17.44.12:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.03-17.44.12:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.03-17.44.12:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.03-17.44.12:751][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.03-17.44.12:751][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.03-17.44.12:756][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.03-17.44.12:795][  0]LogDerivedDataCache: Display: Memory: Max Cache Size: -1 MB
+[2026.12.03-17.44.12:830][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (2383 MiB)
+[2026.12.03-17.44.12:837][  0]LogDerivedDataCache: Display: C:/Users/Hao/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.04ms. RandomReadSpeed=775.13MBs, RandomWriteSpeed=172.85MBs. Assigned SpeedClass 'Local'
+[2026.12.03-17.44.12:839][  0]LogShaderCompilers: Display: Using Local Shader Compiler with 13 workers.
+[2026.12.03-17.44.13:576][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../Unreal projects/VertigoGit/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.12.03-17.44.13:576][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.03-17.44.13:587][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.03-17.44.13:722][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.03-17.44.13:722][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.03-17.44.13:837][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.03-17.44.13:837][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../Unreal projects/VertigoGit/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.12.03-17.44.13:837][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.12.03-17.44.13:851][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.03-17.44.13:851][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.03-17.44.13:851][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.03-17.44.13:882][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.03-17.44.13:882][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.03-17.44.13:882][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.03-17.44.13:882][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.03-17.44.14:004][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.03-17.44.14:004][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.03-17.44.14:115][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.03-17.44.14:117][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 1 ms
+[2026.12.03-17.44.14:119][  0]Input_ISX: Warning: Input_ISX module has been loaded
+[2026.12.03-17.44.14:135][  0]LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.12.03-17.44.14:260][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.03-17.44.16:659][  0]LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk_Montage.ANM_StrandedStarSpine_2CanonAtk_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 7.291667 is out-of-sync with the represented AnimationSequence its length 7.875000 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk.ANM_StrandedStarSpine_2CanonAtk). Please up-date the segment and resave.
+[2026.12.03-17.44.16:660][  0]LogAnimMontage: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Characters\Monster\StrandedStarspine\Anm\ANM_StrandedStarSpine_3VomitBomb_Montage1.uasset: Branching Point 'Notify_Damage_C' overlaps with 'Notify_Execute_C' at time: 3.458863. One of them will not get triggered!
+[2026.12.03-17.44.16:663][  0]LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar_Montage.ANM_StrandedStarSpine_8Roar_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 3.833333 is out-of-sync with the represented AnimationSequence its length 3.916667 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar.ANM_StrandedStarSpine_8Roar). Please up-date the segment and resave.
+[2026.12.03-17.44.17:750][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.03-17.44.17:750][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.03-17.44.18:421][  0]LogFabLauncher: Display: FabLauncher (version 0.5.0) active
+[2026.12.03-17.44.18:755][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:756][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Transparent.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:756][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeNotification.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:757][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHintText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:757][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Vignette.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:758][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHover.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:758][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_MenuBackground.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:759][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:759][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeMenuHeader.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:760][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButtonHovered.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:760][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:760][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:761][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:768][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_ColorSpill.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:769][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SpeakerToTarget.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:769][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_Body.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:769][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestJournalQuest.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:770][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestBranch.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:770][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestTask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:771][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultQuestNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:771][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:771][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SoundGenericIcon_1_64x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:772][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_layer_not_visible.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:772][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_Blueprint_Anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:773][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:773][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_SpeakerSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:774][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/ActionIcon64x64.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:774][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Unchecked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:775][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Completion_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:775][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:776][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/WBP_NarrativeButton_DialogueOption.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:776][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_DialogueOptionSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:777][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_CloseIcon.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:777][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultDialogueNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:778][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Error_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:778][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_Grad.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:778][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold_Font.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:779][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-SemiBold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:779][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Regular.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:780][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_Narrative3Overlay.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:780][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_NarrativeDefaultUIRichText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:781][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_desc_line_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:781][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:782][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Checked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:782][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeQuestUpdate.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:783][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:783][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeDialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:784][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_checked_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:784][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_notification_name_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:785][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:785][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_title_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:786][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:786][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/T_IconHoldMask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:787][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/MI_ProgressCircle.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:787][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/M_ProgressCircle.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:788][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Materials/UI/ProgressCircle/ProgressCircle/T_CircularMask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:788][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Icons/T_Marker_Generic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:789][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:789][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Regular.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:789][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Light.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:790][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-Bold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:790][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-LightItalic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:791][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Fonts/RobotoCondensed-BoldItalic.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.18:791][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/EnvArt/Tunnel/L2Tunnel/M_MovingTunnel.uasset is too old. Min Version: 214  Package Version: 0
+[2026.12.03-17.44.18:795][  0]LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/ControllerData/DT_NarrativeInputActions.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.19:888][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.03-17.44.22:808][  0]LogUObjectGlobals: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\AdvWeaponLaser\Meshes\SM_Aiming_Laser_01.uasset: Failed to load '/Game/AdvWeaponLaser/Materials/AH-PEQ17/M_AH-PEQ17': Can't find file.
+[2026.12.03-17.44.22:809][  0]LogLinker: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\AdvWeaponLaser\Meshes\SM_Aiming_Laser_01.uasset: VerifyImport: Failed to load package for import object 'Package /Game/AdvWeaponLaser/Materials/AH-PEQ17/M_AH-PEQ17'
+[2026.12.03-17.44.23:785][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor found in object K2Node_CallFunction_6.
+[2026.12.03-17.44.23:786][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.RaisedSuspicion found in object K2Node_CallFunction_7.
+[2026.12.03-17.44.23:787][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_5.
+[2026.12.03-17.44.23:788][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_10.
+[2026.12.03-17.44.23:788][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Concealed found in object K2Node_CallFunction_6.
+[2026.12.03-17.44.23:789][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Player.Status.Spotted found in object K2Node_CallFunction_18.
+[2026.12.03-17.44.23:791][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Blue found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.12.03-17.44.23:792][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Yellow found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.12.03-17.44.23:792][  0]LogGameplayTags: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Resource\StealthSystem\Player\Components\StealthComponent.uasset: Invalid GameplayTag StealthSystem.Global.EyeColor.Red found in property /Script/GameplayTagsEditor.GameplayTagsK2Node_SwitchGameplayTag:PinTags.PinTags.
+[2026.12.03-17.44.27:442][  0]LogBlueprint: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Characters\NPC\Bolt\ABP_Bolt.uasset: [Compiler] Transform (Modify) Bone - Bone: root  - No components to modify selected.  Either Rotation, Translation, or Scale should be set to something other than Ignore
+[2026.12.03-17.44.32:120][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_pose.Manny_calf_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_l_anim.Manny_calf_l_anim 8E2B50DD07CBD0EC07FCDD7DE6C03CCF vs CC78212CC2D05F60DB49B336943F61D9
+[2026.12.03-17.44.32:126][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_pose.Manny_calf_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_calf_r_anim.Manny_calf_r_anim 7894484DF77F696ECE86F5E48B21970F vs 8FE1687880D683625E543FF1464725DB
+[2026.12.03-17.44.32:132][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_pose.Manny_clavicle_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_l_anim.Manny_clavicle_l_anim 6CEA229F225BD38F08A7E79F1708B2C3 vs 85F8EF1345C47A8C9C76736EC7A3FE90
+[2026.12.03-17.44.32:138][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_pose.Manny_clavicle_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_clavicle_r_anim.Manny_clavicle_r_anim 5011953F65839BC59E3AB711A254A94E vs ADA1E6650A76F8713148B97EF6AF9A89
+[2026.12.03-17.44.32:144][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_pose.Manny_foot_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_l_anim.Manny_foot_l_anim E1CD278520DDF4FB187D1CBC17C34C12 vs 27DE3409653F529F13DE46FBC2B19C83
+[2026.12.03-17.44.32:150][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_pose.Manny_foot_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_foot_r_anim.Manny_foot_r_anim 9B48B63BBAECCB8F6D4567982FCD3450 vs 73E77D69CA585135BF157B81788D5D86
+[2026.12.03-17.44.32:157][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_pose.Manny_hand_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_l_anim.Manny_hand_l_anim 9B42FC91272EF6C74D20196D6DFE60F4 vs AB6FD63C9D139264C0008EDBECC735F0
+[2026.12.03-17.44.32:163][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_pose.Manny_hand_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_hand_r_anim.Manny_hand_r_anim 23D2F7543DE7F7C42CEDA5C43C0F6FB1 vs 93329CC316356DE7E397D2DEB2E3AFD1
+[2026.12.03-17.44.32:169][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_pose.Manny_lowerarm_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_l_anim.Manny_lowerarm_l_anim C5886899902BFF210DE43F818588A597 vs 011865FD95B823CF80CFFC7D480E61C6
+[2026.12.03-17.44.32:175][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_pose.Manny_lowerarm_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_lowerarm_r_anim.Manny_lowerarm_r_anim 875F291D3A6E3ECDAF9BE4BCE6F094DD vs 1BB05015D9BFA1ECD7E35B013381E1BD
+[2026.12.03-17.44.32:181][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_pose.Manny_thigh_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_l_anim.Manny_thigh_l_anim 44456FC574BD040D2281CA549C0C8191 vs 4CB65F0128C1D0D989355D4955DCE16F
+[2026.12.03-17.44.32:188][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_pose.Manny_thigh_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_thigh_r_anim.Manny_thigh_r_anim 364BC1D823C760EAFC55654DBF9144FE vs E90CD50BD93DFBC0B3D7B8B240DA9861
+[2026.12.03-17.44.32:194][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_pose.Manny_upperarm_l_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_l_anim.Manny_upperarm_l_anim E74586CE1E5E44B3F8048DBFC7950641 vs 664563D92C58772CAB9EEAD42C191D1A
+[2026.12.03-17.44.32:200][  0]LogAnimation: Warning: PoseAsset /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_pose.Manny_upperarm_r_pose is out-of-date with its source animation /Game/AI/AIBehaviorSystem/Demo/Characters/Mannequins/Rigs/Poses/Manny/Manny_upperarm_r_anim.Manny_upperarm_r_anim 63B9CCF17675B52E40416075E3A9DDE3 vs 9AAB8175306B1E429602738D99BAB05C
+[2026.12.03-17.44.33:127][  0]LogTemp: Display: ================ /Game/ThirdPerson/Blueprints/BP_Player_Sa ================
+[2026.12.03-17.44.33:127][  0]LogTemp: Display:   vars: InteractionDistance(real) Health(int) KeycardsAmount(int) PPNormal(struct) PPNightVision(struct) Object Types(byte) Draw Debug Type(byte) IsAiming(bool) ActionHUD(object) IsSprinting(bool) PlayerTag(name) Reloading(bool) EnemyDistance(struct) PlayerLocation(struct) Far Damage(real) Near Damage(real) DMGFalloffDistance(real) AmmoInGunBeforeReload(int) AmmoInInventoryTotal(int) MagazineAmmo(int) NPRBrightness_CCurrent(real) HasDrone(bool) NPRColorBlend_CCurrent(struct) UsingNightVision(bool) IsDefaultHUDOn(bool) PickedItemInfoWidget(object) Inventory Component(object) Inventory HUD Component(object) Sensitivity(real) GunOrFistEquipped(bool) HasWeaponInHand(bool) MaxHealth_Normal(int) CurrentWeapon(object) LaserPointerReference(object) FightingBoss?(bool) IsDodging?(bool) Dodge Forward(real) Dodge Right(real) ShowLowHealth?(bool) Crowd Control State(byte) Status Effects(object) Active States(byte) EpuipItemAtBeginning?(bool) SMGFiringRate(real) NHUD(object) DialogueParams(struct) UsingStunGun(bool) UsingSMG1(bool) IsAutoFiring(bool) FullAutoTimer(struct) legacy_InActionDialogue?(bool) Action Cam_Target Arm Length(real) Story Cam_Target Arm Length(real) Action Cam_Socket Offset(struct) Story Cam_Socket Offset(struct) StoryMode?(bool) Anim_DodgeF_Walk(object) Anim Dodge B(object) AnimDodgeIndex(int) IsActionHUDOn?(bool) FixedCameraLevel?(bool) Fixed Cam_Camera Boom(object) Third Person Camera(object) NoRunning!SlowDownWalk(bool) CanAttack?(bool) Anim_Punch(object) AnimPunchIndex(int) DuringPunch?(bool) FistRorL(object) CanPunch?(bool) IsInCineCutscene_LockInput(NotWorkForMont)(bool) HasNewMail(bool) IsReadingMail(bool) Mail_CurrentDialogue(class) Mail_CurrentDialogueID(name) Mail_Sender_Name(name) Mail_Sender_Avt(object) IsMedicated?(bool) CurrentDialogueStyle(byte) DialogueStyle Story or Action or Cine(name) EndSequenceWhenNDialogueFinishes?(bool) IsDead?(bool)  MailPrevViewTarget(object) TerminalRefForAnim(object) ISXHUDReady?(bool) HintLayerRef(object) MailCamAlreadyIn?(bool) FixedCamFlipInputLNR_-180(bool) bIsLooking(bool) LookTarget(object) HidePlayerNCam(bool) As PC Game VTG(object) fixed cam add input special value?(bool) fixed cam add input special value(int) PauseMenu(object) InCombat(bool) CurrentTarget(object) As WBP Enemy Health Bar(object) IsAttacking(bool) SaveAttack(bool) ComboIndex(int) IsInComboWindow(bool) Attack(name) Attack_End_Loc(struct) Attack_Start_Loc(struct) FoundActiveCamera(object) WeaponDataMap(byte) CurrentMeleeWeapon(byte) Mont_OpenTerminal(object) Mont_ReadTerminalLoop(object) Mont_CloseTerminal(object) Narrative_ReleaseCamWhenEnd?(bool) 
+[2026.12.03-17.44.33:133][  0]LogTemp: Display:   implements VTGSaveable: YES  (no = its own variables are never written to a save)
+[2026.12.03-17.44.33:133][  0]LogTemp: Display:   160 blueprint properties, 1 ticked SaveGame:
+[2026.12.03-17.44.33:133][  0]LogTemp: Display:     SAVED    CurrentMeleeWeapon(TEnumAsByte<E_MeleeType> on BP_Player_Sa_C)
+[2026.12.03-17.44.33:133][  0]LogTemp: Display:     transient UberGraphFrame(FPointerToUberGraphFrame on BP_Player_Sa_C)
+[2026.12.03-17.44.33:134][  0]LogTemp: Display:   --- graph EventGraph (1222 nodes) ---
+[2026.12.03-17.44.33:134][  0]LogTemp: Display:     Event BeginPlay
+[2026.12.03-17.44.33:134][  0]LogTemp: Display:       Check Enemy Timer self=-
+[2026.12.03-17.44.33:134][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=[0.100000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:134][  0]LogTemp: Display:           Character Outline self=-
+[2026.12.03-17.44.33:135][  0]LogTemp: Display:             Cast To WBP_EnemyHealthBar Object=<Get User Widget Object <Get HealthBar>>
+[2026.12.03-17.44.33:135][  0]LogTemp: Display:               Set As WBP Enemy Health Bar As WBP Enemy Health Bar=<Cast To WBP_EnemyHealthBar <Get User Widget Object>> self=-
+[2026.12.03-17.44.33:135][  0]LogTemp: Display:                 Update Health UI self=<Set As WBP Enemy Health Bar <Cast To WBP_EnemyHealthBar>> CurrentHealth=<To Float (Integer) <Get Health>> MaxHealth=[100.000000]
+[2026.12.03-17.44.33:136][  0]LogTemp: Display:                   Reroute Node
+[2026.12.03-17.44.33:136][  0]LogTemp: Display:                     [OutputPin] Create Widget Class=- OwningPlayer=-
+[2026.12.03-17.44.33:136][  0]LogTemp: Display:                     [OutputPin]   Print String self=- WorldContextObject=- InString=[NHUD created] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:137][  0]LogTemp: Display:                     [OutputPin]     Set NHUD NHUD=<Create Widget> self=-
+[2026.12.03-17.44.33:137][  0]LogTemp: Display:                     [OutputPin]       Add to Viewport self=<Create Widget> ZOrder=[0]
+[2026.12.03-17.44.33:137][  0]LogTemp: Display:                     [OutputPin]         Bind Event to On Dialogue Finished self=<Get Narrative> Delegate=<SafeNet_EndCineDialogue>
+[2026.12.03-17.44.33:138][  0]LogTemp: Display:                     [OutputPin]           Delay self=- WorldContextObject=- Duration=[0.100000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:138][  0]LogTemp: Display:                     [OutputPin]             Reroute Node
+[2026.12.03-17.44.33:138][  0]LogTemp: Display:                     [OutputPin]               [OutputPin] Create Widget Class=- OwningPlayer=-
+[2026.12.03-17.44.33:139][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]   Set HintLayerRef HintLayerRef=<Create Widget> self=-
+[2026.12.03-17.44.33:139][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]     Add to Viewport self=<Set HintLayerRef <Create Widget>> ZOrder=[0]
+[2026.12.03-17.44.33:139][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]       Reroute Node
+[2026.12.03-17.44.33:140][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin] Set Timer by Event self=- Delegate=<CheckEnemyTimer> Time=[0.100000] bLooping=[true] InitialStartDelay=[0.000000] InitialStartDelayVariance=[0.000000]
+[2026.12.03-17.44.33:140][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]   Reroute Node
+[2026.12.03-17.44.33:141][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin] Set Timer by Function Name self=- Object=- FunctionName=[ShowItems] Time=[0.100000] bLooping=[true] InitialStartDelay=[0.100000] InitialStartDelayVariance=[0.000000]
+[2026.12.03-17.44.33:141][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]   Reroute Node
+[2026.12.03-17.44.33:142][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin] Reroute Node
+[2026.12.03-17.44.33:142][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin]   [OutputPin] Reroute Node
+[2026.12.03-17.44.33:142][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin]   [OutputPin]   [OutputPin] Cast To PC_Game_VTG Object=<Get Player Controller>
+[2026.12.03-17.44.33:143][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin]   [OutputPin]   [OutputPin]   Set FixedCameraLevel? FixedCameraLevel?=<Get FixedCamLevel? <Cast To PC_Game_VTG>> self=-
+[2026.12.03-17.44.33:143][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin]   [OutputPin]   [OutputPin]     Set As PC Game VTG As PC Game VTG=<Cast To PC_Game_VTG <Get Player Controller>> self=-
+[2026.12.03-17.44.33:144][  0]LogTemp: Display:                     [OutputPin]               [OutputPin]         [OutputPin]     [OutputPin]     [OutputPin]   [OutputPin]   [OutputPin]       Branch Condition=<Get StoryMode?>
+[2026.12.03-17.44.33:145][  0]LogTemp: Display:               [CastFailed] Print String self=- WorldContextObject=- InString=[HealthBar cast FAILED] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:145][  0]LogTemp: Display:     SetHighlightTrace
+[2026.12.03-17.44.33:145][  0]LogTemp: Display:     MoveToTarget
+[2026.12.03-17.44.33:145][  0]LogTemp: Display:       Move Component To self=- Component=<Get CapsuleComponent> TargetRelativeLocation=<vector - vector <Get Actor Location> <vector * vector>> TargetRelativeRotation=<Reroute Node <Get Actor Rotation>> bEaseOut=[false] bEaseIn=[false] OverTime=[1.000000] bForceShortestRotationPath=[false] MoveAction=[Move] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:146][  0]LogTemp: Display:     Event Character Brightness NLight Color
+[2026.12.03-17.44.33:147][  0]LogTemp: Display:       Set Scalar Parameter Value self=- WorldContextObject=- Collection=- ParameterName=[NPRBrightnessOverall(Viswindow230] ParameterValue=<Get NPRBrightness_CCurrent>
+[2026.12.03-17.44.33:147][  0]LogTemp: Display:         Set Vector Parameter Value self=- WorldContextObject=- Collection=- ParameterName=[NPRColorBlend] ParameterValue=<Get NPRColorBlend_CCurrent>
+[2026.12.03-17.44.33:148][  0]LogTemp: Display:     UpdateHealthByItem
+[2026.12.03-17.44.33:148][  0]LogTemp: Display:       Branch Condition=<integer < integer <Get Health> <Get MaxHealth_Normal>>
+[2026.12.03-17.44.33:148][  0]LogTemp: Display:         Set Health Health=<Clamp (Integer) <int + int> <Reroute Node>> self=-
+[2026.12.03-17.44.33:148][  0]LogTemp: Display:           Print String self=- WorldContextObject=- InString=<To String (Integer) <Set Health>> bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:149][  0]LogTemp: Display:             Branch Condition=<integer <= integer <Get Health>>
+[2026.12.03-17.44.33:149][  0]LogTemp: Display:               [else] Set ShowLowHealth? ShowLowHealth?=[false] self=-
+[2026.12.03-17.44.33:149][  0]LogTemp: Display:         [else] Print String self=- WorldContextObject=- InString=[Health Full] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:150][  0]LogTemp: Display:     Event On Inventory Component Initialized
+[2026.12.03-17.44.33:150][  0]LogTemp: Display:       Set Inventory Component Inventory Component=<Event On Inventory Component Initialized> self=-
+[2026.12.03-17.44.33:151][  0]LogTemp: Display:     Event HUD Component Initialized
+[2026.12.03-17.44.33:151][  0]LogTemp: Display:       Set Inventory HUD Component Inventory HUD Component=<Event HUD Component Initialized> self=-
+[2026.12.03-17.44.33:151][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=[1.5] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:151][  0]LogTemp: Display:           Set ISXHUDReady? ISXHUDReady?=[true] self=-
+[2026.12.03-17.44.33:152][  0]LogTemp: Display:     Event On Discard Item
+[2026.12.03-17.44.33:152][  0]LogTemp: Display:       Server Spawn World Item self=<Get AC_PlayerInteractionComponent> ItemClass=<Event On Discard Item> Amount=<Event On Discard Item> Ammo=<Event On Discard Item> NewInteractionText=- SimulatePhysics=[true] SpawnLocation=<vector + vector <Get Actor Location> <vector * vector>> SpawnRotation=<Random Rotator>
+[2026.12.03-17.44.33:153][  0]LogTemp: Display:     Laser Sight On Gun
+[2026.12.03-17.44.33:153][  0]LogTemp: Display:       SpawnActor BP Laser Sight Class=- SpawnTransform=<Get World Transform <Get Arrow2(LaserDirection)>> CollisionHandlingOverride=[AlwaysSpawn] TransformScaleMethod=[OverrideRootScale] Owner=<Self-Reference> Instigator=-
+[2026.12.03-17.44.33:153][  0]LogTemp: Display:         Set LaserPointerReference LaserPointerReference=<SpawnActor BP Laser Sight <Get World Transform> <Self-Reference>> self=-
+[2026.12.03-17.44.33:154][  0]LogTemp: Display:           Attach Actor To Component self=<Set LaserPointerReference <SpawnActor BP Laser Sight>> Parent=<Get Arrow2(LaserDirection)> SocketName=[c_index1_base_rSocket] LocationRule=[SnapToTarget] RotationRule=[SnapToTarget] ScaleRule=[SnapToTarget] bWeldSimulatedBodies=[false]
+[2026.12.03-17.44.33:154][  0]LogTemp: Display:             Set Scalar Parameter Value self=- WorldContextObject=- Collection=- ParameterName=[LaserBrightness] ParameterValue=[5.000000]
+[2026.12.03-17.44.33:155][  0]LogTemp: Display:               Set Scalar Parameter Value self=- WorldContextObject=- Collection=- ParameterName=[LaserColor] ParameterValue=[2.000000]
+[2026.12.03-17.44.33:155][  0]LogTemp: Display:                 Set LaserLength(Reverse100-500) LaserLength(Reverse100-500)=[0.0] self=<SpawnActor BP Laser Sight <Get World Transform> <Self-Reference>>
+[2026.12.03-17.44.33:156][  0]LogTemp: Display:     DodgeSystem
+[2026.12.03-17.44.33:156][  0]LogTemp: Display:       Branch Condition=<Get FixedCameraLevel?>
+[2026.12.03-17.44.33:156][  0]LogTemp: Display:         [else] Branch Condition=<Is Dodge Committed <Self-Reference>>
+[2026.12.03-17.44.33:156][  0]LogTemp: Display:         [else]   [else] Branch Condition=<Get IsInCineCutscene_LockInput(NotWorkForMont)>
+[2026.12.03-17.44.33:157][  0]LogTemp: Display:         [else]   [else]   [else] Reset Combo self=-
+[2026.12.03-17.44.33:157][  0]LogTemp: Display:         [else]   [else]   [else]   Set Dodge Forward Dodge Forward=<DodgeSystem> self=-
+[2026.12.03-17.44.33:157][  0]LogTemp: Display:         [else]   [else]   [else]     Set Dodge Right Dodge Right=<Reroute Node <DodgeSystem>> self=-
+[2026.12.03-17.44.33:158][  0]LogTemp: Display:         [else]   [else]   [else]       Branch Condition=<Get StoryMode?>
+[2026.12.03-17.44.33:158][  0]LogTemp: Display:         [else]   [else]   [else]         Reroute Node
+[2026.12.03-17.44.33:158][  0]LogTemp: Display:         [else]   [else]   [else]           [OutputPin] Dodge Calculate Direction=<Get Dodge Forward> <0=- >0=<Get Anim_DodgeF_Walk>
+[2026.12.03-17.44.33:158][  0]LogTemp: Display:         [else]   [else]   [else]           [OutputPin]   [0] Set bOrientRotationToMovement bOrientRotationToMovement=[true] self=<Get CharacterMovement>
+[2026.12.03-17.44.33:159][  0]LogTemp: Display:         [else]   [else]   [else]         [else] Dodge Calculate Direction=<Get Dodge Right> <0=- >0=-
+[2026.12.03-17.44.33:159][  0]LogTemp: Display:         [else]   [else]   [else]         [else]   [0] Dodge Calculate Direction=<Get Dodge Forward> <0=<Get Anim Dodge B> >0=<Get Anim_DodgeF_Walk>
+[2026.12.03-17.44.33:160][  0]LogTemp: Display:         [else]   [else]   [else]         [else]   [0]   [0] Set bOrientRotationToMovement bOrientRotationToMovement=[true] self=<Get CharacterMovement>
+[2026.12.03-17.44.33:160][  0]LogTemp: Display:         [else]   [else]   [else]         [else]   [0]   [0]   Set IsDodging? IsDodging?=[false] self=-
+[2026.12.03-17.44.33:161][  0]LogTemp: Display:     OnHitReact
+[2026.12.03-17.44.33:161][  0]LogTemp: Display:       Branch Condition=<NOT Boolean <OnHitReact>>
+[2026.12.03-17.44.33:161][  0]LogTemp: Display:         Play Anim Montage self=- AnimMontage=- InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:161][  0]LogTemp: Display:           Stop Movement Immediately self=<Get CharacterMovement>
+[2026.12.03-17.44.33:161][  0]LogTemp: Display:         [else] Play Anim Montage self=- AnimMontage=- InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:162][  0]LogTemp: Display:     Event RadialDamage
+[2026.12.03-17.44.33:162][  0]LogTemp: Display:       Branch Condition=<Get StoryMode?>
+[2026.12.03-17.44.33:162][  0]LogTemp: Display:         [else] Branch Condition=<Is Dodge Invincible <Self-Reference>>
+[2026.12.03-17.44.33:162][  0]LogTemp: Display:         [else]   Perfect Dodge Slow Mo self=-
+[2026.12.03-17.44.33:163][  0]LogTemp: Display:         [else]   [else] Process Damage self=<Event RadialDamage> DamagedActor=<Self-Reference> Damage=<Event RadialDamage> Blocked=[false] DamageCauser=<Event RadialDamage>
+[2026.12.03-17.44.33:163][  0]LogTemp: Display:         [else]   [else]   Reroute Node
+[2026.12.03-17.44.33:163][  0]LogTemp: Display:         [else]   [else]     [OutputPin] Set Health Health=<Truncate <float - float>> self=-
+[2026.12.03-17.44.33:164][  0]LogTemp: Display:         [else]   [else]     [OutputPin]   Update Health UI self=<Get As WBP Enemy Health Bar> CurrentHealth=<To Float (Integer) <Truncate>> MaxHealth=[100.000000]
+[2026.12.03-17.44.33:164][  0]LogTemp: Display:         [else]   [else]     [OutputPin]     Print String self=- WorldContextObject=- InString=<To String (Integer) <Set Health>> bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:165][  0]LogTemp: Display:         [else]   [else]     [OutputPin]       Reroute Node
+[2026.12.03-17.44.33:165][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin] Reroute Node
+[2026.12.03-17.44.33:165][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin] Print String self=- WorldContextObject=- InString=<To String (Integer) <Get Health>> bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:166][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]   Start Camera Shake self=<Get PlayerCameraManager <Get Player Controller>> ShakeClass=- Scale=[0.100000] PlaySpace=[CameraLocal] UserPlaySpaceRot=[0, 0, 0]
+[2026.12.03-17.44.33:167][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]     Reroute Node
+[2026.12.03-17.44.33:167][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin] Branch Condition=<integer <= integer <Get Health>>
+[2026.12.03-17.44.33:167][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]   Set ShowLowHealth? ShowLowHealth?=[true] self=-
+[2026.12.03-17.44.33:168][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]     Play Sound 2D self=- WorldContextObject=- Sound=- VolumeMultiplier=[1.000000] PitchMultiplier=[1.000000] StartTime=[0.000000] ConcurrencySettings=- OwningActor=- bIsUISound=[true]
+[2026.12.03-17.44.33:169][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]       Branch Condition=<integer <= integer <Get Health>>
+[2026.12.03-17.44.33:169][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]         Do Once Start Closed=-
+[2026.12.03-17.44.33:169][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed] Delay self=- WorldContextObject=- Duration=[0.050000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:170][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]   Disable Input self=- PlayerController=<Get Player Controller>
+[2026.12.03-17.44.33:171][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]     Play Montage InSkeletalMeshComponent=<Get Mesh> MontageToPlay=- PlayRate=[1.000000] StartingPosition=[0.000000] StartingSection=[None]
+[2026.12.03-17.44.33:171][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       Create Widget Class=- OwningPlayer=- TimeBeforeKill=[4.000000] HoldDurationUntilFade=[2.500000] DisableFade?=[False] FadeDuration=[1.500000] ReverseFadeOnAppear=[true]
+[2026.12.03-17.44.33:172][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]         Add to Viewport self=<Create Widget> ZOrder=[1000]
+[2026.12.03-17.44.33:172][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]           Delay self=- WorldContextObject=- Duration=[3.000000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:173][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]             Set IsDead? IsDead?=[true] self=-
+[2026.12.03-17.44.33:173][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]               Create Widget Class=- OwningPlayer=- bUseOtherDeathImage=[False] OtherDeathImage=-
+[2026.12.03-17.44.33:174][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]                 Add to Viewport self=<Create Widget> ZOrder=[200]
+[2026.12.03-17.44.33:174][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnCompleted] Set All Bodies Simulate Physics self=<Get Mesh> bNewSimulate=[true]
+[2026.12.03-17.44.33:175][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnBlendOut] Set All Bodies Simulate Physics self=<Get Mesh> bNewSimulate=[true]
+[2026.12.03-17.44.33:176][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnBlendOut]   (already shown)
+[2026.12.03-17.44.33:176][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnInterrupted] Set All Bodies Simulate Physics self=<Get Mesh> bNewSimulate=[true]
+[2026.12.03-17.44.33:177][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnInterrupted]   (already shown)
+[2026.12.03-17.44.33:177][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnNotifyBegin] Set All Bodies Simulate Physics self=<Get Mesh> bNewSimulate=[true]
+[2026.12.03-17.44.33:178][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]           [Completed]       [OnNotifyBegin]   (already shown)
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:         [else]   [else]     [OutputPin]         [OutputPin]   [OutputPin]       [OutputPin]   [else] Set ShowLowHealth? ShowLowHealth?=[false] self=-
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:     Event Receive Debuff
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:       Apply Debuff self=<Get Status Effects> Type=<Event Receive Debuff> Duration=<Event Receive Debuff> Damage=<Event Receive Debuff>
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:     Event Receive Crowd Control
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:       Branch Condition=<Not Equal (Enum) <Reroute Node>>
+[2026.12.03-17.44.33:179][  0]LogTemp: Display:         Branch Condition=<Get bCanBeDamaged>
+[2026.12.03-17.44.33:180][  0]LogTemp: Display:           Apply Crowd Control self=<Get BPC_StatusEffects> ControlType=<Reroute Node <Reroute Node>> SourceLocation=<Reroute Node <Event Receive Crowd Control>> Duration=<Reroute Node <Reroute Node>> LaunchStrength=<Reroute Node <Reroute Node>> ForceApply=[false]
+[2026.12.03-17.44.33:180][  0]LogTemp: Display:             Set Crowd Control State Crowd Control State=<Reroute Node <Reroute Node>> self=-
+[2026.12.03-17.44.33:181][  0]LogTemp: Display:               Delay self=- WorldContextObject=- Duration=<Reroute Node <Reroute Node>> LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:181][  0]LogTemp: Display:                 Set Crowd Control State Crowd Control State=[NewEnumerator0] self=-
+[2026.12.03-17.44.33:181][  0]LogTemp: Display:     On Dialogue Began (Narrative)
+[2026.12.03-17.44.33:182][  0]LogTemp: Display:       Branch Condition=<Get bFreeMovement <On Dialogue Began (Narrative)>>
+[2026.12.03-17.44.33:182][  0]LogTemp: Display:         [else] Open Menu self=<Get WBP_NarrativeHUD <Get NHUD>> ActivatableWidgetClass=-
+[2026.12.03-17.44.33:182][  0]LogTemp: Display:     AutoGunFire
+[2026.12.03-17.44.33:182][  0]LogTemp: Display:     BP_ActionLevel
+[2026.12.03-17.44.33:183][  0]LogTemp: Display:     BP_StoryLevel
+[2026.12.03-17.44.33:183][  0]LogTemp: Display:       Set StoryMode? StoryMode?=[true] self=-
+[2026.12.03-17.44.33:183][  0]LogTemp: Display:         Branch Condition=<Get FixedCameraLevel?>
+[2026.12.03-17.44.33:184][  0]LogTemp: Display:           [else] Set TargetArmLength TargetArmLength=<Get Story Cam_Target Arm Length> self=<Get CameraBoom>
+[2026.12.03-17.44.33:184][  0]LogTemp: Display:           [else]   Set DialogueStyle Story or Action or Cine DialogueStyle Story or Action or Cine=[Story] self=-
+[2026.12.03-17.44.33:184][  0]LogTemp: Display:           [else]     Dialogue Style Change self=-
+[2026.12.03-17.44.33:184][  0]LogTemp: Display:     ShowItems
+[2026.12.03-17.44.33:185][  0]LogTemp: Display:       Branch Condition=<Is Locally Controlled>
+[2026.12.03-17.44.33:185][  0]LogTemp: Display:         Show Items self=<Get AC_PlayerInteractionComponent> Actors=<Get Overlapping Actors <Get InventoryXCollision>>
+[2026.12.03-17.44.33:186][  0]LogTemp: Display:     On Equipment Slot Changed Server (Inventory(C++))
+[2026.12.03-17.44.33:186][  0]LogTemp: Display:       Use Item self=<Get InventoryComponentReference <On Equipment Slot Changed Server (Inventory(C++))>> Index=[0] SlotsType=[Primary]
+[2026.12.03-17.44.33:186][  0]LogTemp: Display:     OnEquipmentSlotChanged_Server_Event
+[2026.12.03-17.44.33:186][  0]LogTemp: Display:     Event PointDamage
+[2026.12.03-17.44.33:187][  0]LogTemp: Display:       Branch Condition=<Get StoryMode?>
+[2026.12.03-17.44.33:187][  0]LogTemp: Display:         [else] Branch Condition=<Is Dodge Invincible <Self-Reference>>
+[2026.12.03-17.44.33:187][  0]LogTemp: Display:         [else]   Perfect Dodge Slow Mo self=-
+[2026.12.03-17.44.33:187][  0]LogTemp: Display:         [else]   [else] Reroute Node
+[2026.12.03-17.44.33:188][  0]LogTemp: Display:         [else]   [else]   [OutputPin] Process Damage self=<Event PointDamage> DamagedActor=<Self-Reference> Damage=<Reroute Node <Event PointDamage>> Blocked=[false] DamageCauser=<Event PointDamage>
+[2026.12.03-17.44.33:188][  0]LogTemp: Display:         [else]   [else]   [OutputPin]   Set Health Health=<Truncate <float - float>> self=-
+[2026.12.03-17.44.33:189][  0]LogTemp: Display:         [else]   [else]   [OutputPin]     (already shown)
+[2026.12.03-17.44.33:189][  0]LogTemp: Display:     Punch
+[2026.12.03-17.44.33:189][  0]LogTemp: Display:       Branch Condition=<Get IsInCineCutscene_LockInput(NotWorkForMont)>
+[2026.12.03-17.44.33:189][  0]LogTemp: Display:         [else] Branch Condition=<Get IsAttacking>
+[2026.12.03-17.44.33:189][  0]LogTemp: Display:         [else]   Branch Condition=<Get IsInComboWindow>
+[2026.12.03-17.44.33:190][  0]LogTemp: Display:         [else]     Reroute Node
+[2026.12.03-17.44.33:190][  0]LogTemp: Display:         [else]       [OutputPin] Branch Condition=<integer < integer <Get ComboIndex> <Length>>
+[2026.12.03-17.44.33:190][  0]LogTemp: Display:         [else]       [OutputPin]   Set SaveAttack SaveAttack=[false] self=-
+[2026.12.03-17.44.33:190][  0]LogTemp: Display:         [else]       [OutputPin]     Set ComboIndex ComboIndex=<Clamp (Integer) <int + int> <Length>> self=-
+[2026.12.03-17.44.33:191][  0]LogTemp: Display:         [else]       [OutputPin]       Request Combat Action self=- Actor=<Self-Reference> Action=[AttackLeft]
+[2026.12.03-17.44.33:191][  0]LogTemp: Display:         [else]     [else] Request Combat Action self=- Actor=<Self-Reference> Action=[AttackLeft]
+[2026.12.03-17.44.33:191][  0]LogTemp: Display:         [else]   [else] Set IsAttacking IsAttacking=[true] self=-
+[2026.12.03-17.44.33:192][  0]LogTemp: Display:         [else]   [else]   Set ComboIndex ComboIndex=[0] self=-
+[2026.12.03-17.44.33:192][  0]LogTemp: Display:         [else]   [else]     Request Combat Action self=- Actor=<Self-Reference> Action=[AttackLeft]
+[2026.12.03-17.44.33:192][  0]LogTemp: Display:     DealPunchDmg
+[2026.12.03-17.44.33:192][  0]LogTemp: Display:       Find Melee Targets self=- WorldContextObject=- Center=<Reroute Node <Get Attack Center>> Radius=<Select Float <Equal (Byte)>> ActorsToIgnore=<Make Array <Self-Reference>>
+[2026.12.03-17.44.33:193][  0]LogTemp: Display:         Branch Condition=<integer > integer <Length>>
+[2026.12.03-17.44.33:193][  0]LogTemp: Display:           For Each Loop Array=<Find Melee Targets <Reroute Node> <Select Float> <Make Array>>
+[2026.12.03-17.44.33:194][  0]LogTemp: Display:             [LoopBody] Apply Point Damage self=- DamagedActor=<For Each Loop <Find Melee Targets>> BaseDamage=<Get Attack Damage> HitFromDirection=<Get Actor Forward Vector> HitInfo=<Make Hit Result> EventInstigator=<Get Controller> DamageCauser=<Self-Reference> DamageTypeClass=-
+[2026.12.03-17.44.33:194][  0]LogTemp: Display:             [Completed] Reroute Node
+[2026.12.03-17.44.33:195][  0]LogTemp: Display:             [Completed]   [OutputPin] Spawn System at Location self=- WorldContextObject=- SystemTemplate=- Location=<Reroute Node <Reroute Node>> Rotation=[0, 0, 0] Scale=[1.000000,1.000000,1.000000] bAutoDestroy=[true] bAutoActivate=[true] PoolingMethod=[None] bPreCullCheck=[true]
+[2026.12.03-17.44.33:195][  0]LogTemp: Display:             [Completed]   [OutputPin]   Spawn Sound at Location self=- WorldContextObject=- Sound=- Location=<Reroute Node <Reroute Node>> Rotation=[0, 0, 0] VolumeMultiplier=[1.000000] PitchMultiplier=[1.000000] StartTime=[0.000000] AttenuationSettings=- ConcurrencySettings=- bAutoDestroy=[true]
+[2026.12.03-17.44.33:196][  0]LogTemp: Display:             [Completed]   [OutputPin]     Play Melee Hit Feedback self=- Attacker=<Self-Reference> Targets=<Find Melee Targets <Reroute Node> <Select Float> <Make Array>> HitStopSeconds=<Get Attack Hit Stop> CameraShake=- CameraShakeScale=[0.050000]
+[2026.12.03-17.44.33:197][  0]LogTemp: Display:     SafeNet_EndCineDialogue
+[2026.12.03-17.44.33:197][  0]LogTemp: Display:       Branch Condition=<Get HidePlayerNCam>
+[2026.12.03-17.44.33:197][  0]LogTemp: Display:         Print String self=- WorldContextObject=- InString=[PlayerHideMode] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:198][  0]LogTemp: Display:         [else] Get Actor Of Class self=- WorldContextObject=- ActorClass=-
+[2026.12.03-17.44.33:198][  0]LogTemp: Display:         [else]   Branch Condition=<Get Narrative_ReleaseCamWhenEnd?>
+[2026.12.03-17.44.33:198][  0]LogTemp: Display:         [else]     Release Camera Lock self=<Get Actor Of Class>
+[2026.12.03-17.44.33:198][  0]LogTemp: Display:         [else]       Model Swap to Game self=<Get Actor Of Class>
+[2026.12.03-17.44.33:199][  0]LogTemp: Display:     On Dialogue Finished (Narrative)
+[2026.12.03-17.44.33:199][  0]LogTemp: Display:       Stop Look self=-
+[2026.12.03-17.44.33:199][  0]LogTemp: Display:         Branch Condition=<Get IsReadingMail>
+[2026.12.03-17.44.33:199][  0]LogTemp: Display:           On Finish Reading Mail self=-
+[2026.12.03-17.44.33:199][  0]LogTemp: Display:             Print String self=- WorldContextObject=- InString=[FinishMail] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:200][  0]LogTemp: Display:     ReadMailSafe
+[2026.12.03-17.44.33:200][  0]LogTemp: Display:       Branch Condition=<Has Readable Mail <Self-Reference>>
+[2026.12.03-17.44.33:200][  0]LogTemp: Display:         Notify Mail Reading Started self=- Reader=-
+[2026.12.03-17.44.33:201][  0]LogTemp: Display:           Close Inventory self=<Get AC_Inventory_HUD_Component>
+[2026.12.03-17.44.33:201][  0]LogTemp: Display:             Play Anim Montage self=- AnimMontage=<Get Mont_ReadTerminalLoop> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:201][  0]LogTemp: Display:               Set Visibility self=<Get Terminal> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:202][  0]LogTemp: Display:                 Cast To BP_PortableTerminal Object=<Get ChildActor <Get Terminal>>
+[2026.12.03-17.44.33:202][  0]LogTemp: Display:                   Set TerminalRefForAnim TerminalRefForAnim=<Cast To BP_PortableTerminal <Get ChildActor>> self=-
+[2026.12.03-17.44.33:202][  0]LogTemp: Display:                     Stay Opened Terminal self=<Set TerminalRefForAnim <Cast To BP_PortableTerminal>>
+[2026.12.03-17.44.33:202][  0]LogTemp: Display:                       Branch Condition=<Get MailCamAlreadyIn?>
+[2026.12.03-17.44.33:203][  0]LogTemp: Display:                         Reroute Node
+[2026.12.03-17.44.33:203][  0]LogTemp: Display:                           [OutputPin] Set IsReadingMail IsReadingMail=[true] self=-
+[2026.12.03-17.44.33:203][  0]LogTemp: Display:                           [OutputPin]   Hide Hint self=<Get HintLayerRef>
+[2026.12.03-17.44.33:203][  0]LogTemp: Display:                           [OutputPin]     Begin Dialogue self=<Get Narrative> Dialogue=<Get Mail_CurrentDialogue> PlayParams=[(StartFromID="",Priority=-1)] PlayParams_StartFromID=<Get Mail_CurrentDialogueID> PlayParams_Priority=[-1]
+[2026.12.03-17.44.33:204][  0]LogTemp: Display:                           [OutputPin]       Branch Condition=<Begin Dialogue <Get Narrative> <Get Mail_CurrentDialogue> <Get Mail_CurrentDialogueID>>
+[2026.12.03-17.44.33:204][  0]LogTemp: Display:                           [OutputPin]         [else] Recover Failed Mail Open self=- Player=<Self-Reference>
+[2026.12.03-17.44.33:205][  0]LogTemp: Display:                         [else] Blend to Mail Cam self=-
+[2026.12.03-17.44.33:205][  0]LogTemp: Display:                         [else]   Reroute Node
+[2026.12.03-17.44.33:205][  0]LogTemp: Display:                         [else]     (already shown)
+[2026.12.03-17.44.33:205][  0]LogTemp: Display:     On Finish Reading Mail
+[2026.12.03-17.44.33:206][  0]LogTemp: Display:       Defer Mail Reading Finish self=- Reader=- CleanupEvent=[FinishMailReadingCleanup]
+[2026.12.03-17.44.33:206][  0]LogTemp: Display:         Branch Condition=<Defer Mail Reading Finish>
+[2026.12.03-17.44.33:206][  0]LogTemp: Display:           [else] Finish Mail Reading Cleanup self=-
+[2026.12.03-17.44.33:206][  0]LogTemp: Display:     On NPCDialogue Line Finished (Narrative)
+[2026.12.03-17.44.33:206][  0]LogTemp: Display:       Set IsDodging? IsDodging?=[true] self=-
+[2026.12.03-17.44.33:207][  0]LogTemp: Display:         Branch Condition=<Get EndSequenceWhenNDialogueFinishes?>
+[2026.12.03-17.44.33:207][  0]LogTemp: Display:           Get All Actors Of Class self=- WorldContextObject=- ActorClass=-
+[2026.12.03-17.44.33:207][  0]LogTemp: Display:             For Each Loop Array=<Get All Actors Of Class>
+[2026.12.03-17.44.33:207][  0]LogTemp: Display:               [LoopBody] Destroy Actor self=<For Each Loop <Get All Actors Of Class>>
+[2026.12.03-17.44.33:208][  0]LogTemp: Display:               [Completed] Reroute Node
+[2026.12.03-17.44.33:208][  0]LogTemp: Display:               [Completed]   [OutputPin] Delay self=- WorldContextObject=- Duration=[1.000000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:208][  0]LogTemp: Display:               [Completed]   [OutputPin]   Set IsDodging? IsDodging?=[false] self=-
+[2026.12.03-17.44.33:209][  0]LogTemp: Display:           [else] Reroute Node
+[2026.12.03-17.44.33:209][  0]LogTemp: Display:           [else]   (already shown)
+[2026.12.03-17.44.33:209][  0]LogTemp: Display:     DialogueStyleChange
+[2026.12.03-17.44.33:209][  0]LogTemp: Display:       Switch on Name Selection=<Get DialogueStyle Story or Action or Cine> NotEqual_NameName=-
+[2026.12.03-17.44.33:209][  0]LogTemp: Display:         [Default] Set CurrentDialogueStyle CurrentDialogueStyle=[NewEnumerator1] self=-
+[2026.12.03-17.44.33:210][  0]LogTemp: Display:         [Action] Set CurrentDialogueStyle CurrentDialogueStyle=[NewEnumerator2] self=-
+[2026.12.03-17.44.33:210][  0]LogTemp: Display:         [Cine] Set CurrentDialogueStyle CurrentDialogueStyle=[NewEnumerator3] self=-
+[2026.12.03-17.44.33:210][  0]LogTemp: Display:         [Story] Set CurrentDialogueStyle CurrentDialogueStyle=[NewEnumerator1] self=-
+[2026.12.03-17.44.33:211][  0]LogTemp: Display:         [Story]   (already shown)
+[2026.12.03-17.44.33:211][  0]LogTemp: Display:     RestoreDefaultCamera
+[2026.12.03-17.44.33:211][  0]LogTemp: Display:       Set Active self=<Get Player_FollowCamera> bNewActive=[true] bReset=[true]
+[2026.12.03-17.44.33:211][  0]LogTemp: Display:         Set FixedCameraLevel? FixedCameraLevel?=[false] self=-
+[2026.12.03-17.44.33:212][  0]LogTemp: Display:           Set FixedCamFlipInputLNR_-180 FixedCamFlipInputLNR_-180=[false] self=-
+[2026.12.03-17.44.33:212][  0]LogTemp: Display:     HitStop
+[2026.12.03-17.44.33:212][  0]LogTemp: Display:       Set CustomTimeDilation CustomTimeDilation=[0.0] self=-
+[2026.12.03-17.44.33:213][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=<HitStop> LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:213][  0]LogTemp: Display:           Set CustomTimeDilation CustomTimeDilation=[1.000000] self=-
+[2026.12.03-17.44.33:213][  0]LogTemp: Display:     TurnInvisibale
+[2026.12.03-17.44.33:214][  0]LogTemp: Display:       Set Visibility self=<Reroute Node <Get Outline>> bNewVisibility=[false] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:214][  0]LogTemp: Display:     TurnVisible
+[2026.12.03-17.44.33:214][  0]LogTemp: Display:       Set Visibility self=<Reroute Node <Get Mesh>> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:215][  0]LogTemp: Display:     ForceReadMail
+[2026.12.03-17.44.33:215][  0]LogTemp: Display:       Set Mail Data self=- MailID=<ForceReadMail> NewMail?=[true]
+[2026.12.03-17.44.33:215][  0]LogTemp: Display:         Sa Lock Input self=-
+[2026.12.03-17.44.33:215][  0]LogTemp: Display:           Delay self=- WorldContextObject=- Duration=[0.400000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:216][  0]LogTemp: Display:             Blend to Mail Cam self=-
+[2026.12.03-17.44.33:216][  0]LogTemp: Display:               Set MailCamAlreadyIn? MailCamAlreadyIn?=[true] self=-
+[2026.12.03-17.44.33:216][  0]LogTemp: Display:                 Play Anim Montage self=- AnimMontage=<Get Mont_OpenTerminal> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:217][  0]LogTemp: Display:                   Delay self=- WorldContextObject=- Duration=[0.500000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:217][  0]LogTemp: Display:                     Cast To BP_PortableTerminal Object=<Get ChildActor <Get Terminal>>
+[2026.12.03-17.44.33:218][  0]LogTemp: Display:                       Set TerminalRefForAnim TerminalRefForAnim=<Cast To BP_PortableTerminal <Get ChildActor>> self=-
+[2026.12.03-17.44.33:218][  0]LogTemp: Display:                         Set Visibility self=<Get Terminal> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:219][  0]LogTemp: Display:                           Reroute Node
+[2026.12.03-17.44.33:219][  0]LogTemp: Display:                             [OutputPin] Delay self=- WorldContextObject=- Duration=[0.800000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:219][  0]LogTemp: Display:                             [OutputPin]   Open Terminal self=<Set TerminalRefForAnim <Cast To BP_PortableTerminal>>
+[2026.12.03-17.44.33:220][  0]LogTemp: Display:                             [OutputPin]     Delay self=- WorldContextObject=- Duration=[0.300000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:220][  0]LogTemp: Display:                             [OutputPin]       Read Mail Safe self=-
+[2026.12.03-17.44.33:221][  0]LogTemp: Display:     Sa_LockInput
+[2026.12.03-17.44.33:221][  0]LogTemp: Display:       Disable Input self=- PlayerController=-
+[2026.12.03-17.44.33:221][  0]LogTemp: Display:         Disable Input self=<Get Player Controller> PlayerController=<Get Player Controller>
+[2026.12.03-17.44.33:222][  0]LogTemp: Display:           Stop Movement Immediately self=<Get CharacterMovement>
+[2026.12.03-17.44.33:222][  0]LogTemp: Display:     Sa_RestoreInput
+[2026.12.03-17.44.33:222][  0]LogTemp: Display:       Enable Input self=- PlayerController=-
+[2026.12.03-17.44.33:222][  0]LogTemp: Display:         Enable Input self=<Get Player Controller> PlayerController=<Get Player Controller>
+[2026.12.03-17.44.33:223][  0]LogTemp: Display:           Set Input Mode Game Only self=- PlayerController=<Get Player Controller> bFlushInput=[false]
+[2026.12.03-17.44.33:223][  0]LogTemp: Display:     BlendToMailCam
+[2026.12.03-17.44.33:224][  0]LogTemp: Display:       Capture Mail Camera Return self=- Reader=-
+[2026.12.03-17.44.33:224][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=[0.040000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:224][  0]LogTemp: Display:           Set  MailPrevViewTarget  MailPrevViewTarget=<Get View Target <Get Player Controller>> self=-
+[2026.12.03-17.44.33:225][  0]LogTemp: Display:             Set View Target with Blend self=<Get Player Controller> NewViewTarget=<Get Owner <Get MailCamera>> BlendTime=<Get Mail Camera Blend Time <Self-Reference> <Get Owner>> BlendFunc=[VTBlend_Linear] BlendExp=[0.000000] bLockOutgoing=[false]
+[2026.12.03-17.44.33:225][  0]LogTemp: Display:               Set Active self=<Get Player_FollowCamera> bNewActive=[false] bReset=[false]
+[2026.12.03-17.44.33:225][  0]LogTemp: Display:                 Set Active self=<Get MailCamera> bNewActive=[true] bReset=[false]
+[2026.12.03-17.44.33:226][  0]LogTemp: Display:                   Set MailCamAlreadyIn? MailCamAlreadyIn?=[true] self=-
+[2026.12.03-17.44.33:226][  0]LogTemp: Display:     ReadMailThroughHUD
+[2026.12.03-17.44.33:226][  0]LogTemp: Display:       Branch Condition=<Has Readable Mail <Self-Reference>>
+[2026.12.03-17.44.33:226][  0]LogTemp: Display:         Sa Lock Input self=-
+[2026.12.03-17.44.33:227][  0]LogTemp: Display:           Read Mail Safe self=-
+[2026.12.03-17.44.33:227][  0]LogTemp: Display:     CleanExitFixedCam
+[2026.12.03-17.44.33:227][  0]LogTemp: Display:       Exit Fixed Cam Input self=-
+[2026.12.03-17.44.33:227][  0]LogTemp: Display:         Change to Third Person self=<Get As PC Game VTG> BlendTime=[0.0]
+[2026.12.03-17.44.33:228][  0]LogTemp: Display:     TerminalAnm_ToOpen
+[2026.12.03-17.44.33:228][  0]LogTemp: Display:       Play Anim Montage self=- AnimMontage=<Get Mont_OpenTerminal> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:228][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=[0.500000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:229][  0]LogTemp: Display:           Cast To BP_PortableTerminal Object=<Get ChildActor <Get Terminal>>
+[2026.12.03-17.44.33:229][  0]LogTemp: Display:             Set TerminalRefForAnim TerminalRefForAnim=<Cast To BP_PortableTerminal <Get ChildActor>> self=-
+[2026.12.03-17.44.33:229][  0]LogTemp: Display:               Set Visibility self=<Get Terminal> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:229][  0]LogTemp: Display:                 Delay self=- WorldContextObject=- Duration=[0.800000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:230][  0]LogTemp: Display:                   Open Terminal self=<Set TerminalRefForAnim <Cast To BP_PortableTerminal>>
+[2026.12.03-17.44.33:230][  0]LogTemp: Display:     TerminalAnm_ToClose
+[2026.12.03-17.44.33:230][  0]LogTemp: Display:       Play Anim Montage self=- AnimMontage=<Get Mont_CloseTerminal> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:231][  0]LogTemp: Display:         Delay self=- WorldContextObject=- Duration=[0.2] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:231][  0]LogTemp: Display:           Close Terminal self=<Get TerminalRefForAnim>
+[2026.12.03-17.44.33:231][  0]LogTemp: Display:             Delay self=- WorldContextObject=- Duration=[0.800000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:232][  0]LogTemp: Display:               Set Visibility self=<Get Terminal> bNewVisibility=[false] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:232][  0]LogTemp: Display:     TerminalAnm_StayOpen
+[2026.12.03-17.44.33:233][  0]LogTemp: Display:       Play Anim Montage self=- AnimMontage=<Get Mont_ReadTerminalLoop> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:233][  0]LogTemp: Display:         Set Visibility self=<Get Terminal> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:233][  0]LogTemp: Display:           Cast To BP_PortableTerminal Object=<Get ChildActor <Get Terminal>>
+[2026.12.03-17.44.33:234][  0]LogTemp: Display:             Set TerminalRefForAnim TerminalRefForAnim=<Cast To BP_PortableTerminal <Get ChildActor>> self=-
+[2026.12.03-17.44.33:234][  0]LogTemp: Display:               Stay Opened Terminal self=<Set TerminalRefForAnim <Cast To BP_PortableTerminal>>
+[2026.12.03-17.44.33:235][  0]LogTemp: Display:     DoNotShowPlayerForCineStage
+[2026.12.03-17.44.33:235][  0]LogTemp: Display:       Set HidePlayerNCam HidePlayerNCam=[true] self=-
+[2026.12.03-17.44.33:235][  0]LogTemp: Display:         Turn Invisibale self=-
+[2026.12.03-17.44.33:235][  0]LogTemp: Display:           Sa Lock Input self=-
+[2026.12.03-17.44.33:236][  0]LogTemp: Display:     ExitFixedCamInput
+[2026.12.03-17.44.33:236][  0]LogTemp: Display:       Set FixedCameraLevel? FixedCameraLevel?=[false] self=-
+[2026.12.03-17.44.33:236][  0]LogTemp: Display:         Set FixedCamFlipInputLNR_-180 FixedCamFlipInputLNR_-180=[false] self=-
+[2026.12.03-17.44.33:237][  0]LogTemp: Display:           Set fixed cam add input special value? fixed cam add input special value?=[false] self=-
+[2026.12.03-17.44.33:237][  0]LogTemp: Display:     Event Tick
+[2026.12.03-17.44.33:237][  0]LogTemp: Display:     ToggleCombatMode
+[2026.12.03-17.44.33:237][  0]LogTemp: Display:       Branch Condition=<Get InCombat>
+[2026.12.03-17.44.33:238][  0]LogTemp: Display:         Set bOrientRotationToMovement bOrientRotationToMovement=[true] self=<Get CharacterMovement>
+[2026.12.03-17.44.33:238][  0]LogTemp: Display:           Set Visibility self=<Get HealthBar> bNewVisibility=[true] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:238][  0]LogTemp: Display:             Set StoryMode? StoryMode?=[false] self=-
+[2026.12.03-17.44.33:239][  0]LogTemp: Display:               Set FixedCameraLevel? FixedCameraLevel?=[false] self=-
+[2026.12.03-17.44.33:239][  0]LogTemp: Display:                 Set TargetArmLength TargetArmLength=<Get Action Cam_Target Arm Length> self=<Get CameraBoom>
+[2026.12.03-17.44.33:239][  0]LogTemp: Display:                   Reroute Node
+[2026.12.03-17.44.33:239][  0]LogTemp: Display:                     [OutputPin] Set DialogueStyle Story or Action or Cine DialogueStyle Story or Action or Cine=[Action] self=-
+[2026.12.03-17.44.33:240][  0]LogTemp: Display:                     [OutputPin]   Dialogue Style Change self=-
+[2026.12.03-17.44.33:240][  0]LogTemp: Display:                     [OutputPin]     Set ShowLowHealth? ShowLowHealth?=[false] self=-
+[2026.12.03-17.44.33:240][  0]LogTemp: Display:                     [OutputPin]       Set CanPunch? CanPunch?=[true] self=-
+[2026.12.03-17.44.33:241][  0]LogTemp: Display:                     [OutputPin]         Set IsAiming IsAiming=[true] self=-
+[2026.12.03-17.44.33:241][  0]LogTemp: Display:         [else] Reroute Node
+[2026.12.03-17.44.33:241][  0]LogTemp: Display:         [else]   [OutputPin] Set bOrientRotationToMovement bOrientRotationToMovement=[true] self=<Get CharacterMovement>
+[2026.12.03-17.44.33:241][  0]LogTemp: Display:         [else]   [OutputPin]   Set CurrentTarget CurrentTarget=- self=-
+[2026.12.03-17.44.33:242][  0]LogTemp: Display:         [else]   [OutputPin]     Clear Timer by Function Name self=- Object=- FunctionName=[FindNearestEnemy]
+[2026.12.03-17.44.33:242][  0]LogTemp: Display:         [else]   [OutputPin]       Set StoryMode? StoryMode?=[true] self=-
+[2026.12.03-17.44.33:242][  0]LogTemp: Display:         [else]   [OutputPin]         Set IsAiming IsAiming=[false] self=-
+[2026.12.03-17.44.33:242][  0]LogTemp: Display:         [else]   [OutputPin]           Set Visibility self=<Get HealthBar> bNewVisibility=[false] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:243][  0]LogTemp: Display:         [else]   [OutputPin]             Set TargetArmLength TargetArmLength=<Get Story Cam_Target Arm Length> self=<Get CameraBoom>
+[2026.12.03-17.44.33:243][  0]LogTemp: Display:     PerfectDodge_SlowMo
+[2026.12.03-17.44.33:243][  0]LogTemp: Display:       Try Perfect Dodge self=- Actor=<Self-Reference>
+[2026.12.03-17.44.33:244][  0]LogTemp: Display:         Branch Condition=<Try Perfect Dodge <Self-Reference>>
+[2026.12.03-17.44.33:244][  0]LogTemp: Display:           Spawn Sound at Location self=- WorldContextObject=- Sound=- Location=<Get Actor Location> Rotation=[0, 0, 0] VolumeMultiplier=[0.300000] PitchMultiplier=[1.000000] StartTime=[0.000000] AttenuationSettings=- ConcurrencySettings=- bAutoDestroy=[true]
+[2026.12.03-17.44.33:245][  0]LogTemp: Display:     ExcuteCombo
+[2026.12.03-17.44.33:245][  0]LogTemp: Display:       Find Nearest Enemy self=-
+[2026.12.03-17.44.33:245][  0]LogTemp: Display:         Branch Condition=<Find Nearest Enemy>
+[2026.12.03-17.44.33:245][  0]LogTemp: Display:           Set Actor Rotation self=- NewRotation=<Make Rotator <Break Rotator> <Break Rotator> <Break Rotator>> bTeleportPhysics=[false]
+[2026.12.03-17.44.33:245][  0]LogTemp: Display:             Set Movement Mode self=<Get CharacterMovement> NewMovementMode=[MOVE_None] NewCustomMode=[0]
+[2026.12.03-17.44.33:246][  0]LogTemp: Display:               Start Attack Lunge self=- Attacker=<Self-Reference>
+[2026.12.03-17.44.33:246][  0]LogTemp: Display:                 Play Montage InSkeletalMeshComponent=<Get Mesh> MontageToPlay=<Get (a copy) <Break S_MeleeWeaponData> <Get ComboIndex>> PlayRate=[1.000000] StartingPosition=[0.000000] StartingSection=[None]
+[2026.12.03-17.44.33:247][  0]LogTemp: Display:                   [OnCompleted] Reset Combo self=-
+[2026.12.03-17.44.33:247][  0]LogTemp: Display:                   [OnInterrupted] Print String self=- WorldContextObject=- InString=[Interrupted] bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:247][  0]LogTemp: Display:                   [OnInterrupted]   Delay self=- WorldContextObject=- Duration=[0.0] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:248][  0]LogTemp: Display:                   [OnInterrupted]     End Attack Safely self=-
+[2026.12.03-17.44.33:248][  0]LogTemp: Display:                   [OnNotifyBegin] Branch Condition=<Equal (Name) <Play Montage>>
+[2026.12.03-17.44.33:248][  0]LogTemp: Display:                   [OnNotifyBegin]   Deal Punch Dmg self=-
+[2026.12.03-17.44.33:249][  0]LogTemp: Display:           [else] Set Movement Mode self=<Get CharacterMovement> NewMovementMode=[MOVE_None] NewCustomMode=[0]
+[2026.12.03-17.44.33:249][  0]LogTemp: Display:           [else]   (already shown)
+[2026.12.03-17.44.33:249][  0]LogTemp: Display:     ResetCombo
+[2026.12.03-17.44.33:249][  0]LogTemp: Display:       Set IsInComboWindow IsInComboWindow=[false] self=-
+[2026.12.03-17.44.33:250][  0]LogTemp: Display:         Set IsAttacking IsAttacking=[false] self=-
+[2026.12.03-17.44.33:250][  0]LogTemp: Display:           Set ComboIndex ComboIndex=[0] self=-
+[2026.12.03-17.44.33:250][  0]LogTemp: Display:             Branch Condition=<Get IsDead?>
+[2026.12.03-17.44.33:250][  0]LogTemp: Display:               Set SaveAttack SaveAttack=[false] self=-
+[2026.12.03-17.44.33:250][  0]LogTemp: Display:               [else] Set Movement Mode self=<Get CharacterMovement> NewMovementMode=[MOVE_Walking] NewCustomMode=[0]
+[2026.12.03-17.44.33:251][  0]LogTemp: Display:               [else]   Set SaveAttack SaveAttack=[false] self=-
+[2026.12.03-17.44.33:251][  0]LogTemp: Display:               [else]     (already shown)
+[2026.12.03-17.44.33:251][  0]LogTemp: Display:     CheckEnemyTimer
+[2026.12.03-17.44.33:251][  0]LogTemp: Display:       Branch Condition=<Get IsInCineCutscene_LockInput(NotWorkForMont)>
+[2026.12.03-17.44.33:252][  0]LogTemp: Display:         [else] Is Valid InputObject=<Get Current Dialogue <Get Narrative>>
+[2026.12.03-17.44.33:252][  0]LogTemp: Display:         [else]   [Is Not Valid] Get Current Level Name self=- WorldContextObject=- bRemovePrefixString=[true]
+[2026.12.03-17.44.33:252][  0]LogTemp: Display:         [else]   [Is Not Valid]   Find Nearest Enemy self=-
+[2026.12.03-17.44.33:252][  0]LogTemp: Display:         [else]   [Is Not Valid]     Branch Condition=<OR Boolean <Not Equal (Boolean)> <AND Boolean>>
+[2026.12.03-17.44.33:253][  0]LogTemp: Display:         [else]   [Is Not Valid]       Branch Condition=<Resolve Combat State <Get CombatPresentation> <Find Nearest Enemy> <Equal Exactly (String)>>
+[2026.12.03-17.44.33:253][  0]LogTemp: Display:         [else]   [Is Not Valid]         Set InCombat InCombat=[true] self=-
+[2026.12.03-17.44.33:253][  0]LogTemp: Display:         [else]   [Is Not Valid]           Toggle Combat Mode self=-
+[2026.12.03-17.44.33:254][  0]LogTemp: Display:         [else]   [Is Not Valid]         [else] Set InCombat InCombat=[false] self=-
+[2026.12.03-17.44.33:254][  0]LogTemp: Display:         [else]   [Is Not Valid]         [else]   Toggle Combat Mode self=-
+[2026.12.03-17.44.33:254][  0]LogTemp: Display:         [else]   [Is Not Valid]         [else]     (already shown)
+[2026.12.03-17.44.33:254][  0]LogTemp: Display:     EndAttackSafely
+[2026.12.03-17.44.33:255][  0]LogTemp: Display:       Branch Condition=<Get IsAttacking>
+[2026.12.03-17.44.33:255][  0]LogTemp: Display:         Branch Condition=<AND Boolean <Is Valid> <Montage Is Playing>>
+[2026.12.03-17.44.33:255][  0]LogTemp: Display:           [else] Reset Combo self=-
+[2026.12.03-17.44.33:255][  0]LogTemp: Display:     EquipMeleeWeapon
+[2026.12.03-17.44.33:255][  0]LogTemp: Display:       Set CurrentMeleeWeapon CurrentMeleeWeapon=<EquipMeleeWeapon> self=-
+[2026.12.03-17.44.33:256][  0]LogTemp: Display:         Set Static Mesh self=<Get MeleeWeapon> NewMesh=<Break S_MeleeWeaponData <Find>>
+[2026.12.03-17.44.33:256][  0]LogTemp: Display:           Print String self=- WorldContextObject=- InString=<Enum to String <Reroute Node>> bPrintToScreen=[true] bPrintToLog=[true] TextColor=[(R=0.000000,G=0.660000,B=1.000000,A=1.000000)] Duration=[2.000000] Key=[None]
+[2026.12.03-17.44.33:257][  0]LogTemp: Display:     Event On Save Restored
+[2026.12.03-17.44.33:257][  0]LogTemp: Display:       Equip Melee Weapon self=- CurrentMeleeWeapon=<Get CurrentMeleeWeapon>
+[2026.12.03-17.44.33:257][  0]LogTemp: Display:     Event Set Base Idle
+[2026.12.03-17.44.33:257][  0]LogTemp: Display:       Set Base Idle self=<Get Anim Instance <Get Mesh>> NewIdle=<Event Set Base Idle>
+[2026.12.03-17.44.33:257][  0]LogTemp: Display:     FinishMailReadingCleanup
+[2026.12.03-17.44.33:258][  0]LogTemp: Display:       Set HasNewMail HasNewMail=[false] self=-
+[2026.12.03-17.44.33:258][  0]LogTemp: Display:         Set IsReadingMail IsReadingMail=[false] self=-
+[2026.12.03-17.44.33:258][  0]LogTemp: Display:           Set Mail_CurrentDialogue Mail_CurrentDialogue=- self=-
+[2026.12.03-17.44.33:258][  0]LogTemp: Display:             Set Mail_CurrentDialogueID Mail_CurrentDialogueID=[None] self=-
+[2026.12.03-17.44.33:259][  0]LogTemp: Display:               Set Mail_Sender_Name Mail_Sender_Name=[None] self=-
+[2026.12.03-17.44.33:259][  0]LogTemp: Display:                 Set Mail_Sender_Avt Mail_Sender_Avt=- self=-
+[2026.12.03-17.44.33:259][  0]LogTemp: Display:                   Set IsInCineCutscene_LockInput(NotWorkForMont) IsInCineCutscene_LockInput(NotWorkForMont)=[false] self=-
+[2026.12.03-17.44.33:259][  0]LogTemp: Display:                     Close Inventory self=<Get AC_Inventory_HUD_Component>
+[2026.12.03-17.44.33:260][  0]LogTemp: Display:                       Play Anim Montage self=- AnimMontage=<Get Mont_CloseTerminal> InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:260][  0]LogTemp: Display:                         Schedule Note Mail Cleanup Step self=- Reader=- Delay=[0.2] Continuation=[VTG_NoteMailStep0Continue] bFinalStep=[false]
+[2026.12.03-17.44.33:260][  0]LogTemp: Display:                           Branch Condition=<Schedule Note Mail Cleanup Step>
+[2026.12.03-17.44.33:261][  0]LogTemp: Display:                             [else] Delay self=- WorldContextObject=- Duration=[0.2] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:261][  0]LogTemp: Display:                             [else]   Close Terminal self=<Get TerminalRefForAnim>
+[2026.12.03-17.44.33:262][  0]LogTemp: Display:                             [else]     Schedule Note Mail Cleanup Step self=- Reader=- Delay=[0.800000] Continuation=[VTG_NoteMailStep1Continue] bFinalStep=[false]
+[2026.12.03-17.44.33:262][  0]LogTemp: Display:                             [else]       Branch Condition=<Schedule Note Mail Cleanup Step>
+[2026.12.03-17.44.33:262][  0]LogTemp: Display:                             [else]         [else] Delay self=- WorldContextObject=- Duration=[0.800000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:263][  0]LogTemp: Display:                             [else]         [else]   Get All Actors Of Class self=- WorldContextObject=- ActorClass=-
+[2026.12.03-17.44.33:263][  0]LogTemp: Display:                             [else]         [else]     For Each Loop Array=<Get All Actors Of Class>
+[2026.12.03-17.44.33:263][  0]LogTemp: Display:                             [else]         [else]       [LoopBody] Branch Condition=<Get Activated <For Each Loop>>
+[2026.12.03-17.44.33:264][  0]LogTemp: Display:                             [else]         [else]       [LoopBody]   Set FoundActiveCamera FoundActiveCamera=<For Each Loop <Get All Actors Of Class>> self=-
+[2026.12.03-17.44.33:264][  0]LogTemp: Display:                             [else]         [else]       [Completed] Restore Note Mail Camera self=- Reader=-
+[2026.12.03-17.44.33:265][  0]LogTemp: Display:                             [else]         [else]       [Completed]   Branch Condition=<Restore Note Mail Camera>
+[2026.12.03-17.44.33:265][  0]LogTemp: Display:                             [else]         [else]       [Completed]     Set Active self=<Get MailCamera> bNewActive=[false] bReset=[false]
+[2026.12.03-17.44.33:265][  0]LogTemp: Display:                             [else]         [else]       [Completed]       Set Active self=<Get Player_FollowCamera> bNewActive=[true] bReset=[false]
+[2026.12.03-17.44.33:266][  0]LogTemp: Display:                             [else]         [else]       [Completed]         Set Visibility self=<Get Terminal> bNewVisibility=[false] bPropagateToChildren=[false]
+[2026.12.03-17.44.33:266][  0]LogTemp: Display:                             [else]         [else]       [Completed]           Set MailCamAlreadyIn? MailCamAlreadyIn?=[false] self=-
+[2026.12.03-17.44.33:267][  0]LogTemp: Display:                             [else]         [else]       [Completed]             Schedule Note Mail Cleanup Step self=- Reader=- Delay=[0.800000] Continuation=[VTG_NoteMailStep2Continue] bFinalStep=[true]
+[2026.12.03-17.44.33:267][  0]LogTemp: Display:                             [else]         [else]       [Completed]               Branch Condition=<Schedule Note Mail Cleanup Step>
+[2026.12.03-17.44.33:268][  0]LogTemp: Display:                             [else]         [else]       [Completed]                 [else] Delay self=- WorldContextObject=- Duration=[0.800000] LatentInfo=[(Linkage=-1,UUID=-1,ExecutionFunction="",CallbackTarget=None)]
+[2026.12.03-17.44.33:268][  0]LogTemp: Display:                             [else]         [else]       [Completed]                 [else]   Sa Restore Input self=-
+[2026.12.03-17.44.33:269][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else] Branch Condition=<Can Restore Mail View Target>
+[2026.12.03-17.44.33:269][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]   Is Valid InputObject=<Get FoundActiveCamera>
+[2026.12.03-17.44.33:269][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Valid] Set View Target with Blend self=<Get Player Controller> NewViewTarget=<Get FoundActiveCamera> BlendTime=<Get Mail Camera Blend Time <Self-Reference> <Get FoundActiveCamera>> BlendFunc=[VTBlend_Linear] BlendExp=[0.000000] bLockOutgoing=[false]
+[2026.12.03-17.44.33:270][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Valid]   Set Active self=<Get MailCamera> bNewActive=[false] bReset=[false]
+[2026.12.03-17.44.33:271][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Valid]     (already shown)
+[2026.12.03-17.44.33:271][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Not Valid] Set View Target with Blend self=<Get Player Controller> NewViewTarget=<Self-Reference> BlendTime=<Get Mail Camera Blend Time <Self-Reference> <Self-Reference>> BlendFunc=[VTBlend_Linear] BlendExp=[0.000000] bLockOutgoing=[false]
+[2026.12.03-17.44.33:272][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Not Valid]   Set Active self=<Get MailCamera> bNewActive=[false] bReset=[false]
+[2026.12.03-17.44.33:272][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]     [Is Not Valid]     (already shown)
+[2026.12.03-17.44.33:273][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]   [else] Set Active self=<Get MailCamera> bNewActive=[false] bReset=[false]
+[2026.12.03-17.44.33:273][  0]LogTemp: Display:                             [else]         [else]       [Completed]     [else]   [else]   (already shown)
+[2026.12.03-17.44.33:273][  0]LogTemp: Display:     VTG_NoteMailStep0Continue
+[2026.12.03-17.44.33:274][  0]LogTemp: Display:       Close Terminal self=<Get TerminalRefForAnim>
+[2026.12.03-17.44.33:274][  0]LogTemp: Display:         (already shown)
+[2026.12.03-17.44.33:274][  0]LogTemp: Display:     VTG_NoteMailStep1Continue
+[2026.12.03-17.44.33:274][  0]LogTemp: Display:       Get All Actors Of Class self=- WorldContextObject=- ActorClass=-
+[2026.12.03-17.44.33:274][  0]LogTemp: Display:         (already shown)
+[2026.12.03-17.44.33:275][  0]LogTemp: Display:     VTG_NoteMailStep2Continue
+[2026.12.03-17.44.33:275][  0]LogTemp: Display:       Sa Restore Input self=-
+[2026.12.03-17.44.33:275][  0]LogTemp: Display:         (already shown)
+[2026.12.03-17.44.33:275][  0]LogTemp: Display:   --- graph InventoryGraph (30 nodes) ---
+[2026.12.03-17.44.33:275][  0]LogTemp: Display:   --- graph UserConstructionScript (4 nodes) ---
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:     Construction Script
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:       Set ConnectedActor ConnectedActor=- self=<Get Pyro_AC_Inventory>
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:   --- graph RollingDrone (2 nodes) ---
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:     Rolling Drone
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:       Branch Condition=[true]
+[2026.12.03-17.44.33:276][  0]LogTemp: Display:   --- graph PerformAssassintation (26 nodes) ---
+[2026.12.03-17.44.33:277][  0]LogTemp: Display:     Perform Assassintation
+[2026.12.03-17.44.33:277][  0]LogTemp: Display:       Sphere Trace For Objects self=- WorldContextObject=- Start=<Get Actor Location> End=<vector + vector <Get Actor Location> <vector * vector>> Radius=[20.000000] ObjectTypes=<Make Array> bTraceComplex=[false] ActorsToIgnore=<Make Array <Self-Reference>> DrawDebugType=[None] bIgnoreSelf=[true] TraceColor=[(R=1.000000,G=0.000000,B=0.000000,A=1.000000)] TraceHitColor=[(R=0.000000,G=1.000000,B=0.000000,A=1.000000)] DrawTime=[5.000000]
+[2026.12.03-17.44.33:278][  0]LogTemp: Display:         Branch Condition=<Sphere Trace For Objects <Get Actor Location> <vector + vector> <Make Array> <Make Array>>
+[2026.12.03-17.44.33:278][  0]LogTemp: Display:           Set L_HitActor L_HitActor=<Break Hit Result <Sphere Trace For Objects>>
+[2026.12.03-17.44.33:279][  0]LogTemp: Display:             Can be Assassinated? self=<Set L_HitActor <Break Hit Result>>
+[2026.12.03-17.44.33:279][  0]LogTemp: Display:               Branch Condition=<Can be Assassinated? <Set L_HitActor>>
+[2026.12.03-17.44.33:279][  0]LogTemp: Display:                 Branch Condition=<Montage Is Playing <Get Anim Instance>>
+[2026.12.03-17.44.33:279][  0]LogTemp: Display:                   Return Node AssassinationSucessful=[false]
+[2026.12.03-17.44.33:280][  0]LogTemp: Display:                   [else] Move to Target self=- TarGet=<Get L_HitActor>
+[2026.12.03-17.44.33:280][  0]LogTemp: Display:                   [else]   Play Anim Montage self=- AnimMontage=- InPlayRate=[1.000000] StartSectionName=[None]
+[2026.12.03-17.44.33:280][  0]LogTemp: Display:                   [else]     Return Node AssassinationSucessful=[true]
+[2026.12.03-17.44.33:280][  0]LogTemp: Display:                 [else] Return Node AssassinationSucessful=[false]
+[2026.12.03-17.44.33:281][  0]LogTemp: Display:           [else] Return Node AssassinationSucessful=[false]
+[2026.12.03-17.44.33:281][  0]LogTemp: Display:   --- graph CharacterOutline (5 nodes) ---
+[2026.12.03-17.44.33:281][  0]LogTemp: Display:     Character Outline
+[2026.12.03-17.44.33:281][  0]LogTemp: Display:       Set Leader Pose Component self=<Get Outline> NewLeaderBoneComponent=<Get Mesh> bForceUpdate=[false] bInFollowerShouldTickPose=[false]
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:   --- graph GetSaveData (2 nodes) ---
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:     Get Save Data
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:       Return Node SaveData=-
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:   --- graph PlanWeaponAnimation_Reload (3 nodes) ---
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:     Plan Weapon Animation Reload
+[2026.12.03-17.44.33:282][  0]LogTemp: Display:       Branch Condition=[true]
+[2026.12.03-17.44.33:283][  0]LogTemp: Display:         Switch on ENM_WeaponName Selection=[NewEnumerator0] NotEqual_ByteByte=-
+[2026.12.03-17.44.33:283][  0]LogTemp: Display:   --- graph TraceBetweenCursorNGunPoint (24 nodes) ---
+[2026.12.03-17.44.33:283][  0]LogTemp: Display:     Trace Between Cursor NGun Point
+[2026.12.03-17.44.33:283][  0]LogTemp: Display:       Sphere Trace By Channel self=- WorldContextObject=- Start=<Trace Between Cursor NGun Point> End=<vector + vector <Get World Location> <vector * vector>> Radius=[2.000000] TraceChannel=[TraceTypeQuery1] bTraceComplex=[false] ActorsToIgnore=- DrawDebugType=[None] bIgnoreSelf=[true] TraceColor=[(R=1.000000,G=0.000000,B=0.000000,A=1.000000)] TraceHitColor=[(R=0.000000,G=1.000000,B=0.000000,A=1.000000)] DrawTime=[5.000000]
+[2026.12.03-17.44.33:284][  0]LogTemp: Display:         Line Trace By Channel self=- WorldContextObject=- Start=<Get World Location <Get Arrow1(LineTraceRef)>> End=<vector + vector <vector * vector> <Reroute Node>> TraceChannel=[TraceTypeQuery1] bTraceComplex=[false] ActorsToIgnore=- DrawDebugType=[None] bIgnoreSelf=[true] TraceColor=[(R=0.000000,G=0.461852,B=1.000000,A=1.000000)] TraceHitColor=[(R=1.000000,G=0.788867,B=0.000000,A=1.000000)] DrawTime=[5.000000]
+[2026.12.03-17.44.33:285][  0]LogTemp: Display:           Branch Condition=<Line Trace By Channel <Get World Location> <vector + vector>>
+[2026.12.03-17.44.33:286][  0]LogTemp: Display:             Return Node OutputPin=<Reroute Node <Break Hit Result>> OutputPin1=<Break Hit Result <Line Trace By Channel>> OutHit=<Sphere Trace By Channel <Trace Between Cursor NGun Point> <vector + vector>> Location=<Break Hit Result <Line Trace By Channel>>
+[2026.12.03-17.44.33:286][  0]LogTemp: Display:   --- graph SphereTraceOnInteractables (8 nodes) ---
+[2026.12.03-17.44.33:287][  0]LogTemp: Display:     Sphere Trace on Interactables
+[2026.12.03-17.44.33:287][  0]LogTemp: Display:       Sphere Trace For Objects self=- WorldContextObject=- Start=<Sphere Trace on Interactables> End=<Sphere Trace on Interactables> Radius=[30.000000] ObjectTypes=<Make Array> bTraceComplex=[false] ActorsToIgnore=- DrawDebugType=[None] bIgnoreSelf=[true] TraceColor=[(R=1.000000,G=0.000000,B=0.000000,A=1.000000)] TraceHitColor=[(R=0.000000,G=1.000000,B=0.000000,A=1.000000)] DrawTime=[5.000000]
+[2026.12.03-17.44.33:288][  0]LogTemp: Display:         Return Node ReturnValue=<Reroute Node <Sphere Trace For Objects>> ViewportPosition=<Screen to Viewport <Project World to Screen>> HitActor=<Break Hit Result <Sphere Trace For Objects>>
+[2026.12.03-17.44.33:288][  0]LogTemp: Display:   --- graph SetMailData (16 nodes) ---
+[2026.12.03-17.44.33:288][  0]LogTemp: Display:     Set Mail Data
+[2026.12.03-17.44.33:288][  0]LogTemp: Display:       Notify New Mail self=- Reader=<Self-Reference> MailID=<Set Mail Data> bHasNewMail=<Set Mail Data> NotificationSound=-
+[2026.12.03-17.44.33:289][  0]LogTemp: Display:         Set HasNewMail HasNewMail=<Set Mail Data> self=-
+[2026.12.03-17.44.33:289][  0]LogTemp: Display:           Get Data Table Row DT_Mail_ID_FillHere DataTable=- RowName=<Set Mail Data>
+[2026.12.03-17.44.33:289][  0]LogTemp: Display:             Set Mail_CurrentDialogue Mail_CurrentDialogue=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:290][  0]LogTemp: Display:               Set Mail_CurrentDialogueID Mail_CurrentDialogueID=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:290][  0]LogTemp: Display:                 Set Mail_Sender_Name Mail_Sender_Name=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:291][  0]LogTemp: Display:                   Set Mail_Sender_Avt Mail_Sender_Avt=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:291][  0]LogTemp: Display:             [RowNotFound] Get Data Table Row DT_Mail_ID_FillHere DataTable=- RowName=[MailDefault]
+[2026.12.03-17.44.33:291][  0]LogTemp: Display:             [RowNotFound]   Set Mail_CurrentDialogue Mail_CurrentDialogue=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:292][  0]LogTemp: Display:             [RowNotFound]     Set Mail_CurrentDialogueID Mail_CurrentDialogueID=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:292][  0]LogTemp: Display:             [RowNotFound]       Set Mail_Sender_Name Mail_Sender_Name=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:293][  0]LogTemp: Display:             [RowNotFound]         Set Mail_Sender_Avt Mail_Sender_Avt=<Break S_MailRow <Get Data Table Row DT_Mail_ID_FillHere>> self=-
+[2026.12.03-17.44.33:293][  0]LogTemp: Display:   --- graph LookAtInterestPoint (3 nodes) ---
+[2026.12.03-17.44.33:293][  0]LogTemp: Display:     Look at Interest Point
+[2026.12.03-17.44.33:293][  0]LogTemp: Display:       Set LookTarget LookTarget=<Look at Interest Point> self=-
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:         Set bIsLooking bIsLooking=[true] self=-
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:   --- graph StopLook (2 nodes) ---
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:     Stop Look
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:       Set bIsLooking bIsLooking=[false] self=-
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:   --- graph FindNearestEnemy (20 nodes) ---
+[2026.12.03-17.44.33:294][  0]LogTemp: Display:     Find Nearest Enemy
+[2026.12.03-17.44.33:295][  0]LogTemp: Display:       Set MinDistance MinDistance=[999999.000000]
+[2026.12.03-17.44.33:295][  0]LogTemp: Display:         Find Melee Targets self=- WorldContextObject=- Center=<Get Actor Location> Radius=[750.0] ActorsToIgnore=-
+[2026.12.03-17.44.33:295][  0]LogTemp: Display:           For Each Loop Array=<Find Melee Targets <Get Actor Location>>
+[2026.12.03-17.44.33:295][  0]LogTemp: Display:             [LoopBody] Reroute Node
+[2026.12.03-17.44.33:296][  0]LogTemp: Display:             [LoopBody]   [OutputPin] Branch Condition=<float < float <Distance (Vector)> <Get MinDistance>>
+[2026.12.03-17.44.33:296][  0]LogTemp: Display:             [LoopBody]   [OutputPin]   Set MinDistance MinDistance=<Reroute Node <Distance (Vector)>>
+[2026.12.03-17.44.33:296][  0]LogTemp: Display:             [LoopBody]   [OutputPin]     Set TempClosestEnemy TempClosestEnemy=<For Each Loop <Find Melee Targets>>
+[2026.12.03-17.44.33:297][  0]LogTemp: Display:             [LoopBody]   [OutputPin]   [else] Set CurrentTarget CurrentTarget=- self=-
+[2026.12.03-17.44.33:297][  0]LogTemp: Display:             [Completed] Set CurrentTarget CurrentTarget=<Get TempClosestEnemy> self=-
+[2026.12.03-17.44.33:297][  0]LogTemp: Display:             [Completed]   Is Valid InputObject=<Set CurrentTarget <Get TempClosestEnemy>>
+[2026.12.03-17.44.33:297][  0]LogTemp: Display:             [Completed]     [Is Valid] Return Node FoundTarget=[true]
+[2026.12.03-17.44.33:298][  0]LogTemp: Display:             [Completed]     [Is Not Valid] Return Node FoundTarget=[false]
+[2026.12.03-17.44.33:298][  0]LogTemp: Display:   --- graph DodgeCalculate (12 nodes) ---
+[2026.12.03-17.44.33:298][  0]LogInit: Display: 
+[2026.12.03-17.44.33:298][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.12.03-17.44.33:298][  0]LogInit: Display: -----------------------------------
+[2026.12.03-17.44.33:299][  0]LogInit: Display: Input_ISX: Warning: Input_ISX module has been loaded
+[2026.12.03-17.44.33:299][  0]LogInit: Display: LogUObjectGlobals: Warning: Failed to find object 'Object /Game/ThirdPerson/Input/IMC_Default.IMC_Default'
+[2026.12.03-17.44.33:299][  0]LogInit: Display: LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk_Montage.ANM_StrandedStarSpine_2CanonAtk_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 7.291667 is out-of-sync with the represented AnimationSequence its length 7.875000 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_2CanonAtk.ANM_StrandedStarSpine_2CanonAtk). Please up-date the segment and resave.
+[2026.12.03-17.44.33:300][  0]LogInit: Display: LogAnimMontage: Warning: [AssetLog] G:\Epic\Unreal projects\VertigoGit\Content\Characters\Monster\StrandedStarspine\Anm\ANM_StrandedStarSpine_3VomitBomb_Montage1.uasset: Branching Point 'Notify_Damage_C' overlaps with 'Notify_Execute_C' at time: 3.458863. One of them will not get triggered!
+[2026.12.03-17.44.33:301][  0]LogInit: Display: LogAnimation: Warning: AnimMontage (AnimMontage /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar_Montage.ANM_StrandedStarSpine_8Roar_Montage) contains a Segment for Slot (DefaultSlot) for which the playable length 3.833333 is out-of-sync with the represented AnimationSequence its length 3.916667 (AnimSequence /Game/Characters/Monster/StrandedStarspine/Anm/ANM_StrandedStarSpine_8Roar.ANM_StrandedStarSpine_8Roar). Please up-date the segment and resave.
+[2026.12.03-17.44.33:302][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeNotification.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:303][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButtonHovered.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:303][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeMenuHeader.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:304][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:304][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Transparent.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:305][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Vignette.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:305][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_MenuBackground.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:306][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHintText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:306][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:306][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton_DialogueHover.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:307][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/TextStyle_NarrativeButton.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:307][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/ButtonStyle_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:308][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/Style/BorderStyle_Narrative.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:308][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_ColorSpill.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:309][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SpeakerToTarget.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:309][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/StateNode_Node_Body.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:310][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestJournalQuest.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:310][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestBranch.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:310][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_QuestTask.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:311][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultQuestNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:311][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_QuestJournal.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:312][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/SoundGenericIcon_1_64x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:312][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_layer_not_visible.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:313][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/icon_Blueprint_Anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:314][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/anim_24x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:314][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_SpeakerSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:315][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/ActionIcon64x64.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:315][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Unchecked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:316][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Completion_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:316][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/W_NarrativeMenu_Dialogue.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:317][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/WBP_NarrativeButton_DialogueOption.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:317][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_DialogueOptionSelector.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:318][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_CloseIcon.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:318][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/Editor/WBP_DefaultDialogueNode.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:319][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Audio/Error_Sound.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:319][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/T_Grad.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:320][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Bold_Font.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:320][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-SemiBold.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:321][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/SourceSansPro-Regular.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:321][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Widgets/BP_Narrative3Overlay.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:322][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_NarrativeDefaultUIRichText.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:322][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/quest_desc_line_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:323][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/AstroneliPrototype/bullet_diamond_4x.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:323][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/Checked.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:324][  0]LogInit: Display: LogAssetRegistry: Warning: Package G:/Epic/Unreal projects/VertigoGit/Content/NarrativeUI/Assets/DT_RichText_NarrativeQuestUpdate.uasset is too new. Engine Version: 1009  Package Version: 1012
+[2026.12.03-17.44.33:324][  0]LogInit: Display: NOTE: Only first 50 warnings displayed.
+[2026.12.03-17.44.33:324][  0]LogInit: Display: 
+[2026.12.03-17.44.33:325][  0]LogInit: Display: Success - 0 error(s), 96 warning(s)
+[2026.12.03-17.44.33:325][  0]LogInit: Display: 
+Execution of commandlet took:  13.10 seconds
+[2026.12.03-17.44.33:920][  0]LogShaderCompilers: Display: ================================================
+[2026.12.03-17.44.33:920][  0]LogShaderCompilers: Display: === FShaderJobCache stats ===
+[2026.12.03-17.44.33:920][  0]LogShaderCompilers: Display: Total job queries 0, among them cache hits 0 (0.00%)
+[2026.12.03-17.44.33:920][  0]LogShaderCompilers: Display: Tracking 0 distinct input hashes that result in 0 distinct outputs (0.00%)
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: RAM used: 240.00 B of 3.20 GiB budget. Usage: 0.00%
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: === Shader Compilation stats ===
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: Shaders Compiled: 0
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: Jobs assigned 0, completed 0 (0%)
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 0.00 s
+[2026.12.03-17.44.33:922][  0]LogShaderCompilers: Display: ================================================
+[2026.12.03-17.44.34:023][  0]LogShaderCompilers: Display: Shaders left to compile 0
+[2026.12.03-17.44.34:878][  0]Input_ISX: Warning: Input_ISX module has been unloaded

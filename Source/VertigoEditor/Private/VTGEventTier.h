@@ -5,7 +5,7 @@ class UK2Node_CustomEvent;
 
 /**
  * Big / medium / small Custom Events in Blueprint graphs, set from the node's right-click menu
- * (Event Tier). Big: gold title + gold dot. Medium: a silver dot. Small: unchanged (the default).
+ * (Event Tier). Big: brighter pink-red title + pink dot. Medium: a pale dot. Small: unchanged (the default).
  * Stored in the node's own metadata (key VTGEventTier), so it travels with copy/paste and undo,
  * and changes nothing about what the Blueprint does.
  */

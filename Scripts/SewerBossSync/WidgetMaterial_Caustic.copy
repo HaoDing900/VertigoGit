@@ -1,0 +1,55 @@
+Begin Object Class=/Script/Engine.Material Name="WidgetMaterial_Caustic" ExportPath="/Script/Engine.Material'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic'"
+   Begin Object Class=/Script/Engine.MaterialEditorOnlyData Name="WidgetMaterial_CausticEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:WidgetMaterial_CausticEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant Name="MaterialExpressionConstant1" ExportPath="/Script/Engine.MaterialExpressionConstant'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionConstant1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant3Vector Name="MaterialExpressionConstant3Vector0" ExportPath="/Script/Engine.MaterialExpressionConstant3Vector'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionConstant3Vector0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSample Name="MaterialExpressionTextureSample_0" ExportPath="/Script/Engine.MaterialExpressionTextureSample'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_7" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:SceneThumbnailInfoWithPrimitive_7'"
+   End Object
+   Begin Object Name="WidgetMaterial_CausticEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:WidgetMaterial_CausticEditorOnlyData'"
+      BaseColor=(Expression="/Script/Engine.MaterialExpressionTextureSample'WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      EmissiveColor=(Expression="/Script/Engine.MaterialExpressionTextureSample'WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      Opacity=(Expression="/Script/Engine.MaterialExpressionTextureSample'WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      ExpressionCollection=(Expressions=("/Script/Engine.MaterialExpressionConstant3Vector'WidgetMaterial_Caustic:MaterialExpressionConstant3Vector0'","/Script/Engine.MaterialExpressionConstant'WidgetMaterial_Caustic:MaterialExpressionConstant1'","/Script/Engine.MaterialExpressionTextureSample'WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'"))
+   End Object
+   Begin Object Name="MaterialExpressionConstant1" ExportPath="/Script/Engine.MaterialExpressionConstant'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionConstant1'"
+      R=0.750000
+      MaterialExpressionEditorX=-621
+      MaterialExpressionEditorY=198
+      MaterialExpressionGuid=95DEAFE84488EDABEE4E8EAA1911E298
+      Material="/Script/Engine.Material'WidgetMaterial_Caustic'"
+   End Object
+   Begin Object Name="MaterialExpressionConstant3Vector0" ExportPath="/Script/Engine.MaterialExpressionConstant3Vector'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionConstant3Vector0'"
+      Constant=(R=0.025100,G=0.207000,B=0.850000,A=0.000000)
+      MaterialExpressionEditorX=-880
+      MaterialExpressionEditorY=-192
+      MaterialExpressionGuid=F882526343292FE709E3289191F3DE4F
+      Material="/Script/Engine.Material'WidgetMaterial_Caustic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSample_0" ExportPath="/Script/Engine.MaterialExpressionTextureSample'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:MaterialExpressionTextureSample_0'"
+      SamplerSource=SSM_Wrap_WorldGroupSettings
+      Texture="/Script/Engine.Texture2D'/Game/Resource/Texture/c1dbf0d29d05e96fc4b7403f5ca25ef2.c1dbf0d29d05e96fc4b7403f5ca25ef2'"
+      MaterialExpressionEditorX=-816
+      MaterialExpressionEditorY=48
+      MaterialExpressionGuid=F56992684FD5354182298DA26B62CB98
+      Material="/Script/Engine.Material'WidgetMaterial_Caustic'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_7" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Engine/EditorMaterials/WidgetMaterial_Caustic.WidgetMaterial_Caustic:SceneThumbnailInfoWithPrimitive_7'"
+   End Object
+   ShadingModel=MSM_Unlit
+   ShadingModels=(ShadingModelField=1)
+   TwoSided=True
+   bUsedWithEditorCompositing=True
+   EditorPitch=2110
+   EditorYaw=3560
+   bCanMaskedBeAssumedOpaque=True
+   StateId=551F72E0434B8B80F4174CA00AF2272A
+   EditorOnlyData="/Script/Engine.MaterialEditorOnlyData'WidgetMaterial_CausticEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="c1dbf0d29d05e96fc4b7403f5ca25ef2",TextureReference="/Game/Resource/Texture/c1dbf0d29d05e96fc4b7403f5ca25ef2.c1dbf0d29d05e96fc4b7403f5ca25ef2")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_7'"
+   LightingGuid=397A75854BC0B2B6992DCEB0B407ACD0
+End Object

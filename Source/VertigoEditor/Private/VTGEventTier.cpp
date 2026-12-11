@@ -10,6 +10,8 @@
 #include "ToolMenus.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/Layout/SBorder.h"
+#include "SGraphPanel.h"
 
 #define LOCTEXT_NAMESPACE "VTGEventTier"
 
@@ -19,18 +21,37 @@ namespace
 {
 const FName Key(TEXT("VTGEventTier"));
 const FName Owner(TEXT("VTGEventTier"));
-const FLinearColor Gold(1.f, .74f, .12f);
-const FLinearColor Silver(.72f, .78f, .86f);
+// Big: a hot pink-red title (the stock event red, turned up) and a pink dot. Medium: a pale dot.
+const FLinearColor BigTitle = FLinearColor::FromSRGBColor(FColor(255, 70, 100));
+const FLinearColor BigDot = FLinearColor::FromSRGBColor(FColor(255, 60, 150));
+const FLinearColor MediumDot = FLinearColor::FromSRGBColor(FColor(205, 215, 230));
 
-const FSlateBrush* Dot(ETier Tier)
+/** Dot diameter on screen at 100% zoom. */
+float DotScreenSize(ETier Tier) { return Tier == ETier::Big ? 16.f : Tier == ETier::Medium ? 11.f : 0.f; }
+
+/**
+ * Like a comment bubble, the dot keeps (roughly) its size on screen instead of shrinking with the
+ * graph - and grows a touch when zoomed far out, so big events stay findable from a distance.
+ * Returns the on-screen size multiplier for a graph zoom.
+ */
+float DotZoomBoost(float Zoom)
 {
-    // A filled circle with a dark rim, so it reads on both the title colour and the grid.
-    static const FSlateRoundedBoxBrush Big(Gold, 8.f, FLinearColor(0, 0, 0, .85f), 2.f, FVector2D(16, 16));
-    static const FSlateRoundedBoxBrush Medium(Silver, 6.f, FLinearColor(0, 0, 0, .85f), 1.5f, FVector2D(12, 12));
-    return Tier == ETier::Big ? &Big : Tier == ETier::Medium ? &Medium : nullptr;
+    if (Zoom >= 1.f) return 1.f;
+    return FMath::Min(FMath::Pow(1.f / FMath::Max(Zoom, .05f), .05f), 1.1f);   // 1.0 at 100%, 1.1 at 10%
 }
 
-/** The stock event widget, plus the tier's dot and (for Big) a gold wash over the title bar. */
+
+/** First SBorder under Root, depth first: in the stock title area that is the coloured title bar. */
+TSharedPtr<SBorder> FindTitleBar(const TSharedRef<SWidget>& Root)
+{
+    if (Root->GetType() == FName(TEXT("SBorder"))) return StaticCastSharedRef<SBorder>(Root);
+    FChildren* Children = Root->GetChildren();
+    for (int32 i = 0; Children && i < Children->Num(); ++i)
+        if (TSharedPtr<SBorder> Found = FindTitleBar(Children->GetChildAt(i))) return Found;
+    return nullptr;
+}
+
+/** The stock event widget, plus the tier's dot and (for Big) a brighter title bar. */
 class SVTGTieredEvent : public SGraphNodeK2Event
 {
   protected:
@@ -38,29 +59,37 @@ class SVTGTieredEvent : public SGraphNodeK2Event
     {
         SGraphNodeK2Event::SetDefaultTitleAreaWidget(TitleArea);
         if (Tier() != ETier::Big) return;
-        TitleArea->AddSlot()
-        [
-            SNew(SImage)
-            .Visibility(EVisibility::HitTestInvisible)
-            .Image(FAppStyle::GetBrush("Graph.Node.ColorSpill"))
-            .ColorAndOpacity(FLinearColor(Gold.R, Gold.G, Gold.B, .55f))
-        ];
+        // Recolour the bar itself rather than laying a wash over it, so the title text stays crisp.
+        if (TSharedPtr<SBorder> Bar = FindTitleBar(TitleArea))
+            Bar->SetBorderBackgroundColor(TAttribute<FSlateColor>::CreateSP(this, &SVTGTieredEvent::BigTitleColor));
     }
 
     virtual void GetOverlayBrushes(bool bSelected, const FVector2D WidgetSize, TArray<FOverlayBrushInfo>& Brushes) const override
     {
         SGraphNodeK2Event::GetOverlayBrushes(bSelected, WidgetSize, Brushes);
-        if (const FSlateBrush* Brush = Dot(Tier()))
-        {
-            FOverlayBrushInfo Info(Brush);
-            // Sitting on the top-right corner, half outside the node.
-            Info.OverlayOffset = FVector2D(WidgetSize.X - Brush->ImageSize.X * .6f, -Brush->ImageSize.Y * .4f);
-            Brushes.Add(Info);
-        }
+        const ETier Current = Tier();
+        if (Current == ETier::Small) return;
+        // Overlay brushes are drawn in graph space, i.e. multiplied by the zoom. Divide it back out.
+        const TSharedPtr<SGraphPanel> Panel = OwnerGraphPanelPtr.Pin();
+        const float Zoom = Panel ? Panel->GetZoomAmount() : 1.f;
+        const float Screen = DotScreenSize(Current) * DotZoomBoost(Zoom);
+        const float Local = Screen / FMath::Max(Zoom, .05f);
+        DotBrush = FSlateRoundedBoxBrush(Current == ETier::Big ? BigDot : MediumDot, Local * .5f,
+                                         FLinearColor(0, 0, 0, .6f), 1.f / FMath::Max(Zoom, .05f), FVector2D(Local, Local));
+        FOverlayBrushInfo Info(&DotBrush);
+        // Sitting on the top-right corner, half outside the node.
+        Info.OverlayOffset = FVector2D(WidgetSize.X - Local * .6f, -Local * .4f);
+        Brushes.Add(Info);
     }
 
   private:
     ETier Tier() const { return Get(Cast<UK2Node_CustomEvent>(GraphNode)); }
+    FSlateColor BigTitleColor() const
+    {
+        // Same dimming the stock title gets when the node is disabled.
+        return GraphNode && !GraphNode->IsNodeEnabled() ? BigTitle * FLinearColor(.5f, .5f, .5f, .4f) : BigTitle;
+    }
+    mutable FSlateRoundedBoxBrush DotBrush{FLinearColor::White, 0.f};
 };
 
 struct FFactory : FGraphPanelNodeFactory

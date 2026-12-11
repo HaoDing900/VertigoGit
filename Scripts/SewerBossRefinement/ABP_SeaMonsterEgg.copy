@@ -1,0 +1,218 @@
+Begin Object Class=/Script/Engine.AnimBlueprint Name="ABP_SeaMonsterEgg" ExportPath="/Script/Engine.AnimBlueprint'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg'"
+   Begin Object Class=/Script/AnimGraph.AnimationGraph Name="AnimGraph" ExportPath="/Script/AnimGraph.AnimationGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph'"
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_Root Name="AnimGraphNode_Root_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Root'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_Root_0'"
+      End Object
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_SequencePlayer Name="AnimGraphNode_SequencePlayer_0" ExportPath="/Script/AnimGraph.AnimGraphNode_SequencePlayer'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_SequencePlayer_0'"
+      End Object
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_Slot Name="AnimGraphNode_Slot_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Slot'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_Slot_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:EventGraph'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:EventGraph.K2Node_Event_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/AnimGraph.AnimBlueprintExtension_Base Name="AnimBlueprintExtension_Base_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_Base'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_Base_0'"
+   End Object
+   Begin Object Class=/Script/AnimGraph.AnimBlueprintExtension_Attributes Name="AnimBlueprintExtension_Attributes_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_Attributes'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_Attributes_0'"
+   End Object
+   Begin Object Class=/Script/AnimGraph.AnimBlueprintExtension_PropertyAccess Name="AnimBlueprintExtension_PropertyAccess_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_PropertyAccess'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_PropertyAccess_0'"
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="AnimGraph__AnimFunc" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc.K2Node_FunctionEntry_0'"
+      End Object
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionResult Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc.K2Node_FunctionResult_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="ExecuteUbergraph_ABP_SeaMonsterEgg" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg'"
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_Root Name="AnimGraphNode_Root_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Root'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_Root_0'"
+      End Object
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_SequencePlayer Name="AnimGraphNode_SequencePlayer_0" ExportPath="/Script/AnimGraph.AnimGraphNode_SequencePlayer'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_SequencePlayer_0'"
+      End Object
+      Begin Object Class=/Script/AnimGraph.AnimGraphNode_Slot Name="AnimGraphNode_Slot_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Slot'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_Slot_0'"
+      End Object
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.K2Node_FunctionEntry_0'"
+      End Object
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="AnimGraph__AnimFunc_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED'"
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED.K2Node_FunctionEntry_0'"
+      End Object
+      Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionResult Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED.K2Node_FunctionResult_0'"
+      End Object
+   End Object
+   Begin Object Name="AnimGraph" ExportPath="/Script/AnimGraph.AnimationGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph'"
+      Begin Object Name="AnimGraphNode_Root_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Root'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_Root_0'"
+         ShowPinForProperties(0)=(PropertyName="Result",PropertyFriendlyName="Result",CategoryName="Links",bShowPin=True)
+         ErrorType=4
+         NodeGuid=93C303B94ADA8742AA3BAE86403066EA
+         CustomProperties Pin (PinId=283D5388450B7D4CEA39CBADFEC7C7A5,PinName="Result",PinFriendlyName="Result",PinToolTip="Result\nPose Link Structure",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="(LinkID=-1,SourceLinkID=-1)",AutogeneratedDefaultValue="(LinkID=-1,SourceLinkID=-1)",LinkedTo=(AnimGraphNode_Slot_0 2459556B426A6880FE17CB85446F7367,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="AnimGraphNode_SequencePlayer_0" ExportPath="/Script/AnimGraph.AnimGraphNode_SequencePlayer'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_SequencePlayer_0'"
+         Node=(Sequence="/Script/Engine.AnimSequence'/Game/Characters/Monster/MonsterEgg/ANM/Monster_Egg1_idle.Monster_Egg1_idle'")
+         ShowPinForProperties(0)=(PropertyName="BlendWeight",PropertyFriendlyName="Blend Weight",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_AssetPlayerBase:BlendWeight", "Last encountered blendweight for this node"),CategoryName="DoNotEdit")
+         ShowPinForProperties(1)=(PropertyName="InternalTimeAccumulator",PropertyFriendlyName="Internal Time Accumulator",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_AssetPlayerBase:InternalTimeAccumulator", "Accumulated time used to reference the asset in this node"),CategoryName="DoNotEdit")
+         ShowPinForProperties(2)=(PropertyName="GroupName",PropertyFriendlyName="Group Name",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:GroupName", "The group name (NAME_None if it is not part of any group)"),CategoryName="Sync")
+         ShowPinForProperties(3)=(PropertyName="GroupRole",PropertyFriendlyName="Group Role",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:GroupRole", "The role this player can assume within the group (ignored if GroupIndex is INDEX_NONE)"),CategoryName="Sync")
+         ShowPinForProperties(4)=(PropertyName="Method",PropertyFriendlyName="Method",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:Method", "How synchronization is determined"),CategoryName="Sync")
+         ShowPinForProperties(5)=(PropertyName="bIgnoreForRelevancyTest",PropertyFriendlyName="Ignore for Relevancy Test",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bIgnoreForRelevancyTest", "If true, \"Relevant anim\" nodes that look for the highest weighted animation in a state will ignore this node"),CategoryName="Relevancy",bCanToggleVisibility=True)
+         ShowPinForProperties(6)=(PropertyName="Sequence",PropertyFriendlyName="Sequence",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:Sequence", "The animation sequence asset to play"),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(7)=(PropertyName="PlayRateBasis",PropertyFriendlyName="Play Rate Basis",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRateBasis", "The Basis in which the PlayRate is expressed in. This is used to rescale PlayRate inputs.\nFor example a Basis of 100 means that the PlayRate input will be divided by 100."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(8)=(PropertyName="PlayRate",PropertyFriendlyName="Play Rate",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRate", "The play rate multiplier. Can be negative, which will cause the animation to play in reverse."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(9)=(PropertyName="PlayRateScaleBiasClampConstants",PropertyFriendlyName="PlayRateScaleBiasClamp",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRateScaleBiasClampConstants", "Additional scaling, offsetting and clamping of PlayRate input.\nPerformed after PlayRateBasis."),CategoryName="Settings")
+         ShowPinForProperties(10)=(PropertyName="StartPosition",PropertyFriendlyName="Start Position",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:StartPosition", "The start position between 0 and the length of the sequence to use when initializing. When looping, play will still jump back to the beginning when reaching the end."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(11)=(PropertyName="bLoopAnimation",PropertyFriendlyName="Loop Animation",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bLoopAnimation", "Should the animation loop back to the start when it reaches the end?"),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(12)=(PropertyName="bStartFromMatchingPose",PropertyFriendlyName="Start from Matching Pose",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bStartFromMatchingPose", "Use pose matching to choose the start position. Requires experimental PoseSearch plugin."),CategoryName="PoseMatching",bCanToggleVisibility=True)
+         NodePosX=-600
+         NodeGuid=834B06D14B3E7F6030070CBF7ED2EB9F
+         CustomProperties Pin (PinId=B8E4137D447C44F11AB9AD85783FFB18,PinName="Pose",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(AnimGraphNode_Slot_0 C738F00E4238FC17DFB786BC86F40B08,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="AnimGraphNode_Slot_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Slot'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph.AnimGraphNode_Slot_0'"
+         ShowPinForProperties(0)=(PropertyName="Source",PropertyFriendlyName="Source",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:Source", "The source input, passed thru to the output unless a montage or slot animation is currently playing"),CategoryName="Links",bShowPin=True)
+         ShowPinForProperties(1)=(PropertyName="SlotName",PropertyFriendlyName="Slot Name",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:SlotName", "The name of this slot, exposed to gameplay code, etc..."),CategoryName="Settings",bPropertyIsCustomized=True)
+         ShowPinForProperties(2)=(PropertyName="bAlwaysUpdateSourcePose",PropertyFriendlyName="Always Update Source Pose",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:bAlwaysUpdateSourcePose", "Whether we should continue to update the source pose regardless of whether it would be used."),CategoryName="Settings")
+         NodePosX=-300
+         NodeGuid=CBA938F14CF920B640C87BA35E6A3D12
+         CustomProperties Pin (PinId=C738F00E4238FC17DFB786BC86F40B08,PinName="Source",PinFriendlyName="Source",PinToolTip="Source\nPose Link Structure\n\nThe source input, passed thru to the output unless a montage or slot animation is currently playing",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="(LinkID=-1,SourceLinkID=-1)",AutogeneratedDefaultValue="(LinkID=-1,SourceLinkID=-1)",LinkedTo=(AnimGraphNode_SequencePlayer_0 B8E4137D447C44F11AB9AD85783FFB18,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=2459556B426A6880FE17CB85446F7367,PinName="Pose",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(AnimGraphNode_Root_0 283D5388450B7D4CEA39CBADFEC7C7A5,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/AnimGraph.AnimationGraphSchema'"
+      Nodes(0)="/Script/AnimGraph.AnimGraphNode_Root'AnimGraphNode_Root_0'"
+      Nodes(1)="/Script/AnimGraph.AnimGraphNode_SequencePlayer'AnimGraphNode_SequencePlayer_0'"
+      Nodes(2)="/Script/AnimGraph.AnimGraphNode_Slot'AnimGraphNode_Slot_0'"
+      bAllowDeletion=False
+      GraphGuid=D32C2A384D0E263B30D83C97C9B3CE3E
+   End Object
+   Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:EventGraph'"
+      Begin Object Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:EventGraph.K2Node_Event_0'"
+         EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintUpdateAnimation")
+         bOverrideFunction=True
+         EnabledState=Disabled
+         bCommentBubblePinned=True
+         bCommentBubbleVisible=True
+         NodeComment="This node is disabled and will not be called.\nDrag off pins to build functionality."
+         NodeGuid=6A61656247B09E2B5A86D481D1AD01A0
+         CustomProperties Pin (PinId=47736488453770CE94D26489AA4AC0E5,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'",MemberName="BlueprintUpdateAnimation"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=309D2F004C6E1FF048DFA0AF89862644,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=5AEBA70B4A2CF67D8DA10885A8AF51C8,PinName="DeltaTimeX",PinToolTip="Delta Time X\nFloat (single-precision)",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.0",AutogeneratedDefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_Event'K2Node_Event_0'"
+      bAllowDeletion=False
+      GraphGuid=A553B27C4E6271D3FA44949E016C4970
+   End Object
+   Begin Object Name="AnimBlueprintExtension_Base_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_Base'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_Base_0'"
+      Subsystem=(ExposedValueHandlers=((),(),()))
+   End Object
+   Begin Object Name="AnimBlueprintExtension_Attributes_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_Attributes'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_Attributes_0'"
+   End Object
+   Begin Object Name="AnimBlueprintExtension_PropertyAccess_0" ExportPath="/Script/AnimGraph.AnimBlueprintExtension_PropertyAccess'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimBlueprintExtension_PropertyAccess_0'"
+   End Object
+   Begin Object Name="AnimGraph__AnimFunc" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc.K2Node_FunctionEntry_0'"
+         CustomGeneratedFunctionName="AnimGraph"
+         NodePosX=-200
+         NodePosY=-2000
+         bIsIntermediateNode=True
+         NodeGuid=B90743664EF5223CB49FE295F5F14CF8
+         CustomProperties Pin (PinId=D3FFBB3543B87F7B2C7E6E8CD5C54DAB,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionResult_0 1D01FA3D4AADEA48491601A219AB38C0,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc.K2Node_FunctionResult_0'"
+         NodePosX=200
+         NodePosY=-2000
+         bIsIntermediateNode=True
+         NodeGuid=0F0C65864B483B6B29565F9662E709BC
+         CustomProperties Pin (PinId=1D01FA3D4AADEA48491601A219AB38C0,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionEntry_0 D3FFBB3543B87F7B2C7E6E8CD5C54DAB,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=004634824A7E9358B76B278C9BFF2EAF,PinName="AnimGraph",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="AnimGraph",PinType=(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'"),DesiredPinDirection=EGPD_Input)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+      Nodes(1)="/Script/BlueprintGraph.K2Node_FunctionResult'K2Node_FunctionResult_0'"
+      GraphGuid=0E0F8ACF4FB323A2033D26A0A9950061
+   End Object
+   Begin Object Name="ExecuteUbergraph_ABP_SeaMonsterEgg" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg'"
+      Begin Object Name="AnimGraphNode_Root_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Root'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_Root_0'"
+         Node=(Name="AnimGraph")
+         ShowPinForProperties(0)=(PropertyName="Result",PropertyFriendlyName="Result",CategoryName="Links",bShowPin=True)
+         ErrorType=4
+         NodeGuid=93C303B94ADA8742AA3BAE86403066EA
+         CustomProperties Pin (PinId=283D5388450B7D4CEA39CBADFEC7C7A5,PinName="Result",PinFriendlyName="Result",PinToolTip="Result\nPose Link Structure",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="(LinkID=-1,SourceLinkID=-1)",AutogeneratedDefaultValue="(LinkID=-1,SourceLinkID=-1)",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="AnimGraphNode_SequencePlayer_0" ExportPath="/Script/AnimGraph.AnimGraphNode_SequencePlayer'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_SequencePlayer_0'"
+         Node=(Sequence="/Script/Engine.AnimSequence'/Game/Characters/Monster/MonsterEgg/ANM/Monster_Egg1_idle.Monster_Egg1_idle'")
+         ShowPinForProperties(0)=(PropertyName="BlendWeight",PropertyFriendlyName="Blend Weight",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_AssetPlayerBase:BlendWeight", "Last encountered blendweight for this node"),CategoryName="DoNotEdit")
+         ShowPinForProperties(1)=(PropertyName="InternalTimeAccumulator",PropertyFriendlyName="Internal Time Accumulator",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_AssetPlayerBase:InternalTimeAccumulator", "Accumulated time used to reference the asset in this node"),CategoryName="DoNotEdit")
+         ShowPinForProperties(2)=(PropertyName="GroupName",PropertyFriendlyName="Group Name",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:GroupName", "The group name (NAME_None if it is not part of any group)"),CategoryName="Sync")
+         ShowPinForProperties(3)=(PropertyName="GroupRole",PropertyFriendlyName="Group Role",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:GroupRole", "The role this player can assume within the group (ignored if GroupIndex is INDEX_NONE)"),CategoryName="Sync")
+         ShowPinForProperties(4)=(PropertyName="Method",PropertyFriendlyName="Method",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:Method", "How synchronization is determined"),CategoryName="Sync")
+         ShowPinForProperties(5)=(PropertyName="bIgnoreForRelevancyTest",PropertyFriendlyName="Ignore for Relevancy Test",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bIgnoreForRelevancyTest", "If true, \"Relevant anim\" nodes that look for the highest weighted animation in a state will ignore this node"),CategoryName="Relevancy",bCanToggleVisibility=True)
+         ShowPinForProperties(6)=(PropertyName="Sequence",PropertyFriendlyName="Sequence",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:Sequence", "The animation sequence asset to play"),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(7)=(PropertyName="PlayRateBasis",PropertyFriendlyName="Play Rate Basis",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRateBasis", "The Basis in which the PlayRate is expressed in. This is used to rescale PlayRate inputs.\nFor example a Basis of 100 means that the PlayRate input will be divided by 100."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(8)=(PropertyName="PlayRate",PropertyFriendlyName="Play Rate",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRate", "The play rate multiplier. Can be negative, which will cause the animation to play in reverse."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(9)=(PropertyName="PlayRateScaleBiasClampConstants",PropertyFriendlyName="PlayRateScaleBiasClamp",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:PlayRateScaleBiasClampConstants", "Additional scaling, offsetting and clamping of PlayRate input.\nPerformed after PlayRateBasis."),CategoryName="Settings")
+         ShowPinForProperties(10)=(PropertyName="StartPosition",PropertyFriendlyName="Start Position",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:StartPosition", "The start position between 0 and the length of the sequence to use when initializing. When looping, play will still jump back to the beginning when reaching the end."),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(11)=(PropertyName="bLoopAnimation",PropertyFriendlyName="Loop Animation",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bLoopAnimation", "Should the animation loop back to the start when it reaches the end?"),CategoryName="Settings",bCanToggleVisibility=True)
+         ShowPinForProperties(12)=(PropertyName="bStartFromMatchingPose",PropertyFriendlyName="Start from Matching Pose",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_SequencePlayer:bStartFromMatchingPose", "Use pose matching to choose the start position. Requires experimental PoseSearch plugin."),CategoryName="PoseMatching",bCanToggleVisibility=True)
+         NodePosX=-600
+         NodeGuid=834B06D14B3E7F6030070CBF7ED2EB9F
+         CustomProperties Pin (PinId=B8E4137D447C44F11AB9AD85783FFB18,PinName="Pose",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="AnimGraphNode_Slot_0" ExportPath="/Script/AnimGraph.AnimGraphNode_Slot'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.AnimGraphNode_Slot_0'"
+         ShowPinForProperties(0)=(PropertyName="Source",PropertyFriendlyName="Source",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:Source", "The source input, passed thru to the output unless a montage or slot animation is currently playing"),CategoryName="Links",bShowPin=True)
+         ShowPinForProperties(1)=(PropertyName="SlotName",PropertyFriendlyName="Slot Name",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:SlotName", "The name of this slot, exposed to gameplay code, etc..."),CategoryName="Settings",bPropertyIsCustomized=True)
+         ShowPinForProperties(2)=(PropertyName="bAlwaysUpdateSourcePose",PropertyFriendlyName="Always Update Source Pose",PropertyTooltip=NSLOCTEXT("UObjectToolTips", "AnimNode_Slot:bAlwaysUpdateSourcePose", "Whether we should continue to update the source pose regardless of whether it would be used."),CategoryName="Settings")
+         NodePosX=-300
+         NodeGuid=CBA938F14CF920B640C87BA35E6A3D12
+         CustomProperties Pin (PinId=C738F00E4238FC17DFB786BC86F40B08,PinName="Source",PinFriendlyName="Source",PinToolTip="Source\nPose Link Structure\n\nThe source input, passed thru to the output unless a montage or slot animation is currently playing",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="(LinkID=-1,SourceLinkID=-1)",AutogeneratedDefaultValue="(LinkID=-1,SourceLinkID=-1)",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=2459556B426A6880FE17CB85446F7367,PinName="Pose",Direction="EGPD_Output",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:ExecuteUbergraph_ABP_SeaMonsterEgg.K2Node_FunctionEntry_0'"
+         CustomGeneratedFunctionName="ExecuteUbergraph_ABP_SeaMonsterEgg"
+         FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",MemberName="ExecuteUbergraph")
+         NodePosX=-1520
+         NodePosY=-2000
+         bIsIntermediateNode=True
+         NodeGuid=D4BC9D954A0C7B165E43C3BA62927C3E
+         CustomProperties Pin (PinId=FF027AF84CA672060B7D3CB9C4D61012,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=803DBFA4486A8951BB6645B6F59DF507,PinName="EntryPoint",PinToolTip="Entry Point\nInteger\n\nThe entry point to start code execution at.",Direction="EGPD_Output",PinType.PinCategory="int",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0",AutogeneratedDefaultValue="0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+      GraphGuid=5038C364470E2639725789BC1606F7AE
+   End Object
+   Begin Object Name="AnimGraph__AnimFunc_MERGED" ExportPath="/Script/Engine.EdGraph'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED'"
+      Begin Object Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED.K2Node_FunctionEntry_0'"
+         CustomGeneratedFunctionName="AnimGraph"
+         NodePosX=-200
+         NodePosY=-2000
+         bIsIntermediateNode=True
+         NodeGuid=B90743664EF5223CB49FE295F5F14CF8
+         CustomProperties Pin (PinId=D3FFBB3543B87F7B2C7E6E8CD5C54DAB,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionResult_0 1D01FA3D4AADEA48491601A219AB38C0,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+      End Object
+      Begin Object Name="K2Node_FunctionResult_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionResult'/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph__AnimFunc_MERGED.K2Node_FunctionResult_0'"
+         NodePosX=200
+         NodePosY=-2000
+         bIsIntermediateNode=True
+         NodeGuid=0F0C65864B483B6B29565F9662E709BC
+         CustomProperties Pin (PinId=1D01FA3D4AADEA48491601A219AB38C0,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_FunctionEntry_0 D3FFBB3543B87F7B2C7E6E8CD5C54DAB,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties Pin (PinId=004634824A7E9358B76B278C9BFF2EAF,PinName="AnimGraph",PinType.PinCategory="struct",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+         CustomProperties UserDefinedPin (PinName="AnimGraph",PinType=(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/Engine.PoseLink'"),DesiredPinDirection=EGPD_Input)
+      End Object
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      Nodes(0)="/Script/BlueprintGraph.K2Node_FunctionEntry'K2Node_FunctionEntry_0'"
+      Nodes(1)="/Script/BlueprintGraph.K2Node_FunctionResult'K2Node_FunctionResult_0'"
+      GraphGuid=0E0F8ACF4FB323A2033D26A0A9950061
+   End Object
+   TargetSkeleton="/Script/Engine.Skeleton'/Game/Characters/Monster/MonsterEgg/Sea_Monster_Egg1_Skeleton.Sea_Monster_Egg1_Skeleton'"
+   ParentClass="/Script/CoreUObject.Class'/Script/Engine.AnimInstance'"
+   BlueprintSystemVersion=2
+   UbergraphPages(0)="/Script/Engine.EdGraph'EventGraph'"
+   FunctionGraphs(0)="/Script/AnimGraph.AnimationGraph'AnimGraph'"
+   LastEditedDocuments(0)=(EditedObjectPath="/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:EventGraph")
+   LastEditedDocuments(1)=(EditedObjectPath="/Game/Characters/Monster/SeaMonsterBoss/ABP_SeaMonsterEgg.ABP_SeaMonsterEgg:AnimGraph")
+   Extensions(0)="/Script/AnimGraph.AnimBlueprintExtension_Base'AnimBlueprintExtension_Base_0'"
+   Extensions(1)="/Script/AnimGraph.AnimBlueprintExtension_Attributes'AnimBlueprintExtension_Attributes_0'"
+   Extensions(2)="/Script/AnimGraph.AnimBlueprintExtension_PropertyAccess'AnimBlueprintExtension_PropertyAccess_0'"
+   GeneratedClass="/Script/Engine.AnimBlueprintGeneratedClass'ABP_SeaMonsterEgg_C'"
+   bLegacyNeedToPurgeSkelRefs=False
+   BlueprintGuid=728871EF4BEB97CED3D1CA82956ED984
+End Object

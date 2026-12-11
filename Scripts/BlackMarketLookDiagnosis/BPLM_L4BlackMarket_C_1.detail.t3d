@@ -1,0 +1,55 @@
+Begin Object Class=/Game/LevelNSequence/In_Level/L4BlackMarket/BPLM_BlackMarket.BPLM_BlackMarket_C Name="BPLM_L4BlackMarket_C_1" ExportPath="/Game/LevelNSequence/In_Level/L4BlackMarket/BPLM_BlackMarket.BPLM_BlackMarket_C'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1'"
+   Begin Object Class=/Script/Vertigo.VTGLevelEntrySequenceComponent Name="VTGLevelEntrySequence" Archetype="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/LevelNSequence/BPLM.BPLM_C:VTGLevelEntrySequence_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.VTGLevelEntrySequence'"
+   End Object
+   Begin Object Class=/Script/Engine.BillboardComponent Name="Billboard" Archetype="/Script/Engine.BillboardComponent'/Game/LevelNSequence/BPLM.BPLM_C:Billboard_GEN_VARIABLE'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.Billboard'"
+   End Object
+   Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/LevelNSequence/BPLM.BPLM_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.DefaultSceneRoot'"
+   End Object
+   Begin Object Name="VTGLevelEntrySequence" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.VTGLevelEntrySequence'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Billboard" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.Billboard'"
+      AttachParent="DefaultSceneRoot"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/BlackMarketStreet.BlackMarketStreet:PersistentLevel.BPLM_L4BlackMarket_C_1.DefaultSceneRoot'"
+      RelativeLocation=(X=-1419.751571,Y=4050.736241,Z=196.414987)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   IPHADrone="/Game/Characters/Drone_IPHA/BP_Drone_IPHA_NPC.BP_Drone_IPHA_NPC_C'BlackMarketStreet:PersistentLevel.BP_Drone_IPHA_StillNPC_C_1'"
+   L4_LocationActor_IPHAAdult="/Game/Characters/BP_LocationActor_NPCGoTo.BP_LocationActor_NPCGoTo_C'BlackMarketStreet:PersistentLevel.BP_LocationActor_NPCGoTo_C_1'"
+   KwanYu="/Game/EnvArt/AddedAssets/BlackMarket/KwanYu/A_KwanYu.A_KwanYu_C'BlackMarketStreet:PersistentLevel.A_KwanYu_C_1'"
+   UnusedL4_Trigger_AlleyBowerbird="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'BlackMarketStreet:PersistentLevel.BPA_0SmartTrigger_C_13'"
+   L4_Block_Alley="/Game/Blueprints/BPA_StageBlockingVolume.BPA_StageBlockingVolume_C'BlackMarketStreet:PersistentLevel.BPA_StageBlockingVolume_C_9'"
+   L4_Trigger_Alley="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'BlackMarketStreet:PersistentLevel.BPA_0SmartTrigger_C_11'"
+   L4_ISXColo_AlleyBowerbird_0="/Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C'BlackMarketStreet:PersistentLevel.BP_0ISXInteractiveCollision_C_2'"
+   L4Tri_FreeConvDrugCase1="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'BlackMarketStreet:PersistentLevel.BPA_0SmartTrigger_C_9'"
+   L4Tri_FreeConvDrugCase2="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'BlackMarketStreet:PersistentLevel.BPA_0SmartTrigger_C_0'"
+   L4_LocActorCyanRetail="/Game/Characters/BP_LocationActor_NPCGoTo.BP_LocationActor_NPCGoTo_C'BlackMarketStreet:PersistentLevel.BP_LocationActor_NPCGoTo_C_2'"
+   L4_LocActorBrokenStore="/Game/Characters/BP_LocationActor_NPCGoTo.BP_LocationActor_NPCGoTo_C'BlackMarketStreet:PersistentLevel.BP_LocationActor_NPCGoTo_C_3'"
+   L4_PeekDoor="/Script/Engine.SkeletalMeshActor'BlackMarketStreet:PersistentLevel.SkeletalMeshActor_2'"
+   NPC_Goon1="/Game/Characters/NPC/StreetGoons/BP_NPC/BP_NPC_StreetGoon1.BP_NPC_StreetGoon1_C'BlackMarketStreet:PersistentLevel.BP_NPC_StreetGoon1_C_1'"
+   NPC_Goon2="/Game/Characters/NPC/StreetGoons/BP_NPC/BP_NPC_StreetGoon2.BP_NPC_StreetGoon2_C'BlackMarketStreet:PersistentLevel.BP_NPC_StreetGoon2_C_1'"
+   NPC_Goon3="/Game/Characters/NPC/StreetGoons/BP_NPC/BP_NPC_StreetGoon3.BP_NPC_StreetGoon3_C'BlackMarketStreet:PersistentLevel.BP_NPC_StreetGoon3_C_1'"
+   Enm_Goon1="/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon1Misto.BP_Enm_StreetGoon1Misto_C'BlackMarketStreet:PersistentLevel.BP_Enm_StreetGoon1Misto_C_2'"
+   Enm_Goon2="/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon2Nara.BP_Enm_StreetGoon2Nara_C'BlackMarketStreet:PersistentLevel.BP_Enm_StreetGoon2Nara_C_1'"
+   Enm_Goon3="/Game/Characters/NPC/StreetGoons/BP_Enm_SteetGoon3_Brosky.BP_Enm_SteetGoon3_Brosky_C'BlackMarketStreet:PersistentLevel.BP_SteetGoon3_Brosky_C_1'"
+   L4Alley_Tri_EnterIPHABall="/Game/Blueprints/BPA_0SmartTrigger.BPA_0SmartTrigger_C'BlackMarketStreet:PersistentLevel.BPA_0SmartTrigger_C_11'"
+   VTGLevelEntrySequence="VTGLevelEntrySequence"
+   Billboard="Billboard"
+   DefaultSceneRoot="DefaultSceneRoot"
+   Player Pawn="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'BlackMarketStreet:PersistentLevel.BP_Player_Sa_C_1'"
+   bOverrideStageForTesting=True
+   TestStage="L4MarketStage_BeforeAdult"
+   RootComponent="DefaultSceneRoot"
+   ActorLabel="BPLM_L4BlackMarket"
+   BlueprintCreatedComponents(0)="DefaultSceneRoot"
+   BlueprintCreatedComponents(1)="Billboard"
+   BlueprintCreatedComponents(2)="VTGLevelEntrySequence"
+End Object

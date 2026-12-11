@@ -60,6 +60,20 @@ void UVTGHitDazeModifier::ModifyPostProcess(float DeltaTime, float& PostProcessB
     Settings.ColorSaturation = FVector4(Look.Saturation, Look.Saturation, Look.Saturation, 1.f);
     Settings.bOverride_ColorGain = true;
     Settings.ColorGain = FVector4(Look.Brightness, Look.Brightness, Look.Brightness, 1.f);
+    // Split toning: red highlights, cyan shadows. Gain comes after saturation, so it tints grey too.
+    Settings.bOverride_ColorGainHighlights = true;
+    Settings.ColorGainHighlights = FVector4(Look.HighlightTint.R, Look.HighlightTint.G, Look.HighlightTint.B, 1.f);
+    Settings.bOverride_ColorGainMidtones = true;
+    Settings.ColorGainMidtones = FVector4(Look.MidtoneTint.R, Look.MidtoneTint.G, Look.MidtoneTint.B, 1.f);
+    Settings.bOverride_ColorGainShadows = true;
+    Settings.ColorGainShadows = FVector4(Look.ShadowTint.R, Look.ShadowTint.G, Look.ShadowTint.B, 1.f);
+    Settings.bOverride_ColorOffsetShadows = true;
+    Settings.ColorOffsetShadows = FVector4(Look.ShadowLift.R, Look.ShadowLift.G, Look.ShadowLift.B, 0.f);
+    if (Look.Bloom > 0.f)
+    {
+        Settings.bOverride_BloomIntensity = true;
+        Settings.BloomIntensity = Look.Bloom;
+    }
     Settings.bOverride_VignetteIntensity = true;
     Settings.VignetteIntensity = Look.Vignette;
     if (Look.Fringe > 0.f)

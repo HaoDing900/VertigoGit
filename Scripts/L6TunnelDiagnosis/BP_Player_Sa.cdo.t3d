@@ -1,0 +1,348 @@
+Begin Object Class=/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C Name="Default__BP_Player_Sa_C" ExportPath="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C'"
+   Begin Object Class=/Script/Engine.CapsuleComponent Name="CollisionCylinder" Archetype="/Script/Engine.CapsuleComponent'/Script/Engine.Default__Character:CollisionCylinder'" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CollisionCylinder'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow" Archetype="/Script/Engine.ArrowComponent'/Script/Engine.Default__Character:Arrow'" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:Arrow'"
+   End Object
+   Begin Object Class=/Script/Engine.CharacterMovementComponent Name="CharMoveComp" Archetype="/Script/Engine.CharacterMovementComponent'/Script/Engine.Default__Character:CharMoveComp'" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharMoveComp'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="CharacterMesh0" Archetype="/Script/Engine.SkeletalMeshComponent'/Script/Engine.Default__Character:CharacterMesh0'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharacterMesh0'"
+   End Object
+   Begin Object Name="CollisionCylinder" ExportPath="/Script/Engine.CapsuleComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CollisionCylinder'"
+      CapsuleHalfHeight=90.000000
+      CapsuleRadius=35.000000
+      AreaClass="/Script/CoreUObject.Class'/Script/NavigationSystem.NavArea_Obstacle'"
+      AreaClassOverride="/Script/CoreUObject.Class'/Script/NavigationSystem.NavArea_Obstacle'"
+      bUseSystemDefaultObstacleAreaClass=False
+      BodyInstance=(CollisionEnabled=QueryOnly,CollisionProfileName="Custom",CollisionResponses=(ResponseArray=((Channel="Pawn",Response=ECR_Ignore),(Channel="PhysicsBody",Response=ECR_Ignore),(Channel="Vehicle",Response=ECR_Ignore),(Channel="Destructible",Response=ECR_Ignore),(Channel="WorldDynamic",Response=ECR_Ignore))))
+      ComponentTags(0)="Player"
+   End Object
+   Begin Object Name="Arrow" ExportPath="/Script/Engine.ArrowComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:Arrow'"
+      AttachParent="CollisionCylinder"
+   End Object
+   Begin Object Name="CharMoveComp" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharMoveComp'"
+      GravityScale=1.750000
+      JumpZVelocity=700.000000
+      MaxWalkSpeed=250.000000
+      MaxWalkSpeedCrouched=90.000000
+      MaxAcceleration=1500.000000
+      MinAnalogWalkSpeed=20.000000
+      BrakingFrictionFactor=1.000000
+      BrakingDecelerationWalking=2000.000000
+      BrakingDecelerationFalling=1500.000000
+      AirControl=0.350000
+      CrouchedHalfHeight=25.000000
+      PerchRadiusThreshold=15.000000
+      RotationRate=(Pitch=0.000000,Yaw=500.000000,Roll=0.000000)
+      bUseSeparateBrakingFriction=True
+      bOrientRotationToMovement=True
+      NavAgentProps=(AgentRadius=42.000000,AgentHeight=192.000000,bCanCrouch=True)
+      FixedPathBrakingDistance=200.000000
+      bUseAccelerationForPaths=True
+      bUseFixedBrakingDistanceForPaths=True
+   End Object
+   Begin Object Name="CharacterMesh0" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/ThirdPerson/Blueprints/BP_Player_Sa.Default__BP_Player_Sa_C:CharacterMesh0'"
+      AnimClass="/Script/Engine.AnimBlueprintGeneratedClass'/Game/Characters/Sa/ABP_Sa.ABP_Sa_C'"
+      AnimationData=(AnimToPlay="/Script/Engine.AnimSequence'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_Fight_Idle_Inplace.ANM_Sa_Fight_Idle_Inplace'",bSavedPlaying=False)
+      bAllowClothActors=False
+      bResetAfterTeleport=False
+      ClothingSimulationFactory="/Script/CoreUObject.Class'/Script/ClothingSystemRuntimeNv.ClothingSimulationFactoryNv'"
+      SkeletalMesh="/Script/Engine.SkeletalMesh'/Game/Characters/Sa/Sa_Rig3.Sa_Rig3'"
+      SkinnedAsset="/Script/Engine.SkeletalMesh'/Game/Characters/Sa/Sa_Rig3.Sa_Rig3'"
+      VisibilityBasedAnimTickOption=AlwaysTickPoseAndRefreshBones
+      OverrideMaterials(0)=None
+      OverrideMaterials(1)=None
+      OverrideMaterials(2)=None
+      OverrideMaterials(3)="/Script/Engine.Material'/Game/Characters/Sa/Sa_materials/MM_Sa_FaceChangable_Cine_NotFade.MM_Sa_FaceChangable_Cine_NotFade'"
+      BoundsScale=3.000000
+      BodyInstance=(CollisionEnabled=QueryAndPhysics,CollisionProfileName="Custom",CollisionResponses=(ResponseArray=((Channel="Visibility",Response=ECR_Ignore),(Channel="ISX",Response=ECR_Ignore),(Channel="FixCam",Response=ECR_Ignore))),MassInKgOverride=85.812500)
+      AttachParent="CollisionCylinder"
+      RelativeLocation=(X=-0.000000,Y=-0.000000,Z=-85.990714)
+      RelativeRotation=(Pitch=0.000000,Yaw=270.000000,Roll=-0.000000)
+      RelativeScale3D=(X=1.050000,Y=1.050000,Z=1.050000)
+      ComponentTags(0)="Player"
+      ComponentTags(1)="SaP"
+   End Object
+   Weapon_BrassKnuckle_L=None
+   Weapon_BrassKnuckle_R=None
+   PlayerAudio=None
+   CombatPresentation=None
+   MeleeWeapon=None
+   StaticMesh_HandL=None
+   MotionWarping=None
+   HealthBar=None
+   InventoryXCollision=None
+   "VTGOutfitSwap(ClothChange)"=None
+   VTGPlayerProgress=None
+   Terminal=None
+   MailCamera=None
+   Substitute Collision3=None
+   AC_SaveLoadComponent=None
+   AC_NotesComponent=None
+   GunMagazine=None
+   WeaponMesh=None
+   "Arrow1(LineTraceRef)"=None
+   BP_Weapon_StunGun_May=None
+   Narrative=None
+   BPC_StatusEffects=None
+   "Arrow2(LaserDirection)"=None
+   WeaponBase_ISX=None
+   NightVision=None
+   Substitute Collision=None
+   AC_PlayerInteractionComponent=None
+   "Inventory(C++)"=None
+   AC_Inventory_HUD_Component=None
+   Substitute Collision2=None
+   Substitute Collision1=None
+   Outline=None
+   WeaponDirection=None
+   ThrowLocation=None
+   StaticMesh_HandR=None
+   Post=None
+   TagManagerComponent=None
+   PawnNoiseEmitter=None
+   StealthComponent=None
+   Player_FollowCamera=None
+   Pyro_AC_Inventory=None
+   CameraBoom=None
+   SlowMo_Curve_TimeScale_EF67A7F444BCCB36823A6FBD8D7DCD6E=0.000000
+   SlowMo_Curve__Direction_EF67A7F444BCCB36823A6FBD8D7DCD6E=Forward
+   SlowMo_Curve=None
+   InteractionDistance=70.000000
+   Health=100
+   KeycardsAmount=0
+   PPNormal=(bOverride_TemperatureType=False,bOverride_WhiteTemp=False,bOverride_WhiteTint=False,bOverride_ColorSaturation=False,bOverride_ColorContrast=False,bOverride_ColorGamma=False,bOverride_ColorGain=False,bOverride_ColorOffset=False,bOverride_ColorSaturationShadows=False,bOverride_ColorContrastShadows=False,bOverride_ColorGammaShadows=False,bOverride_ColorGainShadows=False,bOverride_ColorOffsetShadows=False,bOverride_ColorSaturationMidtones=False,bOverride_ColorContrastMidtones=False,bOverride_ColorGammaMidtones=False,bOverride_ColorGainMidtones=False,bOverride_ColorOffsetMidtones=False,bOverride_ColorSaturationHighlights=False,bOverride_ColorContrastHighlights=False,bOverride_ColorGammaHighlights=False,bOverride_ColorGainHighlights=False,bOverride_ColorOffsetHighlights=False,bOverride_ColorCorrectionShadowsMax=False,bOverride_ColorCorrectionHighlightsMin=False,bOverride_ColorCorrectionHighlightsMax=False,bOverride_BlueCorrection=False,bOverride_ExpandGamut=False,bOverride_ToneCurveAmount=False,bOverride_FilmSlope=False,bOverride_FilmToe=False,bOverride_FilmShoulder=False,bOverride_FilmBlackClip=False,bOverride_FilmWhiteClip=False,bOverride_SceneColorTint=False,bOverride_SceneFringeIntensity=False,bOverride_ChromaticAberrationStartOffset=False,bOverride_AmbientCubemapTint=False,bOverride_AmbientCubemapIntensity=False,bOverride_BloomMethod=False,bOverride_BloomIntensity=False,bOverride_BloomThreshold=False,bOverride_Bloom1Tint=False,bOverride_Bloom1Size=False,bOverride_Bloom2Size=False,bOverride_Bloom2Tint=False,bOverride_Bloom3Tint=False,bOverride_Bloom3Size=False,bOverride_Bloom4Tint=False,bOverride_Bloom4Size=False,bOverride_Bloom5Tint=False,bOverride_Bloom5Size=False,bOverride_Bloom6Tint=False,bOverride_Bloom6Size=False,bOverride_BloomSizeScale=False,bOverride_BloomConvolutionTexture=False,bOverride_BloomConvolutionScatterDispersion=False,bOverride_BloomConvolutionSize=False,bOverride_BloomConvolutionCenterUV=False,bOverride_BloomConvolutionPreFilterMin=False,bOverride_BloomConvolutionPreFilterMax=False,bOverride_BloomConvolutionPreFilterMult=False,bOverride_BloomConvolutionBufferScale=False,bOverride_BloomDirtMaskIntensity=False,bOverride_BloomDirtMaskTint=False,bOverride_BloomDirtMask=False,bOverride_CameraShutterSpeed=False,bOverride_CameraISO=False,bOverride_AutoExposureMethod=False,bOverride_AutoExposureLowPercent=False,bOverride_AutoExposureHighPercent=False,bOverride_AutoExposureMinBrightness=False,bOverride_AutoExposureMaxBrightness=False,bOverride_AutoExposureSpeedUp=False,bOverride_AutoExposureSpeedDown=False,bOverride_AutoExposureBias=False,bOverride_AutoExposureBiasCurve=False,bOverride_AutoExposureMeterMask=False,bOverride_AutoExposureApplyPhysicalCameraExposure=False,bOverride_HistogramLogMin=False,bOverride_HistogramLogMax=False,bOverride_LocalExposureHighlightContrastScale=False,bOverride_LocalExposureShadowContrastScale=False,bOverride_LocalExposureDetailStrength=False,bOverride_LocalExposureBlurredLuminanceBlend=False,bOverride_LocalExposureBlurredLuminanceKernelSizePercent=False,bOverride_LocalExposureMiddleGreyBias=False,bOverride_LensFlareIntensity=False,bOverride_LensFlareTint=False,bOverride_LensFlareTints=False,bOverride_LensFlareBokehSize=False,bOverride_LensFlareBokehShape=False,bOverride_LensFlareThreshold=False,bOverride_VignetteIntensity=False,bOverride_Sharpen=False,bOverride_FilmGrainIntensity=False,bOverride_FilmGrainIntensityShadows=False,bOverride_FilmGrainIntensityMidtones=False,bOverride_FilmGrainIntensityHighlights=False,bOverride_FilmGrainShadowsMax=False,bOverride_FilmGrainHighlightsMin=False,bOverride_FilmGrainHighlightsMax=False,bOverride_FilmGrainTexelSize=False,bOverride_FilmGrainTexture=False,bOverride_AmbientOcclusionIntensity=False,bOverride_AmbientOcclusionStaticFraction=False,bOverride_AmbientOcclusionRadius=False,bOverride_AmbientOcclusionFadeDistance=False,bOverride_AmbientOcclusionFadeRadius=False,bOverride_AmbientOcclusionRadiusInWS=False,bOverride_AmbientOcclusionPower=False,bOverride_AmbientOcclusionBias=False,bOverride_AmbientOcclusionQuality=False,bOverride_AmbientOcclusionMipBlend=False,bOverride_AmbientOcclusionMipScale=False,bOverride_AmbientOcclusionMipThreshold=False,bOverride_AmbientOcclusionTemporalBlendWeight=False,bOverride_RayTracingAO=False,bOverride_RayTracingAOSamplesPerPixel=False,bOverride_RayTracingAOIntensity=False,bOverride_RayTracingAORadius=False,bOverride_IndirectLightingColor=False,bOverride_IndirectLightingIntensity=False,bOverride_ColorGradingIntensity=False,bOverride_ColorGradingLUT=False,bOverride_DepthOfFieldFocalDistance=False,bOverride_DepthOfFieldFstop=False,bOverride_DepthOfFieldMinFstop=False,bOverride_DepthOfFieldBladeCount=False,bOverride_DepthOfFieldSensorWidth=False,bOverride_DepthOfFieldSqueezeFactor=False,bOverride_DepthOfFieldDepthBlurRadius=False,bOverride_DepthOfFieldDepthBlurAmount=False,bOverride_DepthOfFieldFocalRegion=False,bOverride_DepthOfFieldNearTransitionRegion=False,bOverride_DepthOfFieldFarTransitionRegion=False,bOverride_DepthOfFieldScale=False,bOverride_DepthOfFieldNearBlurSize=False,bOverride_DepthOfFieldFarBlurSize=False,bOverride_MobileHQGaussian=False,bOverride_DepthOfFieldOcclusion=False,bOverride_DepthOfFieldSkyFocusDistance=False,bOverride_DepthOfFieldVignetteSize=False,bOverride_MotionBlurAmount=False,bOverride_MotionBlurMax=False,bOverride_MotionBlurTargetFPS=False,bOverride_MotionBlurPerObjectSize=False,bOverride_ReflectionMethod=False,bOverride_LumenReflectionQuality=False,bOverride_ScreenSpaceReflectionIntensity=False,bOverride_ScreenSpaceReflectionQuality=False,bOverride_ScreenSpaceReflectionMaxRoughness=False,bOverride_ScreenSpaceReflectionRoughnessScale=False,bOverride_RayTracingReflectionsMaxRoughness=False,bOverride_RayTracingReflectionsMaxBounces=False,bOverride_RayTracingReflectionsSamplesPerPixel=False,bOverride_RayTracingReflectionsShadows=False,bOverride_RayTracingReflectionsTranslucency=False,bOverride_TranslucencyType=False,bOverride_RayTracingTranslucencyMaxRoughness=False,bOverride_RayTracingTranslucencyRefractionRays=False,bOverride_RayTracingTranslucencySamplesPerPixel=False,bOverride_RayTracingTranslucencyShadows=False,bOverride_RayTracingTranslucencyRefraction=False,bOverride_DynamicGlobalIlluminationMethod=False,bOverride_LumenSceneLightingQuality=False,bOverride_LumenSceneDetail=False,bOverride_LumenSceneViewDistance=False,bOverride_LumenSceneLightingUpdateSpeed=False,bOverride_LumenFinalGatherQuality=False,bOverride_LumenFinalGatherLightingUpdateSpeed=False,bOverride_LumenMaxTraceDistance=False,bOverride_LumenDiffuseColorBoost=False,bOverride_LumenSkylightLeaking=False,bOverride_LumenFullSkylightLeakingDistance=False,bOverride_LumenRayLightingMode=False,bOverride_LumenFrontLayerTranslucencyReflections=False,bOverride_LumenMaxReflectionBounces=False,bOverride_LumenSurfaceCacheResolution=False,bOverride_RayTracingGI=False,bOverride_RayTracingGIMaxBounces=False,bOverride_RayTracingGISamplesPerPixel=False,bOverride_PathTracingMaxBounces=False,bOverride_PathTracingSamplesPerPixel=False,bOverride_PathTracingMaxPathExposure=False,bOverride_PathTracingEnableReferenceDOF=False,bOverride_PathTracingEnableReferenceAtmosphere=False,bOverride_PathTracingEnableDenoiser=False,bOverride_PathTracingIncludeEmissive=False,bOverride_PathTracingIncludeIndirectEmissive=False,bOverride_PathTracingIncludeDiffuse=False,bOverride_PathTracingIncludeIndirectDiffuse=False,bOverride_PathTracingIncludeSpecular=False,bOverride_PathTracingIncludeIndirectSpecular=False,bOverride_PathTracingIncludeVolume=False,bOverride_PathTracingIncludeIndirectVolume=False,bMobileHQGaussian=False,BloomMethod=BM_SOG,AutoExposureMethod=AEM_Histogram,TemperatureType=TEMP_WhiteBalance,WhiteTemp=6500.000000,WhiteTint=0.000000,ColorSaturation=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrast=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGamma=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGain=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetShadows=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetMidtones=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetHighlights=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorCorrectionHighlightsMin=0.500000,ColorCorrectionHighlightsMax=1.000000,ColorCorrectionShadowsMax=0.090000,BlueCorrection=0.600000,ExpandGamut=1.000000,ToneCurveAmount=1.000000,FilmSlope=0.880000,FilmToe=0.550000,FilmShoulder=0.260000,FilmBlackClip=0.000000,FilmWhiteClip=0.040000,SceneColorTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),SceneFringeIntensity=0.000000,ChromaticAberrationStartOffset=0.000000,BloomIntensity=0.675000,BloomThreshold=-1.000000,BloomSizeScale=4.000000,Bloom1Size=0.300000,Bloom2Size=1.000000,Bloom3Size=2.000000,Bloom4Size=10.000000,Bloom5Size=30.000000,Bloom6Size=64.000000,Bloom1Tint=(R=0.346500,G=0.346500,B=0.346500,A=1.000000),Bloom2Tint=(R=0.138000,G=0.138000,B=0.138000,A=1.000000),Bloom3Tint=(R=0.117600,G=0.117600,B=0.117600,A=1.000000),Bloom4Tint=(R=0.066000,G=0.066000,B=0.066000,A=1.000000),Bloom5Tint=(R=0.066000,G=0.066000,B=0.066000,A=1.000000),Bloom6Tint=(R=0.061000,G=0.061000,B=0.061000,A=1.000000),BloomConvolutionScatterDispersion=1.000000,BloomConvolutionSize=1.000000,BloomConvolutionTexture=None,BloomConvolutionCenterUV=(X=0.500000,Y=0.500000),BloomConvolutionPreFilterMin=7.000000,BloomConvolutionPreFilterMax=15000.000000,BloomConvolutionPreFilterMult=15.000000,BloomConvolutionBufferScale=0.133000,BloomDirtMask=None,BloomDirtMaskIntensity=0.000000,BloomDirtMaskTint=(R=0.500000,G=0.500000,B=0.500000,A=1.000000),DynamicGlobalIlluminationMethod=Lumen,IndirectLightingColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),IndirectLightingIntensity=1.000000,LumenSceneLightingQuality=1.000000,LumenSceneDetail=1.000000,LumenSceneViewDistance=20000.000000,LumenSceneLightingUpdateSpeed=1.000000,LumenFinalGatherQuality=1.000000,LumenFinalGatherLightingUpdateSpeed=1.000000,LumenMaxTraceDistance=20000.000000,LumenDiffuseColorBoost=1.000000,LumenSkylightLeaking=0.000000,LumenFullSkylightLeakingDistance=1000.000000,LumenSurfaceCacheResolution=1.000000,RayTracingGIType=Disabled,RayTracingGIMaxBounces=1,RayTracingGISamplesPerPixel=4,ReflectionMethod=Lumen,LumenReflectionQuality=1.000000,LumenRayLightingMode=Default,LumenFrontLayerTranslucencyReflections=False,LumenMaxReflectionBounces=1,ScreenSpaceReflectionIntensity=100.000000,ScreenSpaceReflectionQuality=50.000000,ScreenSpaceReflectionMaxRoughness=0.600000,RayTracingReflectionsMaxRoughness=0.600000,RayTracingReflectionsMaxBounces=1,RayTracingReflectionsSamplesPerPixel=1,RayTracingReflectionsShadows=Hard_shadows,RayTracingReflectionsTranslucency=False,AmbientCubemapTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),AmbientCubemapIntensity=1.000000,AmbientCubemap=None,CameraShutterSpeed=60.000000,CameraISO=100.000000,DepthOfFieldFstop=4.000000,DepthOfFieldMinFstop=1.200000,DepthOfFieldBladeCount=5,AutoExposureBias=1.000000,AutoExposureBiasBackup=0.000000,bOverride_AutoExposureBiasBackup=False,AutoExposureApplyPhysicalCameraExposure=True,AutoExposureBiasCurve=None,AutoExposureMeterMask=None,AutoExposureLowPercent=10.000000,AutoExposureHighPercent=90.000000,AutoExposureMinBrightness=-10.000000,AutoExposureMaxBrightness=20.000000,AutoExposureSpeedUp=3.000000,AutoExposureSpeedDown=1.000000,HistogramLogMin=-10.000000,HistogramLogMax=20.000000,LocalExposureHighlightContrastScale=1.000000,LocalExposureShadowContrastScale=1.000000,LocalExposureDetailStrength=1.000000,LocalExposureBlurredLuminanceBlend=0.600000,LocalExposureBlurredLuminanceKernelSizePercent=50.000000,LocalExposureMiddleGreyBias=0.000000,LensFlareIntensity=1.000000,LensFlareTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),LensFlareBokehSize=3.000000,LensFlareThreshold=8.000000,LensFlareBokehShape=None,LensFlareTints[0]=(R=1.000000,G=0.800000,B=0.400000,A=0.600000),LensFlareTints[1]=(R=1.000000,G=1.000000,B=0.600000,A=0.530000),LensFlareTints[2]=(R=0.800000,G=0.800000,B=1.000000,A=0.460000),LensFlareTints[3]=(R=0.500000,G=1.000000,B=0.400000,A=0.390000),LensFlareTints[4]=(R=0.500000,G=0.800000,B=1.000000,A=0.310000),LensFlareTints[5]=(R=0.900000,G=1.000000,B=0.800000,A=0.270000),LensFlareTints[6]=(R=1.000000,G=0.800000,B=0.400000,A=0.220000),LensFlareTints[7]=(R=0.900000,G=0.700000,B=0.700000,A=0.150000),VignetteIntensity=0.400000,Sharpen=0.000000,FilmGrainIntensity=0.000000,FilmGrainIntensityShadows=1.000000,FilmGrainIntensityMidtones=1.000000,FilmGrainIntensityHighlights=1.000000,FilmGrainShadowsMax=0.090000,FilmGrainHighlightsMin=0.500000,FilmGrainHighlightsMax=1.000000,FilmGrainTexelSize=1.000000,FilmGrainTexture=None,AmbientOcclusionIntensity=0.500000,AmbientOcclusionStaticFraction=1.000000,AmbientOcclusionRadius=200.000000,AmbientOcclusionRadiusInWS=False,AmbientOcclusionFadeDistance=8000.000000,AmbientOcclusionFadeRadius=5000.000000,AmbientOcclusionPower=2.000000,AmbientOcclusionBias=3.000000,AmbientOcclusionQuality=50.000000,AmbientOcclusionMipBlend=0.600000,AmbientOcclusionMipScale=1.700000,AmbientOcclusionMipThreshold=0.010000,AmbientOcclusionTemporalBlendWeight=0.100000,RayTracingAO=False,RayTracingAOSamplesPerPixel=1,RayTracingAOIntensity=1.000000,RayTracingAORadius=200.000000,ColorGradingIntensity=1.000000,ColorGradingLUT=None,DepthOfFieldSensorWidth=24.576000,DepthOfFieldSqueezeFactor=1.000000,DepthOfFieldFocalDistance=0.000000,DepthOfFieldDepthBlurAmount=1.000000,DepthOfFieldDepthBlurRadius=0.000000,DepthOfFieldFocalRegion=0.000000,DepthOfFieldNearTransitionRegion=300.000000,DepthOfFieldFarTransitionRegion=500.000000,DepthOfFieldScale=0.000000,DepthOfFieldNearBlurSize=15.000000,DepthOfFieldFarBlurSize=15.000000,DepthOfFieldOcclusion=0.400000,DepthOfFieldSkyFocusDistance=0.000000,DepthOfFieldVignetteSize=200.000000,MotionBlurAmount=0.500000,MotionBlurMax=5.000000,MotionBlurTargetFPS=30,MotionBlurPerObjectSize=0.000000,TranslucencyType=Raster,RayTracingTranslucencyMaxRoughness=0.600000,RayTracingTranslucencyRefractionRays=3,RayTracingTranslucencySamplesPerPixel=1,RayTracingTranslucencyShadows=Hard_shadows,RayTracingTranslucencyRefraction=True,PathTracingMaxBounces=32,PathTracingSamplesPerPixel=2048,PathTracingMaxPathExposure=30.000000,PathTracingEnableReferenceDOF=False,PathTracingEnableReferenceAtmosphere=False,PathTracingEnableDenoiser=True,PathTracingIncludeEmissive=True,PathTracingIncludeIndirectEmissive=True,PathTracingIncludeDiffuse=True,PathTracingIncludeIndirectDiffuse=True,PathTracingIncludeSpecular=True,PathTracingIncludeIndirectSpecular=True,PathTracingIncludeVolume=True,PathTracingIncludeIndirectVolume=True,WeightedBlendables=(Array=))
+   PPNightVision=(bOverride_TemperatureType=False,bOverride_WhiteTemp=False,bOverride_WhiteTint=False,bOverride_ColorSaturation=False,bOverride_ColorContrast=False,bOverride_ColorGamma=False,bOverride_ColorGain=False,bOverride_ColorOffset=False,bOverride_ColorSaturationShadows=False,bOverride_ColorContrastShadows=False,bOverride_ColorGammaShadows=False,bOverride_ColorGainShadows=False,bOverride_ColorOffsetShadows=False,bOverride_ColorSaturationMidtones=False,bOverride_ColorContrastMidtones=False,bOverride_ColorGammaMidtones=False,bOverride_ColorGainMidtones=False,bOverride_ColorOffsetMidtones=False,bOverride_ColorSaturationHighlights=False,bOverride_ColorContrastHighlights=False,bOverride_ColorGammaHighlights=False,bOverride_ColorGainHighlights=False,bOverride_ColorOffsetHighlights=False,bOverride_ColorCorrectionShadowsMax=False,bOverride_ColorCorrectionHighlightsMin=False,bOverride_ColorCorrectionHighlightsMax=False,bOverride_BlueCorrection=False,bOverride_ExpandGamut=False,bOverride_ToneCurveAmount=False,bOverride_FilmSlope=False,bOverride_FilmToe=False,bOverride_FilmShoulder=False,bOverride_FilmBlackClip=False,bOverride_FilmWhiteClip=False,bOverride_SceneColorTint=False,bOverride_SceneFringeIntensity=False,bOverride_ChromaticAberrationStartOffset=False,bOverride_AmbientCubemapTint=False,bOverride_AmbientCubemapIntensity=False,bOverride_BloomMethod=False,bOverride_BloomIntensity=False,bOverride_BloomThreshold=False,bOverride_Bloom1Tint=False,bOverride_Bloom1Size=False,bOverride_Bloom2Size=False,bOverride_Bloom2Tint=False,bOverride_Bloom3Tint=False,bOverride_Bloom3Size=False,bOverride_Bloom4Tint=False,bOverride_Bloom4Size=False,bOverride_Bloom5Tint=False,bOverride_Bloom5Size=False,bOverride_Bloom6Tint=False,bOverride_Bloom6Size=False,bOverride_BloomSizeScale=False,bOverride_BloomConvolutionTexture=False,bOverride_BloomConvolutionScatterDispersion=False,bOverride_BloomConvolutionSize=False,bOverride_BloomConvolutionCenterUV=False,bOverride_BloomConvolutionPreFilterMin=False,bOverride_BloomConvolutionPreFilterMax=False,bOverride_BloomConvolutionPreFilterMult=False,bOverride_BloomConvolutionBufferScale=False,bOverride_BloomDirtMaskIntensity=False,bOverride_BloomDirtMaskTint=False,bOverride_BloomDirtMask=False,bOverride_CameraShutterSpeed=False,bOverride_CameraISO=False,bOverride_AutoExposureMethod=False,bOverride_AutoExposureLowPercent=False,bOverride_AutoExposureHighPercent=False,bOverride_AutoExposureMinBrightness=False,bOverride_AutoExposureMaxBrightness=False,bOverride_AutoExposureSpeedUp=False,bOverride_AutoExposureSpeedDown=False,bOverride_AutoExposureBias=False,bOverride_AutoExposureBiasCurve=False,bOverride_AutoExposureMeterMask=False,bOverride_AutoExposureApplyPhysicalCameraExposure=False,bOverride_HistogramLogMin=False,bOverride_HistogramLogMax=False,bOverride_LocalExposureHighlightContrastScale=False,bOverride_LocalExposureShadowContrastScale=False,bOverride_LocalExposureDetailStrength=False,bOverride_LocalExposureBlurredLuminanceBlend=False,bOverride_LocalExposureBlurredLuminanceKernelSizePercent=False,bOverride_LocalExposureMiddleGreyBias=False,bOverride_LensFlareIntensity=False,bOverride_LensFlareTint=False,bOverride_LensFlareTints=False,bOverride_LensFlareBokehSize=False,bOverride_LensFlareBokehShape=False,bOverride_LensFlareThreshold=False,bOverride_VignetteIntensity=False,bOverride_Sharpen=False,bOverride_FilmGrainIntensity=False,bOverride_FilmGrainIntensityShadows=False,bOverride_FilmGrainIntensityMidtones=False,bOverride_FilmGrainIntensityHighlights=False,bOverride_FilmGrainShadowsMax=False,bOverride_FilmGrainHighlightsMin=False,bOverride_FilmGrainHighlightsMax=False,bOverride_FilmGrainTexelSize=False,bOverride_FilmGrainTexture=False,bOverride_AmbientOcclusionIntensity=False,bOverride_AmbientOcclusionStaticFraction=False,bOverride_AmbientOcclusionRadius=False,bOverride_AmbientOcclusionFadeDistance=False,bOverride_AmbientOcclusionFadeRadius=False,bOverride_AmbientOcclusionRadiusInWS=False,bOverride_AmbientOcclusionPower=False,bOverride_AmbientOcclusionBias=False,bOverride_AmbientOcclusionQuality=False,bOverride_AmbientOcclusionMipBlend=False,bOverride_AmbientOcclusionMipScale=False,bOverride_AmbientOcclusionMipThreshold=False,bOverride_AmbientOcclusionTemporalBlendWeight=False,bOverride_RayTracingAO=False,bOverride_RayTracingAOSamplesPerPixel=False,bOverride_RayTracingAOIntensity=False,bOverride_RayTracingAORadius=False,bOverride_IndirectLightingColor=False,bOverride_IndirectLightingIntensity=False,bOverride_ColorGradingIntensity=False,bOverride_ColorGradingLUT=False,bOverride_DepthOfFieldFocalDistance=False,bOverride_DepthOfFieldFstop=False,bOverride_DepthOfFieldMinFstop=False,bOverride_DepthOfFieldBladeCount=False,bOverride_DepthOfFieldSensorWidth=False,bOverride_DepthOfFieldSqueezeFactor=False,bOverride_DepthOfFieldDepthBlurRadius=False,bOverride_DepthOfFieldDepthBlurAmount=False,bOverride_DepthOfFieldFocalRegion=False,bOverride_DepthOfFieldNearTransitionRegion=False,bOverride_DepthOfFieldFarTransitionRegion=False,bOverride_DepthOfFieldScale=False,bOverride_DepthOfFieldNearBlurSize=False,bOverride_DepthOfFieldFarBlurSize=False,bOverride_MobileHQGaussian=False,bOverride_DepthOfFieldOcclusion=False,bOverride_DepthOfFieldSkyFocusDistance=False,bOverride_DepthOfFieldVignetteSize=False,bOverride_MotionBlurAmount=False,bOverride_MotionBlurMax=False,bOverride_MotionBlurTargetFPS=False,bOverride_MotionBlurPerObjectSize=False,bOverride_ReflectionMethod=False,bOverride_LumenReflectionQuality=False,bOverride_ScreenSpaceReflectionIntensity=False,bOverride_ScreenSpaceReflectionQuality=False,bOverride_ScreenSpaceReflectionMaxRoughness=False,bOverride_ScreenSpaceReflectionRoughnessScale=False,bOverride_RayTracingReflectionsMaxRoughness=False,bOverride_RayTracingReflectionsMaxBounces=False,bOverride_RayTracingReflectionsSamplesPerPixel=False,bOverride_RayTracingReflectionsShadows=False,bOverride_RayTracingReflectionsTranslucency=False,bOverride_TranslucencyType=False,bOverride_RayTracingTranslucencyMaxRoughness=False,bOverride_RayTracingTranslucencyRefractionRays=False,bOverride_RayTracingTranslucencySamplesPerPixel=False,bOverride_RayTracingTranslucencyShadows=False,bOverride_RayTracingTranslucencyRefraction=False,bOverride_DynamicGlobalIlluminationMethod=False,bOverride_LumenSceneLightingQuality=False,bOverride_LumenSceneDetail=False,bOverride_LumenSceneViewDistance=False,bOverride_LumenSceneLightingUpdateSpeed=False,bOverride_LumenFinalGatherQuality=False,bOverride_LumenFinalGatherLightingUpdateSpeed=False,bOverride_LumenMaxTraceDistance=False,bOverride_LumenDiffuseColorBoost=False,bOverride_LumenSkylightLeaking=False,bOverride_LumenFullSkylightLeakingDistance=False,bOverride_LumenRayLightingMode=False,bOverride_LumenFrontLayerTranslucencyReflections=False,bOverride_LumenMaxReflectionBounces=False,bOverride_LumenSurfaceCacheResolution=False,bOverride_RayTracingGI=False,bOverride_RayTracingGIMaxBounces=False,bOverride_RayTracingGISamplesPerPixel=False,bOverride_PathTracingMaxBounces=False,bOverride_PathTracingSamplesPerPixel=False,bOverride_PathTracingMaxPathExposure=False,bOverride_PathTracingEnableReferenceDOF=False,bOverride_PathTracingEnableReferenceAtmosphere=False,bOverride_PathTracingEnableDenoiser=False,bOverride_PathTracingIncludeEmissive=False,bOverride_PathTracingIncludeIndirectEmissive=False,bOverride_PathTracingIncludeDiffuse=False,bOverride_PathTracingIncludeIndirectDiffuse=False,bOverride_PathTracingIncludeSpecular=False,bOverride_PathTracingIncludeIndirectSpecular=False,bOverride_PathTracingIncludeVolume=False,bOverride_PathTracingIncludeIndirectVolume=False,bMobileHQGaussian=False,BloomMethod=BM_SOG,AutoExposureMethod=AEM_Histogram,TemperatureType=TEMP_WhiteBalance,WhiteTemp=6500.000000,WhiteTint=0.000000,ColorSaturation=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrast=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGamma=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGain=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainShadows=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetShadows=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainMidtones=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetMidtones=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorSaturationHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorContrastHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGammaHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorGainHighlights=(X=1.000000,Y=1.000000,Z=1.000000,W=1.000000),ColorOffsetHighlights=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),ColorCorrectionHighlightsMin=0.500000,ColorCorrectionHighlightsMax=1.000000,ColorCorrectionShadowsMax=0.090000,BlueCorrection=0.600000,ExpandGamut=1.000000,ToneCurveAmount=1.000000,FilmSlope=0.880000,FilmToe=0.550000,FilmShoulder=0.260000,FilmBlackClip=0.000000,FilmWhiteClip=0.040000,SceneColorTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),SceneFringeIntensity=0.000000,ChromaticAberrationStartOffset=0.000000,BloomIntensity=0.675000,BloomThreshold=-1.000000,BloomSizeScale=4.000000,Bloom1Size=0.300000,Bloom2Size=1.000000,Bloom3Size=2.000000,Bloom4Size=10.000000,Bloom5Size=30.000000,Bloom6Size=64.000000,Bloom1Tint=(R=0.346500,G=0.346500,B=0.346500,A=1.000000),Bloom2Tint=(R=0.138000,G=0.138000,B=0.138000,A=1.000000),Bloom3Tint=(R=0.117600,G=0.117600,B=0.117600,A=1.000000),Bloom4Tint=(R=0.066000,G=0.066000,B=0.066000,A=1.000000),Bloom5Tint=(R=0.066000,G=0.066000,B=0.066000,A=1.000000),Bloom6Tint=(R=0.061000,G=0.061000,B=0.061000,A=1.000000),BloomConvolutionScatterDispersion=1.000000,BloomConvolutionSize=1.000000,BloomConvolutionTexture=None,BloomConvolutionCenterUV=(X=0.500000,Y=0.500000),BloomConvolutionPreFilterMin=7.000000,BloomConvolutionPreFilterMax=15000.000000,BloomConvolutionPreFilterMult=15.000000,BloomConvolutionBufferScale=0.133000,BloomDirtMask=None,BloomDirtMaskIntensity=0.000000,BloomDirtMaskTint=(R=0.500000,G=0.500000,B=0.500000,A=1.000000),DynamicGlobalIlluminationMethod=Lumen,IndirectLightingColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),IndirectLightingIntensity=1.000000,LumenSceneLightingQuality=1.000000,LumenSceneDetail=1.000000,LumenSceneViewDistance=20000.000000,LumenSceneLightingUpdateSpeed=1.000000,LumenFinalGatherQuality=1.000000,LumenFinalGatherLightingUpdateSpeed=1.000000,LumenMaxTraceDistance=20000.000000,LumenDiffuseColorBoost=1.000000,LumenSkylightLeaking=0.000000,LumenFullSkylightLeakingDistance=1000.000000,LumenSurfaceCacheResolution=1.000000,RayTracingGIType=Disabled,RayTracingGIMaxBounces=1,RayTracingGISamplesPerPixel=4,ReflectionMethod=Lumen,LumenReflectionQuality=1.000000,LumenRayLightingMode=Default,LumenFrontLayerTranslucencyReflections=False,LumenMaxReflectionBounces=1,ScreenSpaceReflectionIntensity=100.000000,ScreenSpaceReflectionQuality=50.000000,ScreenSpaceReflectionMaxRoughness=0.600000,RayTracingReflectionsMaxRoughness=0.600000,RayTracingReflectionsMaxBounces=1,RayTracingReflectionsSamplesPerPixel=1,RayTracingReflectionsShadows=Hard_shadows,RayTracingReflectionsTranslucency=False,AmbientCubemapTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),AmbientCubemapIntensity=1.000000,AmbientCubemap=None,CameraShutterSpeed=60.000000,CameraISO=100.000000,DepthOfFieldFstop=4.000000,DepthOfFieldMinFstop=1.200000,DepthOfFieldBladeCount=5,AutoExposureBias=1.000000,AutoExposureBiasBackup=0.000000,bOverride_AutoExposureBiasBackup=False,AutoExposureApplyPhysicalCameraExposure=True,AutoExposureBiasCurve=None,AutoExposureMeterMask=None,AutoExposureLowPercent=10.000000,AutoExposureHighPercent=90.000000,AutoExposureMinBrightness=-10.000000,AutoExposureMaxBrightness=20.000000,AutoExposureSpeedUp=3.000000,AutoExposureSpeedDown=1.000000,HistogramLogMin=-10.000000,HistogramLogMax=20.000000,LocalExposureHighlightContrastScale=1.000000,LocalExposureShadowContrastScale=1.000000,LocalExposureDetailStrength=1.000000,LocalExposureBlurredLuminanceBlend=0.600000,LocalExposureBlurredLuminanceKernelSizePercent=50.000000,LocalExposureMiddleGreyBias=0.000000,LensFlareIntensity=1.000000,LensFlareTint=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),LensFlareBokehSize=3.000000,LensFlareThreshold=8.000000,LensFlareBokehShape=None,LensFlareTints[0]=(R=1.000000,G=0.800000,B=0.400000,A=0.600000),LensFlareTints[1]=(R=1.000000,G=1.000000,B=0.600000,A=0.530000),LensFlareTints[2]=(R=0.800000,G=0.800000,B=1.000000,A=0.460000),LensFlareTints[3]=(R=0.500000,G=1.000000,B=0.400000,A=0.390000),LensFlareTints[4]=(R=0.500000,G=0.800000,B=1.000000,A=0.310000),LensFlareTints[5]=(R=0.900000,G=1.000000,B=0.800000,A=0.270000),LensFlareTints[6]=(R=1.000000,G=0.800000,B=0.400000,A=0.220000),LensFlareTints[7]=(R=0.900000,G=0.700000,B=0.700000,A=0.150000),VignetteIntensity=0.400000,Sharpen=0.000000,FilmGrainIntensity=0.000000,FilmGrainIntensityShadows=1.000000,FilmGrainIntensityMidtones=1.000000,FilmGrainIntensityHighlights=1.000000,FilmGrainShadowsMax=0.090000,FilmGrainHighlightsMin=0.500000,FilmGrainHighlightsMax=1.000000,FilmGrainTexelSize=1.000000,FilmGrainTexture=None,AmbientOcclusionIntensity=0.500000,AmbientOcclusionStaticFraction=1.000000,AmbientOcclusionRadius=200.000000,AmbientOcclusionRadiusInWS=False,AmbientOcclusionFadeDistance=8000.000000,AmbientOcclusionFadeRadius=5000.000000,AmbientOcclusionPower=2.000000,AmbientOcclusionBias=3.000000,AmbientOcclusionQuality=50.000000,AmbientOcclusionMipBlend=0.600000,AmbientOcclusionMipScale=1.700000,AmbientOcclusionMipThreshold=0.010000,AmbientOcclusionTemporalBlendWeight=0.100000,RayTracingAO=False,RayTracingAOSamplesPerPixel=1,RayTracingAOIntensity=1.000000,RayTracingAORadius=200.000000,ColorGradingIntensity=1.000000,ColorGradingLUT=None,DepthOfFieldSensorWidth=24.576000,DepthOfFieldSqueezeFactor=1.000000,DepthOfFieldFocalDistance=0.000000,DepthOfFieldDepthBlurAmount=1.000000,DepthOfFieldDepthBlurRadius=0.000000,DepthOfFieldFocalRegion=0.000000,DepthOfFieldNearTransitionRegion=300.000000,DepthOfFieldFarTransitionRegion=500.000000,DepthOfFieldScale=0.000000,DepthOfFieldNearBlurSize=15.000000,DepthOfFieldFarBlurSize=15.000000,DepthOfFieldOcclusion=0.400000,DepthOfFieldSkyFocusDistance=0.000000,DepthOfFieldVignetteSize=200.000000,MotionBlurAmount=0.500000,MotionBlurMax=5.000000,MotionBlurTargetFPS=30,MotionBlurPerObjectSize=0.000000,TranslucencyType=Raster,RayTracingTranslucencyMaxRoughness=0.600000,RayTracingTranslucencyRefractionRays=3,RayTracingTranslucencySamplesPerPixel=1,RayTracingTranslucencyShadows=Hard_shadows,RayTracingTranslucencyRefraction=True,PathTracingMaxBounces=32,PathTracingSamplesPerPixel=2048,PathTracingMaxPathExposure=30.000000,PathTracingEnableReferenceDOF=False,PathTracingEnableReferenceAtmosphere=False,PathTracingEnableDenoiser=True,PathTracingIncludeEmissive=True,PathTracingIncludeIndirectEmissive=True,PathTracingIncludeDiffuse=True,PathTracingIncludeIndirectDiffuse=True,PathTracingIncludeSpecular=True,PathTracingIncludeIndirectSpecular=True,PathTracingIncludeVolume=True,PathTracingIncludeIndirectVolume=True,WeightedBlendables=(Array=))
+   Draw Debug Type=ForDuration
+   IsAiming=False
+   ActionHUD=None
+   IsSprinting=False
+   Reloading=False
+   EnemyDistance=(X=0.000000,Y=0.000000,Z=0.000000)
+   PlayerLocation=(X=0.000000,Y=0.000000,Z=0.000000)
+   Far Damage=30.000000
+   Near Damage=50.000000
+   DMGFalloffDistance=500.000000
+   AmmoInGunBeforeReload=5
+   AmmoInInventoryTotal=6000
+   MagazineAmmo=4
+   NPRBrightness_CCurrent=5.500000
+   HasDrone=True
+   NPRColorBlend_CCurrent=(R=0.500000,G=0.500000,B=0.500000,A=0.000000)
+   UsingNightVision=False
+   IsDefaultHUDOn=False
+   PickedItemInfoWidget=None
+   Inventory Component=None
+   Inventory HUD Component=None
+   Sensitivity=2.500000
+   GunOrFistEquipped=False
+   HasWeaponInHand=False
+   MaxHealth_Normal=100
+   CurrentWeapon=None
+   LaserPointerReference=None
+   FightingBoss?=False
+   IsDodging?=False
+   Dodge Forward=0.000000
+   Dodge Right=0.000000
+   ShowLowHealth?=False
+   Crowd Control State=NewEnumerator0
+   Status Effects=None
+   Active States=((NewEnumerator1, 0.000000))
+   EpuipItemAtBeginning?=False
+   SMGFiringRate=0.100000
+   NHUD=None
+   DialogueParams=(StartFromID="",Priority=-1)
+   UsingStunGun=False
+   UsingSMG1=False
+   IsAutoFiring=False
+   FullAutoTimer=()
+   legacy_InActionDialogue?=False
+   Action Cam_Target Arm Length=200.000000
+   Story Cam_Target Arm Length=300.000000
+   Action Cam_Socket Offset=(X=0.000000,Y=50.000000,Z=50.000000)
+   Story Cam_Socket Offset=(X=0.000000,Y=0.000000,Z=0.000000)
+   StoryMode?=True
+   Anim_DodgeF_Walk="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Dodge/ANM_Sa_Dodge_F2_Montage.ANM_Sa_Dodge_F2_Montage'"
+   Anim Dodge B="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Dodge/ANM_Sa_Dodge_B_Montage.ANM_Sa_Dodge_B_Montage'"
+   AnimDodgeIndex=0
+   IsActionHUDOn?=False
+   FixedCameraLevel?=False
+   Fixed Cam_Camera Boom=None
+   Third Person Camera=None
+   NoRunning!SlowDownWalk=False
+   CanAttack?=True
+   Anim_Punch=None
+   AnimPunchIndex=0
+   DuringPunch?=False
+   FistRorL=None
+   CanPunch?=False
+   "IsInCineCutscene_LockInput(NotWorkForMont)"=False
+   HasNewMail=False
+   IsReadingMail=False
+   Mail_CurrentDialogue=None
+   Mail_CurrentDialogueID=""
+   Mail_Sender_Name="Unknown Sender"
+   Mail_Sender_Avt="/Script/Engine.Texture2D'/Game/2DArt/AvatarArt/Mail/MailAvt_DefaultNPC.MailAvt_DefaultNPC'"
+   IsMedicated?=True
+   CurrentDialogueStyle=NewEnumerator0
+   DialogueStyle Story or Action or Cine="Story"
+   EndSequenceWhenNDialogueFinishes?=False
+   IsDead?=False
+   " MailPrevViewTarget"=None
+   TerminalRefForAnim=None
+   ISXHUDReady?=False
+   HintLayerRef=None
+   MailCamAlreadyIn?=False
+   FixedCamFlipInputLNR_-180=False
+   bIsLooking=False
+   LookTarget=None
+   HidePlayerNCam=False
+   As PC Game VTG=None
+   fixed cam add input special value?=False
+   fixed cam add input special value=0
+   PauseMenu=None
+   InCombat=False
+   CurrentTarget=None
+   As WBP Enemy Health Bar=None
+   IsAttacking=False
+   SaveAttack=False
+   ComboIndex=0
+   IsInComboWindow=False
+   Attack=""
+   Attack_End_Loc=(X=0.000000,Y=0.000000,Z=0.000000)
+   Attack_Start_Loc=(X=0.000000,Y=0.000000,Z=0.000000)
+   FoundActiveCamera=None
+   WeaponDataMap=((NewEnumerator1, (WeaponModel_11_A29945534A22C503A6F1DB87118557C1="/Script/Engine.StaticMesh'/Game/AnimationAsset/MC_Sample/Demo/Objects/Hammer/SM_Prop_Hammer.SM_Prop_Hammer'",ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_1_Root_Montage.Hammer_Attack_2Combo_1_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_2Combo_2_Root_Montage.Hammer_Attack_2Combo_2_Root_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Sa_Hammer/Combo/Hammer_Attack_Infinite_1_Montage.Hammer_Attack_Infinite_1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(40.000000,50.000000,60.000000))),(NewEnumerator0, (ComboMontages_4_AEFA5EAD4065051CBC25529510EEDC40=("/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FightFist09_Inplace_Montage.ANM_Sa_FightFist09_Inplace_Montage'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FistFight0.ANM_Sa_FistFight0'","/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/FistFight/ANM_Sa_FightFist03_Inplace1_Montage.ANM_Sa_FightFist03_Inplace1_Montage'"),BaseDamge_7_0A55D3CA408357D2C6C7FB8F3A43C6E4=(10.000000,20.000000,30.000000))))
+   CurrentMeleeWeapon=NewEnumerator0
+   Mont_OpenTerminal="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_Terminal_Open_Montage.ANM_Redo_Terminal_Open_Montage'"
+   Mont_ReadTerminalLoop="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_TerminalLoopRead_Montage.ANM_Redo_TerminalLoopRead_Montage'"
+   Mont_CloseTerminal="/Script/Engine.AnimMontage'/Game/Characters/Sa/Anm/Terminal/Re/ANM_Redo_TerminalClose_Montage.ANM_Redo_TerminalClose_Montage'"
+   Narrative_ReleaseCamWhenEnd?=True
+   Mesh="/Script/Engine.SkeletalMeshComponent'CharacterMesh0'"
+   CharacterMovement="/Script/Engine.CharacterMovementComponent'CharMoveComp'"
+   CapsuleComponent="/Script/Engine.CapsuleComponent'CollisionCylinder'"
+   ArrowComponent="/Script/Engine.ArrowComponent'Arrow'"
+   BasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+   ReplicatedBasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+   AnimRootMotionTranslationScale=1.000000
+   BaseTranslationOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+   BaseRotationOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+   ReplicatedServerLastTransformUpdateTimeStamp=0.000000
+   ReplayLastTransformUpdateTimeStamp=0.000000
+   ReplicatedMovementMode=0
+   ReplicatedGravityDirection=(X=0.000000,Y=0.000000,Z=0.000000)
+   bInBaseReplication=False
+   CrouchedEyeHeight=32.000000
+   bIsCrouched=False
+   bPressedJump=False
+   bSimGravityDisabled=False
+   JumpMaxHoldTime=0.000000
+   JumpMaxCount=1
+   JumpCurrentCount=0
+   JumpCurrentCountPreJump=0
+   OnReachedJumpApex=()
+   LandedDelegate=()
+   MovementModeChangedDelegate=()
+   OnCharacterMovementUpdated=()
+   RepRootMotion=(bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+   bUseControllerRotationPitch=False
+   bUseControllerRotationYaw=False
+   bUseControllerRotationRoll=False
+   bCanAffectNavigationGeneration=False
+   BaseEyeHeight=64.000000
+   AutoPossessPlayer=Disabled
+   AutoPossessAI=PlacedInWorld
+   RemoteViewPitch=0
+   AIControllerClass="/Script/Engine.BlueprintGeneratedClass'/Game/ThirdPerson/PC_Game_VTG.PC_Game_VTG_C'"
+   PlayerState=None
+   Controller=None
+   ReceiveControllerChangedDelegate=()
+   ReceiveRestartedDelegate=()
+   OverrideInputComponentClass="/Script/CoreUObject.Class'/Script/EnhancedInput.EnhancedInputComponent'"
+   PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=True,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+   bNetTemporary=False
+   bOnlyRelevantToOwner=False
+   bAlwaysRelevant=False
+   bReplicateMovement=True
+   bCallPreReplication=True
+   bCallPreReplicationForReplay=True
+   bHidden=False
+   bTearOff=False
+   bForceNetAddressable=False
+   bIsMainWorldOnly=False
+   bNetLoadOnClient=True
+   bNetUseOwnerRelevancy=False
+   bRelevantForNetworkReplays=True
+   bRelevantForLevelBounds=True
+   bReplayRewindable=False
+   bAllowTickBeforeBeginPlay=False
+   bAutoDestroyWhenFinished=False
+   bCanBeDamaged=True
+   bBlockInput=False
+   bCollideWhenPlacing=True
+   bFindCameraComponentWhenViewTarget=True
+   bGenerateOverlapEventsDuringLevelStreaming=True
+   bIgnoresOriginShifting=False
+   bEnableAutoLODGeneration=True
+   bIsEditorOnlyActor=False
+   bActorSeamlessTraveled=False
+   bReplicates=True
+   bCanBeInCluster=False
+   bAllowReceiveTickEventOnDedicatedServer=True
+   bReplicateUsingRegisteredSubObjectList=False
+   bActorEnableCollision=True
+   bAsyncPhysicsTickEnabled=False
+   UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+   DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+   InitialLifeSpan=0.000000
+   CustomTimeDilation=1.000000
+   RayTracingGroupId=-1
+   RuntimeGrid=""
+   ReplicatedMovement=(LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+   Owner=None
+   NetDriverName="GameNetDriver"
+   Role=ROLE_Authority
+   NetDormancy=DORM_Awake
+   SpawnCollisionHandlingMethod=AdjustIfPossibleButDontSpawnIfColliding
+   AutoReceiveInput=Disabled
+   InputPriority=0
+   InputComponent=None
+   NetCullDistanceSquared=225000000.000000
+   NetUpdateFrequency=100.000000
+   MinNetUpdateFrequency=2.000000
+   NetPriority=3.000000
+   PhysicsReplicationMode=Default
+   Instigator=None
+   RootComponent="/Script/Engine.CapsuleComponent'CollisionCylinder'"
+   PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+   HLODLayer=None
+   ParentComponent=None
+   ContentBundleGuid=00000000000000000000000000000000
+   SpriteScale=1.000000
+   ActorLabel="MyPawn_C-1"
+   FolderPath=""
+   FolderGuid=00000000000000000000000000000000
+   bHiddenEd=False
+   bLockLocation=False
+   bActorLabelEditable=True
+   bEditable=True
+   bListedInSceneOutliner=True
+   bOptimizeBPComponentData=False
+   bCanPlayFromHere=False
+   bIsSpatiallyLoaded=True
+   OnTakeAnyDamage=()
+   OnTakePointDamage=()
+   OnTakeRadialDamage=()
+   OnActorBeginOverlap=()
+   OnActorEndOverlap=()
+   OnBeginCursorOver=()
+   OnEndCursorOver=()
+   OnClicked=()
+   OnReleased=()
+   OnInputTouchBegin=()
+   OnInputTouchEnd=()
+   OnInputTouchEnter=()
+   OnInputTouchLeave=()
+   OnActorHit=()
+   OnDestroyed=()
+   OnEndPlay=()
+End Object

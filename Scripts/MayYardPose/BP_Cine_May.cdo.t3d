@@ -1,0 +1,183 @@
+Begin Object Class=/Game/Characters/May/BP_Cine_May.BP_Cine_May_C Name="Default__BP_Cine_May_C" ExportPath="/Game/Characters/May/BP_Cine_May.BP_Cine_May_C'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C'"
+   Begin Object Class=/Script/Engine.CapsuleComponent Name="CollisionCylinder" Archetype="/Script/Engine.CapsuleComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CollisionCylinder'" ExportPath="/Script/Engine.CapsuleComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CollisionCylinder'"
+   End Object
+   Begin Object Class=/Script/Engine.ArrowComponent Name="Arrow" Archetype="/Script/Engine.ArrowComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:Arrow'" ExportPath="/Script/Engine.ArrowComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:Arrow'"
+   End Object
+   Begin Object Class=/Script/Engine.CharacterMovementComponent Name="CharMoveComp" Archetype="/Script/Engine.CharacterMovementComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CharMoveComp'" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CharMoveComp'"
+   End Object
+   Begin Object Class=/Script/Engine.SkeletalMeshComponent Name="CharacterMesh0" Archetype="/Script/Engine.SkeletalMeshComponent'/Game/Characters/BP_StillNPC.Default__BP_StillNPC_C:CharacterMesh0'" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CharacterMesh0'"
+   End Object
+   Begin Object Name="CollisionCylinder" ExportPath="/Script/Engine.CapsuleComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CollisionCylinder'"
+      BodyInstance=(CollisionResponses=(ResponseArray=((Channel="Visibility",Response=ECR_Ignore),(Channel="Pawn",Response=ECR_Ignore),(Channel="PhysicsBody",Response=ECR_Ignore),(Channel="Vehicle",Response=ECR_Ignore),(Channel="Destructible",Response=ECR_Ignore),(Channel="Camera",Response=ECR_Ignore),(Channel="WorldStatic",Response=ECR_Ignore),(Channel="WorldDynamic",Response=ECR_Ignore),(Channel="ISX",Response=ECR_Ignore),(Channel="FixCam",Response=ECR_Ignore))))
+   End Object
+   Begin Object Name="Arrow" ExportPath="/Script/Engine.ArrowComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:Arrow'"
+      AttachParent="CollisionCylinder"
+   End Object
+   Begin Object Name="CharMoveComp" ExportPath="/Script/Engine.CharacterMovementComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CharMoveComp'"
+   End Object
+   Begin Object Name="CharacterMesh0" ExportPath="/Script/Engine.SkeletalMeshComponent'/Game/Characters/May/BP_Cine_May.Default__BP_Cine_May_C:CharacterMesh0'"
+      AnimClass="/Script/Engine.AnimBlueprintGeneratedClass'/Game/Characters/May/ABP_NPC_May.ABP_NPC_May_C'"
+      SkeletalMesh="/Script/Engine.SkeletalMesh'/Game/Characters/May/Mesh/May_rig_Main.May_rig_Main'"
+      SkinnedAsset="/Script/Engine.SkeletalMesh'/Game/Characters/May/Mesh/May_rig_Main.May_rig_Main'"
+      OverrideMaterials(0)="/Script/Engine.MaterialInstanceConstant'/Game/Characters/May/Materials/MM_May_Jacket.MM_May_Jacket'"
+      OverrideMaterials(1)="/Script/Engine.MaterialInstanceConstant'/Game/Characters/May/Materials/MM_May_FacialParts.MM_May_FacialParts'"
+      OverrideMaterials(2)="/Script/Engine.MaterialInstanceConstant'/Game/Characters/May/Materials/MM_May_Belt.MM_May_Belt'"
+      OverrideMaterials(3)="/Script/Engine.MaterialInstanceConstant'/Game/Characters/May/Materials/MM_May_Skin.MM_May_Skin'"
+      OverrideMaterials(4)="/Script/Engine.MaterialInstanceConstant'/Game/Characters/May/Materials/MM_May_SmallMetalParts.MM_May_SmallMetalParts'"
+      BodyInstance=(CollisionEnabled=NoCollision,CollisionResponses=(ResponseArray=((Channel="Pawn",Response=ECR_Ignore),(Channel="Visibility",Response=ECR_Ignore),(Channel="Vehicle",Response=ECR_Ignore),(Channel="PhysicsBody",Response=ECR_Ignore))))
+      AttachParent="CollisionCylinder"
+      RelativeLocation=(X=0.000000,Y=0.000000,Z=-82.509949)
+      RelativeScale3D=(X=0.985000,Y=0.985000,Z=0.985000)
+   End Object
+   clawknife=None
+   HandR=None
+   Substitute Collision1=None
+   Substitute Collision2=None
+   Hair rig=None
+   Outline=None
+   AC_ActorInteractionComponent=None
+   "Cube(CollideWithISX)"=None
+   Play Params Start from ID=""
+   Dialogue=None
+   "IsCutscene?(NeedsManualDetect)"=False
+   CanInteract?=False
+   ActiveStage=""
+   IdleAnim=None
+   FollowCharacterTarget=None
+   FollowDistance=250.000000
+   MoveSpeed=200.000000
+   GoToLocationTarget=None
+   ArriveDistance=100.000000
+   FacingYawOffsetForFollow=-90.000000
+   DialogueUponInteract?=False
+   "TurnoffInteraction4ever(For the Level)"=True
+   MoveSpeedFast?=False
+   Mesh="/Script/Engine.SkeletalMeshComponent'CharacterMesh0'"
+   CharacterMovement="/Script/Engine.CharacterMovementComponent'CharMoveComp'"
+   CapsuleComponent="/Script/Engine.CapsuleComponent'CollisionCylinder'"
+   ArrowComponent="/Script/Engine.ArrowComponent'Arrow'"
+   BasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+   ReplicatedBasedMovement=(BaseID=0,MovementBase=None,BoneName="",Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),bServerHasBaseComponent=False,bRelativeRotation=False,bServerHasVelocity=False)
+   AnimRootMotionTranslationScale=1.000000
+   BaseTranslationOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+   BaseRotationOffset=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+   ReplicatedServerLastTransformUpdateTimeStamp=0.000000
+   ReplayLastTransformUpdateTimeStamp=0.000000
+   ReplicatedMovementMode=0
+   ReplicatedGravityDirection=(X=0.000000,Y=0.000000,Z=0.000000)
+   bInBaseReplication=False
+   CrouchedEyeHeight=32.000000
+   bIsCrouched=False
+   bPressedJump=False
+   bSimGravityDisabled=False
+   JumpMaxHoldTime=0.000000
+   JumpMaxCount=1
+   JumpCurrentCount=0
+   JumpCurrentCountPreJump=0
+   OnReachedJumpApex=()
+   LandedDelegate=()
+   MovementModeChangedDelegate=()
+   OnCharacterMovementUpdated=()
+   RepRootMotion=(bIsActive=False,AnimMontage=None,Position=0.000000,Location=(X=0.000000,Y=0.000000,Z=0.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),MovementBase=None,MovementBaseBoneName="",bRelativePosition=False,bRelativeRotation=False,AuthoritativeRootMotion=(bHasAdditiveSources=False,bHasOverrideSources=False,bHasOverrideSourcesWithIgnoreZAccumulate=False,bIsAdditiveVelocityApplied=False,LastAccumulatedSettings=(Flags=0),LastPreAdditiveVelocity=(X=0.000000,Y=0.000000,Z=0.000000)),Acceleration=(X=0.000000,Y=0.000000,Z=0.000000),LinearVelocity=(X=0.000000,Y=0.000000,Z=0.000000))
+   bUseControllerRotationPitch=False
+   bUseControllerRotationYaw=True
+   bUseControllerRotationRoll=False
+   bCanAffectNavigationGeneration=False
+   BaseEyeHeight=64.000000
+   AutoPossessPlayer=Disabled
+   AutoPossessAI=PlacedInWorld
+   RemoteViewPitch=0
+   AIControllerClass="/Script/CoreUObject.Class'/Script/AIModule.AIController'"
+   PlayerState=None
+   Controller=None
+   ReceiveControllerChangedDelegate=()
+   ReceiveRestartedDelegate=()
+   OverrideInputComponentClass=None
+   PrimaryActorTick=(TickGroup=TG_PrePhysics,EndTickGroup=TG_PrePhysics,bTickEvenWhenPaused=False,bCanEverTick=True,bStartWithTickEnabled=False,bAllowTickOnDedicatedServer=True,TickInterval=0.000000)
+   bNetTemporary=False
+   bOnlyRelevantToOwner=False
+   bAlwaysRelevant=False
+   bReplicateMovement=True
+   bCallPreReplication=True
+   bCallPreReplicationForReplay=True
+   bHidden=False
+   bTearOff=False
+   bForceNetAddressable=False
+   bIsMainWorldOnly=False
+   bNetLoadOnClient=True
+   bNetUseOwnerRelevancy=False
+   bRelevantForNetworkReplays=True
+   bRelevantForLevelBounds=True
+   bReplayRewindable=False
+   bAllowTickBeforeBeginPlay=False
+   bAutoDestroyWhenFinished=False
+   bCanBeDamaged=True
+   bBlockInput=False
+   bCollideWhenPlacing=True
+   bFindCameraComponentWhenViewTarget=True
+   bGenerateOverlapEventsDuringLevelStreaming=True
+   bIgnoresOriginShifting=False
+   bEnableAutoLODGeneration=True
+   bIsEditorOnlyActor=False
+   bActorSeamlessTraveled=False
+   bReplicates=True
+   bCanBeInCluster=False
+   bAllowReceiveTickEventOnDedicatedServer=True
+   bReplicateUsingRegisteredSubObjectList=False
+   bActorEnableCollision=True
+   bAsyncPhysicsTickEnabled=False
+   UpdateOverlapsMethodDuringLevelStreaming=UseConfigDefault
+   DefaultUpdateOverlapsMethodDuringLevelStreaming=OnlyUpdateMovable
+   InitialLifeSpan=0.000000
+   CustomTimeDilation=1.000000
+   RayTracingGroupId=-1
+   RuntimeGrid=""
+   ReplicatedMovement=(LocationQuantizationLevel=RoundTwoDecimals,VelocityQuantizationLevel=RoundWholeNumber,RotationQuantizationLevel=ByteComponents)
+   Owner=None
+   NetDriverName="GameNetDriver"
+   Role=ROLE_Authority
+   NetDormancy=DORM_Awake
+   SpawnCollisionHandlingMethod=AdjustIfPossibleButDontSpawnIfColliding
+   AutoReceiveInput=Disabled
+   InputPriority=0
+   InputComponent=None
+   NetCullDistanceSquared=225000000.000000
+   NetUpdateFrequency=100.000000
+   MinNetUpdateFrequency=2.000000
+   NetPriority=3.000000
+   PhysicsReplicationMode=Default
+   Instigator=None
+   RootComponent="/Script/Engine.CapsuleComponent'CollisionCylinder'"
+   PivotOffset=(X=0.000000,Y=0.000000,Z=0.000000)
+   HLODLayer=None
+   ParentComponent=None
+   ContentBundleGuid=00000000000000000000000000000000
+   SpriteScale=1.000000
+   ActorLabel=""
+   FolderPath=""
+   FolderGuid=00000000000000000000000000000000
+   bHiddenEd=False
+   bLockLocation=False
+   bActorLabelEditable=True
+   bEditable=True
+   bListedInSceneOutliner=True
+   bOptimizeBPComponentData=False
+   bCanPlayFromHere=False
+   bIsSpatiallyLoaded=True
+   OnTakeAnyDamage=()
+   OnTakePointDamage=()
+   OnTakeRadialDamage=()
+   OnActorBeginOverlap=()
+   OnActorEndOverlap=()
+   OnBeginCursorOver=()
+   OnEndCursorOver=()
+   OnClicked=()
+   OnReleased=()
+   OnInputTouchBegin=()
+   OnInputTouchEnd=()
+   OnInputTouchEnter=()
+   OnInputTouchLeave=()
+   OnActorHit=()
+   OnDestroyed=()
+   OnEndPlay=()
+End Object

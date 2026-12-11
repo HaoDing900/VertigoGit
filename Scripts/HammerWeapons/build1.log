@@ -1,0 +1,109 @@
+﻿Using bundled DotNet SDK version: 6.0.302
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" VertigoEditor Win64 Development "-Project=G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" -WaitMutex
+Log file: C:\Users\Hao\AppData\Local\UnrealBuildTool\Log.txt
+Using 'git status' to determine working set for adaptive non-unity build (G:\Epic\Unreal projects\VertigoGit).
+Invalidating makefile for VertigoEditor (source file removed)
+Parsing headers for VertigoEditor
+  Running Internal UnrealHeaderTool "G:\Epic\Unreal projects\VertigoGit\Vertigo.uproject" "G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\VertigoEditor\Development\VertigoEditor.uhtmanifest" -WarningsAsErrors -installed
+Total of 12 written
+Reflection code generated for VertigoEditor in 3.8765737 seconds
+Building VertigoEditor...
+Using Visual Studio 2022 14.41.34120 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120) and Windows 10.0.16299.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Upgrade]
+[Upgrade] Using backward-compatible build settings. The latest version of UE sets the following values by default, which may require code changes:
+[Upgrade]     CppStandard = CppStandardVersion.Default        => Updates C++ Standard to C++20 (Previously: CppStandardVersion.Cpp17).
+[Upgrade]     WindowsPlatform.bStrictConformanceMode = true   => Updates MSVC strict conformance mode to true (Previously: false).
+[Upgrade] Suppress this message by setting 'DefaultBuildSettings = BuildSettingsVersion.V4;' in VertigoEditor.Target.cs, and explicitly overriding settings that differ from the new defaults.
+[Upgrade]
+[Adaptive Build] Excluded from Vertigo unity file: VTGLevelManagerBase.cpp, VTGPlayerAudioComponent.cpp, VTGSewerAudioPreview.cpp, VTGActionWindowNotify.cpp, VTGAttackDirector.cpp, VTGAttackPermissionService.cpp, VTGCombatComponent.cpp, VTGCombatPresentation.cpp, VTGCombatStatics.cpp, VTGComboTree.cpp, VTGEggCharge.cpp, VTGFistWindComponent.cpp, VTGHitboxDebug.cpp, VTGHitEffectNotify.cpp, VTGPerfectDodgePreview.cpp, VTGPosture.cpp, VTGStateCue.cpp, VTGStoryCombatLock.cpp, VTGSaveCoordinator.cpp, VTGActionHUD.cpp, VTGEnemyIdentityComponent.cpp
+[Adaptive Build] Excluded from VertigoEditor unity file: VTGAbilityWarnCommandlet.cpp, VTGActionHUDCommandlet.cpp, VTGAIKitHealthCommandlet.cpp, VTGBalanceCommandlet.cpp, VTGCombatAudioCommandlet.cpp, VTGCombatLabCommandlet.cpp, VTGCombatPolishTests.cpp, VTGCombatRegistryCommandlet.cpp, VTGCombatStage1Commandlet.cpp, VTGCombatStage2Commandlet.cpp, VTGCombatStage3Commandlet.cpp, VTGCombatStage4Commandlet.cpp, VTGCombatTuneCommandlet.cpp, VTGComboCommandlet.cpp, VTGComboTests.cpp, VTGEggChargeCommandlet.cpp, VTGEnemyAggroCommandlet.cpp, VTGEnemyMovesCommandlet.cpp, VTGHitReactCommandlet.cpp, VTGImpactLevelCommandlet.cpp, VTGLocoSpeedCommandlet.cpp, VTGPerfectDodgeCommandlet.cpp, VTGPostureCommandlet.cpp, VTGSaveDevMenu.cpp, VTGStoryCombatLockCommandlet.cpp, VTGWindEnhancementTests.cpp
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+------ Building 69 action(s) started ------
+[1/69] Compile [x64] VTGAttackDirector.cpp
+[2/69] Compile [x64] Module.Vertigo.12.cpp
+[3/69] Compile [x64] VTGCombatStatics.cpp
+[4/69] Compile [x64] Module.Vertigo.5.cpp
+[5/69] Compile [x64] VTGActionHUD.cpp
+[6/69] Compile [x64] VTGEnemyIdentityComponent.cpp
+[7/69] Compile [x64] VTGStoryCombatLock.cpp
+[8/69] Compile [x64] VTGCombatPresentation.cpp
+[9/69] Compile [x64] Module.Vertigo.2.cpp
+[10/69] Compile [x64] VTGEggCharge.cpp
+[11/69] Compile [x64] VTGPerfectDodgePreview.cpp
+[12/69] Compile [x64] VTGCombatComponent.cpp
+[13/69] Compile [x64] Module.Vertigo.8.cpp
+[14/69] Compile [x64] VTGComboTree.cpp
+[15/69] Compile [x64] VTGHitboxDebug.cpp
+[16/69] Compile [x64] VTGHitEffectNotify.cpp
+[17/69] Compile [x64] Module.Vertigo.4.cpp
+[18/69] Compile [x64] Module.Vertigo.10.cpp
+[19/69] Compile [x64] Module.Vertigo.6.cpp
+[20/69] Compile [x64] Module.Vertigo.1.cpp
+[21/69] Compile [x64] Module.Vertigo.3.cpp
+[22/69] Compile [x64] VTGPosture.cpp
+[23/69] Compile [x64] VTGSaveCoordinator.cpp
+[24/69] Compile [x64] VTGLevelManagerBase.cpp
+[25/69] Compile [x64] Module.Vertigo.11.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGLanguageSettingsPage.cpp(110): warning C4996: 'UComboBoxString::Font': Direct access to Font is deprecated. Please use the getter. Note that this property is only set at construction and is not modifiable at runtime. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGMapLocationNode.cpp(71): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGSettingsPage.cpp(96): warning C4996: 'UComboBoxString::Font': Direct access to Font is deprecated. Please use the getter. Note that this property is only set at construction and is not modifiable at runtime. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGSettingsPage.cpp(128): warning C4996: 'UComboBoxString::Font': Direct access to Font is deprecated. Please use the getter. Note that this property is only set at construction and is not modifiable at runtime. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(36): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\Vertigo\Private\UI\VTGTerminalSavePage.cpp(82): warning C4996: 'UButton::IsFocusable': Direct access to IsFocusable is deprecated. Please use the getter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[26/69] Compile [x64] Module.Vertigo.7.cpp
+[27/69] Compile [x64] VTGBalanceCommandlet.cpp
+[28/69] Compile [x64] VTGFistWindComponent.cpp
+[29/69] Compile [x64] VTGImpactLevelCommandlet.cpp
+[30/69] Compile [x64] VTGActionHUDCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGActionHUDCommandlet.cpp(113): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[31/69] Compile [x64] VTGEggChargeCommandlet.cpp
+[32/69] Compile [x64] VTGWindEnhancementTests.cpp
+[33/69] Compile [x64] VTGPerfectDodgeCommandlet.cpp
+[34/69] Compile [x64] VertigoEditor.init.gen.cpp
+[35/69] Compile [x64] VTGComboCommandlet.cpp
+[36/69] Compile [x64] VTGSewerAttackBalanceCommandlet.cpp
+[37/69] Compile [x64] VTGSewerFollowupCommandlet.cpp
+[38/69] Compile [x64] VTGStoryCombatLockCommandlet.cpp
+[39/69] Compile [x64] Module.Vertigo.9.cpp
+[40/69] Link [x64] UnrealEditor-Vertigo.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.exp
+[41/69] Compile [x64] VTGCombatLabCommandlet.cpp
+[42/69] Link [x64] UnrealEditor-Vertigo.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\Vertigo\UnrealEditor-Vertigo.sup.exp
+[43/69] Compile [x64] VTGCombatSewerPolishTests.cpp
+[44/69] Compile [x64] VTGHitReactCommandlet.cpp
+[45/69] Compile [x64] VTGBlackMarketFollowupCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGBlackMarketFollowupCommandlet.cpp(216): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGStreetFlowFix.inl(84): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGStreetCombatPresentation.inl(74): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[46/69] Compile [x64] VTGCombatPolishTests.cpp
+[47/69] Compile [x64] VTGSewerLiveInputTest.cpp
+[48/69] Compile [x64] VTGComboTests.cpp
+[49/69] Compile [x64] VTGSewerAcidPolishCommandlet.cpp
+[50/69] Compile [x64] VTGSewerGasLifetimeCommandlet.cpp
+[51/69] Compile [x64] VTGSewerBossSyncCommandlet.cpp
+[52/69] Compile [x64] VTGCombatPolishPreview.cpp
+[53/69] Compile [x64] VTGCombatStage2Commandlet.cpp
+[54/69] Compile [x64] VTGFistWindCommandlet.cpp
+[55/69] Compile [x64] VTGFistWindTests.cpp
+[56/69] Compile [x64] VTGSewerCombatFeelCommandlet.cpp
+[57/69] Compile [x64] VTGCombatStage1Commandlet.cpp
+[58/69] Compile [x64] VTGHUDUnificationCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGHUDUnificationCommandlet.cpp(106): warning C4996: 'UGameInstance::AddLocalPlayer': This version of AddLocalPlayer has been deprecated, pleasse use the version that takes a FPlatformUserId instead. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[59/69] Compile [x64] VTGCombatStage4Commandlet.cpp
+[60/69] Compile [x64] VTGCombatRegistryCommandlet.cpp
+[61/69] Compile [x64] VTGCombatStage3Commandlet.cpp
+[62/69] Compile [x64] VTGCombatAudioCommandlet.cpp
+[63/69] Compile [x64] VTGAlleyRepairCommandlet.cpp
+G:\Epic\Unreal projects\VertigoGit\Source\VertigoEditor\Private\VTGLeashedDiag.inl(295): warning C4996: 'UOverlaySlot::HorizontalAlignment': Direct access to HorizontalAlignment is deprecated. Please use the getter or setter. Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[64/69] Compile [x64] VTGCombatPolishCommandlet.cpp
+[65/69] Compile [x64] VTGSewerBossRefinementCommandlet.cpp
+[66/69] Compile [x64] VTGPostureCommandlet.cpp
+[67/69] Link [x64] UnrealEditor-VertigoEditor.lib
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.exp
+[68/69] Link [x64] UnrealEditor-VertigoEditor.dll
+  ���ڴ����� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.lib �Ͷ��� G:\Epic\Unreal projects\VertigoGit\Intermediate\Build\Win64\x64\UnrealEditor\Development\VertigoEditor\UnrealEditor-VertigoEditor.sup.exp
+[69/69] WriteMetadata VertigoEditor.target
+Total time in Parallel executor: 34.68 seconds
+Total execution time: 44.68 seconds

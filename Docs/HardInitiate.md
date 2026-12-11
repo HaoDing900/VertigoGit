@@ -257,6 +257,33 @@ Hard Initiate：bHallBoxRemoved? → Destroy Actor (No Save)(箱子)
 - 游戏里看不见、没有碰撞
 - 同一个 sub-stage 摆了两个开着的 → 体检报红
 
+### 一次性 trigger 读档后别再响：`Gone In Sub-Stages`
+
+Smart 系列 actor（`BPA_0SmartTrigger`、`BPA_SmartProp`、`BPA_StageBlockingVolume`、`BP_0CameraLockPoint`、
+`BP_0ISXInteractiveCollision`，以及它们的子蓝图）在 Details 的 **Sub-Stage** 栏里有一个列表 `Gone In Sub-Stages`。
+
+**为什么要它：** 这些 actor 触发后不会删掉自己，`Do Once` 只是把它锁住，而锁住的状态不进存档。
+所以读档后**每个 trigger 都会重新醒过来**：
+
+| 读档回到 | 不填列表 | 填了列表 |
+|---|---|---|
+| trigger 所在的那一段 | 醒着，可以重走一遍 ✅ | 同左（这一段不要写进列表） |
+| 后面的段 | 醒着，玩家走回去一踩，**事件重播** ❌ | 写在列表里的段：它自己消失 ✅ |
+
+**怎么填：** 写**它被用掉之后**的那些 sub-stage 名字。比如 Hall 里的开场 trigger：
+
+```
+Gone In Sub-Stages: L3.AfterHall, L3.Boss
+```
+
+- 消失走的是 `Destroy Actor (No Save)`，不进存档
+- 正常进图不会触发；读档、战斗检查点复活、工具栏选 Sub 都会
+- 在 Hard Initiate 之前处理，Hard Initiate 里看到的已经是删完的样子
+- 名字打错或改过名 → 体检报灰色
+
+另外，这 5 个父蓝图里的 `Destroy if Not on Stage`（不在这个 stage 就删掉自己）也改用 `Destroy Actor (No Save)` 了，
+函数名没变。不在这个 stage 只是这次用不上，不该进存档。
+
 ### 工具栏：从哪个 stage / sub-stage 开始 Play
 
 Play 按钮旁边两个下拉：
@@ -282,7 +309,7 @@ Play 按钮旁边两个下拉：
 |---|---|---|
 | 红（必须修） | 一定错 | sub-stage 的 Switch 没接 Default；Hard Initiate 里读 stage 的 Switch 没接 Default；检查点名字重复或为空（`Story Checkpoint` 和 `Save Flag Checkpoint` 一起算）；同一个 sub-stage 有两个开着的出生点 |
 | 黄（多半要修） | 偶尔是故意的 | `Do Once` / `DoN` / `Gate` / `MultiGate` / `FlipFlop` |
-| 灰（去看一眼） | 工具猜的，可能误报 | 事件里用普通 `Destroy Actor` 删东西（是不是该换成 No Save？）；事件里 `Destroy Actor (No Save)` 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到 |
+| 灰（去看一眼） | 工具猜的，可能误报 | 事件里用普通 `Destroy Actor` 删东西（是不是该换成 No Save？）；事件里 `Destroy Actor (No Save)` 了但 Hard Initiate 里没再删；事件里改了显隐 / collision / 材质 / 灯 / 位置，Hard Initiate 里没有同一个目标的同一个调用；sub-stage 没有出生点；出生点没选名字或选的名字找不到；`Gone In Sub-Stages` 里的名字找不到 |
 
 - **只有红的会打扰你**：自动弹出 Message Log，屏幕上出一行红字。黄和灰只在 Message Log 里
 - **消音**：看过一条、确认没问题，就在那个节点上右键加注释，写 `VTG:OK`（大小写都行），以后不再报
@@ -298,11 +325,12 @@ BPLM 里事件多了分不清主次：在 Custom Event 上右键 → **Event Tie
 
 | 档 | 样子 |
 |---|---|
-| 大 | 金色标题 + 右上角大金点 |
-| 中 | 右上角银点 |
+| 大 | 标题变成更亮的粉红 + 右上角粉色大点 |
+| 中 | 右上角浅灰小点 |
 | 小（默认） | 不变 |
 
 只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。
+点像注释气泡一样不跟着图缩小：拉远时在屏幕上大小基本不变，拉得很远时稍微变大一点（最多 1.1 倍），方便远看找事件。
 
 ### 怎么确认它在工作
 
@@ -326,6 +354,7 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 覆盖：默认是 None、没有协调器也照样记下、空名字被拒且不擦掉已有值、进得了进度快照、
 读档后在 hard initiate 跑之前就位、老存档读出 None。
 出生点：读档到 sub-stage 时 Sa 和镜头朝向到位；正常进图、战斗检查点、没有出生点、出生点关掉时都不动她
+`Gone In Sub-Stages`：列了读档所在段的 actor 消失且不进存档，只列了后面段的、空列表的、正常进图时都不动
 （打印 `SUB-STAGE START PASS`）。
 工具栏的下拉和事件分档是编辑器界面，没有无头回归，要在编辑器里点一下看。
 
@@ -345,6 +374,7 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 | `-run=VTGLevelHealth` | 关卡体检，扫 `In_Level` 下所有 BPLM（只看蓝图，不知道 actor 有没有 tag） |
 | `-run=VTGLevelHealth -Map=<地图路径>` | 体检某张图里摆着的 BPLM，actor 引用会解析到实际的 actor；另外打印 `STAGE TREE`（工具栏下拉会列出的东西）和出生点检查 |
 | `-run=VTGLevelHealth -SelfTest` | 体检的回归，打印 `LEVEL HEALTH TESTS PASSED` 和 `SUB-STAGE START TESTS PASSED` |
+| `-run=VTGSubStageScope` | 检查 5 个 Smart 父蓝图还带着 `Gone In Sub-Stages`、stage 过滤用的是 No Save。运行时按名字找这个列表，改名会静默失效，所以改这几个蓝图后跑一下。`-Apply` = 补上（要先关编辑器） |
 | `-run=VTGAlleyRepair -SaveGateOnly` | 存档门禁 + 销毁记录回归（含 `Destroy Actor (No Save)`） |
 
 `-Only=<名字片段>` 可以只跑一个，`-Root=<Content 下的目录>` 换扫描目录。

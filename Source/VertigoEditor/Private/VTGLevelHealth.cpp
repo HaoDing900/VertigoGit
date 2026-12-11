@@ -343,6 +343,17 @@ TArray<FIssue> CheckStarts(const UWorld* World)
                 TEXT("出生点 %s 选的 sub-stage \"%s\" 在 Hard Initiate 的 sub-stage switch 里找不到（改名了？）。"),
                 *Pair.Value[0]->GetActorNameOrLabel(), *Pair.Key.ToString()));
     }
+    // Gone In Sub-Stages on the smart actors: a misspelt or renamed name silently never matches.
+    ForEachActor(World, [&](AActor* Actor) {
+        const auto* Array = FindFProperty<FArrayProperty>(Actor->GetClass(), AVTGSubStageStart::GoneInSubStagesProperty);
+        if (!Array || !Array->Inner->IsA<FNameProperty>()) return;
+        FScriptArrayHelper Names(Array, Array->ContainerPtrToValuePtr<void>(Actor));
+        for (int32 i = 0; i < Names.Num(); ++i)
+            if (const FName Name = *reinterpret_cast<const FName*>(Names.GetRawPtr(i)); !Known.Contains(Name))
+                Add(ESeverity::Look, Actor, FString::Printf(
+                    TEXT("%s 的 Gone In Sub-Stages 里写了 \"%s\"，Hard Initiate 的 sub-stage switch 里没有这个名字（打错字？改过名？），它永远不会生效。"),
+                    *Actor->GetActorNameOrLabel(), *Name.ToString()));
+    });
     for (FName Name : Known)
         if (!Starts.Contains(Name))
             Add(ESeverity::Look, nullptr, FString::Printf(

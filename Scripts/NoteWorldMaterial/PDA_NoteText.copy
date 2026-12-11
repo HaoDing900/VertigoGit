@@ -1,0 +1,40 @@
+Begin Object Class=/Script/Engine.Blueprint Name="PDA_NoteText" ExportPath="/Script/Engine.Blueprint'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText'"
+   Begin Object Class=/Script/Engine.EdGraph Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:EventGraph'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfo Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Class=/Script/Engine.EdGraph Name="ExecuteUbergraph_PDA_NoteText" ExportPath="/Script/Engine.EdGraph'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:ExecuteUbergraph_PDA_NoteText'"
+   End Object
+   Begin Object Name="EventGraph" ExportPath="/Script/Engine.EdGraph'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:EventGraph'"
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      bAllowDeletion=False
+      GraphGuid=36BED56D411FFF62120EF3809517008E
+   End Object
+   Begin Object Name="SceneThumbnailInfo_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfo'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:SceneThumbnailInfo_0'"
+   End Object
+   Begin Object Name="ExecuteUbergraph_PDA_NoteText" ExportPath="/Script/Engine.EdGraph'/InventorySystemX/Modules/Notes/DataAssets/PDA_NoteText.PDA_NoteText:ExecuteUbergraph_PDA_NoteText'"
+      Schema="/Script/CoreUObject.Class'/Script/BlueprintGraph.EdGraphSchema_K2'"
+      GraphGuid=38906E4444EF97BE385AE7848E69684B
+   End Object
+   ParentClass="/Script/CoreUObject.Class'/Script/Engine.PrimaryDataAsset'"
+   BlueprintSystemVersion=2
+   UbergraphPages(0)="/Script/Engine.EdGraph'EventGraph'"
+   NewVariables(0)=(VarName="Tab",VarGuid=5D336AD842D683AE74435AAD267BF20F,VarType=(PinCategory="byte",PinSubCategoryObject="/Script/Engine.UserDefinedEnum'/InventorySystemX/Modules/Notes/Enums/E_NotesTabs.E_NotesTabs'"),FriendlyName="Tab",Category=NSLOCTEXT("", "2292065F487225D45BD2099E83902644", "Document"),PropertyFlags=65541)
+   NewVariables(1)=(VarName="Name",VarGuid=52A7B22543E64584E06F71809938226F,VarType=(PinCategory="text"),FriendlyName="Name",Category=NSLOCTEXT("", "CDE377544E3FFB7F4DFC47B76910F628", "Document"),PropertyFlags=65541)
+   NewVariables(2)=(VarName="Pages",VarGuid=B43C783D4400836B0A91B1ABF6A87B05,VarType=(PinCategory="text",ContainerType=Array),FriendlyName="Pages",Category=NSLOCTEXT("", "BA0351D543110A70C053DA9AAB80A631", "Pages"),PropertyFlags=65541,MetaDataArray=((DataKey="MultiLine",DataValue="true"),(DataKey="tooltip")))
+   NewVariables(3)=(VarName="BackgroundStaticMesh",VarGuid=49E4515F43FC0126086B018A4C3FE19F,VarType=(PinCategory="softobject",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.StaticMesh'"),FriendlyName="Background Static Mesh",Category=NSLOCTEXT("", "A669FB5441B8ACFAF401C0B274471386", "Background"),PropertyFlags=65541)
+   NewVariables(4)=(VarName="Rotation",VarGuid=178AE22F48367269C9C6079912C8ACEE,VarType=(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Rotator'"),FriendlyName="Rotation",Category=NSLOCTEXT("", "AB6F31D748D6535C01C754B6464F506E", "Background"),PropertyFlags=65541)
+   NewVariables(5)=(VarName="Scale",VarGuid=5D6E152841EE43924676FCA9EF65F2CC,VarType=(PinCategory="real",PinSubCategory="double"),FriendlyName="Scale",Category=NSLOCTEXT("", "D0C120834DAD8499027D659B933B3887", "Background"),PropertyFlags=65541)
+   NewVariables(6)=(VarName="Position",VarGuid=36B900A649F0DBD0141AA79830A8F8BC,VarType=(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.ScriptStruct'/Script/CoreUObject.Vector2D'"),FriendlyName="Position",Category=NSLOCTEXT("", "33B5EEBE4CE9065AA4E1C3985402B4BF", "Background"),PropertyFlags=65541)
+   NewVariables(7)=(VarName="BackgroundOptions",VarGuid=6F3BF3684349663F8E3C90AB6C64FC7E,VarType=(PinCategory="byte",PinSubCategoryObject="/Script/Engine.UserDefinedEnum'/InventorySystemX/Modules/Notes/Enums/E_NotesBackgroundOptions.E_NotesBackgroundOptions'"),FriendlyName="Background Options",Category=NSLOCTEXT("", "E2C39A64459A651CC65533AE468B0797", "Background"),PropertyFlags=65541)
+   NewVariables(8)=(VarName="WorldStaticMesh",VarGuid=B0DDC202495618BAB3FD198C3450ED4D,VarType=(PinCategory="softobject",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.StaticMesh'"),FriendlyName="World Static Mesh",Category=NSLOCTEXT("", "5AB0BC42428B6E3C7F0FEBB2FCDBBBE6", "Document"),PropertyFlags=65541)
+   NewVariables(9)=(VarName="WorldStaticMaterial",VarGuid=92E5D29246D5FBA69918CABF3D5A7B13,VarType=(PinCategory="object",PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.MaterialInterface'"),FriendlyName="World Static Material",Category=NSLOCTEXT("", "162AA4204DF8AED3F851C380230AE7FD", "Document"),PropertyFlags=5,MetaDataArray=((DataKey="ToolTip",DataValue="Optional material override for World Static Mesh slot 0. None uses the mesh default material. Does not affect the reading background.")))
+   CategorySorting(0)="Pages"
+   CategorySorting(1)="Document"
+   CategorySorting(2)="Background"
+   CategorySorting(3)="Default"
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfo'SceneThumbnailInfo_0'"
+   GeneratedClass="/Script/Engine.BlueprintGeneratedClass'PDA_NoteText_C'"
+   bLegacyNeedToPurgeSkelRefs=False
+   BlueprintGuid=89918BBC43D075AD00D7DFA645F37101
+End Object

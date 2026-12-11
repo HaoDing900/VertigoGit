@@ -1,0 +1,63 @@
+Begin Object Class=/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C Name="BPLS_L2StreetBarFight_C_1" ExportPath="/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1'"
+   Begin Object Class=/Script/Vertigo.VTGLevelEntrySequenceComponent Name="LevelEntrySequence" Archetype="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C:LevelEntrySequence_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.LevelEntrySequence'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGL2FightStateComponent Name="L2FightState" Archetype="/Script/Vertigo.VTGL2FightStateComponent'/Game/LevelNSequence/In_Level/L2BarStreet/BPLM_L2StreetBarFight.BPLM_L2StreetBarFight_C:L2FightState_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGL2FightStateComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.L2FightState'"
+   End Object
+   Begin Object Class=/Script/Vertigo.VTGLevelEntrySequenceComponent Name="VTGLevelEntrySequence" Archetype="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/LevelNSequence/BPLM.BPLM_C:VTGLevelEntrySequence_GEN_VARIABLE'" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.VTGLevelEntrySequence'"
+   End Object
+   Begin Object Class=/Script/Engine.BillboardComponent Name="Billboard" Archetype="/Script/Engine.BillboardComponent'/Game/LevelNSequence/BPLM.BPLM_C:Billboard_GEN_VARIABLE'" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.Billboard'"
+   End Object
+   Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/LevelNSequence/BPLM.BPLM_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.DefaultSceneRoot'"
+   End Object
+   Begin Object Name="LevelEntrySequence" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.LevelEntrySequence'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="L2FightState" ExportPath="/Script/Vertigo.VTGL2FightStateComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.L2FightState'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="VTGLevelEntrySequence" ExportPath="/Script/Vertigo.VTGLevelEntrySequenceComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.VTGLevelEntrySequence'"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="Billboard" ExportPath="/Script/Engine.BillboardComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.Billboard'"
+      AttachParent="DefaultSceneRoot"
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/ThirdPerson/Maps/Street/L2_StreetOutsideBar.L2_StreetOutsideBar:PersistentLevel.BPLS_L2StreetBarFight_C_1.DefaultSceneRoot'"
+      RelativeLocation=(X=-205.339341,Y=2215.332590,Z=187.771117)
+      UCSSerializationIndex=0
+      bNetAddressable=True
+      CreationMethod=SimpleConstructionScript
+   End Object
+   LevelEntrySequence="LevelEntrySequence"
+   L2FightState="L2FightState"
+   L2_SequenceA_InLevel_0="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_PreDrunkFight.LS_L2BarStreet_PreDrunkFight'"
+   L2_SequenceL2_B_InBackground_0="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_ElectronShopRobbery.LS_L2BarStreet_ElectronShopRobbery'"
+   L2_NPCBarFighter="/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_NPC_BarFighter.BP_NPC_BarFighter_C'L2_StreetOutsideBar:PersistentLevel.BP_NPC_BarFighter_C_1'"
+   L2_EnmBarFighter="/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter.BP_Enm_BarFighter_C'L2_StreetOutsideBar:PersistentLevel.BP_Enm_BarFighter_C_12'"
+   L2_FemaleClient="/Game/Characters/NPC/FemaleClient/BP_FemaleClient_StillNPC.BP_FemaleClient_StillNPC_C'L2_StreetOutsideBar:PersistentLevel.BP_FemaleClient_StillNPC_C_1'"
+   L2_EntrySequence="/Script/LevelSequence.LevelSequence'/Game/LevelNSequence/In_Level/L2BarStreet/LS_L2BarStreet_IntroScene/LS_L2BarStreet_IntroScene.LS_L2BarStreet_IntroScene'"
+   L2_EntryLSEndForceLook="/Game/EnvArt/ModernCity/Blueprints/BP_B3_d.BP_B3_d_C'L2_StreetOutsideBar:PersistentLevel.BP_B3_d_C_1'"
+   NPR Light="/Game/Characters/VTGCharacterShader/Custom_Light_Assistance/BP_NPRShade_DirectLight.BP_NPRShade_DirectLight_C'L2_StreetOutsideBar:PersistentLevel.PhotoBooth_DirectLight_C_6'"
+   FightAreaCollision="/Game/Blueprints/Actors/FightingAreaCollision/BP_FightingAreaCollision_BarHologram.BP_FightingAreaCollision_BarHologram_C'L2_StreetOutsideBar:PersistentLevel.BP_FightingAreaCollision_BarHologram_C_0'"
+   VTGLevelEntrySequence="VTGLevelEntrySequence"
+   Billboard="Billboard"
+   DefaultSceneRoot="DefaultSceneRoot"
+   Player Pawn="/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C'L2_StreetOutsideBar:PersistentLevel.BP_Player_Sa_C_1'"
+   bOverrideStageForTesting=True
+   TestStage="Stage_BarStreet_L2"
+   RootComponent="DefaultSceneRoot"
+   ActorLabel="BPLS_L2StreetBarFight"
+   BlueprintCreatedComponents(0)="DefaultSceneRoot"
+   BlueprintCreatedComponents(1)="Billboard"
+   BlueprintCreatedComponents(2)="VTGLevelEntrySequence"
+   BlueprintCreatedComponents(3)="L2FightState"
+   BlueprintCreatedComponents(4)="LevelEntrySequence"
+End Object
