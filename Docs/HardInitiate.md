@@ -332,6 +332,38 @@ BPLM 里事件多了分不清主次：在 Custom Event 上右键 → **Event Tie
 只改图里的样子，不影响蓝图做什么。记在节点自己身上，复制粘贴、撤销都跟着走。
 点像注释气泡一样不跟着图缩小：拉远时在屏幕上大小基本不变，拉得很远时稍微变大一点（最多 1.1 倍），方便远看找事件。
 
+### 注释框颜色预设
+
+按 C 做出来的框：右键框 → **Comment Color Preset（颜色预设）** → 选一个。选中多个框时一起改，能撤销。
+所有蓝图（和其他用注释框的图）都能用。
+
+预设是全组共用的：**Project Settings → Editor → VTG Comment Colors**（菜单最下面「改预设…」直接跳过去），
+存在 `Config/DefaultEditor.ini`。可以改名、改色、加减条数。
+颜色点开就是取色器。右键菜单里每条后面写着它的 Hex sRGB（菜单里画不出色块）。
+默认四个：
+
+| # | Hex sRGB | 意思 |
+|---|---|---|
+| 1 | `FFE100` 黄 | Stage / Hard Initiate（进图布置） |
+| 2 | `3FCF5A` 绿 | Sub-stage 存档点 |
+| 3 | `3A8DFF` 蓝 | 对话 / 剧情演出 |
+| 4 | `FF3B30` 红 | 临时 / 待修 / 调试 |
+
+改预设不会回头改已经上过色的框（框里存的是颜色本身，不是"第几号"）。
+
+### 新建 BPLM：复制 `BPLM_Child`
+
+`/Game/LevelNSequence/BPLM_Child` 是现成的模板，形状和上面的规矩一致，体检零报警：
+
+1. 复制 → 改名（比如 `BPLM_L6Xxx`）
+2. Hard Initiate 里的 Switch：`Stage_A` / `Stage_B` 改成真的 stage 名（右键 Switch → Add pin 加更多）
+3. 布置写在 `Init_Stage_A` / `Init_Stage_B` 后面；用不到 sub-stage 就把 `StageA.Sub1` 那个 pin 删掉
+4. 拖进关卡
+
+里面有：① `On Stage Begin → Set CurrentStage`，② Hard Initiate 的 stage switch（嵌 sub-stage switch，Default 都接了），
+③ 每个 stage 的布置事件，④ `Reach_StageA_Sub1 → Story Checkpoint`，⑤ Smart Trigger 发来名字的 switch。
+框的颜色来自上面的预设。模板坏了可以重建：`-run=VTGBPLMTemplate -Force`（只写 `BPLM_Child`）。
+
 ### 怎么确认它在工作
 
 日志过滤 `VTG LEVEL`，两行里都有 `subStage=`：
@@ -375,6 +407,7 @@ false 只是说这次没安排自动存档（名字空、同一个 beat、读档
 | `-run=VTGLevelHealth -Map=<地图路径>` | 体检某张图里摆着的 BPLM，actor 引用会解析到实际的 actor；另外打印 `STAGE TREE`（工具栏下拉会列出的东西）和出生点检查 |
 | `-run=VTGLevelHealth -SelfTest` | 体检的回归，打印 `LEVEL HEALTH TESTS PASSED` 和 `SUB-STAGE START TESTS PASSED` |
 | `-run=VTGSubStageScope` | 检查 5 个 Smart 父蓝图还带着 `Gone In Sub-Stages`、stage 过滤用的是 No Save。运行时按名字找这个列表，改名会静默失效，所以改这几个蓝图后跑一下。`-Apply` = 补上（要先关编辑器） |
+| `-run=VTGBPLMTemplate` | 把 `BPLM_Child` 搭成模板。已经有 HardInitiate 就拒绝；`-Force` 清掉重搭。只读参考 `BPLM_BlackMarket` 的 Smart Trigger 事件，不写它。备份在 `Scripts/BPLMTemplate/Backup/` |
 | `-run=VTGAlleyRepair -SaveGateOnly` | 存档门禁 + 销毁记录回归（含 `Destroy Actor (No Save)`） |
 
 `-Only=<名字片段>` 可以只跑一个，`-Root=<Content 下的目录>` 换扫描目录。
@@ -425,6 +458,11 @@ L4 的 `BPLM_AdultStore` 和 `BPLM_L4BlackMarket` 是**重定向器**（2 KB 左
   有没有被跳过、事件名；触发时报有没有真的调到。
 
 ### 关于 stage（容易踩）
+
+**怎么设 stage：在上一张图里用 `Open Level with Stage(地图名, Stage名)` 换图。** 只有这一个入口。
+（底层是 GameInstance 的 `Set Current Stage`，再 Open Level；但直接用 `Open Level with Stage` 就行。）
+进图后 BPLM 在 `On Stage Begin` 里 `Set CurrentStage` 存一份，Hard Initiate 读这一份。
+同一张图里"走到下一段"不换 stage，用 sub-stage（`Story Checkpoint`）。
 
 | 进图方式 | `GI->CurrentStage` |
 |---|---|

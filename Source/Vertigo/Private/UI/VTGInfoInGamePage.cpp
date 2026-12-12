@@ -4,6 +4,8 @@
 #include "CommonInputBaseTypes.h"
 #include "CommonInputSubsystem.h"
 #include "Components/Button.h"
+#include "Components/CanvasPanel.h"
+#include "Components/CanvasPanelSlot.h"
 #include "Components/HorizontalBox.h"
 #include "Components/HorizontalBoxSlot.h"
 #include "Components/Image.h"
@@ -13,6 +15,7 @@
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
 #include "Engine/Font.h"
+#include "Engine/Texture2D.h"
 #include "Engine/GameInstance.h"
 #include "Engine/LocalPlayer.h"
 #include "EnhancedInputSubsystems.h"
@@ -33,6 +36,8 @@ const FLinearColor Ink(.90f, .95f, .95f, 1.f);
 const FLinearColor Accent(.55f, .73f, .76f, 1.f);
 /** WBP_Action's hint metrics: a 45x45 glyph and an 18pt Medium label. */
 constexpr float KeyIconSize = 45.f;
+/** The largest text on any info page (the title). */
+constexpr int32 MaxFontSize = 30;
 constexpr int32 HintFontSize = 18;
 
 bool FindPage(FName PageId, FVTGInfoPageRow& OutRow)
@@ -209,6 +214,23 @@ void UVTGInfoInGamePage::Refresh()
 	Fill(TEXT("TutorialName"), Page.Title, /*bHideWhenEmpty=*/true);
 	Fill(TEXT("TextBlock_115"), Page.Body, /*bHideWhenEmpty=*/true);
 	Fill(TEXT("TextBlock_135"), Page.DismissLabel, /*bHideWhenEmpty=*/false);
+	ApplyPicture(Page);
+	// No text on an info page above MaxFontSize, whatever the widget asset says (its title was 40-odd).
+	if (WidgetTree)
+	{
+		WidgetTree->ForEachWidget([](UWidget* Widget)
+		{
+			if (auto* Text = Cast<UTextBlock>(Widget))
+			{
+				FSlateFontInfo Font = Text->GetFont();
+				if (Font.Size > VTGInfoPage::MaxFontSize)
+				{
+					Font.Size = VTGInfoPage::MaxFontSize;
+					Text->SetFont(Font);
+				}
+			}
+		});
+	}
 	if (!bFound)
 	{
 		// The frame and the close button stay up: a missing row must not trap the player behind a
@@ -216,6 +238,47 @@ void UVTGInfoInGamePage::Refresh()
 		UE_LOG(LogTemp, Warning, TEXT("[VTGInfoPage] %s showing unknown page \"%s\"."), *GetName(), *InfoPageId.ToString());
 	}
 	BuildLines();
+}
+
+void UVTGInfoInGamePage::ApplyPicture(const FVTGInfoPageRow& Page)
+{
+	// The text column (body + key lines) is VerticalBox_25: 740 wide at x100, y272, 330 tall. With a picture
+	// it gives up its right side; the picture stands in that space, top-aligned with the body.
+	constexpr float ColumnLeft = 100.f, ColumnTop = 272.f, ColumnWidth = 740.f, ColumnHeight = 330.f, Gap = 40.f;
+	auto* Column = Cast<UCanvasPanelSlot>(GetWidgetFromName(TEXT("VerticalBox_25")) ? GetWidgetFromName(TEXT("VerticalBox_25"))->Slot : nullptr);
+	auto* Panel = Cast<UCanvasPanel>(GetWidgetFromName(TEXT("InfoPanel")));
+	UTexture2D* Texture = Page.Picture.LoadSynchronous();
+	auto* Picture = Cast<UImage>(GetWidgetFromName(TEXT("InfoPicture")));
+	if (!Texture || !Column || !Panel || !WidgetTree)
+	{
+		if (Column)
+		{
+			Column->SetSize(FVector2D(ColumnWidth, ColumnHeight));
+		}
+		if (Picture)
+		{
+			Picture->SetVisibility(ESlateVisibility::Collapsed);
+		}
+		return;
+	}
+	if (!Picture)
+	{
+		Picture = WidgetTree->ConstructWidget<UImage>(UImage::StaticClass(), TEXT("InfoPicture"));
+		Panel->AddChildToCanvas(Picture);
+	}
+	const float Width = FMath::Clamp(Page.PictureWidth, 80.f, 460.f);
+	const float Aspect = Texture->GetSizeX() > 0 ? float(Texture->GetSizeY()) / Texture->GetSizeX() : 1.f;
+	const FVector2D Size = Width * Aspect > ColumnHeight ? FVector2D(ColumnHeight / Aspect, ColumnHeight) : FVector2D(Width, Width * Aspect);
+	Picture->SetBrushFromTexture(Texture, /*bMatchSize=*/false);
+	Picture->SetDesiredSizeOverride(Size);
+	Picture->SetVisibility(ESlateVisibility::HitTestInvisible);
+	if (auto* PictureSlot = Cast<UCanvasPanelSlot>(Picture->Slot))
+	{
+		PictureSlot->SetAnchors(FAnchors(0.f, 0.f));
+		PictureSlot->SetPosition(FVector2D(ColumnLeft + ColumnWidth - Size.X, ColumnTop));
+		PictureSlot->SetSize(Size);
+	}
+	Column->SetSize(FVector2D(ColumnWidth - Size.X - Gap, ColumnHeight));
 }
 
 void UVTGInfoInGamePage::BuildLines()
@@ -241,7 +304,8 @@ void UVTGInfoInGamePage::BuildLines()
 		// as a picture or as text.
 		auto* KeySize = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(),
 			*FString::Printf(TEXT("InfoHintKeyBox_%d"), Index));
-		KeySize->SetWidthOverride(VTGInfoPage::KeyIconSize);
+		// At least one glyph wide so labels line up; a wide key (Space) takes what it needs instead of being squeezed.
+		KeySize->SetMinDesiredWidth(VTGInfoPage::KeyIconSize);
 		KeySize->SetHeightOverride(VTGInfoPage::KeyIconSize);
 		auto* KeyStack = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass(),
 			*FString::Printf(TEXT("InfoHintKeyStack_%d"), Index));
@@ -253,9 +317,18 @@ void UVTGInfoInGamePage::BuildLines()
 		KeyText->SetColorAndOpacity(FSlateColor(VTGInfoPage::Accent));
 		KeyText->SetJustification(ETextJustify::Center);
 		ApplyKeyPrompt(Icon, KeyText, Line);
+		// The glyph at its own proportions, KeyIconSize tall. Filling the box used to stretch it to a square,
+		// which flattened the mouse.
+		FSlateBrush Glyph = Icon->GetBrush();
+		if (Glyph.ImageSize.Y > 0.f)
+		{
+			Glyph.ImageSize *= VTGInfoPage::KeyIconSize / Glyph.ImageSize.Y;
+			Icon->SetBrush(Glyph);
+		}
 		if (auto* IconSlot = Cast<UHorizontalBoxSlot>(KeyStack->AddChild(Icon)))
 		{
-			IconSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
+			IconSlot->SetSize(FSlateChildSize(ESlateSizeRule::Automatic));
+			IconSlot->SetHorizontalAlignment(HAlign_Left);
 			IconSlot->SetVerticalAlignment(VAlign_Center);
 		}
 		if (auto* TextSlot = Cast<UHorizontalBoxSlot>(KeyStack->AddChild(KeyText)))
@@ -289,42 +362,70 @@ void UVTGInfoInGamePage::BuildLines()
 	}
 }
 
-FKey UVTGInfoInGamePage::ResolveKey(const FVTGInfoPageLineRow& Line) const
+namespace VTGInfoPage
 {
-	auto* Local = GetOwningLocalPlayer();
+/** The player's binding for Action on the current device; Override when there is none (or no action). */
+FKey ResolveKeyFor(const ULocalPlayer* Local, const UInputAction* Action, const FKey& Override)
+{
 	auto* Input = Local ? Local->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
 	auto* Device = Local ? Local->GetSubsystem<UCommonInputSubsystem>() : nullptr;
 	const bool bGamepad = Device && Device->GetCurrentInputType() == ECommonInputType::Gamepad;
-	if (const UInputAction* Action = Line.Action.LoadSynchronous())
+	if (Action && Input)
 	{
-		if (Input)
+		for (const FKey& Key : Input->QueryKeysMappedToAction(Action))
 		{
-			for (const FKey& Key : Input->QueryKeysMappedToAction(Action))
+			if (Key.IsGamepadKey() == bGamepad)
 			{
-				if (Key.IsGamepadKey() == bGamepad)
-				{
-					return Key;
-				}
+				return Key;
 			}
 		}
-		// In the designer there is no mapping to query, so the override is the authored fallback.
 	}
-	return Line.KeyOverride;
+	// In the designer there is no mapping to query, so the override is the authored fallback.
+	return Override;
+}
+}
+
+FKey UVTGInfoInGamePage::ResolveKey(const FVTGInfoPageLineRow& Line) const
+{
+	return VTGInfoPage::ResolveKeyFor(GetOwningLocalPlayer(), Line.Action.LoadSynchronous(), Line.KeyOverride);
 }
 
 void UVTGInfoInGamePage::ApplyKeyPrompt(UImage* Icon, UTextBlock* Text, const FVTGInfoPageLineRow& Line) const
 {
-	const FKey Key = ResolveKey(Line);
-	auto* Local = GetOwningLocalPlayer();
+	ApplyKeyPromptFor(GetOwningLocalPlayer(), Icon, Text, Line.Action.LoadSynchronous(), Line.KeyOverride);
+}
+
+void UVTGInfoInGamePage::FixKeyBrushSize(FSlateBrush& Brush, float Height)
+{
+	if (Brush.ImageSize.X > 0.f && Brush.ImageSize.Y > 0.f)
+	{
+		return;
+	}
+	float Aspect = 1.f;
+	if (const auto* Texture = Cast<UTexture2D>(Brush.GetResourceObject()))
+	{
+		if (Texture->GetSizeY() > 0)
+		{
+			Aspect = float(Texture->GetSizeX()) / float(Texture->GetSizeY());
+		}
+	}
+	const float H = Brush.ImageSize.Y > 0.f ? Brush.ImageSize.Y : Height;
+	Brush.ImageSize = FVector2D(H * Aspect, H);
+}
+
+void UVTGInfoInGamePage::ApplyKeyPromptFor(const ULocalPlayer* Local, UImage* Icon, UTextBlock* Text, const UInputAction* Action, const FKey& Override)
+{
+	const FKey Key = VTGInfoPage::ResolveKeyFor(Local, Action, Override);
 	auto* Device = Local ? Local->GetSubsystem<UCommonInputSubsystem>() : nullptr;
 	FSlateBrush Brush;
-	const bool bHasIcon = UCommonInputPlatformSettings::Get()->TryGetInputBrush(Brush, Key,
+	const bool bHasIcon = Key.IsValid() && UCommonInputPlatformSettings::Get()->TryGetInputBrush(Brush, Key,
 		Device ? Device->GetCurrentInputType() : ECommonInputType::MouseAndKeyboard,
 		Device ? Device->GetCurrentGamepadName() : NAME_None);
 	if (Icon)
 	{
 		if (bHasIcon)
 		{
+			FixKeyBrushSize(Brush);
 			Icon->SetBrush(Brush);
 		}
 		Icon->SetVisibility(bHasIcon ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);

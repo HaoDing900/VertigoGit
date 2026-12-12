@@ -1501,6 +1501,41 @@ int32 Apply()
     return bOk ? 0 : 1;
 }
 
+/**
+ * Death goes limp at once: Use Death Anim off on both leeches, so the toolkit's OnDeath takes its
+ * ragdoll branch instead of playing AM_AbyssLeech_Death first. Death Anim stays filled, so ticking the
+ * box again brings the animation back, and -Apply (which only fills an empty Death Anim) leaves it alone.
+ */
+int32 DeathRagdoll()
+{
+    int32 Failed = 0;
+    for (const TCHAR* Name : {TEXT("BP_Enm_AbyssLeech"), TEXT("BP_Enm_AbyssLeech_Crust")})
+    {
+        auto* Blueprint = Load<UBlueprint>(Root + Name);
+        UActorComponent* Behavior = Blueprint ? Overridden(Blueprint, BehaviorVariable) : nullptr;
+        const auto* UseDeath = Behavior ? CastField<FBoolProperty>(Field(Behavior->GetClass(), TEXT("UseDeathAnim"))) : nullptr;
+        if (!UseDeath)
+        {
+            UE_LOG(LogTemp, Error, TEXT("LEECH death ragdoll: %s has no Boss Behavior with Use Death Anim"), Name);
+            ++Failed;
+            continue;
+        }
+        if (!UseDeath->GetPropertyValue_InContainer(Behavior))
+        {
+            UE_LOG(LogTemp, Display, TEXT("LEECH death ragdoll: %s already off"), Name);
+            continue;
+        }
+        Backup(Blueprint);
+        Behavior->Modify();
+        UseDeath->SetPropertyValue_InContainer(Behavior, false);
+        FBlueprintEditorUtils::MarkBlueprintAsModified(Blueprint);
+        const bool bOk = Compile(Blueprint) && Save(Blueprint);
+        Failed += bOk ? 0 : 1;
+        UE_LOG(LogTemp, Display, TEXT("LEECH death ragdoll: %s Use Death Anim off%s"), Name, bOk ? TEXT("") : TEXT(" - SAVE FAILED"));
+    }
+    return Failed ? 1 : 0;
+}
+
 /** Throw the row away so the next -Apply writes the commandlet's placeholders again. Nothing else. */
 int32 Reset()
 {
@@ -1527,6 +1562,8 @@ int32 UVTGAbyssLeechCommandlet::Main(const FString& Params)
 {
     if (Params.Contains(TEXT("-Reset")))
         return VTGAbyssLeech::Reset();
+    if (Params.Contains(TEXT("-DeathRagdoll")))
+        return VTGAbyssLeech::DeathRagdoll();
     if (Params.Contains(TEXT("-Apply")))
         return VTGAbyssLeech::Apply();
     VTGAbyssLeech::Inspect();

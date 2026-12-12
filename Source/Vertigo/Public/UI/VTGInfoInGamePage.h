@@ -10,8 +10,10 @@
 class UHorizontalBox;
 class UImage;
 class UInputAction;
+class ULocalPlayer;
 class UPanelWidget;
 class UTextBlock;
+class UTexture2D;
 class UVTGLocalizationSubsystem;
 
 /**
@@ -34,6 +36,14 @@ struct VERTIGO_API FVTGInfoPageRow : public FTableRowBase
 	/** 正文 / Optional paragraph above the key list. Left empty, its line is hidden. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Info Page", meta = (MultiLine = true, DisplayName = "正文 / Body"))
 	FText Body;
+
+	/** 插图 / Optional picture on the right of the body and key lines. Empty = text uses the full width. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Info Page|Picture", meta = (DisplayName = "插图 / Picture"))
+	TSoftObjectPtr<UTexture2D> Picture;
+
+	/** 插图宽度 / Width on the 940-wide card; height follows the picture's proportions (at most 330). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Info Page|Picture", meta = (ClampMin = "80", ClampMax = "460", DisplayName = "插图宽度 / Picture Width"))
+	float PictureWidth = 300.f;
 
 	/** 关闭按钮文字 / Label on the button that closes the page. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Info Page", meta = (DisplayName = "关闭按钮 / Dismiss Label"))
@@ -126,6 +136,19 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Info Page", meta = (WorldContext = "WorldContextObject"))
 	static UVTGInfoInGamePage* ShowInfoPage(const UObject* WorldContextObject, FName PageId, int32 ZOrder = 0);
 
+	/**
+	 * The key prompt every VTG hint draws: the player's current binding for Action (Override when there is
+	 * no action or no binding), as the platform glyph when there is one, otherwise the key's short name.
+	 * Shared so the tutorial hints read exactly like the info page lines.
+	 */
+	static void ApplyKeyPromptFor(const ULocalPlayer* LocalPlayer, UImage* Icon, UTextBlock* Text, const UInputAction* Action, const FKey& Override);
+
+	/**
+	 * CommonInput's key brushes come back 0 wide (ImageSize X=0, Y=32), so an icon draws nothing. Give the brush
+	 * its texture's own proportions at this height. Every place that shows a key icon calls this.
+	 */
+	static void FixKeyBrushSize(FSlateBrush& Brush, float Height = 32.f);
+
 protected:
 	virtual void NativePreConstruct() override;
 	virtual void NativeConstruct() override;
@@ -135,6 +158,8 @@ private:
 	UFUNCTION() void DismissPage();
 	bool bDismissing=false;
 	void Refresh();
+	/** Puts Picture on the right and narrows the text column, or restores the full width when there is none. */
+	void ApplyPicture(const FVTGInfoPageRow& Page);
 	void BuildLines();
 
 	UFUNCTION()

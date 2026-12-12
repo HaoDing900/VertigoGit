@@ -99,3 +99,18 @@ Plugins/*/Binaries/Win64/*
 
 # Local audio remix workspace (python packages, 800MB+)
 Remix_Work/
+
+# Scripts/: tool outputs (screenshots, blueprint exports, logs, asset backups) stay local, not in git.
+# Scripts themselves (.py .ps1 .bat .md) and small ledgers (.txt .json .csv) are still tracked.
+Scripts/**/*.copy
+Scripts/**/*.t3d
+Scripts/**/*.log
+Scripts/**/*.png
+Scripts/**/*.jpg
+Scripts/**/*.uasset
+Scripts/**/*.umap
+Scripts/**/*.jsonl
+Scripts/**/*.summary
+Scripts/**/*.pyc
+Scripts/**/*.pid
+Scripts/**/*.sav

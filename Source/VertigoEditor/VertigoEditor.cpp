@@ -20,6 +20,7 @@
 #include "Private/VTGLevelHealth.h"
 #include "Private/VTGPIEStartToolbar.h"
 #include "Private/VTGEventTier.h"
+#include "Private/VTGCommentColors.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -83,6 +84,7 @@ void FVertigoEditorModule::StartupModule()
  VTGLevelHealth::Startup();
  VTGPIEStartToolbar::Startup();
  VTGEventTier::Startup();
+ VTGCommentColors::Startup();
 	FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
 	PropertyModule.RegisterCustomClassLayout(NAME_LevelManagerClass, FOnGetDetailCustomizationInstance::CreateStatic(&FVTGLevelManagerDetails::MakeInstance));
 	PropertyModule.RegisterCustomPropertyTypeLayout("VTGSlide", FOnGetPropertyTypeCustomizationInstance::CreateStatic(&FVTGSlideDetails::MakeInstance));
@@ -117,6 +119,7 @@ void FVertigoEditorModule::ShutdownModule()
  VTGSubtitleEditor::Shutdown();
  VTGMontageHitboxPreview::Shutdown();
  VTGEventTier::Shutdown();
+ VTGCommentColors::Shutdown();
  VTGPIEStartToolbar::Shutdown();
  VTGLevelHealth::Shutdown();
  if(MeleeTraceTicker.IsValid())FTSTicker::GetCoreTicker().RemoveTicker(MeleeTraceTicker);

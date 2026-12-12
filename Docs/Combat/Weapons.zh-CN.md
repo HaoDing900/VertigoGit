@@ -140,13 +140,27 @@ E 绑在 `IA_SwitchWeapon` 上（组件的 `SwitchWeaponAction`，和右键一�
 
 在 `UVTGActionHUD` 里用 C++ 搭的，不是单独的 WBP：
 
-- 位置：屏幕左下角，`FAnchors(0, 1)`，向上排，最多 6 行。
-- 拥有的武器每行一个，拿着的那一把前面有 `▸`，颜色分「手上 / 带着 / 提示」三档。
-- 最下面一行是提示：`"{按键}  switch"`，按键从 `SwitchWeaponAction` 的实际映射读出来，改键位它跟着变。
+- 位置：屏幕左下角，`FAnchors(0, 1)`，整块 560×230（1080p 下）。
+- 从后往前：水银弯月底图 `CombatUI_WeaponRotation`（200×200）→ 手上那把的武器图（150×150，在弯月里）→ 字。
+- 手上那把：大字（SemiBold 28，暖白），前面一个带框的 ◆；带着的其他武器在下面小一号（20，微微发青的灰），按枚举顺序。字都有柔和的投影。
+- **显示名和武器图在 `WBP_Action` 的 Class Defaults → Weapon Dial → 武器外观 Weapons**。键是 `E_MeleeType` 的显示名（`Fist`、`SmolHammer`），和战斗组件 `WeaponTrees` 用同一个键——**所以不要改枚举的显示名**（锤子连招会找不到），想换显示的字就改这里的 Name。默认：SmolHammer 显示成 Hammer。新武器 = 这里加一行。底图在同一组的 武器盘底图 Wheel。
+- 所有位置、字号、颜色在 `VTGActionHUD.cpp` 的 `VTGWeaponDial` 命名空间。
+- 测试：控制台 `VTG.GiveWeapon 1` 直接给锤子（不装备）。
+- 换武器的按键**不在转轮上**，在右下角按键列的 Switch 一行（见下）。转轮上原来那行 `"{按键}  switch"` 已经折叠掉了，免得两处都写。
 - **拥有不到两把时整块折叠**，不占地方。
 - 建在 ActionHUD 内部是故意的：剧情锁折叠 HUD 时转轮跟着一起消失，不需要额外一条规则。
 
 原来记锤子后摇的那个圆形进度条**已经删掉**（没有意义：后摇什么时候结束已经由 montage 的条决定，而且玩家不看它）。相关的 `VTGRecoveryHUD` commandlet 和 `HammerRecoveryBar` 文档一并删了。
+
+### 6.1 右下角按键列
+
+从下往上：Punch（LMB）、Kick（RMB）、Dodge（Space）、Switch（E）。
+
+- Punch、Dodge 是 `WBP_Action` 里本来就有的控件；Kick、Switch 是 `UVTGActionHUD::EnsureKeyRows` 照 Punch 那一行的样子用 C++ 搭的，位置由 `PlaceKeyRow` 统一排（间距 54，往右下角靠）。
+- 字比蓝图设的小两号（22→18，`LabelShrink`）；按键图标高 60（`KeyIconHeight`，贴图自带很多透明边，60 画出来的鼠标大约 36 高），靠左贴着字。数值都在 `VTGActionHUD.cpp` 的 `VTGKeyColumn`。
+- Switch 跟转轮同一条规则：拥有不到两把就折叠，它在最上面，所以折叠了不留空。
+- 按键和图标都从实际映射读（`RefreshHints`）。Kick 和 Switch 的 Input Action 留空时，用 Sa 身上战斗组件的 `RightAttackAction` / `SwitchWeaponAction`。
+- 蓄力（按住 LMB）和冲刺（Shift）**故意不放**：蓄力和拳同一个键，常驻会让人以为是另一个按钮，交给教程讲；冲刺打架时用不上。
 
 ---
 

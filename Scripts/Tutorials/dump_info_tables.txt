@@ -1,0 +1,106 @@
+== /Game/Widget/InfoPage/DT_InfoPages
+Combat | Breadcrumb=NSLOCTEXT("VTG.InfoPage", "Combat.Breadcrumb", "INFO / COMBAT") | Title=NSLOCTEXT("VTG.InfoPage", "Combat.Title", "Combat Mode") | Body= | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Combat.DismissLabel", "Continue") | bReturnToMainMenu=False
+DemoEnd | Breadcrumb= | Title=NSLOCTEXT("VTG.InfoPage", "DemoEnd.Title", "VERTIGO Demo") | Body=NSLOCTEXT("VTG.InfoPage", "DemoEnd.Body", "This is the content of VERTIGO Demo. Thanks for playing.") | DismissLabel=NSLOCTEXT("VTG.InfoPage", "DemoEnd.DismissLabel", "Main Menu") | bReturnToMainMenu=True
+Tutorial.ArmorStance | Breadcrumb=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Breadcrumb", "TUTORIAL / ARMOR & STANCE") | Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Title", "Crust and Stance") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Body", "Some enemies wear a crust. Fists barely scratch it - the hammer cracks it (the blue bar).\nOnce the crust is gone, keep hitting to empty their stance bar. An empty stance bar breaks their guard.") | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.DismissLabel", "Continue") | bReturnToMainMenu=False
+Tutorial.AuxPump | Breadcrumb=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Breadcrumb", "TUTORIAL / AUXPUMP") | Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Title", "AuxPump") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Body", "Every hit you land charges the AuxPump. When it is full it starts leaking.\nWhile leaking, enemies that get close are shocked - and a perfect dodge discharges it into everything around you.") | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.DismissLabel", "Continue") | bReturnToMainMenu=False
+== /Game/Widget/InfoPage/DT_InfoPageLines
+Combat.Attack | Page=Combat | Order=0 | Action=/Game/ThirdPerson/Input/Actions/IA_Fire.IA_Fire | KeyOverride=None | Label=NSLOCTEXT("VTG.InfoPage", "Combat.Attack.Label", "Attack")
+Combat.Block | Page=Combat | Order=1 | Action=None | KeyOverride=RightMouseButton | Label=NSLOCTEXT("VTG.InfoPage", "Combat.Block.Label", "Block")
+Combat.Dodge | Page=Combat | Order=2 | Action=/Game/ThirdPerson/Input/Actions/IA_Dodge.IA_Dodge | KeyOverride=SpaceBar | Label=NSLOCTEXT("VTG.InfoPage", "Combat.Dodge.Label", "Dodge")
+Tutorial.ArmorStance.Hammer | Page=Tutorial.ArmorStance | Order=0 | Action=/Game/ThirdPerson/Input/Actions/IA_Fire.IA_Fire | KeyOverride=LeftMouseButton | Label=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Hammer.Label", "Hammer: crack the crust")
+Tutorial.ArmorStance.Switch | Page=Tutorial.ArmorStance | Order=1 | Action=/Game/ThirdPerson/Input/Actions/IA_SwitchWeapon.IA_SwitchWeapon | KeyOverride=E | Label=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Switch.Label", "Switch weapon")
+Tutorial.AuxPump.Dodge | Page=Tutorial.AuxPump | Order=0 | Action=/Game/ThirdPerson/Input/Actions/IA_Dodge.IA_Dodge | KeyOverride=SpaceBar | Label=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Dodge.Label", "Perfect dodge while leaking: discharge")
+IA /Game/ThirdPerson/Input/IA_TurnOnNightVision
+IA /Game/ThirdPerson/Input/RollingDrone/IA_RD_Scan
+IA /Game/ThirdPerson/Input/RollingDrone/IA_RD_Jump
+IA /Game/ThirdPerson/Input/RollingDrone/IA_RD_EnterNExit
+IA /Game/ThirdPerson/Input/Inventory/IA_UseItem
+IA /Game/ThirdPerson/Input/Inventory/IA_PauseMenu
+IA /Game/ThirdPerson/Input/Inventory/IA_DropItem
+IA /Game/ThirdPerson/Input/Actions/IA_SwitchWeapon
+IA /Game/ThirdPerson/Input/Actions/IA_Sprint
+IA /Game/ThirdPerson/Input/Actions/IA_Reload
+IA /Game/ThirdPerson/Input/Actions/IA_RadialWheel
+IA /Game/ThirdPerson/Input/Actions/IA_Move
+IA /Game/ThirdPerson/Input/Actions/IA_Look
+IA /Game/ThirdPerson/Input/Actions/IA_LockDoor
+IA /Game/ThirdPerson/Input/Actions/IA_Jump
+IA /Game/ThirdPerson/Input/Actions/IA_Inventory
+IA /Game/ThirdPerson/Input/Actions/IA_Interact
+IA /Game/ThirdPerson/Input/Actions/IA_Fire
+IA /Game/ThirdPerson/Input/Actions/IA_Dodge
+IA /Game/ThirdPerson/Input/Actions/IA_AttackRight
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_SetDestinationInteract
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_Run
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_Move
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_Look
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_Jump
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_Interact
+IA /Game/ThirdPerson/Blueprints/FixedCamera/IMC/IA_FollowMouse
+IA /Game/SUV03/Blueprint/Input/IA_Wipers
+IA /Game/SUV03/Blueprint/Input/IA_Throttle
+IA /Game/SUV03/Blueprint/Input/IA_Steer
+IA /Game/SUV03/Blueprint/Input/IA_SecondaryDoor
+IA /Game/SUV03/Blueprint/Input/IA_RightIndicator
+IA /Game/SUV03/Blueprint/Input/IA_RearDoorOpen
+IA /Game/SUV03/Blueprint/Input/IA_Radio
+IA /Game/SUV03/Blueprint/Input/IA_LookUp
+IA /Game/SUV03/Blueprint/Input/IA_LookRight
+IA /Game/SUV03/Blueprint/Input/IA_LeftIndicator
+IA /Game/SUV03/Blueprint/Input/IA_Ignition
+IA /Game/SUV03/Blueprint/Input/IA_Horn
+IA /Game/SUV03/Blueprint/Input/IA_Handbrake
+IA /Game/SUV03/Blueprint/Input/IA_FrontLight
+IA /Game/SUV03/Blueprint/Input/IA_FRDoorOpen
+IA /Game/SUV03/Blueprint/Input/IA_FLDoorOpen
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Throw
+IA /Game/Resource/StealthSystem/Input/Actions/IA_SmokeBomb
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Move
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Look
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Jump
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Interact
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Crouch
+IA /Game/Resource/StealthSystem/Input/Actions/IA_Aim
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_SetDestinationInteract
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_Run
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_Move
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_Look
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_Jump
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_Interact
+IA /Game/Resource/FixedCamera/Blueprints/Character/IA_FollowMouse
+IA /Game/Resource/DialogueSystem/Demo/ThirdPerson/Input/Actions/IA_Move
+IA /Game/Resource/DialogueSystem/Demo/ThirdPerson/Input/Actions/IA_Look
+IA /Game/Resource/DialogueSystem/Demo/ThirdPerson/Input/Actions/IA_Jump
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisTurnRightPad
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisTurnRightMouse
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisMoveRight
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisMoveForward
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisLookUpPad
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_AxisLookUpMouse
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionZooming
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionToggleCamera
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionSprint
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionSpecial1
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionJump
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionInteract
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionHideUI
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionFlashlight
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionCrouch
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Input/Actions/Input_ActionCameraZoom
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneThurst
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneStrafeLeft
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneMoveUp
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneMoveRight
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneLookUp
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_DroneLookRight
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_Action_DroneVTOL
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_Action_DroneExit
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_Action_DroneCameraZoom
+IA /Game/EnvArt/ScifiJungle/ExamplePlayer/Drone/Input/Actions/Input_Action_DroneAfterburner
+IA /Game/EnvArt/Industrial_Submarine/Demo/FirstPerson/Input/Actions/IA_Shoot
+IA /Game/EnvArt/Industrial_Submarine/Demo/FirstPerson/Input/Actions/IA_Move
+IA /Game/EnvArt/Industrial_Submarine/Demo/FirstPerson/Input/Actions/IA_Look
+IA /Game/EnvArt/Industrial_Submarine/Demo/FirstPerson/Input/Actions/IA_Jump
+IA /Game/AI/AIBehaviorSystem/Demo/Input/Actions/IA_Move
+IA /Game/AI/AIBehaviorSystem/Demo/Input/Actions/IA_Look
+IA /Game/AI/AIBehaviorSystem/Demo/Input/Actions/IA_Jump

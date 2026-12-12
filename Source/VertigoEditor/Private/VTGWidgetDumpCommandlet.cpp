@@ -7,6 +7,12 @@
 #include "EdGraphSchema_K2.h"
 #include "K2Node_Event.h"
 #include "WidgetBlueprint.h"
+#include "Components/TextBlock.h"
+#include "Components/RichTextBlock.h"
+#include "Components/Image.h"
+#include "Components/Border.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/SizeBox.h"
 
 namespace WidgetDump
 {
@@ -23,6 +29,40 @@ FString PinSummary(UEdGraphPin* Pin, int32 Depth = 1)
                 !Up->LinkedTo.IsEmpty())
                 Title += TEXT(" ") + PinSummary(Up, Depth - 1);
     return FString::Printf(TEXT("<%s>"), *Title);
+}
+
+static FString BrushText(const FSlateBrush& B)
+{
+    return FString::Printf(TEXT("res=%s size=%s draw=%d tint=%s margin=%s"), *GetNameSafe(B.GetResourceObject()),
+                           *B.ImageSize.ToString(), (int32)B.DrawAs, *B.TintColor.GetSpecifiedColor().ToString(), *B.Margin.GetDesiredSize().ToString());
+}
+
+void PrintProps(UWidget* W, const FString& P)
+{
+    if (auto* S = Cast<UCanvasPanelSlot>(W->Slot))
+    {
+        const FAnchorData L = S->GetLayout();
+        UE_LOG(LogTemp, Display, TEXT("%sslot anchors=(%s)-(%s) offsets=%s align=%s autosize=%d z=%d"), *P, *L.Anchors.Minimum.ToString(),
+               *L.Anchors.Maximum.ToString(), *FString::Printf(TEXT("L%.0f T%.0f R%.0f B%.0f"), L.Offsets.Left, L.Offsets.Top, L.Offsets.Right, L.Offsets.Bottom),
+               *L.Alignment.ToString(), S->GetAutoSize(), S->GetZOrder());
+    }
+    UE_LOG(LogTemp, Display, TEXT("%srender opacity=%.2f transform=%s"), *P, W->GetRenderOpacity(), *W->GetRenderTransform().Translation.ToString());
+    if (auto* T = Cast<UTextBlock>(W))
+    {
+        const FSlateFontInfo& F = T->GetFont();
+        UE_LOG(LogTemp, Display, TEXT("%stext font=%s face=%s size=%d letter=%d outline=%d/%s color=%s shadow=%s/%s wrap=%d text=\"%s\""), *P,
+               *GetNameSafe(F.FontObject), *F.TypefaceFontName.ToString(), F.Size, F.LetterSpacing, F.OutlineSettings.OutlineSize,
+               *F.OutlineSettings.OutlineColor.ToString(), *T->GetColorAndOpacity().GetSpecifiedColor().ToString(), *T->GetShadowOffset().ToString(),
+               *T->GetShadowColorAndOpacity().ToString(), T->GetAutoWrapText(), *T->GetText().ToString().Left(60));
+    }
+    if (auto* R = Cast<URichTextBlock>(W))
+        UE_LOG(LogTemp, Display, TEXT("%srich styles=%s"), *P, *GetNameSafe(R->GetTextStyleSet()));
+    if (auto* I = Cast<UImage>(W))
+        UE_LOG(LogTemp, Display, TEXT("%simage %s color=%s"), *P, *BrushText(I->GetBrush()), *I->GetColorAndOpacity().ToString());
+    if (auto* B = Cast<UBorder>(W))
+        UE_LOG(LogTemp, Display, TEXT("%sborder %s color=%s pad=%s"), *P, *BrushText(B->Background), *B->GetBrushColor().ToString(), *B->GetPadding().GetDesiredSize().ToString());
+    if (auto* Z = Cast<USizeBox>(W))
+        UE_LOG(LogTemp, Display, TEXT("%ssizebox w=%.0f h=%.0f maxw=%.0f"), *P, Z->GetWidthOverride(), Z->GetHeightOverride(), Z->GetMaxDesiredWidth());
 }
 
 void Walk(UEdGraphNode* Node, int32 Depth, TSet<UEdGraphNode*>& Seen, const FString& Prefix)
@@ -56,6 +96,7 @@ int32 UVTGWidgetDumpCommandlet::Main(const FString& Params)
     using namespace WidgetDump;
     FString Path = TEXT("/Game/Narrative/NarrativeUI/Widgets/BP_Narrative3Overlay");
     FParse::Value(*Params, TEXT("Widget="), Path);
+    const bool bProps = Params.Contains(TEXT("-Props"));
     auto* Blueprint = LoadObject<UWidgetBlueprint>(nullptr, *Path);
     check(Blueprint && Blueprint->WidgetTree);
 
@@ -65,6 +106,7 @@ int32 UVTGWidgetDumpCommandlet::Main(const FString& Params)
         if (!Widget) return;
         UE_LOG(LogTemp, Display, TEXT("%s%s : %s  visibility=%d variable=%d"), *Prefix, *Widget->GetName(),
                *Widget->GetClass()->GetName(), (int32)Widget->GetVisibility(), Widget->bIsVariable);
+        if (bProps) PrintProps(Widget, Prefix + TEXT("    | "));
         if (auto* Panel = Cast<UPanelWidget>(Widget))
             for (int32 I = 0; I < Panel->GetChildrenCount(); ++I) Tree(Panel->GetChildAt(I), Prefix + TEXT("  "));
     };
