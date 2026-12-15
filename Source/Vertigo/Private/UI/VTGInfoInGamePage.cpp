@@ -1,9 +1,16 @@
 #include "UI/VTGInfoInGamePage.h"
+#include "UI/VTGUIFont.h"
 
 #include "Blueprint/WidgetTree.h"
 #include "CommonInputBaseTypes.h"
 #include "CommonInputSubsystem.h"
 #include "Components/Button.h"
+#include "Components/ButtonSlot.h"
+#include "Engine/GameViewportClient.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Framework/Application/SlateUser.h"
+#include "NarrativeComponent.h"
+#include "Widgets/SViewport.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/HorizontalBox.h"
@@ -30,7 +37,7 @@ namespace VTGInfoPage
 /** The pause menu's sub-page type, so the two read as one screen. */
 FSlateFontInfo Font(const TCHAR* Weight, int32 Size)
 {
-	return FSlateFontInfo(LoadObject<UFont>(nullptr, *(FString(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")) + Weight + TEXT("_Font"))), Size);
+	return FSlateFontInfo(VTGUIFont::Get(Weight), Size);
 }
 const FLinearColor Ink(.90f, .95f, .95f, 1.f);
 const FLinearColor Accent(.55f, .73f, .76f, 1.f);
@@ -39,6 +46,14 @@ constexpr float KeyIconSize = 45.f;
 /** The largest text on any info page (the title). */
 constexpr int32 MaxFontSize = 30;
 constexpr int32 HintFontSize = 18;
+/** PC_Game_VTG's own cursor switch (a Blueprint variable, read by name). */
+const FName AllowCursorVariable(TEXT("AllowCursorOnScreen?"));
+/** Back button and page counter, relative to the main button. */
+constexpr float BackGap = 24.f;
+constexpr float BackWidth = 180.f;
+constexpr float CounterWidth = 200.f;
+/** The text column's right edge on the 940-wide card. */
+constexpr float ColumnRight = 840.f;
 
 bool FindPage(FName PageId, FVTGInfoPageRow& OutRow)
 {
@@ -76,6 +91,21 @@ void CollectLines(FName PageId, TArray<FVTGInfoPageLineRow>& OutLines)
 	OutLines.Sort([](const FVTGInfoPageLineRow& A, const FVTGInfoPageLineRow& B) { return A.Order < B.Order; });
 }
 
+/**
+ * "Next" / "Back" on a several-page card. Not table text: every such card says the same two words, so they
+ * follow the language the way the pause sub-pages do.
+ */
+FText PagingLabel(const UVTGLocalizationSubsystem* Languages, bool bNext)
+{
+	const bool bChinese = Languages && Languages->GetLanguage().StartsWith(TEXT("zh"));
+	if (bChinese)
+	{
+		// 下一页 / 上一页
+		return FText::AsCultureInvariant(bNext ? TEXT("下一页") : TEXT("上一页"));
+	}
+	return FText::AsCultureInvariant(bNext ? TEXT("Next") : TEXT("Back"));
+}
+
 /** The same short names WBP_Action prints, so a keyboard prompt reads alike on both. */
 FText ShortKeyName(const FKey& Key)
 {
@@ -96,6 +126,16 @@ FText ShortKeyName(const FKey& Key)
 }
 }
 
+bool UVTGInfoInGamePage::FindPageRow(FName PageId, FVTGInfoPageRow& OutRow)
+{
+	return VTGInfoPage::FindPage(PageId, OutRow);
+}
+
+void UVTGInfoInGamePage::CollectPageLines(FName PageId, TArray<FVTGInfoPageLineRow>& OutLines)
+{
+	VTGInfoPage::CollectLines(PageId, OutLines);
+}
+
 void UVTGInfoInGamePage::SetInfoPageId(FName PageId)
 {
 	if (InfoPageId == PageId)
@@ -108,8 +148,13 @@ void UVTGInfoInGamePage::SetInfoPageId(FName PageId)
 
 UVTGInfoInGamePage* UVTGInfoInGamePage::ShowInfoPage(const UObject* WorldContextObject, FName PageId, int32 ZOrder)
 {
+	return ShowInfoPages(WorldContextObject, TArray<FName>{PageId}, ZOrder);
+}
+
+UVTGInfoInGamePage* UVTGInfoInGamePage::ShowInfoPages(const UObject* WorldContextObject, const TArray<FName>& PageIds, int32 ZOrder)
+{
 	APlayerController* PC = UGameplayStatics::GetPlayerController(WorldContextObject, 0);
-	if (!PC)
+	if (!PC || PageIds.Num() == 0)
 	{
 		return nullptr;
 	}
@@ -125,7 +170,11 @@ UVTGInfoInGamePage* UVTGInfoInGamePage::ShowInfoPage(const UObject* WorldContext
 	{
 		return nullptr;
 	}
-	Page->InfoPageId = PageId;
+	Page->Pages = PageIds;
+	Page->PageIndex = 0;
+	Page->InfoPageId = PageIds[0];
+	// Before the page (and its graph's Construct) touches input: this is what a close may give back.
+	Page->TakeInputSnapshot(PC);
 	Page->AddToViewport(ZOrder);
 	// NativeConstruct runs the legacy Blueprint input setup. Claim the modal input only after
 	// the page is in the viewport, so the final dialogue/game cursor cannot retain capture/focus.
@@ -151,7 +200,18 @@ void UVTGInfoInGamePage::NativeConstruct()
 {
 	Super::NativeConstruct();
 	bDismissing=false;
-	if(auto* Button=Cast<UButton>(GetWidgetFromName(TEXT("Button_151"))))Button->OnClicked.AddUniqueDynamic(this,&ThisClass::DismissPage);
+	bClosing = false;
+	bDestructed = false;
+	SetRenderOpacity(1.f);
+	LockedUntil = FPlatformTime::Seconds() + GetDefault<UVTGInfoPageSettings>()->ButtonLockSeconds;
+	if(auto* Button=Cast<UButton>(GetWidgetFromName(TEXT("Button_151"))))
+	{
+		// The widget graph's own On Clicked removes the page whatever page it is on, which a several-page
+		// card cannot have. This class owns the click; the graph's Destruct still does its hand-back
+		// (un-pause, cursor, input mode) when the page really goes.
+		Button->OnClicked.Clear();
+		Button->OnClicked.AddUniqueDynamic(this,&ThisClass::DismissPage);
+	}
 	if (auto* GameInstance = GetGameInstance())
 	{
 		Languages = GameInstance->GetSubsystem<UVTGLocalizationSubsystem>();
@@ -163,19 +223,145 @@ void UVTGInfoInGamePage::NativeConstruct()
 	Refresh();
 }
 
+bool UVTGInfoInGamePage::IsButtonLocked() const
+{
+	return FPlatformTime::Seconds() < LockedUntil;
+}
+
+void UVTGInfoInGamePage::GoToPage(int32 Index)
+{
+	if (Pages.Num() == 0 || bClosing || bDismissing)
+	{
+		return;
+	}
+	PageIndex = FMath::Clamp(Index, 0, Pages.Num() - 1);
+	InfoPageId = Pages[PageIndex];
+	LockedUntil = FPlatformTime::Seconds() + GetDefault<UVTGInfoPageSettings>()->ButtonLockSeconds;
+	Refresh();
+	// A click on Back (not focusable) can leave nothing focused; Enter / A must keep meaning "next".
+	if (auto* Button = Cast<UButton>(GetWidgetFromName(TEXT("Button_151"))))
+	{
+		if (APlayerController* PC = GetOwningPlayer())
+		{
+			Button->SetUserFocus(PC);
+		}
+	}
+}
+
 void UVTGInfoInGamePage::DismissPage()
+{
+	if (bDismissing || bClosing || IsButtonLocked())
+	{
+		return;
+	}
+	if (PageIndex < GetPageCount() - 1)
+	{
+		GoToPage(PageIndex + 1);
+		return;
+	}
+	FVTGInfoPageRow Row;VTGInfoPage::FindPage(InfoPageId,Row);
+	// An ending page leaves the level: nothing behind it to protect, so it goes at once.
+	const float Fade = Row.bReturnToMainMenu ? 0.f : GetDefault<UVTGInfoPageSettings>()->CloseFadeSeconds;
+	if (Fade <= 0.f)
+	{
+		FinishClose();
+		return;
+	}
+	bClosing = true;
+	ClosingSince = FPlatformTime::Seconds();
+}
+
+void UVTGInfoInGamePage::HandleBackClicked()
+{
+	if (GetDefault<UVTGInfoPageSettings>()->bAllowPageBack && PageIndex > 0)
+	{
+		GoToPage(PageIndex - 1);
+	}
+}
+
+void UVTGInfoInGamePage::FinishClose()
 {
 	if(bDismissing)return;
 	bDismissing=true;
+	bClosing = false;
 	FVTGInfoPageRow Row;VTGInfoPage::FindPage(InfoPageId,Row);
 	auto* PC=GetOwningPlayer();
+	if (Row.bReturnToMainMenu)
+	{
+		Before.bValid = false; // leaving the level: nothing to give back
+	}
 	RemoveFromParent();
-	if(Row.bReturnToMainMenu && PC)
+	if (!PC)
+	{
+		return;
+	}
+	if(Row.bReturnToMainMenu)
 	{
 		UGameplayStatics::SetGamePaused(PC,false);
 		PC->SetInputMode(FInputModeGameOnly());PC->SetShowMouseCursor(false);
 		UVTGMediaLoadingPageSystem::OpenLevelWithLoadingScreenByName(PC,TEXT("M_MainMenu"));
+		return;
 	}
+	UGameplayStatics::SetGamePaused(PC, false);
+	if (!bDestructed)
+	{
+		// Something still holds the Slate widget, so Destruct (where the widget graph hands input back)
+		// has not run yet. Do not leave the player on a UI-only mode pointing at a removed page meanwhile.
+		PC->SetShowMouseCursor(false);
+		PC->SetInputMode(FInputModeGameOnly());
+		if (ShouldRestoreInput())
+		{
+			RestoreInputSnapshot(PC);
+		}
+	}
+}
+
+void UVTGInfoInGamePage::NativeTick(const FGeometry& Geometry, float DeltaTime)
+{
+	Super::NativeTick(Geometry, DeltaTime);
+	if (!bClosing)
+	{
+		return;
+	}
+	// Real time: the card has the game paused.
+	const float Fade = FMath::Max(GetDefault<UVTGInfoPageSettings>()->CloseFadeSeconds, KINDA_SMALL_NUMBER);
+	const float Alpha = float(FPlatformTime::Seconds() - ClosingSince) / Fade;
+	SetRenderOpacity(FMath::Clamp(1.f - Alpha, 0.f, 1.f));
+	if (Alpha >= 1.f)
+	{
+		FinishClose();
+	}
+}
+
+FReply UVTGInfoInGamePage::NativeOnKeyDown(const FGeometry& Geometry, const FKeyEvent& KeyEvent)
+{
+	if (bClosing)
+	{
+		// The press that closed the card (and its repeats) stops here, not on whatever is behind it.
+		return FReply::Handled();
+	}
+	const auto* Settings = GetDefault<UVTGInfoPageSettings>();
+	if (GetPageCount() > 1 && Settings->bPageWithKeys)
+	{
+		const FKey Key = KeyEvent.GetKey();
+		if (Key == EKeys::Right || Key == EKeys::D || Key == EKeys::Gamepad_DPad_Right || Key == EKeys::Gamepad_RightShoulder
+			|| Key == EKeys::Gamepad_LeftStick_Right)
+		{
+			// Never past the last page: closing takes the button.
+			if (PageIndex < GetPageCount() - 1 && !IsButtonLocked())
+			{
+				GoToPage(PageIndex + 1);
+			}
+			return FReply::Handled();
+		}
+		if (Key == EKeys::Left || Key == EKeys::A || Key == EKeys::Gamepad_DPad_Left || Key == EKeys::Gamepad_LeftShoulder
+			|| Key == EKeys::Gamepad_LeftStick_Left)
+		{
+			HandleBackClicked();
+			return FReply::Handled();
+		}
+	}
+	return Super::NativeOnKeyDown(Geometry, KeyEvent);
 }
 
 void UVTGInfoInGamePage::NativeDestruct()
@@ -184,7 +370,116 @@ void UVTGInfoInGamePage::NativeDestruct()
 	{
 		Languages->OnLanguageChanged.RemoveDynamic(this, &ThisClass::HandleLanguageChanged);
 	}
+	// The widget graph's Destruct runs in here: un-pause, cursor off, gameplay input.
 	Super::NativeDestruct();
+	bDestructed = true;
+	// Only when the player closed it. A page torn down with its level has nothing to go back to.
+	if (bDismissing && ShouldRestoreInput())
+	{
+		if (APlayerController* PC = GetOwningPlayer())
+		{
+			RestoreInputSnapshot(PC);
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Input before / after
+
+void UVTGInfoInGamePage::TakeInputSnapshot(APlayerController* PC)
+{
+	Before = FInputSnapshot();
+	UWorld* World = PC ? PC->GetWorld() : nullptr;
+	if (!World)
+	{
+		return;
+	}
+	Before.bValid = true;
+	Before.bShowCursor = PC->ShouldShowMouseCursor();
+	// PC_Game_VTG keeps its own cursor switch, which the widget graph clears on close.
+	if (const FBoolProperty* Allow = FindFProperty<FBoolProperty>(PC->GetClass(), VTGInfoPage::AllowCursorVariable))
+	{
+		Before.bHasAllowCursor = true;
+		Before.bAllowCursor = Allow->GetPropertyValue_InContainer(PC);
+	}
+	UGameViewportClient* Viewport = World->GetGameViewport();
+	if (Viewport)
+	{
+		Before.bIgnoreInput = Viewport->IgnoreInput();
+		Before.Capture = Viewport->GetMouseCaptureMode();
+		Before.Lock = Viewport->GetMouseLockMode();
+		Before.bHideCursorDuringCapture = Viewport->HideCursorDuringCapture();
+	}
+	TSharedPtr<SWidget> Focused;
+	if (const ULocalPlayer* Local = PC->GetLocalPlayer())
+	{
+		if (const TSharedPtr<const FSlateUser> User = Local->GetSlateUser())
+		{
+			Focused = User->GetFocusedWidget();
+		}
+	}
+	Before.Focus = Focused;
+	const TSharedPtr<SWidget> GameWidget = Viewport ? StaticCastSharedPtr<SWidget>(Viewport->GetGameViewportWidget()) : nullptr;
+	Before.bPlainGame = !Before.bShowCursor && !Before.bIgnoreInput && (!Focused.IsValid() || Focused == GameWidget);
+	auto InDialogue = [](AActor* Actor)
+	{
+		auto* Narrative = Actor ? Actor->FindComponentByClass<UNarrativeComponent>() : nullptr;
+		return Narrative && Narrative->IsInDialogue();
+	};
+	Before.bInDialogue = InDialogue(PC) || InDialogue(PC->GetPawn());
+}
+
+bool UVTGInfoInGamePage::ShouldRestoreInput() const
+{
+	if (!Before.bValid || Before.bPlainGame)
+	{
+		return false;
+	}
+	switch (GetDefault<UVTGInfoPageSettings>()->RestoreInput)
+	{
+	case EVTGInfoPageRestoreInput::Always: return true;
+	case EVTGInfoPageRestoreInput::InDialogue: return Before.bInDialogue;
+	default: return false;
+	}
+}
+
+void UVTGInfoInGamePage::RestoreInputSnapshot(APlayerController* PC) const
+{
+	UWorld* World = PC ? PC->GetWorld() : nullptr;
+	if (!World)
+	{
+		return;
+	}
+	// The same four viewport values an input mode sets, put back as they were, rather than guessing which
+	// mode the dialogue UI had asked for.
+	if (UGameViewportClient* Viewport = World->GetGameViewport())
+	{
+		Viewport->SetIgnoreInput(Before.bIgnoreInput);
+		Viewport->SetMouseCaptureMode(Before.Capture);
+		Viewport->SetMouseLockMode(Before.Lock);
+		Viewport->SetHideCursorDuringCapture(Before.bHideCursorDuringCapture);
+	}
+	if (Before.bHasAllowCursor)
+	{
+		if (const FBoolProperty* Allow = FindFProperty<FBoolProperty>(PC->GetClass(), VTGInfoPage::AllowCursorVariable))
+		{
+			Allow->SetPropertyValue_InContainer(PC, Before.bAllowCursor);
+		}
+	}
+	PC->SetShowMouseCursor(Before.bShowCursor);
+	const TSharedPtr<SWidget> Focus = Before.Focus.Pin();
+	if (Focus.IsValid() && FSlateApplication::IsInitialized())
+	{
+		if (const ULocalPlayer* Local = PC->GetLocalPlayer())
+		{
+			if (const TSharedPtr<const FSlateUser> User = Local->GetSlateUser())
+			{
+				FSlateApplication::Get().SetUserFocus(User->GetUserIndex(), Focus, EFocusCause::SetDirectly);
+			}
+		}
+	}
+	UE_LOG(LogTemp, Log, TEXT("[VTGInfoPage] Input handed back after %s: cursor=%d focus=%s."), *InfoPageId.ToString(),
+		Before.bShowCursor, Focus.IsValid() ? *Focus->GetTypeAsString() : TEXT("(gone)"));
 }
 
 void UVTGInfoInGamePage::HandleLanguageChanged(const FString& Language)
@@ -213,8 +508,11 @@ void UVTGInfoInGamePage::Refresh()
 	Fill(TEXT("InfoBreadcrumb"), Page.Breadcrumb, /*bHideWhenEmpty=*/true);
 	Fill(TEXT("TutorialName"), Page.Title, /*bHideWhenEmpty=*/true);
 	Fill(TEXT("TextBlock_115"), Page.Body, /*bHideWhenEmpty=*/true);
-	Fill(TEXT("TextBlock_135"), Page.DismissLabel, /*bHideWhenEmpty=*/false);
+	// Until the last page the button turns the page; only there is it this page's own closing label.
+	const bool bLastPage = PageIndex >= GetPageCount() - 1;
+	Fill(TEXT("TextBlock_135"), bLastPage ? Page.DismissLabel : VTGInfoPage::PagingLabel(Languages, /*bNext=*/true), /*bHideWhenEmpty=*/false);
 	ApplyPicture(Page);
+	RefreshPaging();
 	// No text on an info page above MaxFontSize, whatever the widget asset says (its title was 40-odd).
 	if (WidgetTree)
 	{
@@ -238,6 +536,87 @@ void UVTGInfoInGamePage::Refresh()
 		UE_LOG(LogTemp, Warning, TEXT("[VTGInfoPage] %s showing unknown page \"%s\"."), *GetName(), *InfoPageId.ToString());
 	}
 	BuildLines();
+}
+
+void UVTGInfoInGamePage::RefreshPaging()
+{
+	const auto* Settings = GetDefault<UVTGInfoPageSettings>();
+	auto* Back = Cast<UButton>(GetWidgetFromName(TEXT("InfoBack")));
+	auto* Counter = Cast<UTextBlock>(GetWidgetFromName(TEXT("InfoPageCounter")));
+	if (GetPageCount() <= 1)
+	{
+		if (Back)
+		{
+			Back->SetVisibility(ESlateVisibility::Collapsed);
+		}
+		if (Counter)
+		{
+			Counter->SetVisibility(ESlateVisibility::Collapsed);
+		}
+		return;
+	}
+	auto* Main = Cast<UButton>(GetWidgetFromName(TEXT("Button_151")));
+	auto* Panel = Cast<UCanvasPanel>(GetWidgetFromName(TEXT("InfoPanel")));
+	if (!Main || !Panel || !WidgetTree)
+	{
+		return;
+	}
+	// Laid out from where the main button actually is, so moving it in the widget asset moves these too.
+	const auto* MainSlot = Cast<UCanvasPanelSlot>(Main->Slot);
+	const FVector2D MainAt = MainSlot ? MainSlot->GetPosition() : FVector2D(100.f, 626.f);
+	const FVector2D MainSize = MainSlot ? MainSlot->GetSize() : FVector2D(240.f, 62.f);
+	const auto* MainLabel = Cast<UTextBlock>(GetWidgetFromName(TEXT("TextBlock_135")));
+
+	if (!Back)
+	{
+		Back = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("InfoBack"));
+		Back->SetStyle(Main->GetStyle());
+		// Focus stays on the main button, so Enter / A always means "next".
+		PRAGMA_DISABLE_DEPRECATION_WARNINGS
+		Back->IsFocusable = false;
+		PRAGMA_ENABLE_DEPRECATION_WARNINGS
+		auto* Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InfoBackLabel"));
+		Label->SetFont(MainLabel ? MainLabel->GetFont() : VTGInfoPage::Font(TEXT("Medium"), 22));
+		Label->SetColorAndOpacity(FSlateColor(VTGInfoPage::Ink));
+		Label->SetJustification(ETextJustify::Center);
+		Back->SetContent(Label);
+		if (auto* LabelSlot = Cast<UButtonSlot>(Label->Slot))
+		{
+			LabelSlot->SetPadding(FMargin(16, 12));
+		}
+		Panel->AddChildToCanvas(Back);
+		Back->OnClicked.AddUniqueDynamic(this, &ThisClass::HandleBackClicked);
+	}
+	if (auto* BackSlot = Cast<UCanvasPanelSlot>(Back->Slot))
+	{
+		BackSlot->SetAnchors(FAnchors(0.f, 0.f));
+		BackSlot->SetPosition(FVector2D(MainAt.X + MainSize.X + VTGInfoPage::BackGap, MainAt.Y));
+		BackSlot->SetSize(FVector2D(VTGInfoPage::BackWidth, MainSize.Y));
+	}
+	if (auto* Label = Cast<UTextBlock>(GetWidgetFromName(TEXT("InfoBackLabel"))))
+	{
+		Label->SetText(VTGInfoPage::PagingLabel(Languages, /*bNext=*/false));
+	}
+	// Hidden, not collapsed, on page one: nothing else moves when it appears.
+	Back->SetVisibility(Settings->bAllowPageBack && PageIndex > 0 ? ESlateVisibility::Visible : ESlateVisibility::Hidden);
+
+	if (!Counter)
+	{
+		Counter = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InfoPageCounter"));
+		Counter->SetFont(VTGInfoPage::Font(TEXT("Medium"), VTGInfoPage::HintFontSize));
+		Counter->SetColorAndOpacity(FSlateColor(VTGInfoPage::Accent));
+		Counter->SetJustification(ETextJustify::Right);
+		Panel->AddChildToCanvas(Counter);
+	}
+	if (auto* CounterSlot = Cast<UCanvasPanelSlot>(Counter->Slot))
+	{
+		constexpr float LineHeight = 28.f;
+		CounterSlot->SetAnchors(FAnchors(0.f, 0.f));
+		CounterSlot->SetPosition(FVector2D(VTGInfoPage::ColumnRight - VTGInfoPage::CounterWidth, MainAt.Y + (MainSize.Y - LineHeight) * .5f));
+		CounterSlot->SetSize(FVector2D(VTGInfoPage::CounterWidth, LineHeight));
+	}
+	Counter->SetText(FText::AsCultureInvariant(FString::Printf(TEXT("%d / %d"), PageIndex + 1, GetPageCount())));
+	Counter->SetVisibility(Settings->bShowPageCounter ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 }
 
 void UVTGInfoInGamePage::ApplyPicture(const FVTGInfoPageRow& Page)

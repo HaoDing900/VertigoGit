@@ -1,0 +1,31 @@
+== /Game/Widget/InfoPage/DT_Tutorials
+  Attack: Style=Card | CardPage=Tutorial.Attack | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=FirstEnemyAppears | After=None | Delay=3.000000 | HintText= | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=8.000000
+  Punch: Style=Hint | CardPage=None | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=AfterTutorial | After=Attack | Delay=2.000000 | HintText=NSLOCTEXT("VTG.Tutorial", "Punch.Hint", "Punch. Keep pressing to chain a combo.") | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=6.000000
+  Kick: Style=Hint | CardPage=None | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=AfterTutorial | After=Punch | Delay=1.500000 | HintText=NSLOCTEXT("VTG.Tutorial", "Kick.Hint", "Kick. Mix punches and kicks for longer combos.") | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=6.000000
+  Charge: Style=Hint | CardPage=None | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=AfterTutorial | After=Kick | Delay=1.500000 | HintText=NSLOCTEXT("VTG.Tutorial", "Charge.Hint", "Hold attack to charge, release when full for a heavy hit.") | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=6.000000
+  Hammer: Style=Hint | CardPage=None | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=None | After=None | Delay=0.000000 | HintText=NSLOCTEXT("VTG.Tutorial", "Hammer.Hint", "Hammer equipped. Switch between fists and hammer.") | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=8.000000
+  ArmorStance: Style=Card | CardPage=Tutorial.ArmorStance | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=FirstArmoredEnemy | After=None | Delay=0.000000 | HintText= | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=8.000000
+  AuxPump: Style=Card | CardPage=Tutorial.AuxPump | MorePages= | bShowDuringDialogue=False | bIgnoreCardGap=False | AutoTrigger=FirstLeakageLeashed | After=None | Delay=0.000000 | HintText= | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=8.000000
+  LeashOrRaw: Style=Card | CardPage=Tutorial.Leashed | MorePages=("Tutorial.Raw") | bShowDuringDialogue=True | bIgnoreCardGap=False | AutoTrigger=None | After=None | Delay=0.000000 | HintText= | HintPicture=None | HintPictureHeight=120.000000 | HintSeconds=8.000000
+  EarlyEnding: Style=Hint | CardPage=None | MorePages= | bShowDuringDialogue=True | bIgnoreCardGap=False | AutoTrigger=None | After=None | Delay=0.000000 | HintText=NSLOCTEXT("VTG.Tutorial", "EarlyEnding.Hint", "Some choices end the story early. An early ending is not the wh | HintPicture=/Game/2DArt/UI/T_UI_Warning.T_UI_Warning | HintPictureHeight=80.000000 | HintSeconds=10.000000
+== /Game/Widget/InfoPage/DT_InfoPages
+  Combat: Title=NSLOCTEXT("VTG.InfoPage", "Combat.Title", "Combat Mode") | Body=NSLOCTEXT("VTG.InfoPage", "Combat.Body", "Punches and kicks chain into each other - mix them to build combos.  | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Combat.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+  DemoEnd: Title=NSLOCTEXT("VTG.InfoPage", "DemoEnd.Title", "VERTIGO Demo") | Body=NSLOCTEXT("VTG.InfoPage", "DemoEnd.Body", "This is the content of VERTIGO Demo. Thanks for playing.") | DismissLabel=NSLOCTEXT("VTG.InfoPage", "DemoEnd.DismissLabel", "Main Menu") | Picture=None | PictureWidth=300.000000
+  Tutorial.ArmorStance: Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Title", "Crust and Stance") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.Body", "Some enemies wear a crust (the blue bar). Fists barely | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.ArmorStance.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+  Tutorial.AuxPump: Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Title", "AuxPump") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.Body", "Landing hits and perfect dodges charge the AuxPump. When i | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.AuxPump.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+  Tutorial.Attack: Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.Attack.Title", "Attack") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.Attack.Body", "Mix punches and kicks into combos - the last hit of a combo | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.Attack.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+  Tutorial.Leashed: Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.Leashed.Title", "Leashed: take the pill") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.Leashed.Body", "In a fight: all eight hearts.\nWhen the AuxPump leaks, a p | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.Leashed.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+  Tutorial.Raw: Title=NSLOCTEXT("VTG.InfoPage", "Tutorial.Raw.Title", "Raw: skip the pill") | Body=NSLOCTEXT("VTG.InfoPage", "Tutorial.Raw.Body", "In a fight: two hearts rust away - less health.\nWhen the AuxP | DismissLabel=NSLOCTEXT("VTG.InfoPage", "Tutorial.Raw.DismissLabel", "Continue") | Picture=None | PictureWidth=300.000000
+== NPC_147 on L3PoliceStation_Still: True
+    NE_PlayMontage_Start_C
+    NE_Cam_LockCameraByID_C
+    VTGShowTutorialEvent id=EarlyEnding timing=<VTGTutorialDialogueTiming.WHEN_REPLIES_APPEAR: 2> runtime=<EventRuntime.START: 0> refire=False
+    replies=3
+== NPC_147 on L3PoliceStation_Still_C: True
+    NE_PlayMontage_Start_C
+    NE_Cam_LockCameraByID_C
+    VTGShowTutorialEvent id=EarlyEnding timing=<VTGTutorialDialogueTiming.WHEN_REPLIES_APPEAR: 2> runtime=<EventRuntime.START: 0> refire=False
+    replies=3
+== icon True 256x256 group=<TextureGroup.TEXTUREGROUP_UI: 16> compression=<TextureCompressionSettings.TC_EDITOR_ICON: 7> mips=<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>
+== director VTG_TutorialDirector allowed=['EarlyEnding']
+OK

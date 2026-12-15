@@ -12,6 +12,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Sound/SoundBase.h"
 #include "Combat/VTGSmallLeech.h"
+#include "Combat/VTGSpawnEmerge.h"
 #include "Combat/VTGStateCue.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -59,7 +60,6 @@ const FName DroppedEmitters[] = {TEXT("Smoke"), TEXT("Drip")};
 const FName ColonyNode(TEXT("LeechColony"));
 const TCHAR* WallPath = TEXT("/Game/Characters/Monster/AbyssLeech/BP_LeechWall");
 const TCHAR* PoofPath = TEXT("/Game/Resource/VFX/BloodPack/Hit/Niagara/NS_LeechWall_Poof");
-const TCHAR* GooSound = TEXT("/Game/SFX/Goo_Edited_Cue.Goo_Edited_Cue");
 const TCHAR* BasePath = TEXT("/Game/Characters/Monster/AbyssLeech/BaseGooSmall_AbyssLeech");
 const TCHAR* PuddlePath = TEXT("/Game/Resource/VFX/BloodPack/_Commons/Materials/Decals/MI_Decal_SpawnGool2.MI_Decal_SpawnGool2");
 
@@ -180,8 +180,12 @@ bool Wall(UBlueprint* Small, UNiagaraSystem* Puff, bool bWrite)
         Default->SmallLeechClass = Small->GeneratedClass.Get(), bDirty = true;
     if (bWrite && !Default->PoofEffect && Puff)
         Default->PoofEffect = Puff, bDirty = true;
-    if (bWrite && !Default->CloseSound)
-        Default->CloseSound = LoadObject<USoundBase>(nullptr, GooSound), bDirty = true;
+    if (bWrite && Default->CloseSound.RowName.IsNone())
+    {
+        Default->CloseSound.DataTable = LoadObject<UDataTable>(nullptr, TEXT("/Game/Characters/DT_SpawnSounds"));
+        Default->CloseSound.RowName = TEXT("SeaMonsterGoon"); // the row the leech's own emerge uses
+        bDirty = true;
+    }
     if (bWrite && !Default->PuddleDecal)
         Default->PuddleDecal = LoadObject<UMaterialInterface>(nullptr, PuddlePath), bDirty = true;
     Say(FString::Printf(TEXT("BP_LeechWall: puddle %s r=%.0f from x%.2f, hold %.2fs, shrink %.2fs"), *GetNameSafe(Default->PuddleDecal),
@@ -194,7 +198,7 @@ bool Wall(UBlueprint* Small, UNiagaraSystem* Puff, bool bWrite)
     }
     Say(FString::Printf(TEXT("BP_LeechWall: %s every %.0fcm, size %.2f-%.2f, rise %.2fs (+%.2f), close sound %s, poof %s x%.1f (+%.2f)"),
                         *GetNameSafe(Default->SmallLeechClass), Default->Spacing, Default->MinScale, Default->MaxScale, Default->RiseSeconds,
-                        Default->RiseStagger, *GetNameSafe(Default->CloseSound), *GetNameSafe(Default->PoofEffect), Default->PoofScale,
+                        Default->RiseStagger, *Default->CloseSound.RowName.ToString(), *GetNameSafe(Default->PoofEffect), Default->PoofScale,
                         Default->PoofStagger));
     return true;
 }
@@ -557,12 +561,50 @@ int32 Tests()
         bGone &= !IsValid(L);
     Expect(bGone, TEXT("and every leech has gone up in smoke"));
 
+    // A seed fight: its enemy waits hidden until woken.
+    auto* Sleeper = World->SpawnActor<ACharacter>(ACharacter::StaticClass(), FTransform(FVector(0, 3500.f, 100.f)), Spawn);
+    auto* Seed = World->SpawnActorDeferred<AVTGEncounter>(AVTGEncounter::StaticClass(), FTransform(FVector(0, 3500.f, 100.f)), nullptr, nullptr,
+                                                         ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+    Seed->Enemies.Add(Sleeper);
+    Seed->bStartHidden = true;
+    Seed->FinishSpawning(FTransform(FVector(0, 3500.f, 100.f)));
+    auto MakeSeedWall = [&](bool bWait)
+    {
+        auto* W = World->SpawnActor<AVTGLeechWall>(WallBP->GeneratedClass, FTransform(FVector(0, 3000.f, 200.f)), Spawn);
+        W->Encounter = Seed;
+        W->bWaitForHiddenEnemies = bWait;
+        W->DispatchBeginPlay();
+        return W;
+    };
+    Expect(!Seed->IsAwake(), TEXT("(setup) the seed fight starts asleep"));
+    AVTGLeechWall* Waiting = MakeSeedWall(true);
+    Player->SetActorLocation(Waiting->Trigger->GetComponentLocation());
+    Waiting->Poll();
+    Expect(!Waiting->IsClosed(), TEXT("waiting wall: she is in the arena but the enemies are still hidden, so it stays open"));
+    AVTGLeechWall* Eager = MakeSeedWall(false);
+    Eager->Poll();
+    Expect(Eager->IsClosed(), TEXT("with the switch off it closes at once, hidden enemies or not"));
+    Seed->WakeEnemies();
+    Waiting->Poll();
+    Expect(Waiting->IsClosed(), TEXT("waiting wall: the enemies come out, the wall comes up with them"));
+
     auto* Late = World->SpawnActor<AVTGLeechWall>(WallBP->GeneratedClass, FTransform(FVector(0, 1000.f, 200.f)), Spawn);
     Late->Encounter = Fight;
     Late->DispatchBeginPlay();
     Late->Poll();
     Late->Close();
     Expect(!Late->IsClosed(), TEXT("a wall whose fight is already won (a reload) never closes"));
+
+    // One goo sound when the wall and a leech come out together.
+    const FDataTableRowHandle WallSound = WallBP->GeneratedClass->GetDefaultObject<AVTGLeechWall>()->CloseSound;
+    Expect(WallSound.RowName == FName(TEXT("SeaMonsterGoon")), TEXT("the wall's sound is the leech emerge's own sound row"));
+    Step(World, 1.f);
+    const bool bEnemyPlays = UVTGSpawnEmergeComponent::PlaySoundClass(World, WallSound, FVector::ZeroVector);
+    Step(World, .25f);
+    const bool bWallPlays = UVTGSpawnEmergeComponent::PlaySoundClass(World, WallSound, FVector::ZeroVector);
+    Expect(bEnemyPlays && !bWallPlays, TEXT("an enemy emerging and the wall closing 0.25s later make one sound, not two"));
+    Step(World, 1.f);
+    Expect(UVTGSpawnEmergeComponent::PlaySoundClass(World, WallSound, FVector::ZeroVector), TEXT("a wall closing on its own still sounds"));
 
     Say(FString::Printf(TEXT("%d failure(s)"), Failures));
     return Failures ? 1 : 0;

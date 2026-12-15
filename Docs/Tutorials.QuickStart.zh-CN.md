@@ -84,7 +84,7 @@
 | --- | --- |
 | `VTG.Tutorial reset` | 全部当没看过 |
 | `VTG.Tutorial Sprint` | 马上弹这一条 |
-| `VTG.Tutorial seen Punch` | 当作 Punch 看过了（跳到下一条） |
+| `VTG.Tutorial seen Attack` | 当作 Attack 看过了（跳到下一条） |
 | `VTG.Tutorial open` | 这关没摆 Director 也能试 |
 
 ---

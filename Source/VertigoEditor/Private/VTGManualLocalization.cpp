@@ -60,6 +60,14 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/ScopeExit.h"
 #include "ISinglePropertyView.h"
+#include "Internationalization/TextPackageNamespaceUtil.h"
+#include "DialogueBlueprintGeneratedClass.h"
+#include "Engine/Blueprint.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "Framework/Notifications/NotificationManager.h"
+#include "Widgets/Notifications/SNotificationList.h"
+#include "Logging/MessageLog.h"
+#include "MessageLogModule.h"
 
 namespace VTGManualLocalization
 {
@@ -113,6 +121,10 @@ FDelegateHandle ExtensionHandle;
 FDelegateHandle PreBeginPIEHandle;
 bool Loaded=false;
 FString CatalogSnapshot;
+// What the catalogue file looked like when it was last read or written, to notice outside edits cheaply.
+FDateTime CatalogStamp;
+double NextDiskCheck=0;
+const FName LogName(TEXT("VTGLocalization"));
 #if WITH_DEV_AUTOMATION_TESTS
 FString TestStorageDirectory;
 #endif
@@ -173,7 +185,19 @@ bool WriteCatalog(FString& Error)
     const FString Temp=CatalogPath()+TEXT(".tmp");
     if(!FFileHelper::SaveStringToFile(Json,*Temp,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM) || !IFileManager::Get().Move(*CatalogPath(),*Temp,true,true))
     {Error=TEXT("无法保存翻译表，请检查写入权限或版本控制锁定。");return false;}
-    CatalogSnapshot=Json;return true;
+    CatalogSnapshot=Json;CatalogStamp=IFileManager::Get().GetTimeStamp(*CatalogPath());return true;
+}
+
+/** One toast for something that would otherwise fail without a trace. */
+void Toast(const FString& Message,bool bError)
+{
+    UE_LOG(LogTemp,Warning,TEXT("VTGLocalization: %s"),*Message);
+    if(IsRunningCommandlet() || !FSlateApplication::IsInitialized())return;
+    FNotificationInfo Info(FText::FromString(Message));
+    Info.ExpireDuration=bError?12.f:8.f;Info.bUseSuccessFailIcons=bError;Info.bFireAndForget=true;
+    Info.Hyperlink=FSimpleDelegate::CreateLambda([](){FMessageLog(LogName).Open(EMessageSeverity::Info,true);});
+    Info.HyperlinkText=FText::FromString(TEXT("查看列表"));
+    if(auto Item=FSlateNotificationManager::Get().AddNotification(Info))Item->SetCompletionState(bError?SNotificationItem::CS_Fail:SNotificationItem::CS_None);
 }
 
 void GatherCode()
@@ -194,14 +218,11 @@ void GatherCode()
     }
 }
 
-bool Load(FString& Error)
+bool Parse(const FString& Json,FString& Error)
 {
-    if(Loaded)return true;
-    FString Json;
-    if(IFileManager::Get().FileExists(*CatalogPath()))
     {
         TSharedPtr<FJsonObject> Root;
-        if(!FFileHelper::LoadFileToString(Json,*CatalogPath()) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root) || !Root.IsValid())
+        if(!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root) || !Root.IsValid())
         {Error=TEXT("翻译表读取失败，已禁止写入，避免覆盖已有内容。");return false;}
         const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
         if(!Root->TryGetArrayField(TEXT("entries"),Rows)){Error=TEXT("翻译表格式错误。");return false;}
@@ -227,6 +248,42 @@ bool Load(FString& Error)
             Parsed.Add(E);
         }
         Entries=MoveTemp(Parsed);
+    }
+    return true;
+}
+
+/**
+ * An agent, a merge or a branch switch rewrites the catalogue behind the editor's back. The editor
+ * used to keep its old copy and refuse every later save until restart. Take the file's version
+ * instead: whatever was not written yet (a gather, a ticked checkbox) is re-derived or redone.
+ */
+void ReloadIfChangedOnDisk()
+{
+    const double Now=FPlatformTime::Seconds();
+    if(Now<NextDiskCheck)return;
+    NextDiskCheck=Now+1.0; // Badges call Load every frame; one stat per second is plenty.
+    if(!IFileManager::Get().FileExists(*CatalogPath()) || IFileManager::Get().GetTimeStamp(*CatalogPath())==CatalogStamp)return;
+    FString Json;
+    if(!FFileHelper::LoadFileToString(Json,*CatalogPath()))return;
+    CatalogStamp=IFileManager::Get().GetTimeStamp(*CatalogPath());
+    if(Json==CatalogSnapshot)return;
+    const auto Previous=Entries;FString Error;
+    if(!Parse(Json,Error)){Entries=Previous;Toast(TEXT("翻译表被外部修改，但新文件读不出来：")+Error,true);return;}
+    CatalogSnapshot=Json;GatherCode();
+    if(Selected)Selected=Find(Selected->Namespace,Selected->Key);
+    RefreshCatalog();
+    Toast(TEXT("翻译表被外部修改（agent / git），已重新加载。"),false);
+}
+
+bool Load(FString& Error)
+{
+    if(Loaded){ReloadIfChangedOnDisk();return true;}
+    FString Json;
+    if(IFileManager::Get().FileExists(*CatalogPath()))
+    {
+        if(!FFileHelper::LoadFileToString(Json,*CatalogPath())){Error=TEXT("翻译表读取失败，已禁止写入，避免覆盖已有内容。");return false;}
+        if(!Parse(Json,Error))return false;
+        CatalogStamp=IFileManager::Get().GetTimeStamp(*CatalogPath());
     }
     // C++ authored labels have no asset field. Expose NSLOCTEXT labels here with read-only Origin.
     CatalogSnapshot=Json;GatherCode();
@@ -282,7 +339,8 @@ void Rebuild()
         Body->AddSlot().AutoHeight().Padding(6)[SNew(SButton).Text(FText::FromString(TEXT("校验并保存此语言（确认对应当前 Origin）")))
             .IsEnabled_Lambda([E](){return E->Approved && LockedReason.IsEmpty();})
             .OnClicked_Lambda([E,Culture,Box](){
-                if(!IsCurrentSelection()){Status=TEXT("原文或选择已改变，请重新从字段打开，防止保存到错误条目。");return FReply::Handled();}
+                // E is captured when the panel is built; a catalogue reload replaces every entry object.
+                if(E!=Selected || !IsCurrentSelection()){Status=TEXT("原文、选择或翻译表已改变，请重新从字段打开，防止保存到错误条目。");return FReply::Handled();}
                 FString Error,Value;
                 if(!DecodeDraft(E->Source,Box->GetText().ToString(),Value,Error)){Status=Error;return FReply::Handled();}
                 if(!Validate(E->Source,Value,Error)){Status=Error;return FReply::Handled();}
@@ -880,8 +938,8 @@ private:
     bool CanWrite=false;
     bool Save(const FString& Culture)
     {
-        if(PropertySignature(Property)!=Signature){Message=TEXT("Origin 或文本键已改变，保存被阻止。请重新加载。");return false;}
-        if(!SaveDialogueDraft(Property,Culture,Origin,Drafts.FindRef(Culture),Message))return false;
+        if(PropertySignature(Property)!=Signature){Message=TEXT("Origin 或文本键已改变，保存被阻止。请重新加载。");Toast(TEXT("译文没有保存：")+Message,true);return false;}
+        if(!SaveDialogueDraft(Property,Culture,Origin,Drafts.FindRef(Culture),Message)){Toast(TEXT("译文没有保存：")+Message,true);return false;}
         Dirty.Remove(Culture);Message=TEXT("手工译文已保存。点击保存并应用使游戏预览生效。");return true;
     }
     FText StateText(const FString& Culture) const
@@ -994,10 +1052,150 @@ TSharedPtr<SWidget> MakeNodeBadge(UObject* Node)
 
 }
 
+FText MakeKeyedText(UObject* Owner,const FString& Source)
+{
+    if(Source.IsEmpty())return FText::GetEmpty();
+    UPackage* Package=Owner?Owner->GetOutermost():nullptr;
+    // Designer previews live in the transient package; they are not the asset and get no identity.
+    if(!Package || Package==GetTransientPackage() || Package->GetName().StartsWith(TEXT("/Engine/Transient")))return FText::FromString(Source);
+    return FText::ChangeKey(TextNamespaceUtil::BuildFullNamespace(FString(),TextNamespaceUtil::EnsurePackageNamespace(Package),true),FGuid::NewGuid().ToString(),FText::FromString(Source));
+}
+
+namespace
+{
+void NodeTextFields(UDialogueNode* Node,TArray<FText*>& Out)
+{
+    Out.Add(&Node->Line.Text);
+    for(auto& Line:Node->AlternativeLines)Out.Add(&Line.Text);
+    if(Node->IsA<UDialogueNode_Player>())
+        for(const FName Name:{FName(TEXT("OptionText")),FName(TEXT("HintText"))})
+            if(auto* P=FindFProperty<FTextProperty>(Node->GetClass(),Name))Out.Add(P->ContainerPtrToValuePtr<FText>(Node));
+}
+FString TextIdentity(const FText& Text)
+{
+    const auto* Source=FTextInspector::GetSourceString(Text);
+    return TextNamespaceUtil::StripPackageNamespace(FTextInspector::GetNamespace(Text).Get(FString()))+TEXT("\x1f")+FTextInspector::GetKey(Text).Get(FString())+TEXT("\x1f")+(Source?*Source:FString());
+}
+UDialogue* EditableTemplate(UBlueprint* Blueprint)
+{
+    const auto* Field=Blueprint?FindFProperty<FObjectProperty>(Blueprint->GetClass(),TEXT("DialogueTemplate")):nullptr;
+    return Field?Cast<UDialogue>(Field->GetObjectPropertyValue_InContainer(Blueprint)):nullptr;
+}
+}
+
+bool SyncDialogueBlueprint(UBlueprint* Blueprint,int32& OutKeyed)
+{
+    OutKeyed=0;
+    UDialogue* Editable=EditableTemplate(Blueprint);
+    if(!Editable)return false;
+    for(UDialogueNode* Node:Editable->GetNodes())if(Node)
+    {
+        TArray<FText*> Fields;NodeTextFields(Node,Fields);
+        for(FText* Text:Fields)
+        {
+            const auto* Source=FTextInspector::GetSourceString(*Text);
+            if(!Source || Source->IsEmpty() || Text->IsCultureInvariant() || !FTextInspector::GetKey(*Text).Get(FString()).IsEmpty())continue;
+            Node->Modify();*Text=MakeKeyedText(Node,*Source);++OutKeyed;
+        }
+    }
+    auto* Class=Cast<UDialogueBlueprintGeneratedClass>(Blueprint->GeneratedClass);
+    UDialogue* Played=Class?Class->GetDialogueTemplate():nullptr;
+    bool Differs=OutKeyed>0 || !Played;
+    if(!Differs)
+    {
+        TMap<FName,UDialogueNode*> PlayedNodes;int32 EditableCount=0;
+        for(UDialogueNode* Node:Played->GetNodes())if(Node)PlayedNodes.Add(Node->GetFName(),Node);
+        for(UDialogueNode* Node:Editable->GetNodes())if(Node && !Differs)
+        {
+            ++EditableCount;
+            UDialogueNode** Other=PlayedNodes.Find(Node->GetFName());
+            if(!Other || (*Other)->GetClass()!=Node->GetClass()){Differs=true;break;}
+            TArray<FText*> A,B;NodeTextFields(Node,A);NodeTextFields(*Other,B);
+            Differs=A.Num()!=B.Num();
+            for(int32 I=0;I<A.Num() && !Differs;++I)Differs=TextIdentity(*A[I])!=TextIdentity(*B[I]);
+        }
+        Differs|=EditableCount!=PlayedNodes.Num();
+    }
+    if(!Differs)return false;
+    if(OutKeyed>0)Blueprint->MarkPackageDirty();
+    FKismetEditorUtilities::CompileBlueprint(Blueprint,EBlueprintCompileOptions::SkipGarbageCollection);
+    UE_LOG(LogTemp,Display,TEXT("VTGLocalization: recompiled %s so the game plays what the editor shows (%d line(s) newly keyed)"),*Blueprint->GetPathName(),OutKeyed);
+    return true;
+}
+
+int32 SyncLoadedDialogues()
+{
+    TArray<UBlueprint*> Blueprints;
+    for(TObjectIterator<UBlueprint> It;It;++It)
+        if(It->GetClass()->GetName()==TEXT("DialogueBlueprint") && !It->HasAnyFlags(RF_Transient|RF_ClassDefaultObject) && It->GetOutermost()!=GetTransientPackage() && It->GeneratedClass)
+            Blueprints.Add(*It);
+    int32 Recompiled=0;
+    for(UBlueprint* Blueprint:Blueprints){int32 Keyed=0;if(SyncDialogueBlueprint(Blueprint,Keyed))++Recompiled;}
+    return Recompiled;
+}
+
+void ListSuppressedTranslations(TArray<FString>& OutLines)
+{
+    FString Error;if(!Load(Error))return;
+    for(auto E:Entries)
+    {
+        if(!E->Context.StartsWith(TEXT("/Game/")))continue;
+        FString Where=E->Context;
+        // "/Game/.../Asset.Asset:DialogueTemplate.Node : Line.Text" -> "Asset · Node · Line.Text"
+        FString Owner,Field;
+        if(Where.Split(TEXT(" : "),&Owner,&Field))
+        {
+            FString Path,Object;Owner.Split(TEXT("."),&Path,&Object);
+            FString Leaf=Object;int32 Dot;if(Leaf.FindLastChar(TEXT('.'),Dot))Leaf=Leaf.Mid(Dot+1);
+            Where=FPaths::GetBaseFilename(Path)+TEXT(" · ")+Leaf+TEXT(" · ")+Field;
+        }
+        for(const auto& Pair:E->Translations)
+        {
+            if(Pair.Value.Text.IsEmpty() || !Cultures().Contains(Pair.Key))continue;
+            const TCHAR* Why=!E->LockReason.IsEmpty()?TEXT("已锁定"):!E->Approved?TEXT("没勾批准"):Pair.Value.ReviewedSource!=E->Source?TEXT("原文之后改过，待复核"):nullptr;
+            if(Why)OutLines.Add(FString::Printf(TEXT("[%s] %s — %s｜原文：%s"),*Pair.Key,*Where,Why,*E->Source.Left(40).Replace(TEXT("\n"),TEXT(" "))));
+        }
+    }
+    OutLines.Sort();
+}
+
+namespace
+{
+FString LastSuppressedSignature;
+/** Everything that used to go wrong quietly between editing a line and seeing it in the game. */
+void PrePlayCheck()
+{
+    const int32 Recompiled=SyncLoadedDialogues();
+    if(Recompiled>0)Toast(FString::Printf(TEXT("%d 个对话的编辑内容和游戏播放的副本不一致，已自动重新编译。"),Recompiled),false);
+    FString Error;
+    if(!CompileIfOutdated(Error)){FMessageLog(LogName).Error(FText::FromString(Error));Toast(TEXT("译文没有更新到游戏：")+Error,true);}
+    TArray<FString> Lines;ListSuppressedTranslations(Lines);
+    const FString Signature=FString::Join(Lines,TEXT("\n"));
+    if(Lines.Num()>0)
+    {
+        FMessageLog Log(LogName);Log.NewPage(FText::FromString(TEXT("写了译文但游戏显示原文")));
+        for(const auto& Line:Lines)Log.Warning(FText::FromString(Line));
+        // Same list as last time has already been shown once this session; do not nag on every Play.
+        if(Signature!=LastSuppressedSignature)
+        {
+            FString Message=FString::Printf(TEXT("%d 句写了译文，但游戏会显示原文："),Lines.Num());
+            for(int32 I=0;I<Lines.Num() && I<4;++I)Message+=TEXT("\n")+Lines[I].Left(90);
+            if(Lines.Num()>4)Message+=TEXT("\n…");
+            Toast(Message,false);
+        }
+    }
+    LastSuppressedSignature=Signature;
+}
+}
+
 void Startup()
 {
     if(IsRunningCommandlet())return;
-    PreBeginPIEHandle=FEditorDelegates::PreBeginPIE.AddLambda([](bool){FString Error;if(!CompileIfOutdated(Error))UE_LOG(LogTemp,Error,TEXT("Cannot publish latest translations before PIE: %s"),*Error);});
+    PreBeginPIEHandle=FEditorDelegates::PreBeginPIE.AddLambda([](bool){PrePlayCheck();});
+    {
+        FMessageLogInitializationOptions Options;Options.bShowFilters=false;Options.bAllowClear=true;
+        FModuleManager::LoadModuleChecked<FMessageLogModule>(TEXT("MessageLog")).RegisterLogListing(LogName,FText::FromString(TEXT("VTG 本地化")),Options);
+    }
     SelectAllInput=MakeShared<FLocalizationSelectAll>();FSlateApplication::Get().RegisterInputPreProcessor(SelectAllInput);
     GetNarrativeLocalizationBadge().BindLambda([](UDialogueNode* Node){return MakeNodeBadge(Node);});
     GetNarrativeQuestLocalizationBadge().BindLambda([](UQuestNode* Node){return MakeNodeBadge(Node);});
@@ -1015,6 +1213,7 @@ void Shutdown()
 {
     if(IsRunningCommandlet())return;
     FEditorDelegates::PreBeginPIE.Remove(PreBeginPIEHandle);
+    if(FModuleManager::Get().IsModuleLoaded(TEXT("MessageLog")))FModuleManager::GetModuleChecked<FMessageLogModule>(TEXT("MessageLog")).UnregisterLogListing(LogName);
     if(FModuleManager::Get().IsModuleLoaded(TEXT("PropertyEditor")))FModuleManager::GetModuleChecked<FPropertyEditorModule>(TEXT("PropertyEditor")).GetGlobalRowExtensionDelegate().Remove(ExtensionHandle);
     GetNarrativeQuestLocalizationBadge().Unbind();GetNarrativeLocalizationBadge().Unbind();if(SelectAllInput){if(FSlateApplication::IsInitialized())FSlateApplication::Get().UnregisterInputPreProcessor(SelectAllInput);SelectAllInput.Reset();}
     if(FSlateApplication::IsInitialized())

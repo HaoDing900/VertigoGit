@@ -43,3 +43,10 @@ public:
 	virtual bool IsValidForBytecodeOnlyRecompile() const override { return false; }
 	static bool ValidateGeneratedClass(const UClass* InClass);
 };
+
+namespace NarrativeDialogueJump
+{
+/** [VTG] Open a dialogue asset in its editor and centre on the node with this ID (None = just open it).
+    The same thing Begin Dialogue's right-click "Find Node by ID" does, exposed for other editor tools. */
+NARRATIVEDIALOGUEEDITOR_API void OpenDialogueAtNode(UDialogueBlueprint* Dialogue, FName NodeID);
+}

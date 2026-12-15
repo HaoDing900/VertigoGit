@@ -1,4 +1,5 @@
 #include "UI/VTGActionHUD.h"
+#include "UI/VTGUIFont.h"
 #include "UI/VTGInfoInGamePage.h"
 #include "Combat/VTGCombatComponent.h"
 #include "Components/TextBlock.h"
@@ -29,8 +30,10 @@ namespace VTGKeyColumn
 {
 /** Pulled toward the bottom-right corner: Punch is the bottom row, every row above is one step higher. */
 constexpr float BottomTop=-84.f, Step=54.f, LabelLeft=-276.f, BadgeLeft=-121.f, LabelHeight=34.f;
-/** Key glyph height. The key textures carry a lot of transparent margin: 60 draws a mouse about 36 tall. The tutorial hint draws its key a size or two bigger (VTGTutorial KeyIconHeight). */
-constexpr float KeyIconHeight=60.f;
+/** Key glyph height. The key textures carry a lot of transparent margin: 46 leaves a clear gap between two stacked mouse glyphs at Step 54 (60 made them touch). The tutorial hint draws its key bigger (VTGTutorial KeyIconHeight). */
+constexpr float KeyIconHeight=UVTGActionHUD::KeyIconHeight;
+/** The label is top-aligned in its slot and Latin letters sit below the middle of the line box, so the glyph goes down this much to share the text's centre line. */
+constexpr float IconNudgeY=3.f;
 /** The labels, two sizes under what the Blueprint set. */
 constexpr int32 LabelShrink=4;
 }
@@ -94,7 +97,7 @@ void UVTGActionHUD::PlaceKeyRow(FName Row, int32 FromBottom)
   if(auto* CS=Cast<UCanvasPanelSlot>(Badge->Slot))
   {
    // As tall as the glyph and centred on the label line, so a bigger key never gets cut off.
-   CS->SetPosition(FVector2D(BadgeLeft,Top+LabelHeight*.5f-KeyIconHeight*.5f));
+   CS->SetPosition(FVector2D(BadgeLeft,Top+LabelHeight*.5f-KeyIconHeight*.5f+IconNudgeY));
    CS->SetSize(FVector2D(CS->GetSize().X,KeyIconHeight));
   }
 }
@@ -140,11 +143,15 @@ void UVTGActionHUD::EnsureKeyRows()
  PlaceKeyRow(TEXT("Punch"),0);PlaceKeyRow(TEXT("Kick"),1);PlaceKeyRow(TEXT("Dodge"),2);PlaceKeyRow(TEXT("Switch"),3);
  // The same treatment for the Blueprint's rows and the built ones: smaller labels, and the key glyph at its own
  // size (KeyIconHeight), set against the label's side of the badge instead of floating in the middle of it.
+ auto RowFont=[](const TCHAR* Row){return FCString::Strcmp(Row,TEXT("Switch"))==0?LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font")):VTGUIFont::Get(TEXT("Medium"));};
  for(const TCHAR* Row:{TEXT("Punch"),TEXT("Kick"),TEXT("Dodge"),TEXT("Switch")})
  {
   if(auto* Label=Cast<UTextBlock>(GetWidgetFromName(*FString::Printf(TEXT("%sLabel"),Row))))
   {
-   FSlateFontInfo Font=Label->GetFont();const float Was=Font.Size;Font.Size=FMath::Max(8.f,float(Font.Size)-VTGKeyColumn::LabelShrink);Label->SetFont(Font);
+   FSlateFontInfo Font=Label->GetFont();const float Was=Font.Size;Font.Size=FMath::Max(8.f,float(Font.Size)-VTGKeyColumn::LabelShrink);
+   // Whatever the Blueprint's text block was left on. The weapon switch row keeps Noto, like the weapon dial.
+   if(auto* Face=RowFont(Row)){Font.FontObject=Face;Font.TypefaceFontName=NAME_None;}
+   Label->SetFont(Font);
    UE_LOG(LogTemp,Log,TEXT("[VTGActionHUD] %s label %.0f -> %.0f"),Row,Was,float(Font.Size));
   }
   if(auto* Icon=GetWidgetFromName(*FString::Printf(TEXT("%sKeyIcon"),Row)))
@@ -153,8 +160,12 @@ void UVTGActionHUD::EnsureKeyRows()
     Scale->SetStretch(EStretch::None);
     if(auto* OS=Cast<UOverlaySlot>(Scale->Slot))OS->SetHorizontalAlignment(HAlign_Left);
    }
-  if(auto* Key=GetWidgetFromName(*FString::Printf(TEXT("%sKey"),Row)))
+  if(auto* Key=Cast<UTextBlock>(GetWidgetFromName(*FString::Printf(TEXT("%sKey"),Row))))
+  {
    if(auto* OS=Cast<UOverlaySlot>(Key->Slot))OS->SetHorizontalAlignment(HAlign_Left);
+   FSlateFontInfo Font=Key->GetFont();
+   if(auto* Face=RowFont(Row)){Font.FontObject=Face;Font.TypefaceFontName=NAME_None;Key->SetFont(Font);}
+  }
  }
  for(const TCHAR* Name:{TEXT("SwitchLabel"),TEXT("SwitchKeyBadge")})
   if(auto* W=GetWidgetFromName(Name))W->SetVisibility(bSwitchRowShown?ESlateVisibility::HitTestInvisible:ESlateVisibility::Collapsed);

@@ -169,13 +169,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue")
 	static UTexture2D* GetActiveProfilePicture(const FSpeakerInfo& Speaker, const FDialogueLine& Line);
 
-    /** Resolve a portrait through the optional prebuilt 512/1024px library. */
-    UFUNCTION(BlueprintPure, Category="Dialogue")
-    static UTexture2D* ResolvePortraitTexture(UTexture2D* Texture);
-
-    /** Preload and substitute all portraits on this dialogue instance before its first line. */
-    void PreparePortraitTextures();
-
 	/**
 	* Visibility for the portrait image: Visible when there's a picture to show (expression OR speaker default),
 	* Collapsed when neither is set. Bind your portrait Image's Visibility to this so it disappears entirely
@@ -201,6 +194,18 @@ public:
 	//The speaker info for our player
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Player Speaker Info")
 	FPlayerSpeakerInfo PlayerSpeakerInfo;
+
+	/**
+	* Speaker IDs whose profile picture is folded away while the player's reply options are on screen.
+	* The reply options bring their own Response Picture (normally Sa); when the last line before them was
+	* also spoken by that character the screen would show her twice. Default: Sa. Empty = never fold.
+	*/
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Speakers", meta = (DisplayName = "Fold Portrait During Options"))
+	TArray<FName> PortraitsHiddenDuringOptions;
+
+	/** True when the speaker of the line left on screen is listed in Fold Portrait During Options. */
+	UFUNCTION(BlueprintPure, Category = "Dialogue")
+	bool ShouldFoldPortraitForOptions() const;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Jaw Movement")
 	bool bEnableJawMovement = true;
@@ -387,6 +392,8 @@ private:
     bool bAutoAdvance = true;
 protected:
     bool bWaitingForPlayerResponse = false;
+    /** The only writer of bWaitingForPlayerResponse during play, so the change can be announced. */
+    void SetWaitingForPlayerResponse(bool bWaiting);
 public:
     bool IsWaitingForPlayerResponse() const { return bWaitingForPlayerResponse; }
     /** A UI selection is reserved, but has not yet been submitted to Narrative. */

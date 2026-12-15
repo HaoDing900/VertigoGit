@@ -5,8 +5,11 @@
 #include "Engine/DataTable.h"
 #include "Engine/DeveloperSettings.h"
 #include "InputCoreTypes.h"
+#include "Engine/EngineBaseTypes.h"
 #include "VTGInfoInGamePage.generated.h"
 
+class SWidget;
+class UButton;
 class UHorizontalBox;
 class UImage;
 class UInputAction;
@@ -87,6 +90,18 @@ struct VERTIGO_API FVTGInfoPageLineRow : public FTableRowBase
 	FText Label;
 };
 
+/** After a card closes: put input (cursor, focus) back the way it was before the card opened? */
+UENUM()
+enum class EVTGInfoPageRestoreInput : uint8
+{
+	/** 永远切回游戏操作（以前的做法） */
+	Never UMETA(DisplayName = "不恢复，切回游戏操作 / Never"),
+	/** 只有在对白中弹出的卡片才恢复：选项还能接着点 */
+	InDialogue UMETA(DisplayName = "只在对白中恢复 / In Dialogue"),
+	/** 任何时候都恢复成打开前的样子 */
+	Always UMETA(DisplayName = "总是恢复 / Always"),
+};
+
 /** Where the two info-page tables live. */
 UCLASS(config = Game, defaultconfig, meta = (DisplayName = "VTG Info Pages"))
 class VERTIGO_API UVTGInfoPageSettings : public UDeveloperSettings
@@ -105,6 +120,36 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Info Pages",
 		meta = (AllowedClasses = "/Script/Engine.DataTable", DisplayName = "按键提示表 / Info Page Lines"))
 	TSoftObjectPtr<UDataTable> Lines;
+
+	/**
+	 * 卡片刚打开、刚翻页后，确认按钮有这么多秒点了没反应（真实时间）。
+	 * 防止连按攻击或连按确认把卡片一口气翻完。0 = 不锁。
+	 */
+	UPROPERTY(config, EditAnywhere, Category = "Paging", meta = (ClampMin = "0", ClampMax = "3", ForceUnits = "s", DisplayName = "按钮锁 / Button Lock Seconds"))
+	float ButtonLockSeconds = 0.3f;
+
+	/** 多页卡片：能不能往回翻（上一页按钮、方向键左） */
+	UPROPERTY(config, EditAnywhere, Category = "Paging", meta = (DisplayName = "允许往回翻 / Allow Page Back"))
+	bool bAllowPageBack = true;
+
+	/** 多页卡片：右下角显示「1 / 3」 */
+	UPROPERTY(config, EditAnywhere, Category = "Paging", meta = (DisplayName = "显示页码 / Show Page Counter"))
+	bool bShowPageCounter = true;
+
+	/** 多页卡片：方向键、A/D、手柄十字键和肩键也能翻页。关掉 = 只能点按钮 */
+	UPROPERTY(config, EditAnywhere, Category = "Paging", meta = (DisplayName = "按键翻页 / Page With Keys"))
+	bool bPageWithKeys = true;
+
+	/**
+	 * 最后一页点了确认后，卡片用这么多秒淡出再消失（真实时间）。淡出期间按键都被卡片吃掉，
+	 * 所以关卡片的那一下不会漏到后面的对白选项上。0 = 立刻消失。
+	 */
+	UPROPERTY(config, EditAnywhere, Category = "Closing", meta = (ClampMin = "0", ClampMax = "2", ForceUnits = "s", DisplayName = "关闭淡出 / Close Fade Seconds"))
+	float CloseFadeSeconds = 0.15f;
+
+	/** 卡片关掉以后，鼠标和焦点要不要回到打开之前的样子 */
+	UPROPERTY(config, EditAnywhere, Category = "Closing", meta = (DisplayName = "关闭后恢复输入 / Restore Input After Close"))
+	EVTGInfoPageRestoreInput RestoreInput = EVTGInfoPageRestoreInput::InDialogue;
 };
 
 /**
@@ -137,6 +182,28 @@ public:
 	static UVTGInfoInGamePage* ShowInfoPage(const UObject* WorldContextObject, FName PageId, int32 ZOrder = 0);
 
 	/**
+	 * One card, several pages: the button reads Next until the last page, where it is that page's Dismiss
+	 * Label and closes the card. The player can go back. Each id is a row of the page table.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Info Page", meta = (WorldContext = "WorldContextObject"))
+	static UVTGInfoInGamePage* ShowInfoPages(const UObject* WorldContextObject, const TArray<FName>& PageIds, int32 ZOrder = 0);
+
+	/** 0-based. */
+	UFUNCTION(BlueprintPure, Category = "Info Page")
+	int32 GetPageIndex() const { return PageIndex; }
+
+	UFUNCTION(BlueprintPure, Category = "Info Page")
+	int32 GetPageCount() const { return FMath::Max(1, Pages.Num()); }
+
+	/** The player has closed this card (it may still be on its way out of memory). */
+	UFUNCTION(BlueprintPure, Category = "Info Page")
+	bool IsDismissed() const { return bDismissing; }
+
+	/** Go to a page of this card (clamped). Restarts the button lock. */
+	UFUNCTION(BlueprintCallable, Category = "Info Page")
+	void GoToPage(int32 Index);
+
+	/**
 	 * The key prompt every VTG hint draws: the player's current binding for Action (Override when there is
 	 * no action or no binding), as the platform glyph when there is one, otherwise the key's short name.
 	 * Shared so the tutorial hints read exactly like the info page lines.
@@ -149,14 +216,59 @@ public:
 	 */
 	static void FixKeyBrushSize(FSlateBrush& Brush, float Height = 32.f);
 
+	/** A page's row and its key lines in order, for other screens that show the same wording (the terminal's Tutorial list). */
+	static bool FindPageRow(FName PageId, FVTGInfoPageRow& OutRow);
+	static void CollectPageLines(FName PageId, TArray<FVTGInfoPageLineRow>& OutLines);
+
 protected:
 	virtual void NativePreConstruct() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
+	virtual void NativeTick(const FGeometry& Geometry, float DeltaTime) override;
+	virtual FReply NativeOnKeyDown(const FGeometry& Geometry, const FKeyEvent& KeyEvent) override;
 
 private:
+	/** The main button: next page, or on the last page start closing. */
 	UFUNCTION() void DismissPage();
+	UFUNCTION() void HandleBackClicked();
+	/** Take the card down, un-pause, and hand input back. */
+	void FinishClose();
+	bool IsButtonLocked() const;
+	/** The Back button and the page counter: made on first use, hidden on a one-page card. */
+	void RefreshPaging();
 	bool bDismissing=false;
+	/** The last page was confirmed; the card is fading out and swallows input. */
+	bool bClosing = false;
+	double ClosingSince = 0.0;
+	/** Real time (FPlatformTime) before which the main button does nothing. */
+	double LockedUntil = 0.0;
+	bool bDestructed = false;
+
+	/** Every page of this card, in order. Empty = just InfoPageId. */
+	TArray<FName> Pages;
+	int32 PageIndex = 0;
+
+	/** What the player's input looked like before the card took it, so a card over a dialogue can give it back. */
+	struct FInputSnapshot
+	{
+		bool bValid = false;
+		bool bInDialogue = false;
+		bool bShowCursor = false;
+		bool bHasAllowCursor = false;
+		bool bAllowCursor = false;
+		bool bIgnoreInput = false;
+		bool bHideCursorDuringCapture = false;
+		EMouseCaptureMode Capture = EMouseCaptureMode::CapturePermanently;
+		EMouseLockMode Lock = EMouseLockMode::DoNotLock;
+		TWeakPtr<SWidget> Focus;
+		/** Plain gameplay input (no cursor, focus on the game): the close already goes back to that. */
+		bool bPlainGame = true;
+	};
+	FInputSnapshot Before;
+	void TakeInputSnapshot(APlayerController* PC);
+	void RestoreInputSnapshot(APlayerController* PC) const;
+	bool ShouldRestoreInput() const;
+
 	void Refresh();
 	/** Puts Picture on the right and narrows the text column, or restores the full width when there is none. */
 	void ApplyPicture(const FVTGInfoPageRow& Page);

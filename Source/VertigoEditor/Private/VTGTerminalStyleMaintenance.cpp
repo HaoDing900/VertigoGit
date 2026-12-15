@@ -67,7 +67,9 @@ UFont* FontFor(const FSlateFontInfo& Font)
  const FString Key=(Font.TypefaceFontName.ToString()+TEXT(" ")+GetNameSafe(Font.FontObject)).ToLower();FString Weight=TEXT("Regular");
  if(Key.Contains(TEXT("extralight")))Weight=TEXT("ExtraLight");else if(Key.Contains(TEXT("light")))Weight=TEXT("Light");else if(Key.Contains(TEXT("thin")))Weight=TEXT("Thin");
  else if(Key.Contains(TEXT("semibold")) || Key.Contains(TEXT("semi bold")))Weight=TEXT("SemiBold");else if(Key.Contains(TEXT("extrabold")))Weight=TEXT("ExtraBold");else if(Key.Contains(TEXT("black")))Weight=TEXT("Black");else if(Key.Contains(TEXT("bold")))Weight=TEXT("Bold");else if(Key.Contains(TEXT("medium")))Weight=TEXT("Medium");
- auto* Result=LoadObject<UFont>(nullptr,*(TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-")+Weight+TEXT("_Font")));check(Result);return Result;
+ // The terminal itself is Archivo now (VTGArchivoUI.inl); the rest of this folder is still Noto.
+ const FString Family=Key.Contains(TEXT("archivo"))?TEXT("/Game/Fonts/Archivo/Archivo-"):TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-");
+ auto* Result=LoadObject<UFont>(nullptr,*(Family+Weight+TEXT("_Font")));check(Result);return Result;
 }
 int32 Fonts(FProperty* P,void* Address,bool Verify)
 {
@@ -209,7 +211,7 @@ void Preview(bool Render)
    check(UVTGTerminalSaveLibrary::HandleTerminalSave(Terminal,254));auto* Page=CastChecked<UVTGTerminalSavePage>(Switcher->GetActiveWidget());Page->TakeWidget();
    auto* Artwork=CastChecked<UImage>(Page->GetWidgetFromName(TEXT("TerminalArtwork")));check(Artwork->GetBrush().GetResourceObject() && Artwork->GetBrush().GetResourceObject()->GetName()==TEXT("terminalBG_a"));
    auto* Screen=CastChecked<UBorder>(Page->GetWidgetFromName(TEXT("TerminalScreen")));check(Screen->GetBrushColor().A==0);
-   auto* Text=CastChecked<UTextBlock>(Page->GetWidgetFromName(TEXT("SaveHeading")));check(GetNameSafe(Text->GetFont().FontObject)==TEXT("NotoSansSC-SemiBold_Font"));
+   auto* Text=CastChecked<UTextBlock>(Page->GetWidgetFromName(TEXT("SaveHeading")));check(GetNameSafe(Text->GetFont().FontObject)==TEXT("Archivo-SemiBold_Font"));
   }
   if(Render)
   {

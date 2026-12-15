@@ -325,7 +325,7 @@ struct FVTGTerminalSaveRegression
   // size, centred. If someone restyles the Mail empty state, this is where the drift shows up.
   check(Page->Unavailable && Page->PageBody);
   check(Page->Unavailable->GetFont().Size==25.f);
-  check(GetPathNameSafe(Page->Unavailable->GetFont().FontObject).Contains(TEXT("NotoSansSC-Medium")));
+  check(GetPathNameSafe(Page->Unavailable->GetFont().FontObject).Contains(TEXT("Archivo-Medium")));
   check(Page->Unavailable->GetVisibility()==ESlateVisibility::Collapsed); // only a fight shows it
   check(Page->PageBody->GetVisibility()!=ESlateVisibility::Collapsed);
   check(Page->SaveButton->GetVisibility()!=ESlateVisibility::Collapsed); // terminal mode shows SAVE
@@ -414,6 +414,8 @@ struct FVTGTerminalSaveRegression
   check(Reading->GetPropertyValue_InContainer(Pawn)==WasReading && PC->IsMoveInputIgnored()==WasMoveIgnored);
   MailClass->SetObjectPropertyValue_InContainer(Pawn,UDialogue::StaticClass());check(UVTGTerminalSaveLibrary::HasReadableMail(Pawn));
   MailClass->SetObjectPropertyValue_InContainer(Pawn,PreviousMail);
+  // No HUD is built in this hand-made world, so say it is ready: that gate is not what is tested here.
+  if(auto* Ready=FindFProperty<FBoolProperty>(Pawn->GetClass(),TEXT("ISXHUDReady?")))Ready->SetPropertyValue_InContainer(Pawn,true);
   World->TimeSeconds=1.499;check(!UVTGTerminalSaveLibrary::TryAcceptTerminalInput(Pawn));
   World->TimeSeconds=1.5;World->RealTimeSeconds=1.5;check(UVTGTerminalSaveLibrary::TryAcceptTerminalInput(Pawn));
   auto* SafeTerminal=Cast<UVTGTerminalWidget>(Terminal);

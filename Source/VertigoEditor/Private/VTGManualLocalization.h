@@ -13,6 +13,21 @@ namespace VTGManualLocalization
     FString EncodeDraft(const FString& Source,const FString& Translation);
     bool DecodeDraft(const FString& Source,const FString& Draft,FString& Translation,FString& Error);
     bool Compile(FString& Error);
+    /**
+     * A localizable text for a field that has no key yet. FText::FromString leaves the key for the
+     * engine to assign at save time, and it assigns one per FText instance: a dialogue node and its
+     * compiled copy then carry different keys and the game never finds the translation.
+     */
+    FText MakeKeyedText(UObject* Owner, const FString& Source);
+    /**
+     * Make the copy the game plays agree with the editable dialogue: key any keyless line, and
+     * recompile when the compiled copy has other nodes, keys or text. Returns true if it recompiled.
+     */
+    bool SyncDialogueBlueprint(class UBlueprint* Blueprint, int32& OutKeyed);
+    /** SyncDialogueBlueprint over every loaded dialogue; returns how many were recompiled. */
+    int32 SyncLoadedDialogues();
+    /** Translations that exist but do not reach the game (Origin edited since, not approved, locked). */
+    void ListSuppressedTranslations(TArray<FString>& OutLines);
     /** Publish saved translation/source changes before PIE; leaves current resources untouched when fresh. */
     bool CompileIfOutdated(FString& Error);
     /** Read text identities from a loaded asset and its package objects; never modifies assets. */

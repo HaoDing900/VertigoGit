@@ -1,0 +1,66 @@
+{
+ "/Game/Characters/VTGCharacterShader/MM_VTGChara_RimLightShadowMap": {
+  "num_vertex_shader_instructions": 275,
+  "num_pixel_shader_instructions": 361,
+  "num_samplers": 7,
+  "num_pixel_texture_samples": 4
+ },
+ "/Game/Characters/VTGCharacterShader/MM_VTGChara_Unlit": {
+  "num_vertex_shader_instructions": 777,
+  "num_pixel_shader_instructions": 165,
+  "num_samplers": 5,
+  "num_pixel_texture_samples": 5
+ },
+ "/Game/Characters/VTGCharacterShader/MM_VTGChara_Hit_Unlit1": {
+  "num_vertex_shader_instructions": 804,
+  "num_pixel_shader_instructions": 165,
+  "num_samplers": 5,
+  "num_pixel_texture_samples": 5
+ },
+ "/Game/Characters/Sa/Sa_materials/MM_Sa_Hair": {
+  "num_vertex_shader_instructions": 275,
+  "num_pixel_shader_instructions": 401,
+  "num_samplers": 7,
+  "num_pixel_texture_samples": 4
+ },
+ "/Game/Characters/May/Materials/MM_May_Hair": {
+  "num_vertex_shader_instructions": 275,
+  "num_pixel_shader_instructions": 401,
+  "num_samplers": 7,
+  "num_pixel_texture_samples": 4
+ },
+ "mpc_scalars": [
+  "PBR Affecting",
+  "NPRBrightnessOverall(Viswindow230",
+  "ShadowIntensity(-1Dark+1Light)Df2",
+  "Shadow Depth(0to1)Df0.44",
+  "ColorSaturationDf1",
+  "Sa_FaceVariation_1Insomnia2Nosebleed",
+  "Sa_EyeVariation_1Bloodshot",
+  "Drone_Ipha_LensLightColor(1Blue_0Red)",
+  "Drone_Ipha_InvisMode(1Appear0Invis)",
+  "Sa_MultiplyBrightnessOnEyes",
+  "Drone_0PhilpOr1Charlotte?",
+  "NoEmiForRimShader?(1toon0pbr)",
+  "ColorContrastDf0",
+  "Enable Camera Fade?(1no0yes)"
+ ],
+ "mpc_struct_dir": [
+  "assign",
+  "cast",
+  "copy",
+  "export_text",
+  "get_editor_property",
+  "import_text",
+  "set_editor_properties",
+  "set_editor_property",
+  "static_struct",
+  "to_tuple"
+ ],
+ "purewhite": {
+  "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+  "compression_no_alpha": "False",
+  "srgb": "True",
+  "has_alpha": "ERR 'Texture2D' object has no attribute 'has_alpha_channel'"
+ }
+}

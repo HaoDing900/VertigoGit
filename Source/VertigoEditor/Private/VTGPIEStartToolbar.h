@@ -22,6 +22,9 @@ class UVTGPIEStartSettings : public UObject
     /** Drop Sa below the editor camera instead of her placed spot / the sub-stage start. */
     UPROPERTY(config)
     bool bFromViewport = false;
+    /** Which edition Play runs as: -1 = the project setting, 0 = full game, 1 = demo. Drives VTG.Demo. */
+    UPROPERTY(config)
+    int32 Edition = -1;
 };
 
 namespace VTGPIEStartToolbar

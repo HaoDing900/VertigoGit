@@ -1,4 +1,5 @@
 #include "UI/VTGTerminalSavePage.h"
+#include "UI/VTGUIFont.h"
 #include "Save/VTGSaveDisplayNames.h"
 #include "Save/VTGSaveCoordinator.h"
 #include "Blueprint/WidgetTree.h"
@@ -40,7 +41,7 @@ UTextBlock* UVTGTerminalSavePage::Text(FName Name,const FText& Value,int32 Size)
 {
  auto* Label=WidgetTree->ConstructWidget<UVTGSaveSlotText>(UVTGSaveSlotText::StaticClass(),Name);
  Label->SetText(Value);auto Font=Label->GetFont();Font.Size=Size;Font.TypefaceFontName=NAME_None;
- Font.FontObject=LoadObject<UFont>(nullptr,Name==TEXT("SaveHeading")?TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-SemiBold_Font"):TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font"));Label->SetFont(Font);
+ Font.FontObject=VTGUIFont::Get(Name==TEXT("SaveHeading")?TEXT("SemiBold"):TEXT("Regular"));Label->SetFont(Font);
  Label->SetColorAndOpacity(FSlateColor(FLinearColor(.95f,.94f,.90f)));Label->SetAutoWrapText(true);return Label;
 }
 FText UVTGTerminalSavePage::FormatSaveTimestamp(const FDateTime& TimeUtc)
@@ -83,7 +84,7 @@ UButton* UVTGTerminalSavePage::Action(FName Name,const FText& Label)
  FButtonStyle Style=Button->GetStyle();Style.Normal.TintColor=FSlateColor(FLinearColor(.09f,.08f,.07f,.82f));
  Style.Hovered.TintColor=FSlateColor(FLinearColor(.20f,.18f,.16f,.9f));Style.Pressed.TintColor=FSlateColor(FLinearColor(.06f,.05f,.04f,.9f));
  Style.NormalPadding=FMargin(20,12);Style.PressedPadding=FMargin(20,14,20,10);Button->SetStyle(Style);
- auto* Caption=Text(NAME_None,Label,20);auto Font=Caption->GetFont();Font.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font"));Caption->SetFont(Font);Caption->SetJustification(ETextJustify::Center);Button->SetContent(Caption);return Button;
+ auto* Caption=Text(NAME_None,Label,20);auto Font=Caption->GetFont();Font.FontObject=VTGUIFont::Get(TEXT("Medium"));Caption->SetFont(Font);Caption->SetJustification(ETextJustify::Center);Button->SetContent(Caption);return Button;
 }
 TSharedRef<SWidget> UVTGTerminalSavePage::RebuildWidget()
 {
@@ -103,11 +104,11 @@ TSharedRef<SWidget> UVTGTerminalSavePage::RebuildWidget()
   auto* Body=WidgetTree->ConstructWidget<UVerticalBox>();
   if(auto* BodySlot=Stack->AddChildToOverlay(Body))
   {BodySlot->SetHorizontalAlignment(HAlign_Fill);BodySlot->SetVerticalAlignment(VAlign_Fill);}
-  // Matched to WB_TabWidget_Mail's "NoMessage": NotoSansSC-Medium at 25, centre/centre, top pad 20.
+  // Matched to WB_TabWidget_Mail's "NoMessage": Archivo Medium at 25, centre/centre, top pad 20.
   Unavailable=Text(TEXT("SaveUnavailable"),NSLOCTEXT("VTGTerminal","InConflict","Not available within conflict."),25);
   {
    auto Font=Unavailable->GetFont();
-   Font.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font"));
+   Font.FontObject=VTGUIFont::Get(TEXT("Medium"));
    Unavailable->SetFont(Font);Unavailable->SetAutoWrapText(false);
   }
   Unavailable->SetVisibility(ESlateVisibility::Collapsed);
@@ -124,7 +125,7 @@ TSharedRef<SWidget> UVTGTerminalSavePage::RebuildWidget()
   Details->SetClipping(EWidgetClipping::ClipToBoundsAlways);
   auto* DetailColumn=WidgetTree->ConstructWidget<UVerticalBox>();Details->SetContent(DetailColumn);
   DetailTitle=Text(TEXT("SaveDetailTitle"),FText::GetEmpty(),17);
-  auto TitleFont=DetailTitle->GetFont();TitleFont.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Bold_Font"));DetailTitle->SetFont(TitleFont);
+  auto TitleFont=DetailTitle->GetFont();TitleFont.FontObject=VTGUIFont::Get(TEXT("Bold"));DetailTitle->SetFont(TitleFont);
   DetailColumn->AddChildToVerticalBox(DetailTitle);
   DetailNote=Text(TEXT("SaveDetailNote"),FText::GetEmpty(),15);DetailNote->SetRenderOpacity(.5f);
   DetailColumn->AddChildToVerticalBox(DetailNote)->SetPadding(FMargin(0,12,0,20));
@@ -241,7 +242,7 @@ void UVTGTerminalSavePage::BuildSlotRows()
   // Place and phase come from the authored tables, never from the level or stage asset names.
   if(M.bIsValid)Summary=FText::Format(NSLOCTEXT("VTGTerminal","SlotSummary","{Level}  |  {Date}"),FFormatNamedArguments{{TEXT("Level"),UVTGSaveDisplayNames::ResolveLocation(M.LevelName)},{TEXT("Date"),FormatSaveTimestamp(M.SaveTimeUtc)}});
   auto* TextGroup=WidgetTree->ConstructWidget<UVerticalBox>();
-  auto* RowTitle=Text(NAME_None,Title,13);auto Bold=RowTitle->GetFont();Bold.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Bold_Font"));RowTitle->SetFont(Bold);RowTitle->SetJustification(ETextJustify::Center);
+  auto* RowTitle=Text(NAME_None,Title,13);auto Bold=RowTitle->GetFont();Bold.FontObject=VTGUIFont::Get(TEXT("Bold"));RowTitle->SetFont(Bold);RowTitle->SetJustification(ETextJustify::Center);
   auto* RowSummary=Text(NAME_None,Summary,15);RowSummary->SetJustification(ETextJustify::Center);
   const float Width=SlotList->GetCachedGeometry().GetLocalSize().X;CastChecked<UVTGSaveSlotText>(RowTitle)->SetWrapWidth(Width>64?Width-32:340);CastChecked<UVTGSaveSlotText>(RowSummary)->SetWrapWidth(Width>64?Width-32:340);
   TextGroup->AddChildToVerticalBox(RowTitle);TextGroup->AddChildToVerticalBox(RowSummary);

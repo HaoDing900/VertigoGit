@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/DataTable.h"
 #include "GameFramework/Actor.h"
 #include "VTGLeechWall.generated.h"
 
@@ -47,6 +48,14 @@ class VERTIGO_API AVTGLeechWall : public AActor
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category = "Leech Wall")
     TObjectPtr<AVTGEncounter> Encounter;
 
+    /**
+     * On: when Encounter is a seed (Start Hidden), the wall waits for its enemies to come out of the ground and
+     * rises with them - her walking into Trigger early does not shut her in an empty arena. Off: it closes as soon
+     * as she is in Trigger, hidden enemies or not. No effect on an Encounter without Start Hidden, or on Close().
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leech Wall")
+    bool bWaitForHiddenEnemies = true;
+
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leech Wall")
     TSubclassOf<AVTGSmallLeech> SmallLeechClass;
 
@@ -70,9 +79,12 @@ class VERTIGO_API AVTGLeechWall : public AActor
     /** Each starts rising a random 0..this late, so they do not pop up as one. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leech Wall|Close", meta = (ClampMin = "0", ForceUnits = "s"))
     float RiseStagger = .35f;
-    /** Played once, at the wall's centre, when it closes. Empty = silent. */
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leech Wall|Close")
-    TObjectPtr<USoundBase> CloseSound;
+    /**
+     * A row of DT_SpawnSounds, played at the wall's centre when it closes: the same "once per" as enemies coming
+     * out of the ground, so a wall rising with its hidden enemies makes one goo sound, not two. Empty = silent.
+     */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leech Wall|Close", meta = (RowType = "/Script/Vertigo.VTGSpawnSoundRow"))
+    FDataTableRowHandle CloseSound;
 
     /**
      * One goo puddle under the thickest part of the wall while they come up (the big leech's emerge puddle).

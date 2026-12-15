@@ -379,7 +379,7 @@
 			"namespace": "KismetSchema",
 			"key": "Default",
 			"source": "Default",
-			"context": "/Game/Inventory/InventoryXBased/UMG/TabSwitcher/InTabWidget/WB_TabWidget_Mail.WB_TabWidget_Mail:GetActions.K2Node_FunctionEntry_0 : MetaData.Category",
+			"context": "/Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision:DestroyIfNotOnStage.K2Node_FunctionEntry_0 : MetaData.Category",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -4038,7 +4038,7 @@
 			"namespace": "",
 			"key": "C2A2C43144F43B04AD0E6EBF3956A75A",
 			"source": "Determines if an object is valid",
-			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_Dialogue_ProfilePicture.W_NarrativeMenu_Dialogue_ProfilePicture:ExecuteUbergraph_W_NarrativeMenu_Dialogue_ProfilePicture.K2Node_Tunnel_3 : MetaData.ToolTip",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_QuestJournal_Ori.W_NarrativeMenu_QuestJournal_Ori:ExecuteUbergraph_W_NarrativeMenu_QuestJournal_Ori.K2Node_Tunnel_13 : MetaData.ToolTip",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -4049,7 +4049,7 @@
 			"namespace": "",
 			"key": "A824D3BC4E8FDA956A0FB29E0E653805",
 			"source": "Utilities",
-			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_Dialogue_ProfilePicture.W_NarrativeMenu_Dialogue_ProfilePicture:ExecuteUbergraph_W_NarrativeMenu_Dialogue_ProfilePicture.K2Node_Tunnel_3 : MetaData.Category",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_QuestJournal_Ori.W_NarrativeMenu_QuestJournal_Ori:ExecuteUbergraph_W_NarrativeMenu_QuestJournal_Ori.K2Node_Tunnel_13 : MetaData.Category",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -4126,7 +4126,7 @@
 			"namespace": "SCS",
 			"key": "Default",
 			"source": "Default",
-			"context": "/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech.BP_Enm_AbyssLeech_C:SimpleConstructionScript_0.SCS_Node_0 : CategoryName",
+			"context": "/Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision_C:SimpleConstructionScript_0.SCS_Node_1 : CategoryName",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -4401,7 +4401,7 @@
 			"namespace": "",
 			"key": "232A9B204596DDDD456B83B012FD6E54",
 			"source": "Utilities| Array",
-			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_Dialogue_ProfilePicture.W_NarrativeMenu_Dialogue_ProfilePicture:On Dialogue Replies Available_MERGED.K2Node_Tunnel_0 : MetaData.Category",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_QuestJournal_Ori.W_NarrativeMenu_QuestJournal_Ori:ExecuteUbergraph_W_NarrativeMenu_QuestJournal_Ori.K2Node_Tunnel_15 : MetaData.Category",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -4412,7 +4412,7 @@
 			"namespace": "",
 			"key": "1BF42FC9447506B860B501BB1E63AA31",
 			"source": "Foreach",
-			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_Dialogue_ProfilePicture.W_NarrativeMenu_Dialogue_ProfilePicture:On Dialogue Replies Available_MERGED.K2Node_Tunnel_0 : MetaData.Keywords",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/Unused/W_NarrativeMenu_QuestJournal_Ori.W_NarrativeMenu_QuestJournal_Ori:ExecuteUbergraph_W_NarrativeMenu_QuestJournal_Ori.K2Node_Tunnel_15 : MetaData.Keywords",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
@@ -18073,15 +18073,20 @@
 		{
 			"namespace": "",
 			"key": "4AE6C5C84B62878F5E68408BB35CADAA",
-			"source": "你一直试图缩小调查范围。现在你甚至试图妨碍我。你的目的是什么？",
+			"source": "你一直试图缩小调查范围。你的目的是什么？",
 			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_203 : Line.Text",
-			"approvedDisplayText": true,
+			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
 			{
 				"en-US":
 				{
-					"text": "You have repeatedly attempted to restrict the scope of this investigation. You are now actively interfering with my investigative process. Why?",
+					"text": "You have repeatedly attempted to restrict the scope of this investigation.  Why?",
+					"reviewedSource": "你一直试图缩小调查范围。现在你甚至试图妨碍我。你的目的是什么？"
+				},
+				"zh-Hans":
+				{
+					"text": "你一直试图缩小调查范围。你的目的是什么？",
 					"reviewedSource": "你一直试图缩小调查范围。现在你甚至试图妨碍我。你的目的是什么？"
 				}
 			}
@@ -18516,9 +18521,9 @@
 		{
 			"namespace": "",
 			"key": "466D8B3C451D3500D80611ABC15CB1FD",
-			"source": "我们问你点问题，你给我们点信息，我们就走人。你这边也卖些醒酒的东西，对不对？",
+			"source": "你这边也卖些醒酒的东西，对不对？",
 			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_236 : Line.Text",
-			"approvedDisplayText": true,
+			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
 			{
@@ -18628,32 +18633,32 @@
 		{
 			"namespace": "",
 			"key": "956171FE42715C3B6BAFC38B155EE9EF",
-			"source": "他们都说些什么？",
+			"source": "怎么个怪法？",
 			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_244 : Line.Text",
-			"approvedDisplayText": true,
+			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
 			{
 				"en-US":
 				{
 					"text": "Like what?",
-					"reviewedSource": "他们都说些什么？"
+					"reviewedSource": "怎么个怪法？"
 				}
 			}
 		},
 		{
 			"namespace": "",
 			"key": "B0D0241042AC8E889FAF70A33F24CC58",
-			"source": "别人的梦，墙后面的人。",
+			"source": "说别人的梦，说后面的人。",
 			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_245 : Line.Text",
-			"approvedDisplayText": true,
+			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":
 			{
 				"en-US":
 				{
-					"text": "Other people's dreams. Someone behind the walls.",
-					"reviewedSource": "别人的梦，墙后面的人。"
+					"text": "Things they mentioned. Other people's dreams. Someone behind the walls.",
+					"reviewedSource": "说别人的梦，说后面的人。"
 				}
 			}
 		},
@@ -25352,8 +25357,8 @@
 			{
 				"en-US":
 				{
-					"text": "(Leashed) Sound only arrives after those bright electronic light.",
-					"reviewedSource": "亮到刺眼的电子光总是比声音更早出现。"
+					"text": "(Raw) Sound only arrives after those bright electronic light.",
+					"reviewedSource": "(开闸) 亮到刺眼的电子光总是比声音更早出现。"
 				}
 			}
 		},
@@ -25400,8 +25405,8 @@
 			{
 				"en-US":
 				{
-					"text": "(Raw)The world is wrapped in wet cotton.",
-					"reviewedSource": "(狗链)世界像隔着一层湿棉。"
+					"text": "(Leashed)The world is wrapped in wet cotton.",
+					"reviewedSource": "(狗链) 世界像隔着一层潮湿的棉花。"
 				}
 			}
 		},
@@ -47808,6 +47813,692 @@
 			"key": "Combat.Charge.Label",
 			"source": "Hold: charge, release when full",
 			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Combat.Charge].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.ActionHUD",
+			"key": "Weapon.Fist",
+			"source": "Fist",
+			"context": "../../../../Unreal projects/VertigoGit/Source/Vertigo/Private/UI/VTGActionHUD.cpp",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.ActionHUD",
+			"key": "Weapon.Hammer",
+			"source": "Hammer",
+			"context": "../../../../Unreal projects/VertigoGit/Source/Vertigo/Private/UI/VTGActionHUD.cpp",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "6E4455F6473B10C2D97EE99E183F1586",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Punch.Breadcrumb",
+			"source": "TUTORIAL / PUNCH",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Punch].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Punch.Title",
+			"source": "Punch",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Punch].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Punch.Body",
+			"source": "Press to punch. Keep pressing and the punches chain into a combo - the last hit of a combo hits hardest.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Punch].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Punch.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Punch].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Kick.Breadcrumb",
+			"source": "TUTORIAL / KICK",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Kick].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Kick.Title",
+			"source": "Kick",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Kick].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Kick.Body",
+			"source": "Kicks chain with punches. Mix the two to build longer combos.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Kick].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Kick.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Kick].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Charge.Breadcrumb",
+			"source": "TUTORIAL / CHARGED ATTACK",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Charge].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Charge.Title",
+			"source": "Charged Attack",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Charge].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Charge.Body",
+			"source": "Hold attack to charge up. Release once it is full for a heavy hit.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Charge].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Charge.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Charge].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Punch.Key.Label",
+			"source": "Punch",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Punch.Key].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Kick.Key.Label",
+			"source": "Kick",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Kick.Key].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Charge.Key.Label",
+			"source": "Hold, release when full",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Charge.Key].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "DF4A571248E397F5DA183EA738B032D1",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Breadcrumb",
+			"source": "TUTORIAL / ATTACK",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Attack].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Title",
+			"source": "Attack",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Attack].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Body",
+			"source": "Mix punches and kicks into combos - the last hit of a combo hits hardest. Hold attack to charge a heavy hit.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Attack].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Attack].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Punch.Label",
+			"source": "Punch",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Attack.Punch].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Kick.Label",
+			"source": "Kick",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Attack.Kick].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Attack.Charge.Label",
+			"source": "Hold: charge, release when full",
+			"context": "/Game/Widget/InfoPage/DT_InfoPageLines.DT_InfoPageLines : Row[Tutorial.Attack.Charge].Label",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "289F86D547FD32AB64589B8454D2859A",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "C7A85D4B4E018DFA3A17E7B8D8E55ACF",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "1D4EE3D1446558121BA8E4BCBC0DA9F7",
+			"source": "CameraLock",
+			"context": "/Game/LevelNSequence/BPLM.BPLM : NewVariables[27].Category",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "25AA57434E97B32929FA69BB3E1ECCA3",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "97441A3B4C2E6322542773A653007153",
+			"source": "……你认真的？",
+			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_456 : Line.Text",
+			"approvedDisplayText": true,
+			"lockReason": "",
+			"translations":
+			{
+				"en-US":
+				{
+					"text": "Seriously?",
+					"reviewedSource": "……你认真的？"
+				}
+			}
+		},
+		{
+			"namespace": "",
+			"key": "660856254355FB71CDA652998844E12B",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTGFreemove",
+			"key": "ContinuePrompt",
+			"source": "Continue",
+			"context": "../../../../Unreal projects/VertigoGit/Source/Vertigo/Private/Story/VTGFreemoveDialogue.cpp",
+			"approvedDisplayText": true,
+			"lockReason": "",
+			"translations":
+			{
+				"zh-Hans":
+				{
+					"text": "继续对话",
+					"reviewedSource": "Continue"
+				}
+			}
+		},
+		{
+			"namespace": "",
+			"key": "3047AC22422112DA3BBD6290120F2CAC",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "71DB35E842B64419DBEA6EA2BCBCB1F2",
+			"source": "所以，你怎么说？",
+			"context": "/Game/Narrative/Dialogues/Levels/L4BlackMarket/L4_BlackMarketInvestigation_Still_MainInvestigation.L4_BlackMarketInvestigation_Still_MainInvestigation:DialogueTemplate.DialogueNode_NPC_24 : Line.Text",
+			"approvedDisplayText": true,
+			"lockReason": "",
+			"translations":
+			{
+				"en-US":
+				{
+					"text": "So, what do you say?",
+					"reviewedSource": "所以，你怎么说？"
+				}
+			}
+		},
+		{
+			"namespace": "",
+			"key": "B1AE8BF6490A4EE597CC5C97C865FBBA",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "6208BABD4777E3FF3B7BB5969F6D56CA",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "D91DB7024513D7ABFDFA85BC1AD4993E",
+			"source": "Demo",
+			"context": "/Game/Blueprints/BP_0ISXInteractiveCollision.BP_0ISXInteractiveCollision : NewVariables[13].Category",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Leashed.Breadcrumb",
+			"source": "TUTORIAL / THE PILL",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Leashed].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Leashed.Title",
+			"source": "Leashed: take the pill",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Leashed].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Leashed.Body",
+			"source": "In a fight: all eight hearts.\nWhen the AuxPump leaks, a perfect dodge discharges it. The leak lasts longer.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Leashed].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Leashed.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Leashed].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Raw.Breadcrumb",
+			"source": "TUTORIAL / THE PILL",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Raw].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Raw.Title",
+			"source": "Raw: skip the pill",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Raw].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Raw.Body",
+			"source": "In a fight: two hearts rust away - less health.\nWhen the AuxPump leaks, your next hit discharges it. The leak fades faster.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Raw].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Raw.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Raw].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.EarlyEnding.Breadcrumb",
+			"source": "TUTORIAL / CHOICES",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.EarlyEnding].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.EarlyEnding.Title",
+			"source": "Your choices matter",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.EarlyEnding].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.EarlyEnding.Body",
+			"source": "Some choices end the story early.\nAn early ending is not the whole story.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.EarlyEnding].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.EarlyEnding.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.EarlyEnding].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "CEF884E0476CE5556F9CEF878B394721",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "CC40398546755E4EA9ED5DA0FA6EF500",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Story.Breadcrumb",
+			"source": "TUTORIAL / THE PILL",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Story].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Story.Title",
+			"source": "Leashed or Raw",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Story].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Story.Body",
+			"source": "Take the pill and Sa is Leashed: calm, steady, easier for others to deal with.\nSkip it and she is Raw: on edge, honest, harder to hold back.\nYour choice can change how the story unfolds.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Story].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Story.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Story].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Combat.Breadcrumb",
+			"source": "TUTORIAL / THE PILL",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Combat].Breadcrumb",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Combat.Title",
+			"source": "It changes how you fight, too",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Combat].Title",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Combat.Body",
+			"source": "Leashed: full health. Rewards patience and well-timed dodges.\nRaw: less health. Rewards staying on the attack.",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Combat].Body",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "VTG.InfoPage",
+			"key": "Tutorial.Apartment.Combat.DismissLabel",
+			"source": "Continue",
+			"context": "/Game/Widget/InfoPage/DT_InfoPages.DT_InfoPages : Row[Tutorial.Apartment.Combat].DismissLabel",
+			"approvedDisplayText": false,
+			"lockReason": "",
+			"translations":
+			{
+			}
+		},
+		{
+			"namespace": "",
+			"key": "9C49ECFF4EDA018A5DC7BFA5AEDD13F5",
+			"source": "Lorem Ipsum",
+			"context": "/Game/Narrative/NarrativeUI/Widgets/BP_QuestJournalQuest.Default__BP_QuestJournalQuest_C : Text",
 			"approvedDisplayText": false,
 			"lockReason": "",
 			"translations":

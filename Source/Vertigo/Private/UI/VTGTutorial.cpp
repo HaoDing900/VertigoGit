@@ -1,4 +1,5 @@
 #include "UI/VTGTutorial.h"
+#include "UI/VTGUIFont.h"
 
 #include "Blueprint/WidgetTree.h"
 #include "Combat/VTGCombatComponent.h"
@@ -62,14 +63,28 @@ bool IsInDialogue(AActor* Actor)
 	return Narrative && Narrative->IsInDialogue();
 }
 
+/** The player's Narrative component: on the controller, or else on the pawn. */
+UNarrativeComponent* FindNarrative(APlayerController* PC)
+{
+	if (!PC)
+	{
+		return nullptr;
+	}
+	if (auto* OnController = PC->FindComponentByClass<UNarrativeComponent>())
+	{
+		return OnController;
+	}
+	return PC->GetPawn() ? PC->GetPawn()->FindComponentByClass<UNarrativeComponent>() : nullptr;
+}
+
 FSlateFontInfo Font(int32 Size)
 {
-	return FSlateFontInfo(LoadObject<UFont>(nullptr, TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font")), Size);
+	return FSlateFontInfo(VTGUIFont::Get(TEXT("Medium")), Size);
 }
 /** The Action side line's text: DT_RichText_NarrativeDialogue's Default row (NotoSansSC Regular, black outline 2), two sizes down at 20 so a hint does not shout. */
 FSlateFontInfo LineFont()
 {
-	FSlateFontInfo Info(LoadObject<UFont>(nullptr, TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font")), 20);
+	FSlateFontInfo Info(VTGUIFont::Get(TEXT("Regular")), 20);
 	Info.OutlineSettings.OutlineSize = 2;
 	Info.OutlineSettings.OutlineColor = FLinearColor(0.f, 0.f, 0.f, .8f);
 	return Info;
@@ -82,7 +97,7 @@ constexpr float MaxTextWidth = 560.f;
 /** Reading time: a hint stays at least this long per character, so a wrapped hint is not gone mid-sentence. */
 constexpr float SecondsPerChar = 0.07f;
 constexpr float ReadBase = 2.5f;
-/** A size or two above the HUD key column (VTGActionHUD KeyIconHeight 60), so the key reads first. */
+/** A size or two above the HUD key column (VTGActionHUD KeyIconHeight), so the key reads first. */
 constexpr float KeyIconHeight = 72.f;
 }
 
@@ -142,6 +157,18 @@ bool UVTGTutorialSubsystem::ShowTutorial(const UObject* WorldContextObject, FNam
 	return Director->Request(TutorialId, bEvenIfSeen);
 }
 
+bool UVTGTutorialSubsystem::ShowTutorialInDialogue(const UObject* WorldContextObject, FName TutorialId, EVTGTutorialDialogueTiming Timing, bool bEvenIfSeen)
+{
+	AVTGTutorialDirector* Director = AVTGTutorialDirector::GetTutorialDirector(WorldContextObject);
+	if (!Director || !Director->IsOpen())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[VTGTutorial] Show Tutorial %s ignored: %s."), *TutorialId.ToString(),
+			Director ? TEXT("the level's Tutorial Director is not open") : TEXT("this level has no Tutorial Director"));
+		return false;
+	}
+	return Director->Request(TutorialId, bEvenIfSeen, Timing);
+}
+
 void UVTGTutorialSubsystem::HideTutorialHint(const UObject* WorldContextObject, FName TutorialId)
 {
 	if (AVTGTutorialDirector* Director = AVTGTutorialDirector::GetTutorialDirector(WorldContextObject))
@@ -171,6 +198,25 @@ TArray<FName> UVTGTutorialSubsystem::GetSeenManualTutorials(const UObject* World
 		if (Row && Row->bInManual && Self->IsSeen(Pair.Key))
 		{
 			Out.Add(Pair.Key);
+		}
+	}
+	return Out;
+}
+
+TArray<FName> UVTGTutorialSubsystem::GetManualTutorials(const UObject* WorldContextObject)
+{
+	TArray<FName> Out;
+	const auto* Self = VTGTutorial::Get(WorldContextObject);
+	const bool bAll = GetDefault<UVTGTutorialSettings>()->bListUnseenInManual;
+	if (const UDataTable* Table = GetTable())
+	{
+		for (const auto& Pair : Table->GetRowMap())
+		{
+			const auto* Row = reinterpret_cast<const FVTGTutorialRow*>(Pair.Value);
+			if (Row && Row->bInManual && Row->Style == EVTGTutorialStyle::Card && (bAll || (Self && Self->IsSeen(Pair.Key))))
+			{
+				Out.Add(Pair.Key);
+			}
 		}
 	}
 	return Out;
@@ -265,6 +311,9 @@ void AVTGTutorialDirector::Close()
 	bOpen = false;
 	SetActorTickEnabled(false);
 	Pending.Reset();
+	PendingDuringDialogue.Reset();
+	WaitingForReplies.Reset();
+	BindNarrative(nullptr);
 	Waiting.Reset();
 	ShownCardId = NAME_None;
 	ShownCard = nullptr;
@@ -297,9 +346,10 @@ bool AVTGTutorialDirector::IsAllowed(FName TutorialId) const
 	return AllowedTutorials.Num() == 0 || AllowedTutorials.Contains(TutorialId);
 }
 
-bool AVTGTutorialDirector::Request(FName TutorialId, bool bEvenIfSeen)
+bool AVTGTutorialDirector::Request(FName TutorialId, bool bEvenIfSeen, EVTGTutorialDialogueTiming Timing)
 {
-	if (!bOpen || VTGTutorial::CVarEnabled.GetValueOnGameThread() == 0 || !UVTGTutorialSubsystem::FindRow(TutorialId))
+	const FVTGTutorialRow* Row = UVTGTutorialSubsystem::FindRow(TutorialId);
+	if (!bOpen || VTGTutorial::CVarEnabled.GetValueOnGameThread() == 0 || !Row)
 	{
 		return false;
 	}
@@ -309,7 +359,7 @@ bool AVTGTutorialDirector::Request(FName TutorialId, bool bEvenIfSeen)
 		return false;
 	}
 	const UVTGTutorialSubsystem* SeenList = GetSeenList();
-	if (!bEvenIfSeen && SeenList && SeenList->IsSeen(TutorialId))
+	if (!bEvenIfSeen && !Row->bShowEveryTime && SeenList && SeenList->IsSeen(TutorialId))
 	{
 		return false;
 	}
@@ -317,8 +367,71 @@ bool AVTGTutorialDirector::Request(FName TutorialId, bool bEvenIfSeen)
 	{
 		return true;
 	}
+	const bool bDialogueAllowed = GetDefault<UVTGTutorialSettings>()->bAllowDuringDialogue;
+	if (Timing == EVTGTutorialDialogueTiming::WhenRepliesAppear && bDialogueAllowed && IsPlayerInDialogue())
+	{
+		// Held until the dialogue hands the player their options; Tick lets it go if the dialogue ends first.
+		if (!Pending.Contains(TutorialId))
+		{
+			WaitingForReplies.AddUnique(TutorialId);
+		}
+		return true;
+	}
+	const bool bDuringDialogue = bDialogueAllowed && (Timing == EVTGTutorialDialogueTiming::Now
+		|| Timing == EVTGTutorialDialogueTiming::WhenRepliesAppear
+		|| (Timing == EVTGTutorialDialogueTiming::FollowRow && Row->bShowDuringDialogue));
 	Pending.AddUnique(TutorialId);
+	if (bDuringDialogue)
+	{
+		PendingDuringDialogue.Add(TutorialId);
+		// Not from inside the dialogue's own call: the dialogue UI may still be about to take focus for this
+		// line or these options, and the card must come after that to take it back. Next frame, not next
+		// 0.1s tick, so the player cannot answer in between.
+		if (UWorld* World = GetWorld())
+		{
+			World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]() { DrainPending(); }));
+		}
+	}
+	else
+	{
+		PendingDuringDialogue.Remove(TutorialId);
+	}
 	return true;
+}
+
+bool AVTGTutorialDirector::IsPlayerInDialogue() const
+{
+	const UWorld* World = GetWorld();
+	APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+	return PC && (VTGTutorial::IsInDialogue(PC) || VTGTutorial::IsInDialogue(PC->GetPawn()));
+}
+
+void AVTGTutorialDirector::BindNarrative(UNarrativeComponent* Narrative)
+{
+	if (Narrative == BoundNarrative.Get())
+	{
+		return;
+	}
+	if (UNarrativeComponent* Old = BoundNarrative.Get())
+	{
+		Old->OnDialogueRepliesAvailable.RemoveDynamic(this, &ThisClass::HandleRepliesAvailable);
+	}
+	BoundNarrative = Narrative;
+	if (Narrative)
+	{
+		Narrative->OnDialogueRepliesAvailable.AddUniqueDynamic(this, &ThisClass::HandleRepliesAvailable);
+	}
+}
+
+void AVTGTutorialDirector::HandleRepliesAvailable(UDialogue* Dialogue, const TArray<UDialogueNode_Player*>& PlayerReplies)
+{
+	// The options are (about to be) on screen: everything that was waiting for them goes now, over the dialogue.
+	const TArray<FName> Ready = MoveTemp(WaitingForReplies);
+	WaitingForReplies.Reset();
+	for (const FName& Id : Ready)
+	{
+		Request(Id, /*bEvenIfSeen=*/true, EVTGTutorialDialogueTiming::Now);
+	}
 }
 
 void AVTGTutorialDirector::HideHint(FName TutorialId)
@@ -326,6 +439,8 @@ void AVTGTutorialDirector::HideHint(FName TutorialId)
 	if (!TutorialId.IsNone())
 	{
 		Pending.Remove(TutorialId);
+		PendingDuringDialogue.Remove(TutorialId);
+		WaitingForReplies.Remove(TutorialId);
 	}
 	if (Hint.IsValid() && Hint->IsShowing() && (TutorialId.IsNone() || Hint->GetTutorialId() == TutorialId))
 	{
@@ -333,7 +448,7 @@ void AVTGTutorialDirector::HideHint(FName TutorialId)
 	}
 }
 
-bool AVTGTutorialDirector::IsScreenFree() const
+bool AVTGTutorialDirector::IsScreenFreeFor(bool bDuringDialogue) const
 {
 	UWorld* World = GetWorld();
 	if (!World || World->IsPaused())
@@ -345,16 +460,18 @@ bool AVTGTutorialDirector::IsScreenFree() const
 	{
 		return false;
 	}
-	if (VTGTutorial::IsInDialogue(PC) || VTGTutorial::IsInDialogue(PC->GetPawn()))
-	{
-		return false;
-	}
 	for (TObjectIterator<UVTGInfoInGamePage> It; It; ++It)
 	{
 		if (It->GetWorld() == World && It->IsInViewport())
 		{
 			return false;
 		}
+	}
+	if (IsPlayerInDialogue())
+	{
+		// A dialogue's camera shots are Level Sequences too; a tutorial let through the dialogue is let
+		// through those with it.
+		return bDuringDialogue && GetDefault<UVTGTutorialSettings>()->bAllowDuringDialogue;
 	}
 	// A cutscene owns the screen too: a fight that starts inside one teaches when it is over.
 	for (TActorIterator<ALevelSequenceActor> It(World); It; ++It)
@@ -468,6 +585,10 @@ void AVTGTutorialDirector::Tick(float DeltaSeconds)
 	}
 	APlayerController* PC = World->GetFirstPlayerController();
 	BindPlayer(PC ? PC->GetPawn() : nullptr);
+	if (!BoundNarrative.IsValid())
+	{
+		BindNarrative(VTGTutorial::FindNarrative(PC));
+	}
 	if (VTGTutorial::CVarEnabled.GetValueOnGameThread() != 0)
 	{
 		PollAutoTriggers(PC ? PC->GetPawn() : nullptr);
@@ -495,24 +616,74 @@ void AVTGTutorialDirector::Tick(float DeltaSeconds)
 			Request(Id, false);
 		}
 	}
-	if (Pending.Num() == 0 || !IsScreenFree())
+	// The card gap counts from the moment the last card went away.
+	const bool bCardUp = ShownCard.IsValid() && ShownCard->IsInViewport();
+	if (bCardWasUp && !bCardUp)
+	{
+		CardClosedAt = World->GetTimeSeconds();
+	}
+	bCardWasUp = bCardUp;
+
+	// The dialogue ended without offering options: what waited for them shows now, the ordinary way.
+	if (WaitingForReplies.Num() > 0 && !IsPlayerInDialogue())
+	{
+		const TArray<FName> Late = MoveTemp(WaitingForReplies);
+		WaitingForReplies.Reset();
+		for (const FName& Id : Late)
+		{
+			Request(Id, /*bEvenIfSeen=*/true);
+		}
+	}
+	DrainPending();
+}
+
+void AVTGTutorialDirector::DrainPending()
+{
+	if (!bOpen || Pending.Num() == 0)
 	{
 		return;
 	}
-	const FName Next = Pending[0];
-	const FVTGTutorialRow* Row = UVTGTutorialSubsystem::FindRow(Next);
-	if (!Row)
+	// First in line that may go now: a card held by the gap, or one waiting for the dialogue to end, does
+	// not hold up what is behind it.
+	for (int32 i = 0; i < Pending.Num(); ++i)
 	{
-		Pending.RemoveAt(0);
-		return;
+		const FName Next = Pending[i];
+		const bool bDuringDialogue = PendingDuringDialogue.Contains(Next);
+		if (!IsScreenFreeFor(bDuringDialogue))
+		{
+			continue;
+		}
+		const FVTGTutorialRow* Row = UVTGTutorialSubsystem::FindRow(Next);
+		if (!Row)
+		{
+			Pending.RemoveAt(i);
+			PendingDuringDialogue.Remove(Next);
+			return;
+		}
+		if (CanShowNow(*Row, bDuringDialogue))
+		{
+			Pending.RemoveAt(i);
+			PendingDuringDialogue.Remove(Next);
+			ShowNow(Next, *Row);
+			return;
+		}
 	}
-	// A hint waits for the one on screen; a card does not - it simply takes the screen.
-	if (Row->Style == EVTGTutorialStyle::Hint && Hint.IsValid() && Hint->IsShowing())
+}
+
+bool AVTGTutorialDirector::CanShowNow(const FVTGTutorialRow& Row, bool bDuringDialogue) const
+{
+	if (Row.Style == EVTGTutorialStyle::Hint)
 	{
-		return;
+		// One hint at a time.
+		return !(Hint.IsValid() && Hint->IsShowing());
 	}
-	Pending.RemoveAt(0);
-	ShowNow(Next, *Row);
+	// A card that explains this very line of dialogue cannot wait out a gap: the line would be gone.
+	if (bDuringDialogue || Row.bIgnoreCardGap)
+	{
+		return true;
+	}
+	const float Gap = GetDefault<UVTGTutorialSettings>()->MinSecondsBetweenCards;
+	return GetWorld() && GetWorld()->GetTimeSeconds() - CardClosedAt >= Gap;
 }
 
 void AVTGTutorialDirector::ShowNow(FName TutorialId, const FVTGTutorialRow& Row)
@@ -534,7 +705,16 @@ void AVTGTutorialDirector::ShowNow(FName TutorialId, const FVTGTutorialRow& Row)
 		{
 			Hint->Dismiss();
 		}
-		ShownCard = UVTGInfoInGamePage::ShowInfoPage(PC, Row.CardPage.IsNone() ? TutorialId : Row.CardPage);
+		TArray<FName> CardPages;
+		CardPages.Add(Row.CardPage.IsNone() ? TutorialId : Row.CardPage);
+		for (const FName& More : Row.MorePages)
+		{
+			if (!More.IsNone())
+			{
+				CardPages.Add(More);
+			}
+		}
+		ShownCard = UVTGInfoInGamePage::ShowInfoPages(PC, CardPages, GetDefault<UVTGTutorialSettings>()->CardZOrder);
 		ShownCardId = TutorialId;
 		return;
 	}
@@ -604,7 +784,7 @@ bool AVTGTutorialDirector::IsOnScreen(FName TutorialId) const
 
 bool AVTGTutorialDirector::IsInFlight(FName TutorialId) const
 {
-	return Pending.Contains(TutorialId) || Waiting.Contains(TutorialId) || IsOnScreen(TutorialId);
+	return Pending.Contains(TutorialId) || Waiting.Contains(TutorialId) || WaitingForReplies.Contains(TutorialId) || IsOnScreen(TutorialId);
 }
 
 void AVTGTutorialDirector::FireRow(FName TutorialId, const FVTGTutorialRow& Row)
@@ -659,7 +839,7 @@ void AVTGTutorialDirector::HandlePerfectDodge(float HealthRestored)
 
 static FAutoConsoleCommandWithWorldAndArgs GVTGTutorialCommand(TEXT("VTG.Tutorial"),
 	TEXT("VTG.Tutorial <Id> : show a tutorial even if seen.  VTG.Tutorial reset : forget every seen tutorial.  ")
-	TEXT("VTG.Tutorial seen <Id> : mark one seen without showing it (skips it, starts what is chained after it).  VTG.Tutorial open : open this level's Tutorial Director, or a temporary one if the level has none (testing)."),
+	TEXT("VTG.Tutorial now <Id> : show it even while a dialogue is running.  VTG.Tutorial seen <Id> : mark one seen without showing it (skips it, starts what is chained after it).  VTG.Tutorial open : open this level's Tutorial Director, or a temporary one if the level has none (testing)."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		if (Args.Num() == 0 || !World)
@@ -691,6 +871,12 @@ static FAutoConsoleCommandWithWorldAndArgs GVTGTutorialCommand(TEXT("VTG.Tutoria
 			{
 				Director->Open();
 			}
+			return;
+		}
+		if (Args[0].Equals(TEXT("now"), ESearchCase::IgnoreCase) && Args.Num() > 1)
+		{
+			// Over a running dialogue, whatever the row says: for trying a card on top of a conversation.
+			UVTGTutorialSubsystem::ShowTutorialInDialogue(World, FName(*Args[1]), EVTGTutorialDialogueTiming::Now, /*bEvenIfSeen=*/true);
 			return;
 		}
 		UVTGTutorialSubsystem::ShowTutorial(World, FName(*Args[0]), /*bEvenIfSeen=*/true);
@@ -939,16 +1125,30 @@ void UVTGTutorialHint::NativeDestruct()
 
 void UVTGShowTutorialEvent::ExecuteEvent_Implementation(APawn* Pawn, APlayerController* Controller, UNarrativeComponent* NarrativeComponent)
 {
-	// The manager already waits for the dialogue to end, so this only has to ask.
+	// The director does the waiting (for the dialogue to end, or for the options), so this only has to ask.
 	const UObject* Context = Controller ? static_cast<const UObject*>(Controller) : static_cast<const UObject*>(Pawn);
 	if (!Context)
 	{
 		Context = NarrativeComponent;
 	}
-	UVTGTutorialSubsystem::ShowTutorial(Context, TutorialId, bEvenIfSeen);
+	AVTGTutorialDirector* Director = AVTGTutorialDirector::GetTutorialDirector(Context);
+	if (Director && Director->IsOpen())
+	{
+		// The component this dialogue actually runs on, in case it is neither the controller's nor the pawn's.
+		Director->ListenForReplies(NarrativeComponent);
+	}
+	UVTGTutorialSubsystem::ShowTutorialInDialogue(Context, TutorialId, Timing, bEvenIfSeen);
 }
 
 FString UVTGShowTutorialEvent::GetGraphDisplayText_Implementation()
 {
-	return FString::Printf(TEXT("Show tutorial: %s"), *TutorialId.ToString());
+	const TCHAR* When = TEXT("");
+	switch (Timing)
+	{
+	case EVTGTutorialDialogueTiming::Now: When = TEXT(" (now)"); break;
+	case EVTGTutorialDialogueTiming::WhenRepliesAppear: When = TEXT(" (when replies appear)"); break;
+	case EVTGTutorialDialogueTiming::AfterDialogue: When = TEXT(" (after dialogue)"); break;
+	default: break;
+	}
+	return FString::Printf(TEXT("Show tutorial: %s%s"), *TutorialId.ToString(), When);
 }

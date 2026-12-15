@@ -7,6 +7,7 @@
 #include "Private/VTGQuestLocalizationDetails.h"
 #include "Private/VTGMapLocalizationDetails.h"
 #include "Private/VTGHintLocalizationDetails.h"
+#include "Private/VTGDialogueFreemoveDetails.h"
 #include "Private/VTGAssetDisplayLocalizationDetails.h"
 #include "Private/VTGSlideDetails.h"
 #include "Private/VTGMailRowJump.h"
@@ -21,6 +22,9 @@
 #include "Private/VTGPIEStartToolbar.h"
 #include "Private/VTGEventTier.h"
 #include "Private/VTGCommentColors.h"
+#include "Private/VTGPortraitImport.h"
+#include "Private/VTGDialogueRefs.h"
+#include "Private/VTGDialogueTestEditor.h"
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -77,6 +81,7 @@ void FVertigoEditorModule::StartupModule()
  VTGSubtitleLocalizationDetails::Startup(); VTGQuestLocalizationDetails::Startup();
  VTGMapLocalizationDetails::Startup();
  VTGHintLocalizationDetails::Startup();
+ VTGDialogueFreemoveDetails::Startup();
  VTGAssetDisplayLocalizationDetails::Startup();
  VTGSequenceInspector::Startup();
  VTGSubtitleEditor::Startup();
@@ -85,6 +90,9 @@ void FVertigoEditorModule::StartupModule()
  VTGPIEStartToolbar::Startup();
  VTGEventTier::Startup();
  VTGCommentColors::Startup();
+ VTGPortraitImport::Startup();
+ VTGDialogueRefs::Startup();
+ VTGDialogueTestEditor::Startup();
 	FPropertyEditorModule& PropertyModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
 	PropertyModule.RegisterCustomClassLayout(NAME_LevelManagerClass, FOnGetDetailCustomizationInstance::CreateStatic(&FVTGLevelManagerDetails::MakeInstance));
 	PropertyModule.RegisterCustomPropertyTypeLayout("VTGSlide", FOnGetPropertyTypeCustomizationInstance::CreateStatic(&FVTGSlideDetails::MakeInstance));
@@ -114,11 +122,15 @@ void FVertigoEditorModule::ShutdownModule()
  VTGSubtitleLocalizationDetails::Shutdown(); VTGQuestLocalizationDetails::Shutdown();
  VTGMapLocalizationDetails::Shutdown();
  VTGHintLocalizationDetails::Shutdown();
+ VTGDialogueFreemoveDetails::Shutdown();
  VTGAssetDisplayLocalizationDetails::Shutdown();
  VTGSequenceInspector::Shutdown();
  VTGSubtitleEditor::Shutdown();
  VTGMontageHitboxPreview::Shutdown();
+ VTGDialogueTestEditor::Shutdown();
+ VTGDialogueRefs::Shutdown();
  VTGEventTier::Shutdown();
+ VTGPortraitImport::Shutdown();
  VTGCommentColors::Shutdown();
  VTGPIEStartToolbar::Shutdown();
  VTGLevelHealth::Shutdown();

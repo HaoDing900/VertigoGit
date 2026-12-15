@@ -53,6 +53,8 @@ int32 Runtime()
  if(!FSlateApplication::IsInitialized())FSlateApplication::InitializeAsStandaloneApplication(FModuleManager::LoadModuleChecked<ISlateRHIRendererModule>(TEXT("SlateRHIRenderer")).CreateSlateRHIRenderer());
  TGuardValue<FString> Config(GGameUserSettingsIni,FPaths::ProjectSavedDir()/TEXT("QA/DemoEnd/GameUserSettings.ini"));IFileManager::Get().MakeDirectory(*FPaths::GetPath(GGameUserSettingsIni),true);
  TGuardValue<uint64> Frames(GFrameCounter,GFrameCounter);
+ // The click below comes straight after the page opens; the anti-mash button lock would swallow it.
+ TGuardValue<float> NoButtonLock(GetMutableDefault<UVTGInfoPageSettings>()->ButtonLockSeconds,0.f);
  auto* GI=NewObject<UVTGGameInstanceBase>(GEngine);GI->InitializeStandalone();auto* W=GI->GetWorld();
  auto* PC=W->SpawnActor<APlayerController>();auto* Local=NewObject<ULocalPlayer>(GEngine);GI->AddLocalPlayer(Local,FPlatformUserId::CreateFromInternalId(0));PC->SetPlayer(Local);W->AddController(PC);
  // CommonUI's focus observer resolves the local player's GameInstance through its viewport.

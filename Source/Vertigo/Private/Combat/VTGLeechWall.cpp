@@ -2,6 +2,7 @@
 
 #include "Combat/VTGEncounter.h"
 #include "Combat/VTGSmallLeech.h"
+#include "Combat/VTGSpawnEmerge.h"
 #include "Components/BoxComponent.h"
 #include "Components/DecalComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -137,6 +138,9 @@ void AVTGLeechWall::Poll()
     }
     if (bClosed || !Trigger)
         return;
+    // Its fight is a seed still waiting under the floor: the wall comes up with the enemies, not before.
+    if (bWaitForHiddenEnemies && Encounter && !Encounter->IsAwake())
+        return;
     const APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
     if (!Player)
         return;
@@ -157,8 +161,7 @@ void AVTGLeechWall::Close()
     for (FRiser& R : Risers)
         if (R.Leech.IsValid())
             R.Leech->SetActorHiddenInGame(false);
-    if (CloseSound)
-        UGameplayStatics::PlaySoundAtLocation(this, CloseSound, GetActorLocation());
+    UVTGSpawnEmergeComponent::PlaySoundClass(this, CloseSound, GetActorLocation());
     RiseClock = 0.f;
     LayPuddle();
     SetActorTickEnabled(true);

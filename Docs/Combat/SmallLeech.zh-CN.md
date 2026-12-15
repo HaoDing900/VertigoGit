@@ -129,11 +129,12 @@ Outliner 里改名不变；删了重摆才会变。
 
 | 格子 | 默认 | 意思 |
 |---|---|---|
+| `Wait For Hidden Enemies` | 开 | 战斗区勾了 `Start Hidden`（种子）时，墙等怪钻出来才跟着关，Sa 先走进场地也不会被关在空场里。关掉 = 她一进橙色盒子就关。对没勾 `Start Hidden` 的战斗区、对 `Close` 节点都没影响 |
 | `Spacing` | 70 cm | 大概隔多远一只。数量 = 墙长 ÷ 这个数（4 米墙 = 6 只） |
 | `Min Scale` / `Max Scale` | 0.45 / 0.75 | 大小，随机。比群落里的大一点，看着更像墙 |
 | `Seed` | 0 | 换个数 = 换一种排法 |
 | `Rise Seconds` / `Rise Stagger` | 0.6 / 0.35 s | 每只钻出来要多久 / 每只随机晚多久开始钻 |
-| `Close Sound` | `Goo_Edited_Cue` | 关的时候在墙中间响一次。空 = 没声 |
+| `Close Sound` | `DT_SpawnSounds` 的 `SeaMonsterGoon` 行 | 关的时候在墙中间响一次。**和怪钻出来是同一行声音、同一个「0.5 秒只响一次」**：墙和怪同时出来只响一声，墙单独关照样响。换声音去改那一行；只想换墙的就在表里加一行再选它。空 = 没声 |
 | `Puddle Decal` / `Puddle Radius` | `MI_Decal_SpawnGool2` / 170 cm | 钻出来时地上的一滩 goo（和大渊蛭钻出来同一个材质）。**整面墙只有一个**，放在小渊蛭最密的地方。空 = 不要 |
 | `Puddle Start Scale` / `Hold` / `Shrink` | 0.25 / 0.25 s / 0.35 s | 从多大开始长、全部钻出来后停多久、缩掉要多久 |
 | `Poof Effect` / `Poof Scale` | `NS_LeechWall_Poof` / 2.5 | 消失时那团烟 |

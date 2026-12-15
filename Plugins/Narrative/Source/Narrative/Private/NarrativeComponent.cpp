@@ -27,6 +27,8 @@
 DEFINE_LOG_CATEGORY(LogNarrative);
 
 // Sets default values for this component's properties
+FOnDialogueAboutToBegin UNarrativeComponent::OnDialogueAboutToBegin;
+
 UNarrativeComponent::UNarrativeComponent()
 {
 	SetIsReplicatedByDefault(true);
@@ -312,6 +314,8 @@ bool UNarrativeComponent::SetCurrentDialogue(TSubclassOf<class UDialogue> Dialog
 			CurrentDialogue = nullptr;
 		}
 
+		OnDialogueAboutToBegin.Broadcast(this, Dialogue);
+
 		CurrentDialogue = MakeDialogueInstance(Dialogue, PlayParams);
 		if (CurrentDialogue)
 		{
@@ -325,8 +329,16 @@ bool UNarrativeComponent::SetCurrentDialogue(TSubclassOf<class UDialogue> Dialog
 	return false;
 }
 
-bool UNarrativeComponent::BeginDialogue(TSubclassOf<class UDialogue> DialogueClass, const FDialoguePlayParams PlayParams)
+#if WITH_EDITOR
+void (*UNarrativeComponent::EditorPlayParamsHook)(TSubclassOf<class UDialogue>, FDialoguePlayParams&) = nullptr;
+#endif
+
+bool UNarrativeComponent::BeginDialogue(TSubclassOf<class UDialogue> DialogueClass, const FDialoguePlayParams InPlayParams)
 {
+	FDialoguePlayParams PlayParams = InPlayParams;
+#if WITH_EDITOR
+	if (EditorPlayParamsHook) EditorPlayParamsHook(DialogueClass, PlayParams);
+#endif
 	if (HasAuthority())
 	{
 		//Server constructs the dialogue, grabs the authoritative dialogue lines, and passes them to the client for it to begin dialogue 

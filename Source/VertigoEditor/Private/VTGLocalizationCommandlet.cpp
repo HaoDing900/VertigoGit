@@ -12,6 +12,9 @@
 #include "Internationalization/TextLocalizationResource.h"
 #include "Internationalization/TextNamespaceUtil.h"
 #include "Internationalization/TextKey.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "UObject/SavePackage.h"
+#include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -186,11 +189,95 @@ int32 Run(const FString& Params)
 }
 } // namespace VTGDialogueLocAudit
 
+/**
+ * -KeyRepro=<dialogue blueprint path>: nothing is written to the project. Reproduces the "one line never
+ * gets its translation" fault and proves both guards against it:
+ *   1. a keyless line, compiled and then saved, ends up with one key on the editable node and another on
+ *      the compiled copy the game plays (the engine keys each FText instance separately on save);
+ *   2. SyncDialogueBlueprint (run before Play) brings the two back together, and is a no-op afterwards;
+ *   3. a line made with MakeKeyedText (what the Origin box and script paste now use) never diverges.
+ */
+namespace VTGDialogueKeyRepro
+{
+FString KeyOf(const UDialogueNode* Node) { return Node ? FTextInspector::GetKey(Node->Line.Text).Get(FString()) : FString(TEXT("<no node>")); }
+
+int32 Run(const FString& Path)
+{
+    auto* BP = LoadObject<UBlueprint>(nullptr, *Path);
+    auto* Class = BP ? Cast<UDialogueBlueprintGeneratedClass>(BP->GeneratedClass) : nullptr;
+    const auto* Field = BP ? FindFProperty<FObjectProperty>(BP->GetClass(), TEXT("DialogueTemplate")) : nullptr;
+    UDialogue* Editable = Field ? Cast<UDialogue>(Field->GetObjectPropertyValue_InContainer(BP)) : nullptr;
+    UDialogueNode* Node = nullptr;
+    if (Editable)
+        for (UDialogueNode* Candidate : Editable->GetNodes())
+            if (Candidate && Candidate->IsA<UDialogueNode_NPC>()) { Node = Candidate; break; }
+    if (!Class || !Node) { UE_LOG(LogTemp, Error, TEXT("KEYREPRO cannot use %s"), *Path); return 1; }
+    const FName NodeName = Node->GetFName();
+    auto Played = [&]() -> UDialogueNode*
+    {
+        auto* Now = Cast<UDialogueBlueprintGeneratedClass>(BP->GeneratedClass);
+        if (UDialogue* Template = Now ? Now->GetDialogueTemplate() : nullptr)
+            for (UDialogueNode* Candidate : Template->GetNodes())
+                if (Candidate && Candidate->GetFName() == NodeName) return Candidate;
+        return nullptr;
+    };
+    auto SaveCopy = [&]()
+    {
+        // Saving to a scratch file runs the same serializer as a real save, so keys are assigned in memory.
+        FSavePackageArgs Args; Args.TopLevelFlags = RF_Public | RF_Standalone; Args.SaveFlags = SAVE_NoError;
+        const FString File = FPaths::ProjectSavedDir() / TEXT("Automation/KeyRepro") / FGuid::NewGuid().ToString() + TEXT(".uasset");
+        const bool bOk = UPackage::SavePackage(BP->GetOutermost(), BP, *File, Args);
+        IFileManager::Get().Delete(*File);
+        return bOk;
+    };
+    int32 Failures = 0;
+    auto Expect = [&](bool bCondition, const TCHAR* What)
+    {
+        UE_LOG(LogTemp, Display, TEXT("KEYREPRO %s  %s"), bCondition ? TEXT("PASS") : TEXT("FAIL"), What);
+        if (!bCondition) ++Failures;
+    };
+
+    int32 Keyed = 0;
+    Expect(!VTGManualLocalization::SyncDialogueBlueprint(BP, Keyed), TEXT("a freshly loaded dialogue needs no repair"));
+
+    // 1. The old path: keyless text, compile (as Play does), then save.
+    Node->Line.Text = FText::FromString(TEXT("VTG key repro: keyless line"));
+    FKismetEditorUtilities::CompileBlueprint(BP, EBlueprintCompileOptions::SkipGarbageCollection);
+    Expect(SaveCopy(), TEXT("scratch save succeeded"));
+    UE_LOG(LogTemp, Display, TEXT("KEYREPRO after compile+save: editable key=%s  game copy key=%s"), *KeyOf(Node), *KeyOf(Played()));
+    const bool bReproduced = !KeyOf(Node).IsEmpty() && KeyOf(Node) != KeyOf(Played());
+    Expect(bReproduced, TEXT("REPRODUCED: keyless line gets different keys on the two copies"));
+
+    // 2. The pre-Play guard.
+    Expect(VTGManualLocalization::SyncDialogueBlueprint(BP, Keyed), TEXT("guard notices the mismatch and recompiles"));
+    Expect(!KeyOf(Node).IsEmpty() && KeyOf(Node) == KeyOf(Played()), TEXT("after the guard both copies share one key"));
+    Expect(!VTGManualLocalization::SyncDialogueBlueprint(BP, Keyed), TEXT("guard is a no-op once they agree"));
+
+    // 2b. Guard also keys a line that is still keyless (typed, compiled, not saved yet).
+    Node->Line.Text = FText::FromString(TEXT("VTG key repro: still keyless"));
+    FKismetEditorUtilities::CompileBlueprint(BP, EBlueprintCompileOptions::SkipGarbageCollection);
+    Expect(VTGManualLocalization::SyncDialogueBlueprint(BP, Keyed) && Keyed == 1, TEXT("guard keys a keyless line before it can diverge"));
+    Expect(SaveCopy() && !KeyOf(Node).IsEmpty() && KeyOf(Node) == KeyOf(Played()), TEXT("and a save afterwards keeps one key"));
+
+    // 3. The new input path.
+    Node->Line.Text = VTGManualLocalization::MakeKeyedText(Node, TEXT("VTG key repro: keyed at input"));
+    const FString KeyAtInput = KeyOf(Node);
+    FKismetEditorUtilities::CompileBlueprint(BP, EBlueprintCompileOptions::SkipGarbageCollection);
+    Expect(SaveCopy(), TEXT("scratch save succeeded"));
+    Expect(!KeyAtInput.IsEmpty() && KeyOf(Node) == KeyAtInput && KeyOf(Played()) == KeyAtInput, TEXT("line keyed at input keeps that one key through compile+save"));
+    Expect(!VTGManualLocalization::SyncDialogueBlueprint(BP, Keyed), TEXT("nothing left for the guard to do"));
+
+    UE_LOG(LogTemp, Display, TEXT("KEYREPRO done failures=%d (asset on disk untouched)"), Failures);
+    return Failures == 0 ? 0 : 1;
+}
+} // namespace VTGDialogueKeyRepro
+
 UVTGLocalizationCommandlet::UVTGLocalizationCommandlet(){IsEditor=true;IsClient=false;IsServer=false;LogToConsole=true;}
 int32 UVTGLocalizationCommandlet::Main(const FString& Params)
 {
     FString Error,Root;
     if(FParse::Param(*Params,TEXT("AuditDialogue")))return VTGDialogueLocAudit::Run(Params);
+    if(FParse::Value(*Params,TEXT("KeyRepro="),Root,false))return VTGDialogueKeyRepro::Run(Root);
     if(FParse::Value(*Params,TEXT("InspectDialogue="),Root,false))
     {
         auto* BP=LoadObject<UBlueprint>(nullptr,*Root);check(BP && BP->GeneratedClass);

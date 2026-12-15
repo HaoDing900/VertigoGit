@@ -8,7 +8,6 @@
 #include "DialogueBlueprintCompiler.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(LogNarrativeDialogueEditor, All, All);
-
 class FNarrativeDialogueEditorModule : public IModuleInterface,
 	public IHasMenuExtensibility, public IHasToolBarExtensibility
 {

@@ -1,5 +1,7 @@
 #include "UI/VTGTerminalWidget.h"
 #include "UI/VTGTerminalSaveLibrary.h"
+#include "UI/VTGTerminalInfoPage.h"
+#include "Components/WidgetSwitcher.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "InputCoreTypes.h"
@@ -20,6 +22,7 @@ void UVTGTerminalWidget::SynchronizeInput(APlayerController* Player)
  SetOwningPlayer(Player);
  if(GetVisibility()==ESlateVisibility::Collapsed || GetVisibility()==ESlateVisibility::Hidden)
  {ReleaseInput();return;}
+ if(!OwnsInput)if(auto* Info=FindInfoPage(false))Info->ResetForOpen();
  // Inventory widgets can be created without an OwningPlayer, and the plugin's
  // input-mode branch is configurable. Explicitly focus this terminal, not its
  // inventory sibling, after the complete open call has returned.
@@ -34,6 +37,15 @@ void UVTGTerminalWidget::SynchronizeInput(APlayerController* Player)
  SetUserFocus(Player);
  CancelOpeningFocus();
  if(FSlateApplication::IsInitialized())OpeningFocusHandle=FSlateApplication::Get().OnPostTick().AddUObject(this,&UVTGTerminalWidget::FinishOpeningFocus);
+}
+
+UVTGTerminalInfoPage* UVTGTerminalWidget::FindInfoPage(bool bOnlyIfActive) const
+{
+ auto* Switcher=Cast<UWidgetSwitcher>(GetWidgetFromName(TEXT("WidgetSwitcher_132")));
+ if(!Switcher)return nullptr;
+ if(bOnlyIfActive)return Cast<UVTGTerminalInfoPage>(Switcher->GetActiveWidget());
+ for(int32 I=0;I<Switcher->GetChildrenCount();++I)if(auto* Info=Cast<UVTGTerminalInfoPage>(Switcher->GetChildAt(I)))return Info;
+ return nullptr;
 }
 
 void UVTGTerminalWidget::CancelOpeningFocus()
@@ -96,5 +108,7 @@ FReply UVTGTerminalWidget::NativeOnPreviewKeyDown(const FGeometry& Geometry,cons
   if(auto* Close=FindFunction(TEXT("Close")))ProcessEvent(Close,nullptr);
   return FReply::Handled();
  }
+ // Here rather than on the page, so the menu works whichever of the two has focus.
+ if(auto* Info=FindInfoPage(true);Info && Info->HandleMenuKey(Event.GetKey()))return FReply::Handled();
  return Super::NativeOnPreviewKeyDown(Geometry,Event);
 }

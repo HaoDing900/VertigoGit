@@ -1,4 +1,5 @@
 #include "UI/VTGMapLocationNode.h"
+#include "UI/VTGUIFont.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/Button.h"
@@ -73,7 +74,7 @@ void UVTGMapLocationNode::BuildLocationPresentation()
     for(auto* Brush:{&Style.Normal,&Style.Hovered,&Style.Pressed}){Brush->DrawAs=ESlateBrushDrawType::Box;Brush->TintColor=FSlateColor(FLinearColor(0,0,0,.96f));}
     Style.NormalPadding=FMargin(12,7);Style.PressedPadding=Style.NormalPadding;LocationNameButton->SetStyle(Style);
     LocationNameLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("LocationName"));
-    auto Font=LocationNameLabel->GetFont();Font.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Medium_Font"));Font.TypefaceFontName=NAME_None;Font.Size=16;Font.OutlineSettings.OutlineSize=0;
+    auto Font=LocationNameLabel->GetFont();Font.FontObject=VTGUIFont::Get(TEXT("Medium"));Font.TypefaceFontName=NAME_None;Font.Size=16;Font.OutlineSettings.OutlineSize=0;
     LocationNameLabel->SetFont(Font);LocationNameLabel->SetColorAndOpacity(FSlateColor(FLinearColor::White));LocationNameLabel->SetJustification(ETextJustify::Center);LocationNameLabel->SetAutoWrapText(true);
     FindFProperty<FFloatProperty>(LocationNameLabel->GetClass(),TEXT("WrapTextAt"))->SetPropertyValue_InContainer(LocationNameLabel,160.f);
     auto* WrapPolicy=FindFProperty<FEnumProperty>(LocationNameLabel->GetClass(),TEXT("WrappingPolicy"));
@@ -109,7 +110,7 @@ void UVTGMapLocationNode::RefreshDescriptionPanel()
     {
         DescriptionPanel=WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("LocationDescriptionPanel"));DescriptionPanel->SetBrushColor(FLinearColor(0,0,0,.94f));DescriptionPanel->SetPadding(FMargin(16,12));
         auto* Scroll=WidgetTree->ConstructWidget<UScrollBox>();DescriptionPanel->SetContent(Scroll);
-        DescriptionLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("LocationDescription"));auto Font=DescriptionLabel->GetFont();Font.FontObject=LoadObject<UFont>(nullptr,TEXT("/Game/Fonts/Noto_Sans_SC/static/NotoSansSC-Regular_Font"));Font.TypefaceFontName=NAME_None;Font.Size=14;Font.OutlineSettings.OutlineSize=0;DescriptionLabel->SetFont(Font);DescriptionLabel->SetColorAndOpacity(FSlateColor(FLinearColor::White));DescriptionLabel->SetAutoWrapText(true);Scroll->AddChild(DescriptionLabel);
+        DescriptionLabel=WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(),TEXT("LocationDescription"));auto Font=DescriptionLabel->GetFont();Font.FontObject=VTGUIFont::Get(TEXT("Regular"));Font.TypefaceFontName=NAME_None;Font.Size=14;Font.OutlineSettings.OutlineSize=0;DescriptionLabel->SetFont(Font);DescriptionLabel->SetColorAndOpacity(FSlateColor(FLinearColor::White));DescriptionLabel->SetAutoWrapText(true);Scroll->AddChild(DescriptionLabel);
         Canvas->AddChildToCanvas(DescriptionPanel);
     }
     DescriptionLabel->SetText(LocationDescription.IsEmpty()?NSLOCTEXT("VTGMapLocations","NoInformation","No information available."):LocationDescription);

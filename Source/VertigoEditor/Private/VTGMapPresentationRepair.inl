@@ -26,13 +26,13 @@ struct FVTGMapPresentationRegression
    Click(Node);check(Node->IsNodeSelected() && Node->LocationNameButton->IsVisible());check(Node->LocationNameLabel->GetText().EqualTo(Node->LocationDisplayName));
    if(I==0){check(!Node->ShowDescription);Node->LocationNameButton->OnClicked.Broadcast();}
    check(Node->DescriptionPanel && Node->DescriptionPanel->IsVisible() && Node->DescriptionLabel->GetText().EqualTo(Node->LocationDescription));
-   check(GetNameSafe(Node->DescriptionLabel->GetFont().FontObject)==TEXT("NotoSansSC-Regular_Font"));
+   check(GetNameSafe(Node->DescriptionLabel->GetFont().FontObject)==TEXT("Archivo-Regular_Font"));
    for(auto* Other:Nodes)if(Other!=Node){check(!Other->IsNodeSelected() && !Other->LocationNameButton->IsVisible());check(!Other->DescriptionPanel || !Other->DescriptionPanel->IsVisible());}
    check(Node->GetWidgetFromName(TEXT("VB_SubAreaList"))->GetVisibility()==ESlateVisibility::Collapsed);
   }
   Click(Nodes.Last());check(!Nodes.Last()->IsNodeSelected() && !Nodes.Last()->DescriptionPanel->IsVisible());
   GI->RemoveLocalPlayer(Local);GI->Shutdown();W->DestroyWorld(false);GEngine->DestroyWorldContext(W);
-  UE_LOG(LogTemp,Display,TEXT("MAP PRESENTATION PASS: unselected captions hidden, selected names in badges, name click opens custom Noto description, selection replaces prior panel, no tooltip/subarea placeholder"));
+  UE_LOG(LogTemp,Display,TEXT("MAP PRESENTATION PASS: unselected captions hidden, selected names in badges, name click opens custom Archivo description, selection replaces prior panel, no tooltip/subarea placeholder"));
  }
 };
 

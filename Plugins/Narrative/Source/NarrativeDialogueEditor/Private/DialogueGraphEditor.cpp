@@ -41,6 +41,8 @@
 #include "NarrativeDialogueSettings.h"
 #include "DialogueEventFilter.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
+#include "Internationalization/TextNamespaceUtil.h"
+#include "Internationalization/TextPackageNamespaceUtil.h"
 
 #define LOCTEXT_NAMESPACE "DialogueAssetEditor"
 
@@ -611,7 +613,11 @@ void FDialogueGraphEditor::Dialogue_PasteNodesHere(const FVector2D& Location)
 					}
 				}
 
-				Node->DialogueNode->Line.Text = FText::FromString(LineText);
+				// Key the text now. A keyless text is only keyed when the package is saved, and then the
+				// editable node and its compiled copy each get a different key - translations never match.
+				Node->DialogueNode->Line.Text = LineText.IsEmpty() ? FText::GetEmpty() : FText::ChangeKey(
+					TextNamespaceUtil::BuildFullNamespace(FString(), TextNamespaceUtil::EnsurePackageNamespace(Node->DialogueNode->GetOutermost()), true),
+					FGuid::NewGuid().ToString(), FText::FromString(LineText));
 				Node->DialogueNode->GenerateIDFromText(); // This doesn't seem to get called automatically so call manually 
 
 				// Update UI

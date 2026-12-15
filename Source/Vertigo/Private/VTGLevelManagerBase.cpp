@@ -16,6 +16,7 @@
 #include "VTGMailReadingComponent.h"
 #include "NarrativeComponent.h"
 #include "VTGSubStageStart.h"
+#include "Story/VTGEdition.h"
 #include "VTGPIEStart.h"
 #include "Components/CapsuleComponent.h"
 
@@ -237,6 +238,9 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
  // Readable from the event itself, so one-time beats can branch without the caller passing a pin.
  // A toolbar sub-stage counts as a load: that is what it stands in for.
  bEnteredFromLoad = bFromLoad || bPIESubStageJump;
+ // Demo / full game: actors ticked Gone In Demo or Demo Only leave on every way in, before anything
+ // of the level's own runs, so the Hard Initiate never has to ask which edition this is.
+ UVTGEditionLibrary::RemoveActorsNotInEdition(GetWorld());
  // Actors that list this sub-stage under Gone In Sub-Stages belong to an earlier part of the level
  // (one-shot triggers mostly): rebuilt here, they would fire again. Combat resumes included - the
  // fight happens inside the sub-stage, so the same things are already behind the player.
@@ -262,6 +266,15 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
   *GetName(), HardInitiateEvent.IsNone() ? TEXT("(none set)") : *HardInitiateEvent.ToString(), bFromLoad,
   *GetActiveStage().ToString(), SubStage.IsNone() ? TEXT("(none)") : *SubStage.ToString(),
   bRan ? TEXT("called") : TEXT("NOT CALLED"));
+#if WITH_EDITOR
+ // "试玩对白": a couple of seconds later, so the level's own opening (fades, intro lines) goes first.
+ if (FVTGDialogueTest::Get().AppliesTo(GetWorld()))
+ {
+  FTimerHandle Handle;
+  GetWorldTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(this, [this] { FVTGDialogueTest::RunAtLevelReady(GetWorld()); }),
+   FVTGDialogueTest::StartDelay, false);
+ }
+#endif
 }
 
 void AVTGLevelManagerBase::PlacePlayerForSubStage()

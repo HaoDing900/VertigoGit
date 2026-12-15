@@ -365,6 +365,11 @@ namespace NarrativeDialogueJump
 	}
 }
 
+void NarrativeDialogueJump::OpenDialogueAtNode(UDialogueBlueprint* Dialogue, FName NodeID)
+{
+	OpenAndJump(Dialogue, NodeID);
+}
+
 #if WITH_DEV_AUTOMATION_TESTS
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMailDialogueJumpTest, "Narrative.Editor.MailDialogueJump", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FMailDialogueJumpTest::RunTest(const FString&)

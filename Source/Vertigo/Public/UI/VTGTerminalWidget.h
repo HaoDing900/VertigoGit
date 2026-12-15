@@ -22,6 +22,8 @@ class VERTIGO_API UVTGTerminalWidget : public UUserWidget
  friend struct FVTGTerminalSaveRegression;
 public:
  void SynchronizeInput(APlayerController* Player);
+ /** The INFO page (widget index 1); bOnlyIfActive = only while it is the page on screen. */
+ class UVTGTerminalInfoPage* FindInfoPage(bool bOnlyIfActive) const;
 protected:
  virtual void NativeOnInitialized() override;
  virtual void NativeDestruct() override;

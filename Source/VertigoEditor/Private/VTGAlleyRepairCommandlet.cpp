@@ -26,6 +26,11 @@
 #include "VTGPlaytestRevision.inl"
 #include "VTGPlaytestExtra.inl"
 #include "VTGDemoEndPage.inl"
+#include "VTGInfoPagingCheck.inl"
+#include "VTGAptPillTutorial.inl"
+#include "VTGPoliceEarlyEnding.inl"
+#include "VTGTerminalInfoPage.inl"
+#include "VTGArchivoUI.inl"
 #include "VTGFirstRunNotice.inl"
 #include "VTGTabFocusRepair.inl"
 #include "K2Node_VariableGet.h"
@@ -50,6 +55,11 @@ int32 UVTGAlleyRepairCommandlet::Main(const FString& Params)
  if(FParse::Param(*Params,TEXT("PackagedPlaytestFixes")))return PackagedPlaytestFixes::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("SaveGateOnly"))){FVTGTerminalSaveRegression::Run(true);return 0;}
  if(FParse::Param(*Params,TEXT("FirstRunNotice")))return FirstRunNotice::Install(FParse::Param(*Params,TEXT("VerifyOnly")));
+ if(FParse::Param(*Params,TEXT("InfoPagingRuntime")))return InfoPagingCheck::Runtime();
+ if(FParse::Param(*Params,TEXT("PoliceEarlyEnding")))return PoliceEarlyEnding::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
+ if(FParse::Param(*Params,TEXT("ArchivoUI")))return ArchivoUI::Run(Params);
+ if(FParse::Param(*Params,TEXT("TerminalInfo")))return FParse::Param(*Params,TEXT("Runtime"))?TerminalInfo::Runtime(FParse::Param(*Params,TEXT("Preview"))):TerminalInfo::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
+ if(FParse::Param(*Params,TEXT("AptPillTutorial")))return FParse::Param(*Params,TEXT("Dump"))?AptPillTutorial::Dump():AptPillTutorial::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("DemoEndRuntime")))return DemoEndPage::Runtime();
  if(FParse::Param(*Params,TEXT("DemoEndPage")))return DemoEndPage::Install(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("QuestGraphCompileRegression")))return PlaytestExtra::GraphRegression();

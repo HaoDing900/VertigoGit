@@ -27,6 +27,8 @@ class VERTIGO_API UVTGActionHUD : public UVTGPlayerHearts
  GENERATED_BODY()
 public:
  UVTGActionHUD(const FObjectInitializer& ObjectInitializer);
+ /** Key glyph height in the bottom-right column. The skip-cutscene hint draws its key the same size. */
+ static constexpr float KeyIconHeight = 46.f;
  UPROPERTY(EditDefaultsOnly, Category="Combat Hints") TObjectPtr<UInputAction> DodgeAction;
  UPROPERTY(EditDefaultsOnly, Category="Combat Hints") TObjectPtr<UInputAction> PunchAction;
  /** The switch button, for the key shown on the weapon dial. */

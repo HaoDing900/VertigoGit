@@ -1,5 +1,6 @@
 #include "VTGAssetDisplayLocalizationDetails.h"
 #include "VTGDialogueLocalizationDetails.h"
+#include "UI/VTGTerminalInfoPage.h"
 #include "UI/VTGHintLayer.h"
 #include "Loading/VTGLevelLoadingInfo.h"
 #include "Save/VTGSaveDisplayNames.h"
@@ -50,7 +51,8 @@ bool IsRequestedWidgetText(const IPropertyHandle& Property)
     // Class based: moving a menu keeps its inline translation editors available.
     return Class && (Class->IsChildOf(UVTGMainMenu::StaticClass()) || Class->IsChildOf(UVTGPauseMenu::StaticClass())
         || Class->IsChildOf(UVTGMenuSubPage::StaticClass()) || Class->IsChildOf(UVTGSettingsPage::StaticClass()) || Class->IsChildOf(UVTGLanguageSettingsPage::StaticClass())
-        || Class->IsChildOf(UVTGExitConfirmPage::StaticClass()));
+        || Class->IsChildOf(UVTGExitConfirmPage::StaticClass())
+        || Class->IsChildOf(UVTGTerminalInfoPage::StaticClass()));
 }
 bool IsDisplayField(const FProperty* Field)
 {

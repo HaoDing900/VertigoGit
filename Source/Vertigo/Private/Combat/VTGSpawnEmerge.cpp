@@ -320,16 +320,22 @@ void UVTGSpawnEmergeComponent::ReleaseAI()
 
 void UVTGSpawnEmergeComponent::PlaySound()
 {
-    const auto* Sound = Row.SoundClass.GetRow<FVTGSpawnSoundRow>(TEXT("VTGSpawnEmerge"));
-    UWorld* World = GetWorld();
+    PlaySoundClass(this, Row.SoundClass, Ground);
+}
+
+bool UVTGSpawnEmergeComponent::PlaySoundClass(const UObject* WorldContext, const FDataTableRowHandle& SoundClass, const FVector& At)
+{
+    const auto* Sound = SoundClass.DataTable ? SoundClass.GetRow<FVTGSpawnSoundRow>(TEXT("VTGSpawnEmerge")) : nullptr;
+    UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
     if (!Sound || !Sound->Sound || !World)
-        return;
+        return false;
     const double Now = World->GetTimeSeconds();
-    auto& Last = VTGSpawnEmerge::LastSound.FindOrAdd(Row.SoundClass.RowName);
+    auto& Last = VTGSpawnEmerge::LastSound.FindOrAdd(SoundClass.RowName);
     if (Last.Key.Get() == World && Now - Last.Value < Sound->OncePer)
-        return;
+        return false;
     Last = {World, Now};
-    UGameplayStatics::PlaySoundAtLocation(World, Sound->Sound, Ground, Sound->Volume);
+    UGameplayStatics::PlaySoundAtLocation(World, Sound->Sound, At, Sound->Volume);
+    return true;
 }
 
 void UVTGSpawnEmergeComponent::Finish()

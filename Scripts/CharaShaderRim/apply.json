@@ -1,0 +1,239 @@
+{
+ "mpc": {
+  "changed": false,
+  "scalars": [
+   "(DefaultValue=1.000000,ParameterName=\"PBR Affecting\",Id=171262C04B5C2FB7E17025A75B4B5D57)",
+   "(DefaultValue=230.000000,ParameterName=\"NPRBrightnessOverall(Viswindow230\",Id=95CE4D004BC5F38C4A4E10B23E403DE7)",
+   "(DefaultValue=2.000000,ParameterName=\"ShadowIntensity(-1Dark+1Light)Df2\",Id=C4DC17584E28026BB5E81D86BA9336DD)",
+   "(DefaultValue=0.440000,ParameterName=\"Shadow Depth(0to1)Df0.44\",Id=04063CB7458646E5EC32608B498E3E50)",
+   "(DefaultValue=1.000000,ParameterName=\"ColorSaturationDf1\",Id=9E6CAABF4286941224197594CB12E192)",
+   "(DefaultValue=0.000000,ParameterName=\"Sa_FaceVariation_1Insomnia2Nosebleed\",Id=A9AD36B44E1073792386B5BB5C509E6E)",
+   "(DefaultValue=0.000000,ParameterName=\"Sa_EyeVariation_1Bloodshot\",Id=33647D974665C01F4562499C7869698B)",
+   "(DefaultValue=1.000000,ParameterName=\"Drone_Ipha_LensLightColor(1Blue_0Red)\",Id=F7F122EA44C78947788D3EA431E409AE)",
+   "(DefaultValue=1.000000,ParameterName=\"Drone_Ipha_InvisMode(1Appear0Invis)\",Id=CBF7D6A54EE03A710CEF1DBB3FEF5FAF)",
+   "(DefaultValue=1.000000,ParameterName=\"Sa_MultiplyBrightnessOnEyes\",Id=9F0F602648C9733693D90D84BDCB0846)",
+   "(DefaultValue=0.000000,ParameterName=\"Drone_0PhilpOr1Charlotte?\",Id=8BFC7F344BEFA740917F7EA64FEE942E)",
+   "(DefaultValue=1.000000,ParameterName=\"NoEmiForRimShader?(1toon0pbr)\",Id=140A50C74A8A2814F0255384E39856D9)",
+   "(DefaultValue=0.000000,ParameterName=\"ColorContrastDf0\",Id=071034A34F690FFA35A42BB4CCDCF151)",
+   "(DefaultValue=0.000000,ParameterName=\"Enable Camera Fade?(1no0yes)\",Id=FF8416324AEDC7A26ED9E9BBE5F3F372)",
+   "(DefaultValue=0.000000,ParameterName=\"HasRimLight?(0no1yes)\",Id=D772A5EE44F8F24C0AFEFC9CAAB1AA30)",
+   "(DefaultValue=0.000000,ParameterName=\"RimlightThickness\",Id=08E4080D442F15E17361ECABC9D6DA9A)"
+  ],
+  "vectors": [
+   "(DefaultValue=(R=0.500000,G=0.500000,B=0.500000,A=1.000000),ParameterName=\"NPRColorBlend\",Id=CFD2061A40F8A5442D7230ACB0C7A6E2)",
+   "(DefaultValue=(R=0.117969,G=0.135417,B=0.131335,A=1.000000),ParameterName=\"RimLightAddColor\",Id=0A94683E4533B105C47569B1110E899C)"
+  ]
+ },
+ "mf_created": true,
+ "hs_created": true,
+ "MM_VTGChara_RimLightShadowMap": {
+  "stats_before": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 267,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  },
+  "edit": [
+   "removed the old MF_VTGChara_ScreenRim call",
+   "inserted MF_VTGChara_ScreenRim between CheapContrast and brightness (replaces the no-op Desaturation)",
+   "height shade wired in front of the rim"
+  ],
+  "roots_before": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionMaterialFunctionCall_13",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_48",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionReroute_46",
+   "<MaterialProperty.MP_METALLIC: 6>": "MaterialExpressionReroute_49",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionReroute_47",
+   "<MaterialProperty.MP_ROUGHNESS: 8>": "MaterialExpressionReroute_50",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionReroute_52"
+  },
+  "roots_after": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionMaterialFunctionCall_13",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_48",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionReroute_46",
+   "<MaterialProperty.MP_METALLIC: 6>": "MaterialExpressionReroute_49",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionReroute_47",
+   "<MaterialProperty.MP_ROUGHNESS: 8>": "MaterialExpressionReroute_50",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionReroute_52"
+  },
+  "reachable_before": 109,
+  "reachable_after": 176,
+  "no_longer_reachable": [],
+  "newly_reachable": [
+   "MaterialExpressionClamp_3",
+   "MaterialExpressionCollectionParameter_0",
+   "MaterialExpressionCollectionParameter_12",
+   "MaterialExpressionCollectionParameter_2",
+   "MaterialExpressionCollectionParameter_4",
+   "MaterialExpressionCollectionParameter_5",
+   "MaterialExpressionComponentMask_0",
+   "MaterialExpressionComponentMask_1",
+   "MaterialExpressionConstant3Vector_4",
+   "MaterialExpressionConstant_11",
+   "MaterialExpressionConstant_12",
+   "MaterialExpressionDotProduct_0",
+   "MaterialExpressionIf_0",
+   "MaterialExpressionLinearInterpolate_0",
+   "MaterialExpressionMaterialFunctionCall_1",
+   "MaterialExpressionMaterialFunctionCall_14",
+   "MaterialExpressionMaterialFunctionCall_15",
+   "MaterialExpressionMaterialFunctionCall_2",
+   "MaterialExpressionMaterialFunctionCall_3",
+   "MaterialExpressionMaterialFunctionCall_4",
+   "MaterialExpressionMultiply_0",
+   "MaterialExpressionMultiply_15",
+   "MaterialExpressionMultiply_16",
+   "MaterialExpressionMultiply_17",
+   "MaterialExpressionMultiply_18",
+   "MaterialExpressionMultiply_19",
+   "MaterialExpressionMultiply_26",
+   "MaterialExpressionMultiply_3",
+   "MaterialExpressionMultiply_34",
+   "MaterialExpressionMultiply_35",
+   "MaterialExpressionMultiply_36",
+   "MaterialExpressionMultiply_38",
+   "MaterialExpressionMultiply_39",
+   "MaterialExpressionMultiply_4",
+   "MaterialExpressionOneMinus_1",
+   "MaterialExpressionOneMinus_8",
+   "MaterialExpressionReroute_0",
+   "MaterialExpressionReroute_1",
+   "MaterialExpressionReroute_17",
+   "MaterialExpressionReroute_21",
+   "MaterialExpressionReroute_22",
+   "MaterialExpressionReroute_23",
+   "MaterialExpressionReroute_24",
+   "MaterialExpressionReroute_27",
+   "MaterialExpressionReroute_29",
+   "MaterialExpressionReroute_4",
+   "MaterialExpressionReroute_40",
+   "MaterialExpressionReroute_41",
+   "MaterialExpressionReroute_5",
+   "MaterialExpressionReroute_6",
+   "MaterialExpressionReroute_7",
+   "MaterialExpressionScalarParameter_0",
+   "MaterialExpressionScalarParameter_15",
+   "MaterialExpressionScalarParameter_17",
+   "MaterialExpressionScalarParameter_18",
+   "MaterialExpressionScalarParameter_20",
+   "MaterialExpressionStaticSwitchParameter_13",
+   "MaterialExpressionStaticSwitchParameter_3",
+   "MaterialExpressionStaticSwitchParameter_5",
+   "MaterialExpressionStaticSwitchParameter_6",
+   "MaterialExpressionStaticSwitchParameter_7",
+   "MaterialExpressionStaticSwitchParameter_8",
+   "MaterialExpressionSubtract_0",
+   "MaterialExpressionVectorParameter_0",
+   "MaterialExpressionVectorParameter_1",
+   "MaterialExpressionVectorParameter_4",
+   "MaterialExpressionVertexNormalWS_0"
+  ],
+  "removed": [
+   "MaterialExpressionMaterialFunctionCall_0"
+  ],
+  "stats_after": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 407,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  }
+ },
+ "MM_VTGChara_Unlit": {
+  "stats_before": {
+   "num_vertex_shader_instructions": 777,
+   "num_pixel_shader_instructions": 165,
+   "num_samplers": 5,
+   "num_pixel_texture_samples": 5
+  },
+  "edit": [
+   "inserted MF_VTGChara_HeightShade between Desaturation and brightness"
+  ],
+  "roots_before": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionLinearInterpolate_2",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_11",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionMultiply_5",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionConstant_1",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionConstant3Vector_0"
+  },
+  "roots_after": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionLinearInterpolate_2",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_11",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionMultiply_5",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionConstant_1",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionConstant3Vector_0"
+  },
+  "reachable_before": 107,
+  "reachable_after": 108,
+  "no_longer_reachable": [],
+  "newly_reachable": [
+   "MaterialExpressionMaterialFunctionCall_0"
+  ],
+  "removed": [],
+  "stats_after": {
+   "num_vertex_shader_instructions": 777,
+   "num_pixel_shader_instructions": 177,
+   "num_samplers": 5,
+   "num_pixel_texture_samples": 5
+  }
+ },
+ "MM_VTGChara_Hit_Unlit1": {
+  "stats_before": {
+   "num_vertex_shader_instructions": 777,
+   "num_pixel_shader_instructions": 165,
+   "num_samplers": 5,
+   "num_pixel_texture_samples": 5
+  },
+  "roots_before": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionLinearInterpolate_2",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_11",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionMultiply_5",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionConstant_1",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionConstant3Vector_0"
+  },
+  "roots_after": {
+   "<MaterialProperty.MP_EMISSIVE_COLOR: 0>": "MaterialExpressionLinearInterpolate_2",
+   "<MaterialProperty.MP_OPACITY_MASK: 2>": "MaterialExpressionReroute_11",
+   "<MaterialProperty.MP_BASE_COLOR: 5>": "MaterialExpressionMultiply_5",
+   "<MaterialProperty.MP_SPECULAR: 7>": "MaterialExpressionConstant_1",
+   "<MaterialProperty.MP_NORMAL: 10>": "MaterialExpressionConstant3Vector_0"
+  },
+  "reachable_before": 107,
+  "reachable_after": 107,
+  "no_longer_reachable": [],
+  "newly_reachable": [],
+  "removed": []
+ },
+ "MM_Sa_Hair": {
+  "stats_before_param": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 438,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  },
+  "value": 1.0,
+  "stats_after": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 438,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  }
+ },
+ "/Game/Characters/Sa/AsylumSa/M_Sa_GreasyHair": {
+  "always_on": 1.0,
+  "stats": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 438,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  }
+ },
+ "/Game/Characters/May/Materials/MM_May_Hair": {
+  "always_on": 0.0,
+  "stats": {
+   "num_vertex_shader_instructions": 275,
+   "num_pixel_shader_instructions": 438,
+   "num_samplers": 7,
+   "num_pixel_texture_samples": 4
+  }
+ }
+}

@@ -8,6 +8,8 @@
 #include "VTGLevelHealth.h"
 #include "VTGPIEStart.h"
 #include "VTGSubStageStart.h"
+#include "HAL/IConsoleManager.h"
+#include "Story/VTGEdition.h"
 
 #define LOCTEXT_NAMESPACE "VTGPIEStart"
 
@@ -121,6 +123,42 @@ TSharedRef<SWidget> SubStageMenu()
     return Menu.MakeWidget();
 }
 
+/** The runtime reads the console variable, so the pick holds for Play, Simulate and travel alike. */
+void ApplyEdition()
+{
+    if (IConsoleVariable* Var = IConsoleManager::Get().FindConsoleVariable(TEXT("VTG.Demo")))
+        Var->Set(Settings()->Edition, ECVF_SetByConsole);
+}
+
+void PickEdition(int32 Edition)
+{
+    Settings()->Edition = Edition;
+    Settings()->SaveConfig();
+    ApplyEdition();
+}
+
+TSharedRef<SWidget> EditionMenu()
+{
+    FMenuBuilder Menu(true, nullptr);
+    Menu.BeginSection(NAME_None, LOCTEXT("EditionSection", "下次 Play 当成哪个版本"));
+    AddRadio(Menu,
+             FText::Format(LOCTEXT("EditionSetting", "跟工程设置（现在是{0}）"),
+                           GetDefault<UVTGEditionSettings>()->bDemo ? LOCTEXT("EditionDemoWord", " Demo") : LOCTEXT("EditionFullWord", "正式版")),
+             LOCTEXT("EditionSettingTip", "Project Settings > Game > VTG Edition 里的勾。打包用的就是它"), [] { PickEdition(-1); },
+             [] { return Settings()->Edition < 0; });
+    AddRadio(Menu, LOCTEXT("EditionDemo", "Demo"), LOCTEXT("EditionDemoTip", "Is Demo = true。只影响这台机器的编辑器，不改工程设置"),
+             [] { PickEdition(1); }, [] { return Settings()->Edition == 1; });
+    AddRadio(Menu, LOCTEXT("EditionFull", "正式版"), LOCTEXT("EditionFullTip", "Is Demo = false。只影响这台机器的编辑器，不改工程设置"),
+             [] { PickEdition(0); }, [] { return Settings()->Edition == 0; });
+    Menu.EndSection();
+    return Menu.MakeWidget();
+}
+
+FText EditionLabel()
+{
+    return UVTGEditionLibrary::IsDemo() ? LOCTEXT("EditionLabelDemo", "版本: Demo") : LOCTEXT("EditionLabelFull", "版本: 正式版");
+}
+
 FText StageLabel()
 {
     const FName Stage = PickedStage();
@@ -151,6 +189,12 @@ void RegisterMenus()
         FSlateIcon(FAppStyle::GetAppStyleSetName(), "Icons.Pin"));
     Sub.StyleNameOverride = "CalloutToolbar";
     Section.AddEntry(Sub);
+    FToolMenuEntry Edition = FToolMenuEntry::InitComboButton(
+        "VTGPIEEdition", FUIAction(), FOnGetContent::CreateStatic(&EditionMenu), TAttribute<FText>::CreateStatic(&EditionLabel),
+        LOCTEXT("EditionTip", "下次 Play 当成 Demo 还是正式版（蓝图节点 Is Demo 读的就是这个）"),
+        FSlateIcon(FAppStyle::GetAppStyleSetName(), "Icons.Package"));
+    Edition.StyleNameOverride = "CalloutToolbar";
+    Section.AddEntry(Edition);
 }
 }
 
@@ -158,6 +202,7 @@ void Startup()
 {
     if (IsRunningCommandlet()) return;
     UToolMenus::RegisterStartupCallback(FSimpleMulticastDelegate::FDelegate::CreateStatic(&RegisterMenus));
+    ApplyEdition();
 
     // Hand the pick to the runtime right before the PIE world is built; take it back afterwards so
     // nothing leaks into a later Simulate or a Standalone launch.

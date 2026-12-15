@@ -1,0 +1,115 @@
+### MM_VTGChara_Hit_Unlit1  total=123 reachable=107
+ROOTS: MP_EMISSIVE_COLOR<-LinearInterpolate_2; MP_OPACITY_MASK<-Multiply_1; MP_BASE_COLOR<-Multiply_5; MP_SPECULAR<-Constant_1; MP_NORMAL<-Constant3Vector_0
+blend_mode=<BlendMode.BLEND_MASKED: 1>
+shading_model=<MaterialShadingModel.MSM_UNLIT: 0>
+two_sided=False
+opacity_mask_clip_value=0.33329999446868896
+CLASS COUNTS (total/dead): Multiply 19/0, Comment 16/16, Reroute 15/0, CollectionParameter 10/0, StaticSwitchParameter 10/0, MaterialFunctionCall 9/0, Constant 7/0, ScalarParameter 6/0, TextureSampleParameter2D 6/0, VectorParameter 5/0, Constant3Vector 4/0, LinearInterpolate 4/0, OneMinus 3/0, ComponentMask 2/0, DotProduct 2/0, Clamp 1/0, Desaturation 1/0, If 1/0, ShadowReplace 1/0, VertexNormalWS 1/0
+TextureSampleParameter2D_2 @-6272,-1280 {ParameterName="Noise"; Group="Maps"; Texture="Texture2D'/Game/Resource/LowResBlurredNoise.LowResBlurredNoise'"; SamplerType=SAMPLERTYPE_LinearGrayscale} IN[]
+  // COMMENT @-6080,-2048 Text="Base Colour"
+VectorParameter_2 @-6080,-1696 {DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000); ParameterName="PureColor"} IN[]
+StaticSwitchParameter_10 @-6064,-1440 {ParameterName="UsePureColor?"} IN[A<-VectorParameter_2.RGB, B<-TextureSampleParameter2D_0.RGB]
+TextureSampleParameter2D_0 @-6048,-2016 {ParameterName="Base Colour"; Group="Maps"; Texture="Texture2D'/Game/Resource/PureGrey.PureGrey'"; SamplerType=SAMPLERTYPE_LinearColor} IN[]
+VectorParameter_6 @-6000,-1280 {DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000); ParameterName="PureColor_Noise"} IN[]
+  // COMMENT @-5680,-1200 Text="R = Shadow Intensity, G = AO, Blue = Specular Shine, Alpha = OutLines  "
+TextureSampleParameter2D_7 @-5648,-1136 {ParameterName="Packed Maps"; Group="Maps"; Texture="Texture2D'/Game/Resource/PureGrey.PureGrey'"; SamplerType=SAMPLERTYPE_LinearColor} IN[]
+TextureSampleParameter2D_1 @-5648,-832 {ParameterName="Shine Map B/W"; Group="Maps"; Texture="Texture2D'/Game/Resource/0PureBlack.0PureBlack'"} IN[]
+LinearInterpolate_1 @-5616,-1632 {} IN[A<-StaticSwitchParameter_10, B<-VectorParameter_6.RGB, Alpha<-TextureSampleParameter2D_2.RGB]
+  // COMMENT @-5399,-1714 Text="Baked in Outlines"
+Multiply_36 @-5264,-1648 {} IN[A<-StaticSwitchParameter_4, B<-TextureSampleParameter2D_7#4.A]
+StaticSwitchParameter_4 @-5232,-1392 {ParameterName="PureColorButNoise?"} IN[A<-LinearInterpolate_1, B<-StaticSwitchParameter_10]
+TextureSampleParameter2D_3 @-5168,-960 {ParameterName="Shadow Intensity Map"; Group="Maps"; Texture="Texture2D'/Game/Resource/PureGrey.PureGrey'"; SamplerType=SAMPLERTYPE_LinearColor} IN[]
+StaticSwitchParameter_8 @-4976,-2096 {DefaultValue=True; ParameterName="Use Baked In lines?"; Group="Baked In Edges"} IN[A<-Multiply_36, B<-StaticSwitchParameter_4]
+Constant3Vector_1 @-4896,-1808 {Constant=(R=0.246201,G=0.246201,B=0.246201,A=1.000000)} IN[]
+  // COMMENT @-4736,-1088 Text="Shadow Intensity"
+OneMinus_4 @-4688,-1024 {} IN[Input<-TextureSampleParameter2D_3#1.R]
+  // COMMENT @-4656,-2560 Text="Finding Light Source"
+CollectionParameter_1 @-4640,-2512 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Custom_Light_Assistance/LightSource.LightSource'"; ParameterName="DirectLight"} IN[]
+VertexNormalWS_0 @-4640,-2320 {} IN[]
+VectorParameter_3 @-4624,-1472 {DefaultValue=(R=0.253038,G=0.254198,B=0.276042,A=1.000000); ParameterName="Shadow Tint(Light/Dark)"; Group="Shadow"} IN[]
+StaticSwitchParameter_0 @-4544,-1008 {DefaultValue=True; ParameterName="Invert Red Channel Shadow Intensity? "; Group="Shadow"} IN[A<-OneMinus_4, B<-TextureSampleParameter2D_3#1.R]
+  // COMMENT @-4499,-1759 Text="Shadow"
+ComponentMask_0 @-4400,-2480 {R=True; G=True; B=True} IN[Input<-CollectionParameter_1]
+CollectionParameter_4 @-4400,-784 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="Shadow Depth(0to1)Df0.44"} IN[]
+Multiply_4 @-4224,-1584 {} IN[A<-StaticSwitchParameter_8, B<-VectorParameter_3.RGB]
+DotProduct_0 @-4208,-2480 {} IN[A<-ComponentMask_0, B<-VertexNormalWS_0]
+Multiply_38 @-4208,-1696 {B=(Mask=1,MaskR=1,MaskG=1,MaskB=1)} IN[A<-Constant3Vector_1.RGB]
+Multiply_15 @-4192,-1024 {} IN[A<-StaticSwitchParameter_0, B<-CollectionParameter_4]
+StaticSwitchParameter_3 @-4016,-1712 {ParameterName="Use Shadow Base Color Texture Map?"; Group="Shadow"} IN[A<-Multiply_38, B<-Multiply_4]
+StaticSwitchParameter_5 @-4006,-1038 {DefaultValue=True; ParameterName="Use Red Channel Shadow Intensity?"; Group="Shadow"} IN[A<-Multiply_15, B<-CollectionParameter_4]
+If_0 @-3472,-2112 {} IN[A<-DotProduct_0, B<-StaticSwitchParameter_5, AGreaterThanB<-StaticSwitchParameter_8, AEqualsB<-StaticSwitchParameter_3, ALessThanB<-StaticSwitchParameter_3]
+  // COMMENT @-3250,-2162 Text="Use AO?"
+ScalarParameter_15 @-3200,-1632 {DefaultValue=2.000000; ParameterName="AO Intensity"; Group="AO"} IN[]
+Multiply_18 @-2988,-1617 {} IN[A<-ScalarParameter_15, B<-TextureSampleParameter2D_7#2.G]
+Multiply_17 @-2784,-2112 {} IN[A<-If_0, B<-Multiply_18]
+StaticSwitchParameter_6 @-2576,-1984 {ParameterName="Use AO Map?"; Group="AO"} IN[A<-Multiply_17, B<-If_0]
+ScalarParameter_18 @-2064,-832 {DefaultValue=1.000000; ParameterName="Shine Opacity"; Group="Shine"} IN[]
+  // COMMENT @-2050,-1378 Text="Shine"
+ScalarParameter_17 @-2032,-1072 {DefaultValue=0.350000; ParameterName="Activation Angle"; Group="Shine"} IN[]
+Constant_11 @-2000,-1248 {} IN[]
+Constant_12 @-2000,-1168 {R=1.000000} IN[]
+MaterialFunctionCall_3 @-1776,-1328 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/3PointLevels.3PointLevels'"; FunctionInputs(1)=(ExpressionInputId=CAF318ED44E77C845ED9829889D28978,Input=(OutputIndex=-1,InputName="---------------")); FunctionInputs(6)=(ExpressionInputId=8EE265BE4140FF710D417C98858A23A8,Input=(OutputIndex=-1,InputName="--------------- ")); FunctionInputs(7)=(ExpressionInputId=4BE3CEA} IN[Texture<-DotProduct_0, New Black Value<-Constant_11, New Middle Value<-Constant_11, New White Value<-Constant_12, Middle Point<-ScalarParameter_17]
+Multiply_26 @-1776,-816 {} IN[A<-TextureSampleParameter2D_1#3.B, B<-ScalarParameter_18]
+Multiply_34 @-1520,-816 {} IN[A<-Multiply_26, B<-DotProduct_0]
+Clamp_3 @-1376,-640 {MinDefault=-5.000000; MaxDefault=5.000000} IN[Input<-Multiply_34]
+Multiply_35 @-1168,-816 {} IN[A<-Multiply_34, B<-Clamp_3]
+Multiply_19 @-944,-1296 {} IN[A<-MaterialFunctionCall_3, B<-Multiply_35]
+VectorParameter_4 @-944,-1040 {DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000); ParameterName="Shine Color"; Group="Shine"} IN[]
+Multiply_39 @-750,-1130 {} IN[A<-Multiply_19, B<-VectorParameter_4.RGB]
+Constant_14 @-720,-1008 {R=0.500000} IN[]
+StaticSwitchParameter_7 @-512,-1136 {DefaultValue=True; ParameterName="Use Shine?"; Group="Shine"} IN[A<-Multiply_39, B<-Constant_14]
+VectorParameter_0 @-144,-944 {DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000); ParameterName="Shade Tint(Light/Dark)"; Group="Shade"} IN[]
+MaterialFunctionCall_4 @-80,-1280 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions03/Blends/Blend_Screen.Blend_Screen'"} IN[Blend<-StaticSwitchParameter_7, Base<-StaticSwitchParameter_6]
+  // COMMENT @112,-1760 Text="Check if In Shade"
+CollectionParameter_0 @144,-1680 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Custom_Light_Assistance/LightSource.LightSource'"; ParameterName="DirectLight"} IN[]
+Multiply_0 @208,-880 {} IN[A<-StaticSwitchParameter_4, B<-VectorParameter_0.RGB]
+CollectionParameter_3 @304,-1456 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="ShadowIntensity(-1Dark+1Light)Df2"} IN[]
+ComponentMask_1 @448,-1680 {A=True} IN[Input<-CollectionParameter_0]
+Multiply_3 @608,-1680 {} IN[A<-ComponentMask_1, B<-CollectionParameter_3]
+LinearInterpolate_0 @960,-1280 {} IN[A<-MaterialFunctionCall_4, B<-Multiply_0, Alpha<-Multiply_3]
+CollectionParameter_11 @1024,-1152 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="ColorContrastDf0"} IN[]
+  // COMMENT @1280,-1408 Text="Final Adjustments"
+Multiply_10 @1344,-1152 {ConstB=0.100000} IN[A<-CollectionParameter_11]
+Constant_7 @1488,-1088 {R=1.000000} IN[]
+MaterialFunctionCall_2 @1504,-1344 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/ImageAdjustment/CheapContrast_RGB.CheapContrast_RGB'"} IN[In<-LinearInterpolate_0, Contrast<-Multiply_10]
+OneMinus_1 @1664,-1184 {} IN[Input<-Constant_7]
+CollectionParameter_2 @1760,-1936 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="PBR Affecting"} IN[]
+Desaturation_1 @1792,-1344 {} IN[Input<-MaterialFunctionCall_2, Fraction<-OneMinus_1]
+ScalarParameter_3 @1808,-1200 {DefaultValue=1.200000; SliderMax=3.000000; ParameterName="Overall  Brightness on NPREmi"; Group="Overall Edits"} IN[]
+Multiply_2 @2032,-1392 {ConstB=0.200000} IN[A<-Desaturation_1, B<-ScalarParameter_3]
+  // COMMENT @2048,-1792 Text="Default Values"
+Constant_1 @2096,-1648 {} IN[]
+CollectionParameter_5 @2160,-1328 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="NPRBrightnessOverall(Viswindow230"} IN[]
+MaterialFunctionCall_12 @2176,-1904 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions03/Math/WrapFloat.WrapFloat'"; FunctionInputs(1)=(ExpressionInputId=4089DD2D411377A9716CFE844252DCB1,Input=(InputName="Wrap"))} IN[Value<-CollectionParameter_2]
+  // COMMENT @2240,-1152 Text="ColorBlendMPC"
+CollectionParameter_6 @2240,-1088 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="NPRColorBlend"} IN[]
+Multiply_8 @2448,-1328 {ConstB=0.005000} IN[A<-CollectionParameter_5]
+MaterialFunctionCall_7 @2480,-1040 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions03/Math/WrapFloat3.WrapFloat3'"; FunctionInputs(1)=(ExpressionInputId=4089DD2D411377A9716CFE844252DCB1,Input=(OutputIndex=-1,InputName="Wrap"))} IN[Value<-CollectionParameter_6]
+Multiply_5 @2544,-1792 {ConstB=0.500000} IN[A<-StaticSwitchParameter_4, B<-MaterialFunctionCall_12]
+Multiply_7 @2608,-1440 {ConstB=0.200000} IN[A<-Multiply_2, B<-Multiply_8]
+OneMinus_2 @2672,-1008 {} IN[Input<-MaterialFunctionCall_7]
+ScalarParameter_6 @2768,-1552 {ParameterName="Hue Shift Percentage (S)"} IN[]
+MaterialFunctionCall_1 @3024,-1232 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions03/Blends/Blend_Overlay.Blend_Overlay'"} IN[Base<-Multiply_7, Blend<-OneMinus_2]
+  // COMMENT @3040,-640 Text="Opacity"
+Constant3Vector_0 @3200,-928 {Constant=(R=0.000000,G=0.000000,B=1.000000,A=0.000000)} IN[]
+MaterialFunctionCall_6 @3344,-1424 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/HueShift.HueShift'"} IN[Hue Shift Percentage<-ScalarParameter_6, Texture<-MaterialFunctionCall_1]
+StaticSwitchParameter_1 @3744,-1424 {ParameterName="HueShift"} IN[A<-MaterialFunctionCall_6, B<-MaterialFunctionCall_1]
+TextureSampleParameter2D_4 @4144,-1104 {ParameterName="Opacity"; Group="Maps"; Texture="Texture2D'/Game/Resource/0PureWhite.0PureWhite'"} IN[]
+ScalarParameter_7 @4160,-592 {DefaultValue=150.000000; ParameterName="CamFadeLength"} IN[]
+Constant3Vector_2 @4224,-880 {Constant=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)} IN[]
+  // COMMENT @4320,-672 Text="Cam Fade At Super Near"
+MaterialFunctionCall_11 @4352,-592 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade.CameraDepthFade'"; FunctionInputs(1)=(ExpressionInputId=D5EC0E2F4DB888679BFC2A8B921262ED,Input=(OutputIndex=-1,InputName="Fade Offset")); FunctionInputs(2)=(ExpressionInputId=7B4195E6455691CA3782398687468578,Input=(OutputIndex=-1,InputName="For Vertex Shader"))} IN[Fade Length<-ScalarParameter_7]
+  // COMMENT @4507,-1634 Text="Saturation"
+  // COMMENT @4557,-1487 Text="BaseColor"
+StaticSwitchParameter_12 @4576,-1056 {ParameterName="Opacity?"} IN[A<-TextureSampleParameter2D_4.RGB, B<-Constant3Vector_2.RGB]
+MaterialFunctionCall_13 @4624,-576 {MaterialFunction="MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA'"; FunctionInputs(1)=(ExpressionInputId=E8A932AF4299B0D6C16EDB8B1E912796,Input=(OutputIndex=-1,InputName="Random"))} IN[Alpha Threshold<-MaterialFunctionCall_11]
+Constant_4 @4640,-480 {R=1.000000} IN[]
+Constant3Vector_3 @4672,-1536 {Constant=(R=0.300000,G=0.590000,B=0.110000,A=0.000000)} IN[]
+CollectionParameter_9 @4704,-1312 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="ColorSaturationDf1"} IN[]
+CollectionParameter_7 @4912,-448 {Collection="MaterialParameterCollection'/Game/Characters/VTGCharacterShader/Player_LightColor.Player_LightColor'"; ParameterName="Enable Camera Fade?(1no0yes)"} IN[]
+LinearInterpolate_3 @5024,-592 {} IN[A<-MaterialFunctionCall_13, B<-Constant_4, Alpha<-CollectionParameter_7]
+DotProduct_1 @5040,-1584 {} IN[A<-StaticSwitchParameter_1, B<-Constant3Vector_3.RGB]
+LinearInterpolate_2 @5200,-1440 {} IN[A<-DotProduct_1, B<-StaticSwitchParameter_1, Alpha<-CollectionParameter_9]
+ShadowReplace_0 @5216,-560 {} IN[Default<-LinearInterpolate_3, Shadow<-Constant_5]
+Constant_5 @5232,-464 {R=1.000000} IN[]
+Multiply_1 @5520,-560 {} IN[A<-ShadowReplace_0, B<-StaticSwitchParameter_12]

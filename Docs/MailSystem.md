@@ -41,7 +41,7 @@ EnhancedInputAction IA_Inventory (Triggered)
       True → Branch (Is Reading Mail)  // 闸2：正在读邮件时不重复开
           False → Branch (Has New Mail) // 闸3：有没有新邮件
               True  → Open Inventory (Active Tab Index = 4, Show Inventory Tab = ☐)  // 4 = Mail 页
-              False → Open Inventory (Active Tab Index = 3, Show Inventory Tab = ☐)  // 默认页
+              False → Open Inventory (Active Tab Index = 1, Show Inventory Tab = ☐)  // 默认页 = Info
   两个 Open Inventory → Set Input Mode UI Only (In Widget to Focus = WB Inventory Ref)
 ```
 

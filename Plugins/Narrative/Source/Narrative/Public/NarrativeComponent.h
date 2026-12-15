@@ -171,6 +171,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnNarrativeTaskCompleted, const UN
 
 //Dialogue
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDialogueBegan, class UDialogue*, Dialogue);
+// VTG: native, fired before the new dialogue instance exists (and after the one it replaces has been announced finished).
+DECLARE_MULTICAST_DELEGATE_TwoParams(FOnDialogueAboutToBegin, class UNarrativeComponent*, TSubclassOf<class UDialogue>);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDialogueFinished, class UDialogue*, Dialogue, const bool, bStartingNewDialogue);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FDialogueOptionSelected, class UDialogue*, Dialogue, class UDialogueNode_Player*, PlayerReply);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FDialogueRepliesAvailable, class UDialogue*, Dialogue, const TArray<UDialogueNode_Player*>&, PlayerReplies);
@@ -283,6 +285,9 @@ public:
 	FOnLeaveParty OnLeaveParty;
 
 	/**Called when a dialogue starts*/
+	/** VTG: the place to prepare presentation (dialogue style) before any UI is built or any node event runs. */
+	static FOnDialogueAboutToBegin OnDialogueAboutToBegin;
+
 	UPROPERTY(BlueprintAssignable, Category = "Dialogues")
 	FOnDialogueBegan OnDialogueBegan;
 
@@ -625,6 +630,12 @@ public:
 	*/
 	UFUNCTION(BlueprintCallable, Category = "Dialogues", BlueprintAuthorityOnly, meta=(AdvancedDisplay = "1"))
 	virtual bool BeginDialogue(TSubclassOf<class UDialogue> Dialogue, const FDialoguePlayParams PlayParams = FDialoguePlayParams());
+
+#if WITH_EDITOR
+	/** VTG fork, editor builds only: lets a dev tool rewrite the params of a BeginDialogue call before it
+	runs. Used by the "试玩对白" test button to start a BPLM's own call from another node. */
+	static void (*EditorPlayParamsHook)(TSubclassOf<class UDialogue> Dialogue, FDialoguePlayParams& PlayParams);
+#endif
 
 	/**Used by the server to tell client to start dialogue. Also sends the initial chunk*/
 	UFUNCTION(Client, Reliable, Category = "Dialogues")

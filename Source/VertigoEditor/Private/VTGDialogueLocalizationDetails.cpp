@@ -96,7 +96,11 @@ TSharedRef<SWidget> MakeTextRow(TSharedPtr<IPropertyHandle> Property)
             +SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(STextBlock).Text(FText::FromString(TEXT("Origin — ")+Label))]
             +SVerticalBox::Slot().AutoHeight()[SNew(SBox)[SNew(SVTGLocalizationTextBox)
 .Text_Lambda([Property](){FText V;Property->GetValue(V);const auto* Source=FTextInspector::GetSourceString(V);return FText::AsCultureInvariant(Source?*Source:V.ToString());})
-.OnTextCommitted_Lambda([Property](const FText& Value,ETextCommit::Type){FText Old;if(Property->GetValue(Old)!=FPropertyAccess::Success)return;const auto* Source=FTextInspector::GetSourceString(Old);if(Source && *Source==Value.ToString())return;const auto NS=FTextInspector::GetNamespace(Old),Key=FTextInspector::GetKey(Old);Property->SetValue(NS.IsSet() && Key.IsSet()?FText::ChangeKey(NS.GetValue(),Key.GetValue(),FText::FromString(Value.ToString())):FText::FromString(Value.ToString()));})]]
+.OnTextCommitted_Lambda([Property](const FText& Value,ETextCommit::Type){FText Old;if(Property->GetValue(Old)!=FPropertyAccess::Success)return;const auto* Source=FTextInspector::GetSourceString(Old);if(Source && *Source==Value.ToString())return;const auto NS=FTextInspector::GetNamespace(Old),Key=FTextInspector::GetKey(Old);if(NS.IsSet() && Key.IsSet() && !Key.GetValue().IsEmpty()){Property->SetValue(FText::ChangeKey(NS.GetValue(),Key.GetValue(),FText::FromString(Value.ToString())));return;}
+    // A text with no key yet (new node, or one that was emptied) must get its key here. Left to the
+    // engine it is keyed at save time, separately for the editable node and its compiled copy.
+    TArray<UObject*> Owners;Property->GetOuterObjects(Owners);
+    Property->SetValue(VTGManualLocalization::MakeKeyedText(Owners.Num()==1?Owners[0]:nullptr,Value.ToString()));})]]
             +SVerticalBox::Slot().AutoHeight().Padding(0,4)[VTGManualLocalization::MakeInlineTranslations(Property)];
 }
 bool IsSafeText(TSharedPtr<IPropertyHandle> Property)

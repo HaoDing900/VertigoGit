@@ -10,8 +10,11 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "VTGTutorial.generated.h"
 
+class UDialogue;
+class UDialogueNode_Player;
 class UImage;
 class UInputAction;
+class UNarrativeComponent;
 class UTextBlock;
 class UTexture2D;
 class UVTGPlayerPresentationComponent;
@@ -69,42 +72,66 @@ struct VERTIGO_API FVTGTutorialRow : public FTableRowBase
 
 	/** 小提示的文字，例如「连按攻击打出连招」。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (MultiLine = true, DisplayName = "提示文字 / Hint Text",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	FText HintText;
 
 	/** 提示前面画的按键：读玩家当前的绑定，换手柄自动变图标。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (AllowedClasses = "/Script/EnhancedInput.InputAction",
-		DisplayName = "按键动作 / Hint Action", EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		DisplayName = "按键动作 / Hint Action", EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	TSoftObjectPtr<UInputAction> HintAction;
 
 	/** 没有 Input Action 时显示的固定按键。都空着就不画按键。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (DisplayName = "固定按键 / Key Override",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	FKey HintKeyOverride;
 
 	/** 小提示左边的小图（可空）。高度见下一格，宽度按图片比例。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (DisplayName = "小图 / Hint Picture",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	TSoftObjectPtr<UTexture2D> HintPicture;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (ClampMin = "32", ClampMax = "300", DisplayName = "小图高度 / Hint Picture Height",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	float HintPictureHeight = 120.f;
 
 	/** 最多显示几秒（游戏暂停时不算）。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (ClampMin = "1", ForceUnits = "s", DisplayName = "显示秒数 / Seconds",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	float HintSeconds = 8.f;
 
 	/** 勾上：玩家按了 Hint Action 就提前消失（「做到了就消失」）。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Hint", meta = (DisplayName = "按了就消失 / Hide When Pressed",
-		EditCondition = "Style == EVTGTutorialStyle::Hint", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Hint"))
 	bool bHideWhenActionPressed = true;
 
 	/** DT_InfoPages 的行名。卡片的标题、正文、按键行都在那里写。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Card", meta = (DisplayName = "卡片页 / Card Page",
-		EditCondition = "Style == EVTGTutorialStyle::Card", EditConditionHides))
+		EditCondition = "Style == EVTGTutorialStyle::Card"))
 	FName CardPage;
+
+	/**
+	 * 同一张卡片的第 2、3…页（DT_InfoPages 的行名，按顺序）。空着 = 只有一页。
+	 * 有后续页时按钮写「下一页」，翻到最后一页才是那一页自己的关闭按钮文字。
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Card", meta = (DisplayName = "后续页 / More Pages",
+		EditCondition = "Style == EVTGTutorialStyle::Card"))
+	TArray<FName> MorePages;
+
+	/**
+	 * 勾上：对白进行中也弹，不等对白结束（卡片会暂停对白，关掉后对白接着走）。同时不受「卡片最短间隔」限制。
+	 * 不勾：对白中调用会排队，对白结束才弹。对白事件 VTG Show Tutorial 上可以单独盖掉这一格。
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|When", meta = (DisplayName = "对白中也弹 / Show During Dialogue"))
+	bool bShowDuringDialogue = false;
+
+	/** 勾上：这张卡片不守「卡片最短间隔」，轮到它就弹。剧情里必须当场解释的卡片用。 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|When", meta = (DisplayName = "不守卡片间隔 / Ignore Card Gap",
+		EditCondition = "Style == EVTGTutorialStyle::Card"))
+	bool bIgnoreCardGap = false;
+
+	/** 勾上：每次调用都弹，不管看没看过（读档重来、再做一次选择时还能再看到）。 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|When", meta = (DisplayName = "每次都弹 / Show Every Time"))
+	bool bShowEveryTime = false;
 
 	/** 关卡里的 Tutorial Director 打开后，它自己等这个时刻。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial", meta = (DisplayName = "自动触发 / Auto Trigger"))
@@ -112,7 +139,7 @@ struct VERTIGO_API FVTGTutorialRow : public FTableRowBase
 
 	/** 接在哪一条后面（DT_Tutorials 的行名）。那一条关掉以后才开始算下面的延迟。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial", meta = (DisplayName = "接在后面 / After",
-		EditCondition = "AutoTrigger == EVTGTutorialTrigger::AfterTutorial", EditConditionHides))
+		EditCondition = "AutoTrigger == EVTGTutorialTrigger::AfterTutorial"))
 	FName After;
 
 	/**
@@ -122,7 +149,10 @@ struct VERTIGO_API FVTGTutorialRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial", meta = (ClampMin = "0", ForceUnits = "s", DisplayName = "延迟 / Delay"))
 	float Delay = 0.f;
 
-	/** 以后的 Combat Manual 菜单：看过的、勾了这个的会列出来。 */
+	/**
+	 * 勾上：这张卡片能在终端 Info > Tutorial 里重看。默认只列看过的（Project Settings > VTG Tutorials 可以改成全列）。
+	 * 只对大卡片有效，小提示没有标题，勾了也不列。
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tutorial|Manual", meta = (DisplayName = "进教程菜单 / In Manual"))
 	bool bInManual = false;
 };
@@ -147,6 +177,44 @@ public:
 	/** 敌人离 Sa 多近算「出现」（First Enemy Appears 用） */
 	UPROPERTY(config, EditAnywhere, Category = "Tutorials", meta = (ClampMin = "100", ForceUnits = "cm", DisplayName = "敌人出现距离 / Enemy Appears Distance"))
 	float EnemyAppearDistance = 2000.f;
+
+	/**
+	 * 两张卡片之间至少隔几秒（游戏时间，从上一张关掉算起）。到时间前，排队的卡片先等着，小提示照常出。
+	 * 为了不让卡片一张接一张地打断战斗。0 = 不限制。
+	 */
+	UPROPERTY(config, EditAnywhere, Category = "Tutorials", meta = (ClampMin = "0", ForceUnits = "s", DisplayName = "卡片最短间隔 / Min Seconds Between Cards"))
+	float MinSecondsBetweenCards = 20.f;
+
+	/**
+	 * 总开关。关掉 = 不管表里和对白事件怎么填，对白进行中一律不弹，全部等对白结束（以前的做法）。
+	 * 对白中弹卡片出了问题时，先关这个。
+	 */
+	UPROPERTY(config, EditAnywhere, Category = "Dialogue", meta = (DisplayName = "允许对白中弹教程 / Allow Tutorials During Dialogue"))
+	bool bAllowDuringDialogue = true;
+
+	/** 卡片的层级。要比对白 UI 高，卡片才盖得住对白。小提示固定在 50。 */
+	UPROPERTY(config, EditAnywhere, Category = "Tutorials", meta = (DisplayName = "卡片层级 / Card Z Order"))
+	int32 CardZOrder = 500;
+
+	/**
+	 * 终端 Info > Tutorial 列哪些。不勾：只列玩家看过的。勾上：表里勾了「进教程菜单」的全部列出来，不管看没看过。
+	 */
+	UPROPERTY(config, EditAnywhere, Category = "Manual", meta = (DisplayName = "教程菜单也列没看过的 / List Unseen In Manual"))
+	bool bListUnseenInManual = false;
+};
+
+/** When a tutorial asked for from a dialogue node shows. */
+UENUM(BlueprintType)
+enum class EVTGTutorialDialogueTiming : uint8
+{
+	/** 看教程表里那一行的「对白中也弹」 */
+	FollowRow UMETA(DisplayName = "跟教程表 / Follow Row"),
+	/** 这一句一到就弹，对白暂停 */
+	Now UMETA(DisplayName = "现在就弹 / Now"),
+	/** 等这句说完、玩家的选项出来的那一刻再弹。没有选项就等对白结束 */
+	WhenRepliesAppear UMETA(DisplayName = "选项出现时弹 / When Replies Appear"),
+	/** 等整段对白结束 */
+	AfterDialogue UMETA(DisplayName = "对白结束后弹 / After Dialogue"),
 };
 
 /**
@@ -172,6 +240,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
 	static bool ShowTutorial(const UObject* WorldContextObject, FName TutorialId, bool bEvenIfSeen = false);
 
+	/**
+	 * Show Tutorial, saying what to do if a dialogue is running: Now pauses the dialogue under the card,
+	 * When Replies Appear waits for the player's options, After Dialogue waits it out, Follow Row reads the
+	 * table. Outside a dialogue all four are the same as Show Tutorial.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
+	static bool ShowTutorialInDialogue(const UObject* WorldContextObject, FName TutorialId, EVTGTutorialDialogueTiming Timing, bool bEvenIfSeen = false);
+
 	/** Take the hint down now if it is this one (or any hint, with None). Also drops it from the queue. */
 	UFUNCTION(BlueprintCallable, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
 	static void HideTutorialHint(const UObject* WorldContextObject, FName TutorialId);
@@ -179,7 +255,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
 	static bool HasSeenTutorial(const UObject* WorldContextObject, FName TutorialId);
 
-	/** Seen tutorials marked In Manual, in table order: what a Combat Manual page lists. */
+	/** Cards marked In Manual, in table order: what the terminal's Info > Tutorial lists. Seen ones only, unless the project setting says all. */
+	UFUNCTION(BlueprintPure, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
+	static TArray<FName> GetManualTutorials(const UObject* WorldContextObject);
+
+	/** Seen tutorials marked In Manual, in table order. */
 	UFUNCTION(BlueprintPure, Category = "Tutorial", meta = (WorldContext = "WorldContextObject"))
 	static TArray<FName> GetSeenManualTutorials(const UObject* WorldContextObject);
 
@@ -232,11 +312,16 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tutorial", meta = (DisplayName = "本关教程 / Allowed Tutorials"))
 	TArray<FName> AllowedTutorials;
 
-	bool Request(FName TutorialId, bool bEvenIfSeen);
+	bool Request(FName TutorialId, bool bEvenIfSeen, EVTGTutorialDialogueTiming Timing = EVTGTutorialDialogueTiming::FollowRow);
 	void HideHint(FName TutorialId);
 	bool IsAllowed(FName TutorialId) const;
 	/** Nothing else on screen: not paused, no info page, no dialogue, no cutscene. */
-	bool IsScreenFree() const;
+	bool IsScreenFree() const { return IsScreenFreeFor(false); }
+	/** The same, but a running dialogue (and its camera shots) does not count when bDuringDialogue. */
+	bool IsScreenFreeFor(bool bDuringDialogue) const;
+	bool IsPlayerInDialogue() const;
+	/** Watch this component for "the player's options are up" (what When Replies Appear waits for). */
+	void ListenForReplies(UNarrativeComponent* Narrative) { if (Narrative) { BindNarrative(Narrative); } }
 	const TArray<FName>& GetPending() const { return Pending; }
 
 protected:
@@ -263,6 +348,16 @@ private:
 
 	UFUNCTION() void HandleLeakage(bool bLeashed, bool bFirstThisSession);
 	UFUNCTION() void HandlePerfectDodge(float HealthRestored);
+	UFUNCTION() void HandleRepliesAvailable(UDialogue* Dialogue, const TArray<UDialogueNode_Player*>& PlayerReplies);
+	/** Show the first queued tutorial that may go now. */
+	void DrainPending();
+	void BindNarrative(UNarrativeComponent* Narrative);
+
+	/** Queued tutorials that may show over a running dialogue. */
+	TSet<FName> PendingDuringDialogue;
+	/** Asked for "when replies appear": held until the dialogue offers the player options (or ends). */
+	TArray<FName> WaitingForReplies;
+	TWeakObjectPtr<UNarrativeComponent> BoundNarrative;
 
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Tutorial", meta = (DisplayName = "已打开 / Open"))
 	bool bOpen = false;
@@ -272,6 +367,11 @@ private:
 	TMap<FName, float> Waiting;
 	FName ShownCardId;
 	TWeakObjectPtr<UVTGInfoInGamePage> ShownCard;
+	/** Game time the last card was closed; a queued card waits out MinSecondsBetweenCards from here. */
+	double CardClosedAt = -1.0e9;
+	bool bCardWasUp = false;
+	/** Whether this queued tutorial may show now (a hint waits for the hint on screen, a card for the card gap). */
+	bool CanShowNow(const FVTGTutorialRow& Row, bool bDuringDialogue) const;
 	TWeakObjectPtr<UVTGPlayerPresentationComponent> BoundPresentation;
 	/** Weak: the viewport owns it, so a level change takes it down with the old world. */
 	TWeakObjectPtr<UVTGTutorialHint> Hint;
@@ -309,7 +409,10 @@ private:
 	uint32 BindingHandle = 0;
 };
 
-/** Dialogue node event: show a tutorial. It waits for the dialogue to finish by itself. */
+/**
+ * Dialogue node event: show a tutorial. By default the table row decides whether it waits for the dialogue
+ * to finish; Timing overrides that for this one node.
+ */
 UCLASS(DisplayName = "VTG Show Tutorial")
 class VERTIGO_API UVTGShowTutorialEvent : public UNarrativeEvent
 {
@@ -318,6 +421,9 @@ class VERTIGO_API UVTGShowTutorialEvent : public UNarrativeEvent
 public:
 	UPROPERTY(EditAnywhere, Category = "Tutorial") FName TutorialId;
 	UPROPERTY(EditAnywhere, Category = "Tutorial") bool bEvenIfSeen = false;
+	/** 对白还在进行时什么时候弹。要在玩家做选择前解释选项，选「选项出现时弹」。 */
+	UPROPERTY(EditAnywhere, Category = "Tutorial", meta = (DisplayName = "时机 / Timing"))
+	EVTGTutorialDialogueTiming Timing = EVTGTutorialDialogueTiming::FollowRow;
 	virtual void ExecuteEvent_Implementation(APawn* Pawn, APlayerController* Controller, UNarrativeComponent* NarrativeComponent) override;
 	virtual FString GetGraphDisplayText_Implementation() override;
 };

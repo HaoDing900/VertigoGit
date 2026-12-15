@@ -2,6 +2,7 @@
 #include "Dialogue.h"
 #include "DialogueSM.h"
 #include "UObject/UnrealType.h"
+#include "VTGPIEStart.h"
 
 bool UVTGDialogueStartCondition::CheckCondition_Implementation(APawn*, APlayerController*, UNarrativeComponent*)
 {
@@ -9,8 +10,13 @@ bool UVTGDialogueStartCondition::CheckCondition_Implementation(APawn*, APlayerCo
     const UDialogue* Dialogue = Node ? Node->OwningDialogue : nullptr;
     // Narrative stores launch parameters as a reflected protected property.
     const FStructProperty* Property = FindFProperty<FStructProperty>(UDialogue::StaticClass(), TEXT("PlayParams"));
-    return Dialogue && Property && Property->Struct == FDialoguePlayParams::StaticStruct()
-        && Property->ContainerPtrToValuePtr<FDialoguePlayParams>(Dialogue)->StartFromID == StartFromID;
+    if (!Dialogue || !Property || Property->Struct != FDialoguePlayParams::StaticStruct()) return false;
+    FName StartedFrom = Property->ContainerPtrToValuePtr<FDialoguePlayParams>(Dialogue)->StartFromID;
+#if WITH_EDITOR
+    // "试玩对白" starts mid-way; answer with the entry the game would have used to get here.
+    FVTGDialogueTest::Get().AliasEntry(Dialogue, StartedFrom);
+#endif
+    return StartedFrom == StartFromID;
 }
 
 FString UVTGDialogueStartCondition::GetGraphDisplayText_Implementation()

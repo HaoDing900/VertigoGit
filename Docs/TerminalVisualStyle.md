@@ -1,5 +1,7 @@
 # Terminal visual style
 
+> 2026-12-15: the terminal itself now uses Archivo with Noto Sans SC as its Chinese fallback. See TerminalInfo.zh-CN.md.
+
 Document's outer canvas rectangle now matches the Quest/Map/Mail reference
 (`WB_NoteMainWidget.Overlay` follows `WB_TabWidget_Mail.Overlay_1`).
 Save / Load copies the Document tab's icon and background brush, and uses the

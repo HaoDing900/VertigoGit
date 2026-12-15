@@ -30,15 +30,6 @@
 #include "HAL/IConsoleManager.h"
 #include "Engine/Texture2D.h"
 
-static TAutoConsoleVariable<int32> CVarNarrativePortraits512(
-    TEXT("Narrative.Portraits512"), -1,
-    TEXT("512px non-streaming dialogue portraits. -1: project setting, 0: original, 1: 512. Start a new dialogue after changing."));
-
-static TAutoConsoleVariable<int32> CVarNarrativePortraitResolution(
-    TEXT("Narrative.PortraitResolution"), -1,
-    TEXT("Dialogue portraits: -1 project/legacy setting, 0 original, 512 or 1024 non-streaming. Start a new dialogue after changing."));
-
-
 #if !UE_BUILD_SHIPPING
 /*Playtest-only fast forward: "Narrative.FastForward 1" makes every skippable line play in 0.1s
 (pass another number to use it as the per-line duration, e.g. "Narrative.FastForward 0.25").
@@ -72,11 +63,27 @@ UDialogue::UDialogue()
 	bBeganPlaying = false;
 	DefaultHeadBoneName = FName("head");
 	DialogueBlendOutTime = 0.f;
+	PortraitsHiddenDuringOptions.Add(FName("Sa"));
 	Priority = 0;
 	PlayerAutoAdjustTransform = FTransform(FRotator(0.f, 180.f, 0.f), FVector(200.f, 0.f, 0.f));
 
 	//Not sure if this is needed but really want to avoid RF_Public assert issues people were having with UE5
 	SetFlags(RF_Public);
+}
+
+void UDialogue::SetWaitingForPlayerResponse(bool bWaiting)
+{
+	if (bWaitingForPlayerResponse == bWaiting)
+	{
+		return;
+	}
+	bWaitingForPlayerResponse = bWaiting;
+	OnNarrativeResponseWait().Broadcast(this, bWaiting);
+}
+
+bool UDialogue::ShouldFoldPortraitForOptions() const
+{
+	return PortraitsHiddenDuringOptions.Contains(CurrentSpeaker.SpeakerID);
 }
 
 UWorld* UDialogue::GetWorld() const
@@ -111,10 +118,6 @@ bool UDialogue::Initialize(class UNarrativeComponent* InitializingComp, const FD
 		if (UDialogueBlueprintGeneratedClass* BGClass = Cast<UDialogueBlueprintGeneratedClass>(GetClass()))
 		{
 			BGClass->InitializeDialogue(this);
-
-            // Resolve every expression up front, including alternatives and player response pictures.
-            // Only instance references change; never alter texture settings or blueprint templates.
-            PreparePortraitTextures();
 
 			//If a dialogue doesn't have any npc replies, or doesn't have a valid root dialogue something has gone wrong 
 			if (NPCReplies.Num() == 0 || !RootDialogue)
@@ -194,6 +197,7 @@ void UDialogue::Deinitialize()
 	}
 
 	bDeinitialized = true;
+    SetWaitingForPlayerResponse(false);
     bResponseTransitionPending = false;
     ++ResponseTransitionToken;
     StopBlip();
@@ -363,78 +367,7 @@ FSpeakerInfo UDialogue::GetSpeaker(const FName& SpeakerID)
 UTexture2D* UDialogue::GetActiveProfilePicture(const FSpeakerInfo& Speaker, const FDialogueLine& Line)
 {
 	//Use the per-line expression (image B) if one is set, otherwise fall back to the speaker's default picture (image A)
-	return ResolvePortraitTexture(IsValid(Line.ProfilePictureExpression) ? Line.ProfilePictureExpression : Speaker.ProfilePicture);
-}
-
-UTexture2D* UDialogue::ResolvePortraitTexture(UTexture2D* Texture)
-{
-    int32 Resolution = CVarNarrativePortraitResolution.GetValueOnGameThread();
-    if (Resolution < 0)
-    {
-        const int32 LegacyOverride = CVarNarrativePortraits512.GetValueOnGameThread();
-        const auto Setting = GetDefault<UNarrativeDialogueSettings>()->PortraitResolution;
-        Resolution = LegacyOverride >= 0 ? (LegacyOverride == 0 ? 0 : 512)
-            : Setting == ENarrativePortraitResolution::Pixels1024 ? 1024
-            : Setting == ENarrativePortraitResolution::Pixels512 ? 512 : 0;
-    }
-    if ((Resolution != 512 && Resolution != 1024) || !IsValid(Texture))
-    {
-        return Texture;
-    }
-    const FString SourceRoot(TEXT("/Game/"));
-    const FString SourcePath = Texture->GetPathName();
-    if (!SourcePath.StartsWith(SourceRoot) || SourcePath.StartsWith(TEXT("/Game/2DArt/DialoguePortraits512/")) || SourcePath.StartsWith(TEXT("/Game/2DArt/DialoguePortraits1024/")) || !Texture->GetName().StartsWith(TEXT("Avt_")))
-    {
-        return Texture;
-    }
-    const FString VariantPath = FString::Printf(TEXT("/Game/2DArt/DialoguePortraits%d/"), Resolution) + SourcePath.RightChop(SourceRoot.Len());
-    if (UTexture2D* Variant = LoadObject<UTexture2D>(nullptr, *VariantPath))
-    {
-        return Variant;
-    }
-    static TSet<FString> WarnedPaths;
-    if (!WarnedPaths.Contains(VariantPath))
-    {
-        WarnedPaths.Add(VariantPath);
-        UE_LOG(LogNarrative, Warning, TEXT("Missing %d portrait for %s; using original. Run VTGPortraits -Generate -Resolution=%d."), Resolution, *SourcePath, Resolution);
-    }
-    return Texture;
-}
-
-void UDialogue::PreparePortraitTextures()
-{
-    if (IsRunningDedicatedServer())
-    {
-        return;
-    }
-    auto PrepareLine = [](FDialogueLine& Line)
-    {
-        Line.ProfilePictureExpression = ResolvePortraitTexture(Line.ProfilePictureExpression);
-        Line.ResponsePicture = ResolvePortraitTexture(Line.ResponsePicture);
-    };
-    PlayerSpeakerInfo.ProfilePicture = ResolvePortraitTexture(PlayerSpeakerInfo.ProfilePicture);
-    for (FPlayerSpeakerInfo& Speaker : PartySpeakerInfo)
-    {
-        Speaker.ProfilePicture = ResolvePortraitTexture(Speaker.ProfilePicture);
-    }
-    for (FSpeakerInfo& Speaker : Speakers)
-    {
-        Speaker.ProfilePicture = ResolvePortraitTexture(Speaker.ProfilePicture);
-    }
-    auto PrepareNode = [&PrepareLine](UDialogueNode* Node)
-    {
-        if (Node)
-        {
-            PrepareLine(Node->Line);
-            for (FDialogueLine& Line : Node->AlternativeLines)
-            {
-                PrepareLine(Line);
-            }
-        }
-    };
-    PrepareNode(RootDialogue);
-    for (UDialogueNode_NPC* Node : NPCReplies) PrepareNode(Node);
-    for (UDialogueNode_Player* Node : PlayerReplies) PrepareNode(Node);
+	return IsValid(Line.ProfilePictureExpression) ? Line.ProfilePictureExpression : Speaker.ProfilePicture;
 }
 
 ESlateVisibility UDialogue::GetActiveProfilePictureVisibility(const FSpeakerInfo& Speaker, const FDialogueLine& Line)
@@ -450,12 +383,12 @@ UTexture2D* UDialogue::GetActiveResponsePicture(const TArray<UDialogueNode_Playe
 	{
 		if (Reply && IsValid(Reply->Line.ResponsePicture))
 		{
-			return ResolvePortraitTexture(Reply->Line.ResponsePicture);
+			return Reply->Line.ResponsePicture;
 		}
 	}
 
 	//No option set one - fall back to the UI's default image.
-	return ResolvePortraitTexture(DefaultPicture);
+	return DefaultPicture;
 }
 
 bool UDialogue::SkipCurrentLine()
@@ -606,7 +539,7 @@ bool UDialogue::SelectDialogueOption(UDialogueNode_Player* Option)
 		// Clear the old choices before playback: a silent return option can
 		// synchronously publish its parent menu from PlayPlayerDialogueNode.
 		// Broadcasting afterwards clears those new choices and leaves a blank UI.
-		bWaitingForPlayerResponse = false;
+		SetWaitingForPlayerResponse(false);
 		if (OwningComp)
 		{
 			OwningComp->OnDialogueOptionSelected.Broadcast(this, Option);
@@ -1210,7 +1143,7 @@ void UDialogue::NPCFinishedTalking()
 		}
 
 		//NPC has finished talking. Let UI know it can show the player replies. Party comps don't need to broadcast this, clients put their own ones up
-		bWaitingForPlayerResponse = true;
+		SetWaitingForPlayerResponse(true);
 		OwningComp->OnDialogueRepliesAvailable.Broadcast(this, AvailableResponses);
 
 		//Also make sure we stop playing any dialogue audio that was previously playing
@@ -1239,7 +1172,7 @@ void UDialogue::PlayNPCDialogueNode(class UDialogueNode_NPC* NPCReply)
 	{
 		bWaitingForManualAdvance = false;
 		bExplicitLineAdvance = false;
-		bWaitingForPlayerResponse = false;
+		SetWaitingForPlayerResponse(false);
 		StopBlip();
         CurrentNode = NPCReply;
 		CurrentLine = NPCReply->GetRandomLine(OwningComp->GetNetMode() == NM_Standalone);
@@ -1329,7 +1262,7 @@ void UDialogue::PlayPlayerDialogueNode(class UDialogueNode_Player* PlayerReply)
 		//Player started talking, clear responses 
 		AvailableResponses.Empty();
 
-		bWaitingForPlayerResponse = false;
+		SetWaitingForPlayerResponse(false);
 		StopBlip();
         CurrentNode = PlayerReply;
 		StopJawMovement();

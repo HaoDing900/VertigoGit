@@ -300,6 +300,10 @@ Play 按钮旁边两个下拉：
 - **只管 PIE 进的第一张图**。Open Level 之后、读档之后就不管了（和 `TestStage` 一样）
 - 打包版本里这段代码不存在
 
+### 试玩对白
+
+不走流程、直接从某一句对白开始测：见 [DialogueTestPlay.zh-CN.md](DialogueTestPlay.zh-CN.md)。
+
 ### 关卡体检（按 Play 时自动跑）
 
 上面这些规矩漏了都**不会报编译错误**，所以交给工具：每次按 Play，自动检查当前地图里每个 BPLM

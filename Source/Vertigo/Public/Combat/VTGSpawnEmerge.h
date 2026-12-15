@@ -139,6 +139,12 @@ class VERTIGO_API UVTGSpawnEmergeComponent : public UActorComponent
     /** The actor's component, made (with no row: it just appears) when it has none. */
     static UVTGSpawnEmergeComponent* FindOrAdd(AActor* Actor);
 
+    /**
+     * Play a DT_SpawnSounds row at At, sharing its "once per" with every other user of that row: things coming out
+     * of the ground together (enemies, a leech wall) make one sound. False if it stayed quiet or has no sound.
+     */
+    static bool PlaySoundClass(const UObject* WorldContext, const FDataTableRowHandle& SoundClass, const FVector& At);
+
     /** Loaded with the level rather than spawned while playing. */
     static bool IsPlacedInLevel(const AActor* Actor);
 
