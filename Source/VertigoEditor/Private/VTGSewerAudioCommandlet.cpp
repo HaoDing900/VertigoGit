@@ -320,7 +320,7 @@ int32 UVTGSewerAudioCommandlet::Main(const FString &Params)
     ConfigureReverb(C);
     TSet<UAnimSequence *> Animations;
     for (const TCHAR *Path :
-         {TEXT("/Game/Characters/Sa/BlendSpace_Sa_Loco"), TEXT("/Game/Characters/Sa/Anm/BS_Sa_NoRunning"),
+         {TEXT("/Game/Characters/Sa/BlendSpace_Sa_Loco"),
           TEXT("/Game/Characters/Sa/BlendSpace_Sa_Hammer"), TEXT("/Game/Characters/Sa/Anm/BS_Sa_Crouch")})
     {
         auto *BS = Load<UBlendSpace>(Path);

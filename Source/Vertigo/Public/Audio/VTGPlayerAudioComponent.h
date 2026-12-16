@@ -47,14 +47,9 @@ class VERTIGO_API UVTGPlayerAudioComponent : public UActorComponent
     /** Three short one-shots with authored fade-out tails. */
     UPROPERTY(EditAnywhere, Category = "Armor Foley") TArray<TObjectPtr<USoundBase>> ArmorRunStartSounds;
     UPROPERTY(EditAnywhere, Category = "Armor Foley", meta = (ClampMin = "0", ClampMax = "2")) float ArmorVolume = .45f;
-    // Restricted sprint is 442 cm/s and restricted walking 354.9 (1.3x their authored 340 and 273),
-    // so this sits between them. Move it whenever those move, or the middle gait becomes a run.
-    UPROPERTY(EditAnywhere, Category = "Armor Foley") float RestrictedRunSpeedThreshold = 400.f;
     bool ConsumeArmorRunStart();
     UFUNCTION(BlueprintCallable, Category = "Audio") bool PlayArmorRunStart();
     bool CanPlayFootstep(bool AllowStationary=false) const;
-    /** Quieter only while the restricted-locomotion BlendSpace is active. */
-    float GetFootstepContextVolumeMultiplier() const;
     const TArray<TObjectPtr<USoundBase>> &GetOutfitFootsteps() const;
     // 0=open, 1=pipe, 2=corridor, 3=chamber. Public for acoustic diagnostics/tests.
     const TArray<TObjectPtr<USoundBase>> &ResolveFootstepPool(const FHitResult &Hit) const;

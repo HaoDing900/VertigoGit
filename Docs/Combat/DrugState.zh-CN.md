@@ -79,6 +79,8 @@ ApplyDrugState()
 - **没有血量上限提升系统。** 真要加（剧情里升血上限），authored 上限的捕获逻辑得先改，
   否则会把升上去的血压回来。
 
+- **序章固定 LEASHED。** L1StorageA、L2Bar、L2 街的 BPLM 勾了 `Always Leashed Here`，每次进图（含读档）把 `Leashed?` 写成 true。
+
 ## 存档
 
 药效状态本身不存——`Leashed?` 在 GameInstance 上，存档已经自动快照它（`CaptureGameInstanceValues`）。

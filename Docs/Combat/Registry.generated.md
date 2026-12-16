@@ -30,13 +30,13 @@
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
 | `bAuxPumpEnabled` | `True` | C++ 默认 | Off: no charge, no leakage, and none of the feedback. |
-| `MaxCharge` | `5.000000` | **蓝图**（C++ 默认 `100.000000`） | Full. Reaching it is what starts the leakage; it is never exceeded. |
+| `MaxCharge` | `100.000000` | C++ 默认 | Full. Reaching it is what starts the leakage; it is never exceeded. |
 | `NormalHitCharge` | `5.000000` | C++ 默认 | One landed attack that is not a finisher. |
 | `HeavyHitCharge` | `10.000000` | C++ 默认 | One landed finisher, or a charge attack - the committed, wound-up hits. |
 | `PerfectDodgeCharge` | `15.000000` | C++ 默认 | One perfect dodge. |
 | `LeakageGraceSeconds` | `3.000000` | C++ 默认 | Grace before a full pump starts draining, in seconds. |
 | `LeakageDecayPerSecond` | `8.000000` | C++ 默认 | How fast a leaking pump drains, per second. |
-| `LeashedLeakageDecayPerSecond` | `5.600000` | C++ 默认 | The same drain while LEASHED. |
+| `LeashedLeakageDecayPerSecond` | `3.920000` | C++ 默认 | The same drain while LEASHED. |
 | `LeakageCue` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_CombatStateCues.DT_CombatStateCues'",RowName="AuxPumpLeakage")` | C++ 默认 | Played on her when the pump starts leaking, and stopped the moment it stops. |
 | `LeakageFadeOutSeconds` | `0.500000` | C++ 默认 | How long the leakage's sound takes to fade when it is spent or drains away. |
 
@@ -141,7 +141,7 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `DazeLook` | `(Vignette=1.100000,Brightness=0.800000,Blur=0.550000,Fringe=2.500000,MotionBlur=1.000000,ZoomFOV=7.000000,ZoomInSeconds=0.200000,SwayDegrees=2.500000,SwayHz=0.800000,InSeconds=0.030000,OutSeconds=0.100000)` | C++ 默认 | The dazed screen a hit can leave: black and white, dark edges, out of focus, drifting. |
+| `DazeLook` | `(Saturation=0.250000,HighlightTint=(R=1.400000,G=0.850000,B=0.780000,A=1.000000),MidtoneTint=(R=1.120000,G=0.960000,B=0.950000,A=1.000000),ShadowTint=(R=0.750000,G=1.050000,B=1.150000,A=1.000000),ShadowLift=(R=0.000000,G=0.012000,B=0.018000,A=0.000000),Bloom=2.500000,Vignette=1.100000,Brightness=0.800000,Blur=0.550000,Fringe=2.500000,MotionBlur=1.000000,ZoomFOV=7.000000,ZoomInSeconds=0.200000,SwayDegrees=2.500000,SwayHz=0.800000,InSeconds=0.030000,OutSeconds=0.100000)` | C++ 默认 | The dazed screen a hit can leave: drained red-and-cyan colour, glowing lights, dark edges, out of focus, drifting. |
 
 *Combat|Attack Motion*
 
@@ -276,8 +276,8 @@
 | [BP_Boss_SeaMonster_CombatLab](#bp_boss_seamonster_combatlab) | `BP_Boss_SeaMonster_L3Sewer_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_CombatLab` |
 | [BP_Boss_SeaMonster_L3Sewer](#bp_boss_seamonster_l3sewer) | `BP_Boss_Base_C` | `VTGBossHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer` |
 | [BP_Boss_StrandedStarSpine](#bp_boss_strandedstarspine) | `BP_Boss_Base_C` | `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/StrandedStarspine/BP_Boss_StrandedStarSpine` |
-| [BP_Enm_AbyssLeech](#bp_enm_abyssleech) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech` |
-| [BP_Enm_AbyssLeech_Crust](#bp_enm_abyssleech_crust) | `BP_Enm_AbyssLeech_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech_Crust` |
+| [BP_Enm_AbyssLeech](#bp_enm_abyssleech) | `BP_Boss_Base_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `VTGLeechColonyComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech` |
+| [BP_Enm_AbyssLeech_Crust](#bp_enm_abyssleech_crust) | `BP_Enm_AbyssLeech_C` | `VTGEnemyHealthBarComponent`, `VTGEnemyAudioComponent`, `VTGEnemyFeedbackComponent`, `VTGEnemyIdentityComponent`, `VTGAnchoredBossComponent`, `VTGPostureComponent`, `VTGSpawnEmergeComponent`, `VTGLeechColonyComponent`, `BPC_Boss_Behavior_C` | `/Game/Characters/Monster/AbyssLeech/BP_Enm_AbyssLeech_Crust` |
 | [BP_Enm_BarFighter](#bp_enm_barfighter) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/GenericOnes/DrunkBarFightGuy/BP_Enm_BarFighter` |
 | [BP_Enm_SteetGoon3_Brosky](#bp_enm_steetgoon3_brosky) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/StreetGoons/BP_Enm_SteetGoon3_Brosky` |
 | [BP_Enm_StreetGoon1Misto](#bp_enm_streetgoon1misto) | `BP_AI_Base_C` | `VTGPostureComponent`, `VTGEnemyIdentityComponent` | `/Game/Characters/NPC/StreetGoons/BP_Enm_StreetGoon1Misto` |
@@ -529,8 +529,8 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `CausticOverlayMaterial` | `M_BossHealth_CausticHUD` | **蓝图**（C++ 默认 `None`） | Optional translucent material over the remaining health; configured per boss. |
-| `CausticOverlayOpacity` | `0.650000` | **蓝图**（C++ 默认 `0.400000`） |  |
+| `CausticOverlayMaterial` | `MI_BossHealth_SeaMonster` | **蓝图**（C++ 默认 `None`） | Optional translucent material over the remaining health; configured per boss. |
+| `CausticOverlayOpacity` | `1.000000` | **蓝图**（C++ 默认 `0.400000`） |  |
 
 *Boss Health Bar|Source*
 
@@ -793,8 +793,8 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `CausticOverlayMaterial` | `M_BossHealth_CausticHUD` | **蓝图**（C++ 默认 `None`） | Optional translucent material over the remaining health; configured per boss. |
-| `CausticOverlayOpacity` | `0.650000` | **蓝图**（C++ 默认 `0.400000`） |  |
+| `CausticOverlayMaterial` | `MI_BossHealth_SeaMonster` | **蓝图**（C++ 默认 `None`） | Optional translucent material over the remaining health; configured per boss. |
+| `CausticOverlayOpacity` | `1.000000` | **蓝图**（C++ 默认 `0.400000`） |  |
 
 *Boss Health Bar|Source*
 
@@ -1316,6 +1316,46 @@
 |---|---|---|---|
 | `Style` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_SpawnEmerge.DT_SpawnEmerge'",RowName="LeechGoo")` | **蓝图**（C++ 默认 `()`） | Row of DT_SpawnEmerge. |
 
+**组件 `VTGLeechColonyComponent`**
+
+*Leech Colony*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `SmallLeechClass` | `BP_SmallLeech_C` | **蓝图**（C++ 默认 `None`） | What grows. BP_SmallLeech. Empty = no colony. |
+| `Seed` | `0` | C++ 默认 | Any number. Change it to get a different layout for this one big leech; the same number gives the same layout. |
+| `bPreviewInEditor` | `True` | C++ 默认 | Draw the layout in the level editor while the big leech is selected. |
+
+*Leech Colony|Count*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinCount` | `3` | C++ 默认 | How many: a random number between these two (both included). |
+| `MaxCount` | `6` | C++ 默认 |  |
+
+*Leech Colony|Placement*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinDistance` | `110.000000` | C++ 默认 | Closest a small leech stands to the big one's centre, in cm. |
+| `MaxDistance` | `220.000000` | C++ 默认 | Farthest, in cm. |
+| `MinSpacing` | `60.000000` | C++ 默认 | No two small leeches closer together than this, in cm (centre to centre). |
+| `ArcDegrees` | `360.000000` | C++ 默认 | How much of the circle around the big leech they may use, in degrees. |
+| `ArcDirection` | `0.000000` | C++ 默认 | Middle of that arc, in degrees from the big leech's front (0 = in front, 90 = its right, 180 = behind). |
+
+*Leech Colony|Look*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinScale` | `0.500000` | **蓝图**（C++ 默认 `0.400000`） | Size of each, as a share of the big leech: random between these two. |
+| `MaxScale` | `0.750000` | **蓝图**（C++ 默认 `0.600000`） |  |
+
+*Leech Colony|Death*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DeathStagger` | `0.500000` | C++ 默认 | When the big leech dies, each small one waits a random 0. |
+
 **组件 `BPC_Boss_Behavior_C`**
 
 *GeneralSettings*
@@ -1333,7 +1373,7 @@
 | `PatrolRoute` | `None` | C++ 默认 | Reference to the patrol route actor. |
 | `PhasesTable` | `DT_Enm_AbyssLeech_Phases` | **蓝图**（C++ 默认 `DT_SamplePhases`） | Data table containing the phases for this boss AI |
 | `BehaviorTree` | `BT_BossAI_Stationary` | **蓝图**（C++ 默认 `BT_BossAI`） | Behavior Tree to be run by the AI controller for this boss. |
-| `UseDeathAnim` | `True` | C++ 默认 | Should the AI play the death animation when dead? |
+| `UseDeathAnim` | `False` | **蓝图**（C++ 默认 `True`） | Should the AI play the death animation when dead? |
 | `DeathAnim` | `AM_AbyssLeech_Death` | **蓝图**（C++ 默认 `None`） | The death animation to play when UseDeathAnim is true. |
 | `AIStorageClass` | `BP_BossAIStorage_C` | C++ 默认 | The class of the actor where we store different actors and information that the AI can interact with. |
 | `DebugMode` | `False` | C++ 默认 | Show different debug shapes and information for the boss. |
@@ -1416,8 +1456,8 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `Health` | `900.000000` | **蓝图**（C++ 默认 `2500.000000`） | Current health of the AI |
-| `MaxHealth` | `900.000000` | **蓝图**（C++ 默认 `2500.000000`） | Maximum health of the AI |
+| `Health` | `100.000000` | **蓝图**（C++ 默认 `2500.000000`） | Current health of the AI |
+| `MaxHealth` | `100.000000` | **蓝图**（C++ 默认 `2500.000000`） | Maximum health of the AI |
 | `ShowHealthBar` | `False` | **蓝图**（C++ 默认 `True`） | Should the Boss HP bar be shown? |
 | `Posture` | `100.000000` | C++ 默认 | The current stagger amount of the AI. |
 | `MaxPosture` | `100.000000` | C++ 默认 | The maximum stagger amount of the AI. |
@@ -1590,6 +1630,46 @@
 |---|---|---|---|
 | `Style` | `(DataTable="/Script/Engine.DataTable'/Game/Characters/DT_SpawnEmerge.DT_SpawnEmerge'",RowName="LeechGoo")` | **蓝图**（C++ 默认 `()`） | Row of DT_SpawnEmerge. |
 
+**组件 `VTGLeechColonyComponent`**
+
+*Leech Colony*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `SmallLeechClass` | `BP_SmallLeech_C` | **蓝图**（C++ 默认 `None`） | What grows. BP_SmallLeech. Empty = no colony. |
+| `Seed` | `0` | C++ 默认 | Any number. Change it to get a different layout for this one big leech; the same number gives the same layout. |
+| `bPreviewInEditor` | `True` | C++ 默认 | Draw the layout in the level editor while the big leech is selected. |
+
+*Leech Colony|Count*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinCount` | `3` | C++ 默认 | How many: a random number between these two (both included). |
+| `MaxCount` | `6` | C++ 默认 |  |
+
+*Leech Colony|Placement*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinDistance` | `110.000000` | C++ 默认 | Closest a small leech stands to the big one's centre, in cm. |
+| `MaxDistance` | `220.000000` | C++ 默认 | Farthest, in cm. |
+| `MinSpacing` | `60.000000` | C++ 默认 | No two small leeches closer together than this, in cm (centre to centre). |
+| `ArcDegrees` | `360.000000` | C++ 默认 | How much of the circle around the big leech they may use, in degrees. |
+| `ArcDirection` | `0.000000` | C++ 默认 | Middle of that arc, in degrees from the big leech's front (0 = in front, 90 = its right, 180 = behind). |
+
+*Leech Colony|Look*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `MinScale` | `0.500000` | **蓝图**（C++ 默认 `0.400000`） | Size of each, as a share of the big leech: random between these two. |
+| `MaxScale` | `0.750000` | **蓝图**（C++ 默认 `0.600000`） |  |
+
+*Leech Colony|Death*
+
+| 参数 | 生效值 | 谁定的 | 说明 |
+|---|---|---|---|
+| `DeathStagger` | `0.500000` | C++ 默认 | When the big leech dies, each small one waits a random 0. |
+
 **组件 `BPC_Boss_Behavior_C`**
 
 *GeneralSettings*
@@ -1607,7 +1687,7 @@
 | `PatrolRoute` | `None` | C++ 默认 | Reference to the patrol route actor. |
 | `PhasesTable` | `DT_Enm_AbyssLeech_Phases` | **蓝图**（C++ 默认 `DT_SamplePhases`） | Data table containing the phases for this boss AI |
 | `BehaviorTree` | `BT_BossAI_Stationary` | **蓝图**（C++ 默认 `BT_BossAI`） | Behavior Tree to be run by the AI controller for this boss. |
-| `UseDeathAnim` | `True` | C++ 默认 | Should the AI play the death animation when dead? |
+| `UseDeathAnim` | `False` | **蓝图**（C++ 默认 `True`） | Should the AI play the death animation when dead? |
 | `DeathAnim` | `AM_AbyssLeech_Death` | **蓝图**（C++ 默认 `None`） | The death animation to play when UseDeathAnim is true. |
 | `AIStorageClass` | `BP_BossAIStorage_C` | C++ 默认 | The class of the actor where we store different actors and information that the AI can interact with. |
 | `DebugMode` | `False` | C++ 默认 | Show different debug shapes and information for the boss. |
@@ -1690,8 +1770,8 @@
 
 | 参数 | 生效值 | 谁定的 | 说明 |
 |---|---|---|---|
-| `Health` | `900.000000` | **蓝图**（C++ 默认 `2500.000000`） | Current health of the AI |
-| `MaxHealth` | `900.000000` | **蓝图**（C++ 默认 `2500.000000`） | Maximum health of the AI |
+| `Health` | `300.000000` | **蓝图**（C++ 默认 `2500.000000`） | Current health of the AI |
+| `MaxHealth` | `300.000000` | **蓝图**（C++ 默认 `2500.000000`） | Maximum health of the AI |
 | `ShowHealthBar` | `False` | **蓝图**（C++ 默认 `True`） | Should the Boss HP bar be shown? |
 | `Posture` | `100.000000` | C++ 默认 | The current stagger amount of the AI. |
 | `MaxPosture` | `100.000000` | C++ 默认 | The maximum stagger amount of the AI. |
@@ -2657,9 +2737,9 @@
 | 招式 | ability 类 | 伤害乘数 | **实际伤害** | 射程 Min/Max | `Modifier` | 持续 | 冷却 | 起手延迟 |
 |---|---|---|---|---|---|---|---|---|
 | **Toxic Gas** | `BP_Ability_Area_C` | `1.200000` | **12**（`BP_Boss_SeaMonster_BackUp`）<br>**12**（`BP_Boss_SeaMonster_CombatLab`）<br>**12**（`BP_Boss_SeaMonster_L3Sewer`）<br>**12**（`BP_SeaMonster_Egg`） | 0.000000 / 900.000000 | `(X=484.030000,Y=1.000000,Z=1.000000)` | 4.000000 | 11.111111 | 0.600000 |
-| **Spawn Eggs** | `BP_Ability_SpawnEggs_C` | `0.000000` | 不造成伤害<br>不造成伤害<br>不造成伤害<br>不造成伤害 | 0.000000 / 1100.000000 | `(X=3.000000,Y=1.000000,Z=1.000000)` | 3.500000 | 18.000000 | 0.000000 |
+| **Spawn Eggs** | `BP_Ability_SpawnEggs_C` | `0.000000` | 不造成伤害<br>不造成伤害<br>不造成伤害<br>不造成伤害 | 0.000000 / 1100.000000 | `(X=3.000000,Y=1.000000,Z=1.000000)` | 3.500000 | 25.000000 | 0.000000 |
 | **AcidSpit** | `BP_Ability_Projectile_C` | `1.125000` | **11.25**（`BP_Boss_SeaMonster_BackUp`）<br>**11.25**（`BP_Boss_SeaMonster_CombatLab`）<br>**11.25**（`BP_Boss_SeaMonster_L3Sewer`）<br>**11.25**（`BP_SeaMonster_Egg`） | 450.000000 / 3600.000000 | `(X=1.000000,Y=0.000000,Z=0.000000)` | 3.000000 | 7.000000 | 0.000000 |
-| **Headbutt** | `BP_Ability_Hitbox_C` | `2.250000` | **22.5**（`BP_Boss_SeaMonster_BackUp`）<br>**22.5**（`BP_Boss_SeaMonster_CombatLab`）<br>**22.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**22.5**（`BP_SeaMonster_Egg`） | 0.000000 / 240.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 2.700000 | 3.000000 | 0.000000 |
+| **Headbutt** | `BP_Ability_Hitbox_C` | `2.250000` | **22.5**（`BP_Boss_SeaMonster_BackUp`）<br>**22.5**（`BP_Boss_SeaMonster_CombatLab`）<br>**22.5**（`BP_Boss_SeaMonster_L3Sewer`）<br>**22.5**（`BP_SeaMonster_Egg`） | 0.000000 / 180.000000 | `(X=1.000000,Y=1.000000,Z=1.000000)` | 2.700000 | 3.000000 | 0.000000 |
 
 每招的伤害类型 / 受击类型 / 击飞力 / CC 以及 DoT（`Damage.Duration` 与 `Damage.PerTickMultiplier`）也在同一行里，上面的表没全列 —— 在编辑器里展开那一行看。
 

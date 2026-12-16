@@ -31,7 +31,7 @@ static FAutoConsoleCommandWithWorld GVTGPreviewCombatHUD(
         Bar->SetShown(true);
         Bar->SetVisibility(ESlateVisibility::HitTestInvisible);
         Bar->SetRenderOpacity(1.f);
-        Bar->SetCausticOverlay(LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Characters/Monster/SeaMonsterBoss/FX/M_BossHealth_CausticHUD")),.65f);
+        Bar->SetCausticOverlay(LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Widget/BossHealthBar/MI_BossHealth_SeaMonster")),1.f);
         Bar->AddToViewport(FParse::Param(FCommandLine::Get(),TEXT("VTGBossHUDScreenshot"))?100000:20);
         if(FParse::Param(FCommandLine::Get(),TEXT("VTGBossHUDScreenshot")))
         {

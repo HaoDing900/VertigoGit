@@ -146,7 +146,7 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 | `PerfectDodgeCharge` | 一次完美闪避 |
 | `LeakageGraceSeconds` | 满了之后多久才开始掉 |
 | `LeakageDecayPerSecond` | RAW 掉多快。0 = 永远等着 |
-| `LeashedLeakageDecayPerSecond` | LEASHED 掉多快。比 RAW 慢 30%：完美闪避要等敌人出手，比命中难凑 |
+| `LeashedLeakageDecayPerSecond` | LEASHED 掉多快。约为 RAW 的一半：完美闪避要等敌人出手，比命中难凑 |
 | `LeakageCue` | 漏电的样子和声音，指向 `DT_CombatStateCues` 的一行 |
 | `LeakageFadeOutSeconds` | 漏电结束（放电或漏完）时声音淡出几秒 |
 
@@ -227,13 +227,29 @@ LEASHED 完美闪避那一下：放电先走（蓝图的 `Event PointDamage` 在
 
 ### HUD 上的充能条
 
-心条下面那条细线：蓝色 = 在充，亮黄 = 在漏。
+心条下面：左边是泵的图标，条从它的大圆里伸出来，**图标和条一起出现、一起消失**（有充能才画）。条和底槽是圆角（半径 = 高度的一半）；满了的边缘电光在圆角开始弯的地方截止。
 
-画在 `UVTGPlayerHearts::NativePaint` 里，和心条同一套画法，**没有新控件、没有动控件树**
-（[不要动 `CanvasPanel_25` / `Button_151`](../CombatLevelNote.md)）。
+- 条一直是蓝色。**满了（在漏）**：条的上下边缘有白色电光从泵那头往外跑，边线微微闪。以前满了变黄，2026-12-15 去掉，白光在黄条上看不出来。
+- 图标：`/Game/2DArt/UI/Combat/CombatUI_AuxPump`（256×256，带 mip，屏幕上约 72px）。换图在组件 **HUD** 的 `AuxPumpIcon`。导入脚本 `Scripts/AuxPumpHUD/import_icon.py`。
+- `AuxPump` 这几个字：每场战斗只在条第一次出现时显示，停一会儿淡出；同一场里放完电再充不会再出现。停多久在组件 **HUD** 的 `AuxPumpNameSeconds`，0 = 从不显示。
+- 包边：`M_AuxPump_Trim`，细金属边加里面的暗槽，纯算出来的，不用贴图。粗细 `Thickness`，颜色 `LightColor` / `DarkColor`。
+- 蓝条里的水光：`M_AuxPump_Caustic`，淡淡叠在蓝色上，复用海怪血条的 `T_SeaMonsterCaustic`，没有新贴图。浓淡 `Strength`，纹路大小 `TileSize`，快慢 `FlowSpeed`。
+- 这两个材质在 `/Game/2DArt/UI/Combat`，可以直接改参数。`Scripts/AuxPumpHUD/build_materials.sh` 会删掉重建，**手调的值会丢**。组件 **HUD** 的 `AuxPumpTrim` / `AuxPumpCaustic` 清空就是没有。
+- 位置、大小、流光的快慢都在 `UVTGPlayerHearts::PaintAuxPump`，和心条同一套画法，**没有新控件、没有动控件树**
+  （[不要动 `CanvasPanel_25` / `Button_151`](../CombatLevelNote.md)）。
 
-这条不是临时占位。特效还没齐之前，它是玩家唯一能看见充能在涨、在漏、要没了的东西；
-而且**它本身就是教学**——一条打着打着会涨的条不需要一句话解释。
+### 漏电时身上那道大闪光
+
+`NS_Sa_ElectrictyCharged` 的 `Flare` 发射器，约每秒闪一次。每次的长、宽、时长都随机，亮着的时候会转（方向随机）。
+在特效资产的 User Parameters 里调，不用编译：
+
+| 参数 | 含义 |
+|---|---|
+| `FlareScaleMin` / `FlareScaleMax` | 长和宽各自在这两个倍数之间随机 |
+| `FlareSpin` | 最快转多少（度/秒）。0 = 不转 |
+| `Lifetime_Flare` | 基准时长，实际是它的 0.9–1.9 倍 |
+
+接线由 `-run=VTGAuxPumpFlare` 做（可重复跑，不覆盖调过的参数；`-Inspect` 只读）。
 
 ## 教学接口
 

@@ -58,24 +58,6 @@ void PatchAnimation(bool Verify)
  }
  if(Changed){A->SortNotifies();A->PostEditChange();const auto File=FPackageName::LongPackageNameToFilename(A->GetOutermost()->GetName(),FPackageName::GetAssetPackageExtension());FSavePackageArgs Save;Save.TopLevelFlags=RF_Public|RF_Standalone;check(UPackage::SavePackage(A->GetOutermost(),A,*File,Save));}
 }
-void VolumeRegression()
-{
- TGuardValue<bool> Scripts(GAllowActorScriptExecutionInEditor,true);
- auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).CreatePhysicsScene(true).CreateNavigation(false).CreateAISystem(false).ShouldSimulatePhysics(false);
- auto* W=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,nullptr,true,ERHIFeatureLevel::Num,&Init);GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);
- auto* Class=LoadClass<ACharacter>(nullptr,TEXT("/Game/ThirdPerson/Blueprints/BP_Player_Sa.BP_Player_Sa_C"));check(Class);FActorSpawnParameters Spawn;Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
- auto* Sa=W->SpawnActor<ACharacter>(Class,FTransform::Identity,Spawn);check(Sa);auto* Audio=Sa->FindComponentByClass<UVTGPlayerAudioComponent>();check(Audio);
- const float OriginalVolume=Audio->FootstepVolume;auto* Flag=FindFProperty<FBoolProperty>(Class,TEXT("NoRunning!SlowDownWalk"));check(Flag);
- auto* Move=Sa->GetCharacterMovement();auto* Accel=FindFProperty<FStructProperty>(Move->GetClass(),TEXT("Acceleration"));check(Accel);
- auto Walk=[&](bool Restricted){Flag->SetPropertyValue_InContainer(Sa,Restricted);for(int I=0;I<90;++I){Move->SetMovementMode(MOVE_Walking);Move->Velocity=FVector(200,0,0);*Accel->ContainerPtrToValuePtr<FVector>(Move)=FVector(2048,0,0);Sa->GetMesh()->TickAnimation(1.f/30.f,false);Sa->GetMesh()->RefreshBoneTransforms();}return Audio->GetFootstepContextVolumeMultiplier();};
- const float Normal=Walk(false);check(Normal==1.f);
- Flag->SetPropertyValue_InContainer(Sa,true);check(Audio->GetFootstepContextVolumeMultiplier()==1.f); // Flag alone does not reduce another BlendSpace.
- const float Restricted=Walk(true);UE_LOG(LogTemp,Display,TEXT("SA_FOOTSTEP_VOLUME normal=%.3f restricted=%.3f"),Normal,Restricted);check(FMath::IsNearlyEqual(Restricted,.8f));
- Flag->SetPropertyValue_InContainer(Sa,false);check(Audio->GetFootstepContextVolumeMultiplier()==1.f); // Restricted asset alone is insufficient.
- check(Walk(false)==1.f && Audio->FootstepVolume==OriginalVolume);
- UE_LOG(LogTemp,Display,TEXT("SA_FOOTSTEP_VOLUME_PASS actual normal/restricted BlendSpaces, both condition guards, normal return and unchanged base volume"));
- W->DestroyWorld(false);GEngine->DestroyWorldContext(W);
-}
 int CountLabels(const TSharedRef<SWidget>& Widget,TSet<const SWidget*>& Seen)
 {
  if(Seen.Contains(&Widget.Get()))return 0;Seen.Add(&Widget.Get());int Count=0;
@@ -104,5 +86,5 @@ void DetailsRegression(const FString& Output)
 int32 VTGSaFootstepPolish(const FString& Params)
 {
  FString Output;if(FParse::Value(*Params,TEXT("DetailsPreview="),Output)){DetailsRegression(Output);return 0;}
- PatchAnimation(FParse::Param(*Params,TEXT("Verify")));VolumeRegression();return 0;
+ PatchAnimation(FParse::Param(*Params,TEXT("Verify")));return 0;
 }

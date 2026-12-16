@@ -5,7 +5,7 @@
 ### 血条
 
 - Boss：`/Game/Characters/Monster/SeaMonsterBoss/BP_Boss_SeaMonster_L3Sewer` → `BossHealthBar` 组件 → `Caustics`。
-- `CausticOverlayMaterial` 改为 `/Game/Characters/Monster/SeaMonsterBoss/FX/M_BossHealth_CausticHUD`；`CausticOverlayOpacity=0.65`。
+- `CausticOverlayMaterial` 改为 `/Game/Characters/Monster/SeaMonsterBoss/FX/M_BossHealth_CausticHUD`；`CausticOverlayOpacity=0.65`。 **已被取代（2026-12-15）**：现用 `MI_BossHealth_SeaMonster`、1.0，见 `Docs/SeaMonsterBoss.md`。
 - 新材质使用 `/Engine/EditorMaterials/WidgetMaterial_Caustic` 当前引用的同一张蓝色水纹，在项目内重建为 User Interface / Translucent 材质，添加缓慢 UV 流动和可调 `CausticTint`（默认白色，保留纹理原色）。原 Engine 材质不修改，也不作为运行时父材质引用。
 - 材质参数：`CausticTexture` 纹理、`CausticTint` 颜色；Panner 的 Speed X/Y 调流动速度，TextureCoordinate 的 U/V Tiling 调纹理密度。组件的 Overlay Opacity 调整叠层整体透明度；材质 `Opacity` 由现有 Widget 初始化逻辑设为 0.65。
 - 沿用 `UVTGBossHealthBar::NativePaint` 的剩余血量裁剪及原有名称、血量显示逻辑。

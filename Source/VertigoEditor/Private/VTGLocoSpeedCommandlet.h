@@ -3,15 +3,14 @@
 #include "VTGLocoSpeedCommandlet.generated.h"
 
 /**
- * Sa moves 1.2x faster, and her legs keep up.
+ * Sa's walk and run: the baseline speeds, the legs that match them, and the per-map multipliers.
  *
- * -Inspect   read-only: where her speeds come from, which blend spaces ABP_Sa plays, and what is
- *            inside them (axis range, every sample's position and rate).
- * -Apply     write: the legacy blend space swap, the 1.2x on the two locomotion blend spaces, and
- *            the 1.2x on her movement speeds.
- * -Tests     the arithmetic and the resulting assets.
- * (no flag)  tests.
+ * -Inspect      read-only: her speeds, which blend spaces ABP_Sa plays, and what is inside them.
+ * -Apply        write: blend spaces, BP_Player_Sa, ABP_Sa and the BPLM multipliers. Safe to re-run.
+ * -RenameUsers  write: Blueprints that still set the retired no-running flag pick up its new name.
+ * -Test         the real player and anim Blueprint at x1, x0.85 and x1.18.
  */
+
 UCLASS()
 class UVTGLocoSpeedCommandlet : public UCommandlet
 {

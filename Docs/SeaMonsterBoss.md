@@ -92,6 +92,32 @@ Toolkit 的 `BP_Ability_Summon` 用 `GetRandomLocationInNavigableRadius`：在 2
 
 Toolkit 自带的 `WB_BossHealth` 只在它的 Demo 玩家里创建，`BP_Player_Sa` 不会用到，所以不会出现两条血条。
 
+### 血条材质：大型海怪 Boss 专用（海水青血 + 一点红血）
+
+**所有大型海怪 Boss 的血条都用这个效果。** 现在用在目孵巢（模型 `EggProducer`）上。
+
+![参考](Images/SeaMonsterBossBar_Ref1.png)
+![游戏里 1440p 截图，上面是参考](Images/SeaMonsterBossBar_Result.png)
+
+- 调参只改 `Content/Widget/BossHealthBar/MI_BossHealth_SeaMonster`，不要改母材质 `M_BossHealth_SeaMonster`（脚本生成，重跑会覆盖）。
+- 给新的海怪 Boss 用：Boss 蓝图 → `BossHealthBar` 组件 → Caustics → `Caustic Overlay Material` 选这个 MI，`Caustic Overlay Opacity` 填 **1**（小于 1 会透出底下通用的血条）。
+
+| 想改什么 | 参数 |
+|---|---|
+| 红色的范围 | `BloodAmount`（大 = 红的地方多）、`BloodSoftness`（边缘软硬） |
+| 红色的亮度 | `BloodGain`、`BloodColor`；暗红底色是 `BloodDarkColor` |
+| 海水颜色 | `DeepColor`（最暗处）、`WaterColor` + `HazeGain`（网边的青雾） |
+| 青色网纹 | `WebGain`、`WebContrast`、`WebColor` |
+| 白色亮点 | `SparkGain`、`SparkSharpness`（大 = 点更小更尖） |
+| 网格大小 | `CellScale`（大 = 格子更小更密） |
+| 流动速度 | `FlowSpeed`（0 = 静止） |
+| 血条换了尺寸 | `Aspect` = 宽 ÷ 高，现在 1098 ÷ 12 = 91.5 |
+
+- 看效果：游戏里控制台输入 `VTG.PreviewCombatHUD`。
+- 改 shader 本身：`Scripts/BossHealthSeaMonster/liquid.hlsl`，默认值在同目录 `apply.py`。关掉编辑器后跑 `run.sh`，会重建母材质并出对比图；实例里改过的参数会保留。
+- 贴图是 `T_SeaMonsterCaustic`（512，设了 Never Stream）。原来的 2048 贴图走流送，离屏渲染时只拿到模糊的低清 mip。
+- 旧的 `FX/M_BossHealth_CausticHUD` 已不用。重跑旧的 `VTGSewerBossSync` commandlet 会把它换回来，别跑。
+
 ## 蛋的头顶血条
 
 和人类敌人同一个 `WBP_EnemyHealthBar`（屏幕空间，150×12）：满血时隐藏，第一次被打出现，跟着掉血，死后 0.6 秒隐藏。和人类敌人一样，一段时间没被打、没被锁定也会淡出（旋钮在 `EnemyIdentity` 组件，见 `CombatLevelNote.md`「加一个敌人」第 7 条）。

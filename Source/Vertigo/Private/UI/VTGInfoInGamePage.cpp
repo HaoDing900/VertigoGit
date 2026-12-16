@@ -31,6 +31,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "UI/VTGLocalizationSubsystem.h"
 #include "Loading/VTGMediaLoadingPageSystem.h"
+#if WITH_EDITOR
+#include "TextureCompiler.h"
+#endif
 
 namespace VTGInfoPage
 {
@@ -619,6 +622,19 @@ void UVTGInfoInGamePage::RefreshPaging()
 	Counter->SetVisibility(Settings->bShowPageCounter ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 }
 
+UTexture2D* UVTGInfoInGamePage::LoadPicture(const TSoftObjectPtr<UTexture2D>& Picture)
+{
+	UTexture2D* Texture = Picture.LoadSynchronous();
+#if WITH_EDITOR
+	if (Texture)
+	{
+		UTexture* Building = Texture;
+		FTextureCompilingManager::Get().FinishCompilation(MakeArrayView(&Building, 1));
+	}
+#endif
+	return Texture;
+}
+
 void UVTGInfoInGamePage::ApplyPicture(const FVTGInfoPageRow& Page)
 {
 	// The text column (body + key lines) is VerticalBox_25: 740 wide at x100, y272, 330 tall. With a picture
@@ -626,7 +642,7 @@ void UVTGInfoInGamePage::ApplyPicture(const FVTGInfoPageRow& Page)
 	constexpr float ColumnLeft = 100.f, ColumnTop = 272.f, ColumnWidth = 740.f, ColumnHeight = 330.f, Gap = 40.f;
 	auto* Column = Cast<UCanvasPanelSlot>(GetWidgetFromName(TEXT("VerticalBox_25")) ? GetWidgetFromName(TEXT("VerticalBox_25"))->Slot : nullptr);
 	auto* Panel = Cast<UCanvasPanel>(GetWidgetFromName(TEXT("InfoPanel")));
-	UTexture2D* Texture = Page.Picture.LoadSynchronous();
+	UTexture2D* Texture = LoadPicture(Page.Picture);
 	auto* Picture = Cast<UImage>(GetWidgetFromName(TEXT("InfoPicture")));
 	if (!Texture || !Column || !Panel || !WidgetTree)
 	{

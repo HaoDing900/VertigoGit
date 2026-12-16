@@ -29,6 +29,7 @@
 #include "VTGInfoPagingCheck.inl"
 #include "VTGAptPillTutorial.inl"
 #include "VTGPoliceEarlyEnding.inl"
+#include "VTGTutorialLevels.inl"
 #include "VTGTerminalInfoPage.inl"
 #include "VTGArchivoUI.inl"
 #include "VTGFirstRunNotice.inl"
@@ -57,6 +58,7 @@ int32 UVTGAlleyRepairCommandlet::Main(const FString& Params)
  if(FParse::Param(*Params,TEXT("FirstRunNotice")))return FirstRunNotice::Install(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("InfoPagingRuntime")))return InfoPagingCheck::Runtime();
  if(FParse::Param(*Params,TEXT("PoliceEarlyEnding")))return PoliceEarlyEnding::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
+ if(FParse::Param(*Params,TEXT("TutorialLevels")))return FParse::Param(*Params,TEXT("Runtime"))?TutorialLevels::Runtime():TutorialLevels::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("ArchivoUI")))return ArchivoUI::Run(Params);
  if(FParse::Param(*Params,TEXT("TerminalInfo")))return FParse::Param(*Params,TEXT("Runtime"))?TerminalInfo::Runtime(FParse::Param(*Params,TEXT("Preview"))):TerminalInfo::Run(FParse::Param(*Params,TEXT("VerifyOnly")));
  if(FParse::Param(*Params,TEXT("AptPillTutorial")))return FParse::Param(*Params,TEXT("Dump"))?AptPillTutorial::Dump():AptPillTutorial::Run(FParse::Param(*Params,TEXT("VerifyOnly")));

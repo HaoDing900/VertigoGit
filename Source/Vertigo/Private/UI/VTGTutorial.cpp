@@ -41,6 +41,7 @@
 #include "UI/VTGInfoInGamePage.h"
 #include "UObject/ConstructorHelpers.h"
 #include "UObject/UObjectIterator.h"
+#include "VTGLevelManagerBase.h"
 
 namespace VTGTutorial
 {
@@ -298,6 +299,11 @@ void AVTGTutorialDirector::Open()
 		return;
 	}
 	bOpen = true;
+	bPrologue = false;
+	for (TActorIterator<AVTGLevelManagerBase> It(GetWorld()); It; ++It)
+	{
+		bPrologue |= It->bAlwaysLeashed;
+	}
 	SetActorTickEnabled(true);
 	UE_LOG(LogTemp, Log, TEXT("[VTGTutorial] %s opened."), *GetActorNameOrLabel());
 }
@@ -548,6 +554,21 @@ void AVTGTutorialDirector::PollAutoTriggers(APawn* Pawn)
 			}
 			FireAuto(EVTGTutorialTrigger::FirstArmoredEnemy);
 			break;
+		}
+	}
+	if (IsTriggerWanted(EVTGTutorialTrigger::FirstEnemyGuard))
+	{
+		// Any phase but None: an enemy with bar to spare goes from guard to counter at once, between two looks.
+		const float Range = GetDefault<UVTGTutorialSettings>()->EnemyAppearDistance;
+		for (TObjectIterator<UVTGPostureComponent> It; It; ++It)
+		{
+			const AActor* Enemy = It->GetOwner();
+			if (Enemy && Enemy->GetWorld() == World && It->GetGuardPhase() != EVTGGuardPhase::None
+				&& FVector::DistSquared(Enemy->GetActorLocation(), Pawn->GetActorLocation()) <= FMath::Square(Range))
+			{
+				FireAuto(EVTGTutorialTrigger::FirstEnemyGuard);
+				break;
+			}
 		}
 	}
 	if (IsTriggerWanted(EVTGTutorialTrigger::FirstEnemyAppears))
@@ -828,7 +849,9 @@ void AVTGTutorialDirector::HandleLeakage(bool bLeashed, bool bFirstThisSession)
 {
 	// "First" is the seen flag's job, so a leakage after a reload still teaches if it was never seen.
 	FireAuto(EVTGTutorialTrigger::FirstLeakage);
-	FireAuto(bLeashed ? EVTGTutorialTrigger::FirstLeakageLeashed : EVTGTutorialTrigger::FirstLeakageRaw);
+	// The prologue plays before the first pill, so its card must not name either state.
+	FireAuto(bPrologue ? EVTGTutorialTrigger::FirstLeakagePrologue
+		: bLeashed ? EVTGTutorialTrigger::FirstLeakageLeashed : EVTGTutorialTrigger::FirstLeakageRaw);
 }
 
 void AVTGTutorialDirector::HandlePerfectDodge(float HealthRestored)
@@ -1039,7 +1062,7 @@ void UVTGTutorialHint::Present(FName InTutorialId, const FVTGTutorialRow& Row)
 		}
 	}
 	Label->SetText(Row.HintText);
-	if (UTexture2D* Texture = Row.HintPicture.LoadSynchronous())
+	if (UTexture2D* Texture = UVTGInfoInGamePage::LoadPicture(Row.HintPicture))
 	{
 		const float Height = FMath::Clamp(Row.HintPictureHeight, 32.f, 300.f);
 		const float Width = Texture->GetSizeY() > 0 ? Height * Texture->GetSizeX() / Texture->GetSizeY() : Height;

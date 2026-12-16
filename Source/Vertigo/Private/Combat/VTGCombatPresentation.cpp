@@ -26,10 +26,12 @@
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "TimerManager.h"
 #include "UI/VTGActionHUD.h"
+#include "UI/VTGUIFont.h"
 #include "Save/VTGSaveCoordinator.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
@@ -284,6 +286,107 @@ float UVTGPlayerHearts::GetHeartFill(int32 Index) const
 {
     return MaxHealth > 0 && Index >= 0 && Index < 8 ? FMath::Clamp(Health / MaxHealth * 8.f - Index, 0.f, 1.f) : 0.f;
 }
+void UVTGPlayerHearts::PaintAuxPump(const FGeometry &Geo, FSlateWindowElementList &Out, int32 Layer, double Time) const
+{
+    // Laid out from the authored mock-up: pump on the left, the bar coming out of its big lobe, the
+    // name tucked under the bar. The track runs on under the pump so no gap shows along its curve.
+    const FVector2D IconAt(31.f, 82.f), IconSize(72.f, 72.f);
+    const float BarLeft = 91.f, BarRight = 306.f, BarTop = 113.f, BarHeight = 7.f, Tuck = 9.f;
+    const FSlateBrush *White = FCoreStyle::Get().GetBrush("WhiteBrush");
+    auto Box = [&](int32 At, float X, float Y, float W, float H, const FLinearColor &Colour) {
+        FSlateDrawElement::MakeBox(Out, At, Geo.ToPaintGeometry(FVector2D(W, H), FSlateLayoutTransform(FVector2D(X, Y))), White,
+                                   ESlateDrawEffect::None, Colour);
+    };
+    // The bar and its track have fully round ends. The left one sits under the pump, so only the right shows.
+    auto Pill = [&](int32 At, float X, float Y, float W, float H, const FLinearColor &Colour) {
+        const FSlateRoundedBoxBrush Round(FLinearColor::White, H * .5f);
+        FSlateDrawElement::MakeBox(Out, At, Geo.ToPaintGeometry(FVector2D(W, H), FSlateLayoutTransform(FVector2D(X, Y))), &Round,
+                                   ESlateDrawEffect::None, Colour);
+    };
+    auto Painted = [&](int32 At, float X, float Y, float W, float H, UMaterialInterface *Material) {
+        FSlateBrush Brush;
+        Brush.DrawAs = ESlateBrushDrawType::Image;
+        Brush.SetResourceObject(Material);
+        FSlateDrawElement::MakeBox(Out, At, Geo.ToPaintGeometry(FVector2D(W, H), FSlateLayoutTransform(FVector2D(X, Y))), &Brush,
+                                   ESlateDrawEffect::None);
+    };
+    // The metal rim brings its own dark track. Its box is 4 larger than the bar on every side but
+    // the tucked one; the material's Width and Height are this size, so change them together.
+    if (PumpTrim)
+        Painted(Layer, BarLeft - Tuck, BarTop - 4.f, BarRight - BarLeft + Tuck + 4.f, BarHeight + 8.f, PumpTrim);
+    else
+        Pill(Layer, BarLeft - Tuck, BarTop - 2.f, BarRight - BarLeft + Tuck + 2.f, BarHeight + 4.f, FLinearColor(0.f, 0.f, 0.f, .6f));
+    // The same blue full or filling: what says "ready" is the white current on its edges, and white
+    // only shows against a bar that is not itself near white.
+    const FLinearColor Fill(.35f, .75f, 1.f, .9f);
+    const float FillWidth = (BarRight - BarLeft) * FMath::Clamp(Charge / ChargeMax, 0.f, 1.f);
+    Pill(Layer + 1, BarLeft - Tuck, BarTop, FillWidth + Tuck, BarHeight, Fill);
+    if (PumpCaustic && FillWidth > BarHeight * .5f)
+    {
+        // Drawn at full width and cut to the charge, so the water does not stretch as the bar fills.
+        Out.PushClip(FSlateClippingZone(Geo.ToPaintGeometry(FVector2D(FillWidth - BarHeight * .5f, BarHeight), FSlateLayoutTransform(FVector2D(BarLeft, BarTop)))));
+        Painted(Layer + 2, BarLeft, BarTop, BarRight - BarLeft, BarHeight, PumpCaustic);
+        Out.PopClip();
+    }
+
+    if (bLeaking && FillWidth > 12.f)
+    {
+        // Full: sparks run along the two edges of the bar, away from the pump. Each pass rolls its own
+        // speed, length and brightness from its number, so it never settles into a visible loop.
+        auto Hash = [](double N) { return float(FMath::Frac(FMath::Abs(FMath::Sin(N * 12.9898) * 43758.5453))); };
+        auto Streak = [&](float Centre, float Y, float Length, float Height, float Alpha) {
+            TArray<FSlateGradientStop> Stops;
+            const FLinearColor Clear(1.f, 1.f, 1.f, 0.f);
+            Stops.Emplace(FVector2D(0.f, 0.f), Clear);
+            Stops.Emplace(FVector2D(Length * .5f, 0.f), FLinearColor(1.f, 1.f, 1.f, Alpha));
+            Stops.Emplace(FVector2D(Length, 0.f), Clear);
+            FSlateDrawElement::MakeGradient(Out, Layer + 3,
+                                            Geo.ToPaintGeometry(FVector2D(Length, Height), FSlateLayoutTransform(FVector2D(Centre - Length * .5f, Y - Height * .5f))),
+                                            MoveTemp(Stops), Orient_Vertical, ESlateDrawEffect::None);
+        };
+        // Stops where the round end starts to curve away, or the edge light would hang in the air past it.
+        Out.PushClip(FSlateClippingZone(Geo.ToPaintGeometry(FVector2D(FillWidth - BarHeight * .5f, BarHeight + 12.f),
+                                                            FSlateLayoutTransform(FVector2D(BarLeft, BarTop - 6.f)))));
+        // A faint live edge under the sparks, so a moment without any still looks charged.
+        const float Hum = .28f + .22f * Hash(FMath::FloorToDouble(Time * 18.0));
+        Box(Layer + 3, BarLeft, BarTop - 1.f, FillWidth, 1.f, FLinearColor(1.f, 1.f, 1.f, Hum));
+        Box(Layer + 3, BarLeft, BarTop + BarHeight, FillWidth, 1.f, FLinearColor(1.f, 1.f, 1.f, Hum));
+        for (int32 I = 0; I < 4; ++I)
+        {
+            const double Clock = Time / (.8 + .23 * I) + I * .37;
+            const double Pass = FMath::FloorToDouble(Clock);
+            const float U = float(Clock - Pass);
+            const float Seed = Hash(Pass + I * 71.0);
+            if (Seed < .2f)
+                continue; // Some passes stay dark: the gaps are what makes it crackle instead of scroll.
+            const float X = BarLeft + FillWidth * (Seed * .35f + U * (.65f + .35f * Seed));
+            const float Y = I % 2 ? BarTop + BarHeight + .5f : BarTop - .5f;
+            const float Flicker = .55f + .45f * Hash(FMath::FloorToDouble(Time * 22.0) + I * 13.0);
+            const float Alpha = FMath::Sin(U * PI) * Flicker;
+            Streak(X, Y, 60.f + 40.f * Seed, 2.f, Alpha);
+            Streak(X, Y, 30.f, 4.f, Alpha * .7f);
+            Streak(X, Y, 16.f, 7.f, Alpha * .45f);
+            Streak(X, Y, 9.f, 10.f, Alpha * .3f);
+        }
+        Out.PopClip();
+    }
+
+    if (PumpIcon)
+    {
+        FSlateBrush Brush;
+        Brush.DrawAs = ESlateBrushDrawType::Image;
+        Brush.SetResourceObject(PumpIcon);
+        FSlateDrawElement::MakeBox(Out, Layer + 4, Geo.ToPaintGeometry(IconSize, FSlateLayoutTransform(IconAt)), &Brush, ESlateDrawEffect::None);
+    }
+    if (PumpNameAlpha <= 0.f)
+        return;
+    // The device's name, the same in every language like everywhere else in the game.
+    FSlateFontInfo Font(VTGUIFont::Get(TEXT("Medium")), 13);
+    Font.OutlineSettings.OutlineSize = 1;
+    Font.OutlineSettings.OutlineColor = FLinearColor(.62f, .72f, .76f, .9f * PumpNameAlpha);
+    FSlateDrawElement::MakeText(Out, Layer + 4, Geo.ToPaintGeometry(FVector2D(120.f, 24.f), FSlateLayoutTransform(FVector2D(105.f, 122.f))),
+                                FString(TEXT("AuxPump")), Font, ESlateDrawEffect::None, FLinearColor(.03f, .09f, .14f, PumpNameAlpha));
+}
 int32 UVTGPlayerHearts::NativePaint(const FPaintArgs &Args, const FGeometry &Geo, const FSlateRect &Cull,
                                     FSlateWindowElementList &Out, int32 Layer, const FWidgetStyle &Style,
                                     bool Enabled) const
@@ -317,21 +420,7 @@ int32 UVTGPlayerHearts::NativePaint(const FPaintArgs &Args, const FGeometry &Geo
         }
     }
     if (ChargeMax > 0.f && Charge > 0.f)
-    {
-        // A thin line under the hearts, the same width as the row: the charge belongs to the same
-        // reading as her health, and it is the only sign the pump is filling until its effects exist.
-        const FVector2D Bar(Count * 48.f - 4.f, 6.f);
-        const FVector2D BarAt(40.f, 92.f);
-        const FSlateBrush *White = FCoreStyle::Get().GetBrush("WhiteBrush");
-        FSlateDrawElement::MakeBox(Out, Layer + 1, Geo.ToPaintGeometry(Bar, FSlateLayoutTransform(BarAt)), White,
-                                   ESlateDrawEffect::None, FLinearColor(0.f, 0.f, 0.f, .35f));
-        // Leaking reads as brighter and hotter than filling, so "it is ready" needs no second widget.
-        const FLinearColor Fill = bLeaking ? FLinearColor(2.2f, 1.9f, .5f, 1.f) : FLinearColor(.35f, .75f, 1.f, .9f);
-        const float Fraction = FMath::Clamp(Charge / ChargeMax, 0.f, 1.f);
-        FSlateDrawElement::MakeBox(Out, Layer + 2,
-                                   Geo.ToPaintGeometry(FVector2D(Bar.X * Fraction, Bar.Y), FSlateLayoutTransform(BarAt)),
-                                   White, ESlateDrawEffect::None, Fill);
-    }
+        PaintAuxPump(Geo, Out, Layer, Args.GetCurrentTime());
     if (HitFlash > 0)
     {
         // Same fade either way (linear over the flash); the picture has its own peak, plain red keeps the old one.
@@ -443,6 +532,15 @@ UVTGPlayerPresentationComponent::UVTGPlayerPresentationComponent()
     static ConstructorHelpers::FObjectFinder<UTexture2D> Rust(TEXT("/Game/2DArt/UI/Action/UI_SaHealth_Rust.UI_SaHealth_Rust"));
     if (Rust.Succeeded())
         HeartRusty = Rust.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Pump(TEXT("/Game/2DArt/UI/Combat/CombatUI_AuxPump.CombatUI_AuxPump"));
+    if (Pump.Succeeded())
+        AuxPumpIcon = Pump.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Trim(TEXT("/Game/2DArt/UI/Combat/M_AuxPump_Trim.M_AuxPump_Trim"));
+    if (Trim.Succeeded())
+        AuxPumpTrim = Trim.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Caustic(TEXT("/Game/2DArt/UI/Combat/M_AuxPump_Caustic.M_AuxPump_Caustic"));
+    if (Caustic.Succeeded())
+        AuxPumpCaustic = Caustic.Object;
     // Rows of DT_CombatStateCues, like every other combat state's look: what the leakage, the burst
     // and a shocked enemy look and sound like is tuned in those rows, not here. A missing row plays
     // nothing and breaks nothing.
@@ -501,6 +599,9 @@ void UVTGPlayerPresentationComponent::TickComponent(float Dt, ELevelTick T, FAct
         Hearts->Empty = HeartEmpty;
         Hearts->Hurt = HeartHurt;
         Hearts->Rusty = HeartRusty;
+        Hearts->PumpIcon = AuxPumpIcon;
+        Hearts->PumpTrim = AuxPumpTrim;
+        Hearts->PumpCaustic = AuxPumpCaustic;
         Hearts->HitOverlay = HitOverlay.LoadSynchronous();
         Hearts->HitOverlayOpacity = HitOverlayOpacity;
         Hearts->SetVisibility(ESlateVisibility::Collapsed);
@@ -527,6 +628,14 @@ void UVTGPlayerPresentationComponent::TickComponent(float Dt, ELevelTick T, FAct
     const bool Hidden = !VTGPresentation::Flag(Pawn, TEXT("InCombat")) ||
                         VTGPresentation::Flag(Pawn, TEXT("HidePlayerNCam"));
     Hearts->SetVisibility(Hidden ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
+    // Once a fight, from the first time the bar is really on screen. Spending the charge and filling
+    // it again in the same fight does not bring the name back.
+    if (!VTGPresentation::Flag(Pawn, TEXT("InCombat")))
+        AuxPumpNameAge = 0.f;
+    else if (!Hidden && Hearts->Charge > 0.f)
+        AuxPumpNameAge += Dt;
+    constexpr float NameFade = .6f;
+    Hearts->PumpNameAlpha = AuxPumpNameSeconds > 0.f ? FMath::Clamp(1.f - (AuxPumpNameAge - AuxPumpNameSeconds) / NameFade, 0.f, 1.f) : 0.f;
     UpdateLockOn(PC);
     Hearts->TargetCentre = LockOnCentre;
     Hearts->TargetSize = LockOnSize;

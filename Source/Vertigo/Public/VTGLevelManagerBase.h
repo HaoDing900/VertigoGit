@@ -25,6 +25,28 @@ class VERTIGO_API AVTGLevelManagerBase : public AActor
 public:
 
 	AVTGLevelManagerBase();
+
+	/**
+	 * How fast Sa walks and runs in this map. 1 = the normal speeds in BP_Player_Sa, 0.85 = 15% slower.
+	 * Her leg animation and footsteps follow it. Below 1 it is ignored while she is in combat.
+	 * A C++ field on purpose: the progress snapshot only collects Blueprint variables, so an old save
+	 * can never bring back an old speed. Can be dragged live on the BPLM actor while the game runs.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sa Speed", meta = (DisplayName = "Sa Speed Multiplier", ClampMin = "0.5", ClampMax = "1.5"))
+	float SaSpeedMultiplier = 1.f;
+
+	/**
+	 * Sa is Leashed in this map, whatever the GameInstance says: its Leashed? is set to true on every way
+	 * in, a loaded save included. For the prologue (L1 storage to the L2 street), which plays before the
+	 * first pill. The Tutorial Director also reads it: here it shows the AuxPump card that never mentions
+	 * Leashed or Raw. Leave it off in every map where the player's own choice counts.
+	 * A C++ field, so an old save can never bring back an old answer.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sa Drug State", meta = (DisplayName = "Always Leashed Here (prologue)"))
+	bool bAlwaysLeashed = false;
+#if WITH_EDITOR
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& Event) override;
+#endif
  /** Keep the terminal reading pose until a story Note opened from mail has closed. */
  UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mail|Story Note")
  bool bKeepMailReadingDuringStoryNote = true;
@@ -240,6 +262,8 @@ private:
  bool bEncounterResumePending = false;
  bool bDispatchingEncounterResume = false;
  UFUNCTION() void HandleEncounterSlotLoaded(int32 Slot);
+ /** bAlwaysLeashed: writes the GameInstance's Leashed?. Nothing happens when it is off. */
+ void ApplyAlwaysLeashed();
  /** One shot, whichever path gets there first. */
  void FireLevelReady(bool bFromLoad);
  /** Safety net for a restore that ends without ever broadcasting, so setup is never simply lost. */

@@ -259,7 +259,7 @@ void UVTGTerminalInfoPage::BuildDetail()
 		{
 			Add(MakeText(Page.Body, TEXT("Regular"), VTGTerminalInfo::BodySize), FMargin(0, 0, 0, 12));
 		}
-		if (auto* Texture = Page.Picture.LoadSynchronous(); Texture && Texture->GetSizeX() > 0)
+		if (auto* Texture = UVTGInfoInGamePage::LoadPicture(Page.Picture); Texture && Texture->GetSizeX() > 0)
 		{
 			auto* Picture = WidgetTree->ConstructWidget<UImage>();
 			Picture->SetBrushFromTexture(Texture);

@@ -56,6 +56,16 @@
 | 延迟 Delay | 触发以后等几秒（游戏时间）再排队。只管自动触发，直接调 Show Tutorial 不等 |
 | 进教程菜单 | 终端 Info > Tutorial 会列出来，默认只列看过的。见 [TerminalInfo](TerminalInfo.zh-CN.md) |
 
+**战斗教程的插图**：贴图在 `/Game/2DArt/UI/Tutorial/T_Tut_*`，哪张图配哪一行、多宽，只看表里那一行。
+
+- 换图：在内容浏览器里对贴图右键 Reimport With New File，表不用动。整批重来用 `Scripts/Tutorials/pictures.py`（只写图和尺寸四列，其余格子核对不变）。只换一张：先设环境变量 `VTG_TUT_PICTURE=T_Tut_Pill`（贴图名，多张用逗号隔开）再跑。
+- 英文正文长的卡片（Stance、ArmorStance、AuxPump、AuxPump.Leashed）要用竖的窄图；图一宽，字就会压到 Continue 按钮。换图或改字后用英文看一遍。
+- 吃药教程第一页 `Tutorial.Apartment.Story` 用 `T_Tut_Pill`（用户给的 Sa 的图，裁掉了两侧空背景；原图留在 `Scripts/Tutorials/pictures/10_pill_full.png`，不进 git）。
+- 序章的 AuxPump 卡不能用带 Leashed/Raw 区别的图。
+- `Tutorial.AuxPump.Leashed` 用 `T_Tut_PumpLeashed`，截自用户 2026-12-16 的试玩录像（Leashed 完美闪避放电）。源画面小，偏糊，有更清楚的录像可以直接换。
+- `T_Tut_Hearts`、`T_Tut_PumpCharged` 是 2026-12-16 按新的充能条和闪光重拍的。
+- 代码里取图一律走 `UVTGInfoInGamePage::LoadPicture`：编辑器里贴图刚加载时是正方形占位图，直接读尺寸会把图压扁。
+
 ## 自动触发
 
 | 选项 | 什么时候 |
@@ -65,7 +75,10 @@
 | 第一次进战斗 | Sa 身上的 InCombat 第一次变真 |
 | 第一次拿到武器 | 拥有的武器多于拳头（捡起锤子 = 调了 `EquipMeleeWeapon`） |
 | 第一次遇到带壳敌人 | 有带壳（`IsArmored`）的敌人醒着、没藏着、没在钻出来，且离 Sa 不超过 **1500**（Project Settings > VTG Tutorials 里改） |
-| 第一次漏电（任意 / Leashed / Raw） | AuxPump 开始漏电 |
+| 第一次漏电（任意） | AuxPump 开始漏电 |
+| 第一次漏电·序章 | 同上，但这张图是序章（BPLM 勾了 **Always Leashed Here**，见下） |
+| 第一次漏电·Leashed / Raw | 同上，序章之后才算，按当时的药效分 |
+| 第一次敌人格挡 | 离 Sa 2000 以内有敌人举手格挡（只有人类敌人会） |
 | 第一次完美闪避 | 完美闪避成功 |
 
 同一个触发可以挂好几行，按表里的顺序排队。想要固定先后，用"接在另一条后面"串起来。
@@ -156,19 +169,43 @@
 
 ## 现在表里有的
 
-除了 LeashOrRaw，全部是自动触发，Director 打开以后不用再接别的线：
+写着触发条件的都是自动的，Director 打开以后不用再接别的线：
 
 | 行 | 形式 | 自动触发 |
 | --- | --- | --- |
-| Attack | Card → `Tutorial.Attack`（拳、踢、蓄力三行按键） | 第一次有敌人出现，等 3 秒 |
+| Attack | Card，两页：`Tutorial.Attack`（连招）→ `Tutorial.Stance`（失衡） | 第一次有敌人出现，等 3 秒 |
 | Punch | Hint | 接在 Attack 后面，等 2 秒 |
 | Kick | Hint | 接在 Punch 后面，等 1.5 秒 |
-| Charge | Hint | 接在 Kick 后面，等 1.5 秒 |
-| Hammer | Hint | 第一次拿到武器 |
-| ArmorStance | Card → `Tutorial.ArmorStance` | 第一次遇到带壳敌人 |
-| AuxPump | Card → `Tutorial.AuxPump` | 第一次漏电·Leashed |
+| Dodge | Hint，直接说清楚完美闪避是什么、会回血 | 接在 Kick 后面，等 1.5 秒 |
+| Charge | Hint | 接在 Dodge 后面，等 1.5 秒 |
+| Hammer | Hint | 无。L1StorageA 的 BPLM 手动调 |
+| ArmorStance | Card → `Tutorial.ArmorStance`，只讲破甲（行名沿用旧的） | 第一次遇到带壳敌人 |
+| AuxPump | Card → `Tutorial.AuxPump`，**序章版，不能提 Leashed / Raw（剧透）** | 第一次漏电·序章 |
+| AuxPumpLeashed | Card → `Tutorial.AuxPump.Leashed` | 第一次漏电·Leashed |
+| AuxPumpRaw | Card → `Tutorial.AuxPump.Raw` | 第一次漏电·Raw |
+| Guard | Hint | 第一次敌人格挡。实际第一次会在 L2 街上 |
 | LeashOrRaw | Card，两页：`Tutorial.Apartment.Story` → `Tutorial.Apartment.Combat`，勾了「对白中也弹」 | 无。要从对白调（见下） |
 | EarlyEnding | Hint，左边带「!」小图 `T_UI_Warning`，勾了「对白中也弹」，显示 10 秒 | 无。警察局签合同对白调（见下） |
+
+### 哪些图有 Director
+
+L1StorageA、L2Bar、L2_StreetOutsideBar、警察局、SaApartment、L_SewerUnderApartment、BlackMarketStreet。除了警察局只放 EarlyEnding，名单都空着（= 全部允许）。
+L2Bar、L2 街、下水道、黑市街的 Director 和 BPLM 接线由 `-run=VTGAlleyRepair -TutorialLevels` 建，`-VerifyOnly` 只检查，`-Runtime` 测序章开关和三张 AuxPump 卡各自什么时候弹。
+
+### 序章固定 Leashed
+
+L1StorageA、L2Bar、L2 街的 BPLM 在 Class Defaults 勾了 **Always Leashed Here (prologue)**。每次进图（读档也算）都把 GameInstance 的 `Leashed?` 写成 true；Director 也看它来决定用序章版的 AuxPump 卡。别的图不要勾，会盖掉玩家的选择。
+
+### 批量改文字和中文
+
+`Docs/TutorialText/TutorialText.xlsx`：所有教程文字、中文、形式、页数、时机。黄色格子可以改。先关编辑器，然后：
+
+```
+"G:/Epic/UE_5.3/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Scripts/TutorialText/tutorial_text.py export
+"G:/Epic/UE_5.3/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Scripts/TutorialText/tutorial_text.py import <文件.xlsx> [--check]
+```
+
+英文写回三张表，中文写进翻译表并编译语言文件。导出之后又在编辑器里改过的同一条会报冲突、什么都不写。`Scripts/Tutorials/` 里的旧脚本（包括 `combat_polish.py`）会写回它们自己的旧文字，**不要再跑**。
 
 ### EarlyEnding（有些选择会提前结局）
 
@@ -192,7 +229,7 @@
 
 吃药那段的形状（`BPLM_SaApartment` 的 TakeMedicine? 从 `NPC_80` 开始）：`NPC_80 → … → NPC_88 → NPC_22 →（吃 / 不吃）→ 几句台词 →（确认 / 反悔）`，确认落到 `NPC_91`（Set Leashed）或 `NPC_103`（Set Raw），反悔回到 `NPC_88`。所以反悔会再经过 `NPC_22`，但卡片看过了不会再弹。
 
-**没在真游戏里试过。** 进公寓走到水池吃药，要看：卡片是不是在两个选项出来时弹、盖在对白上面、关掉后选项还能点（鼠标和键盘都试）。
+2026-12-15 在 `SaApartment` 的 `L3Apt_Day1Morning` 里实跑过（中英文）：两个选项出来时弹，盖在对白上，两页翻得动，关掉后选项还在。走到水池按 F 和用鼠标 / 键盘真点选项没试，是脚本直接调 BPLM 的 `TakeMedicine?` 和按钮点击。
 
 公寓专用的两页，文字都在 `DT_InfoPages`，**现在是占位文字，等用户改**：第一页 `Tutorial.Apartment.Story` 写 Leashed / Raw 在剧情里的作用；第二页 `Tutorial.Apartment.Combat` 只点一下战斗里也不同（Leashed 满血、靠闪避；Raw 血少、靠进攻）。建卡脚本重跑不会覆盖改过的文字和开关。
 
@@ -208,7 +245,7 @@
 
 ## L1StorageA
 
-要摆 Director 并在 BPLM 的 Hard Initiate 里 Open（**现在还没摆**）。另外**敌人摆放要满足下面这些，教程才会在对的时候出现**：
+Director 已摆，BPLM 在 `Init_Stage_A_Sub2` 里 Open（Hard Initiate 调它）。**敌人摆放要满足下面这些，教程才会在对的时候出现**：
 
 - 带壳 Leech 要等捡到锤子后才出来（种子 + 捡锤子时 `Wake Enemies`）。如果它一开始就醒着，且离 Sa 不到 15 米，卡片会提前弹。
 - Leech 开场 sequence 播放期间不会弹教程，播完才弹。

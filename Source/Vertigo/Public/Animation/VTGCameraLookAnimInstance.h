@@ -27,6 +27,10 @@ class VERTIGO_API UVTGCameraLookAnimInstance : public UAnimInstance
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Combat Posture",meta=(ClampMin="0",ClampMax="45")) float PunchDownDegrees=15.f;
     UPROPERTY(BlueprintReadOnly,Transient,Category="Combat Posture") FRotator PunchDownRotation=FRotator::ZeroRotator;
     UPROPERTY(BlueprintReadOnly,Transient,Category="Combat Posture") float PunchDownAlpha=0.f;
+    /** This map's Sa speed multiplier. Ground Speed is divided by it, so the blend spaces see her normal gaits. */
+    UPROPERTY(BlueprintReadOnly, Transient, Category="Sa Pace") float LocomotionPace = 1.f;
+    /** The same multiplier for the blend spaces' Play Rate, easing back to 1 as she stops so idles keep their tempo. */
+    UPROPERTY(BlueprintReadOnly, Transient, Category="Sa Pace") float LocomotionPlayRate = 1.f;
     virtual void NativeInitializeAnimation() override;
     virtual void NativeUpdateAnimation(float DeltaSeconds) override;
     static FRotator ClampCameraLook(const FQuat &Body, const FRotator &View, float YawLimit, float PitchLimit);

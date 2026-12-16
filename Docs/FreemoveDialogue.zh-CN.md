@@ -118,7 +118,7 @@ Project Settings → Game → **VTG Freemove Dialogue**（存在 `Config/Default
 
 - `BPLM_BlackMarket`：六个 freemove 节点全换了（七个事件，DrugCase1/2 共用一个节点）。
 - 还没有任何对白加 `Short Version Ends Here`，过渡句也没配。
-- 限速：`L4_BlackMarket_Freemove` 里把 `NoRunning!SlowDownWalk` 设成 true 的那个节点已改成 false，节点没删，
+- 限速：`L4_BlackMarket_Freemove` 里把 `Unused_NoRunning!SlowDownWalk`（现已废弃，设了也没效果） 设成 true 的那个节点已改成 false，节点没删，
   在 `L2_Street_NPC_DialogueNode_NPC_0` 的节点事件最后；要恢复就重新勾上。其他 freemove 资产本来就不开限速。
 
 其他关卡还是旧的 `Begin Dialogue`。要换：

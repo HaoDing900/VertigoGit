@@ -37,10 +37,7 @@ UVTGPlayerAudioComponent::UVTGPlayerAudioComponent()
 bool UVTGPlayerAudioComponent::ConsumeArmorRunStart()
 {
     const auto *C = Cast<ACharacter>(GetOwner());
-    const bool Running = C && CanPlayFootstep() &&
-        (Flag(C, TEXT("NoRunning!SlowDownWalk"))
-             ? C->GetCharacterMovement()->MaxWalkSpeed > RestrictedRunSpeedThreshold
-             : Flag(C, TEXT("IsSprinting")));
+    const bool Running = C && CanPlayFootstep() && Flag(C, TEXT("IsSprinting"));
     const bool Started = Running && !bWasRunning;
     bWasRunning = Running;
     // Track running even when naked, so changing clothes mid-run is not another start.
@@ -82,21 +79,6 @@ const TArray<TObjectPtr<USoundBase>> &UVTGPlayerAudioComponent::GetOutfitFootste
         return BarefootSteps;
     return DefaultSteps;
 }
-float UVTGPlayerAudioComponent::GetFootstepContextVolumeMultiplier() const
-{
-    const auto* C=Cast<ACharacter>(GetOwner());
-    auto* Anim=C && C->GetMesh()?C->GetMesh()->GetAnimInstance():nullptr;
-    if(!C || !Flag(C,TEXT("NoRunning!SlowDownWalk")) || !Anim)return 1.f;
-    auto Restricted=[](const FAnimTickRecord& Record)
-    {
-        return Record.SourceAsset && Record.EffectiveBlendWeight>KINDA_SMALL_NUMBER &&
-            Record.SourceAsset->GetPathName()==TEXT("/Game/Characters/Sa/Anm/BS_Sa_NoRunning.BS_Sa_NoRunning");
-    };
-    // The read buffer is the same evaluated animation frame that produced the Notify.
-    for(const auto& Record:Anim->GetUngroupedActivePlayersRead())if(Restricted(Record))return .8f;
-    for(const auto& Group:Anim->GetSyncGroupMapRead())for(const auto& Record:Group.Value.ActivePlayers)if(Restricted(Record))return .8f;
-    return 1.f;
-}
 bool UVTGPlayerAudioComponent::PlayFootstep(FName FootBone,bool Landing)
 {
     if (!CanPlayFootstep(Landing) || GetWorld()->GetNetMode() == NM_DedicatedServer ||
@@ -126,7 +108,7 @@ bool UVTGPlayerAudioComponent::PlayFootstep(FName FootBone,bool Landing)
     const float Strength =
         FMath::GetMappedRangeValueClamped(FVector2D(60, 550), FVector2D(.55f, 1.15f), C->GetVelocity().Size2D());
     UGameplayStatics::PlaySoundAtLocation(this, (*Variants)[Index], Hit.ImpactPoint, FRotator::ZeroRotator,
-                                          FootstepVolume * Strength * GetFootstepContextVolumeMultiplier(), FMath::FRandRange(.94f, 1.06f), 0, StepAttenuation,
+                                          FootstepVolume * Strength, FMath::FRandRange(.94f, 1.06f), 0, StepAttenuation,
                                           nullptr, C);
     return true;
 }

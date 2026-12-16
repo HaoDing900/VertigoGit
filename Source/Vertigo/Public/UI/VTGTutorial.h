@@ -37,11 +37,11 @@ enum class EVTGTutorialTrigger : uint8
 {
 	/** 只靠 Show Tutorial 调用 */
 	None UMETA(DisplayName = "无（手动调用）/ None"),
-	/** AuxPump 第一次漏电（不管 Leashed / Raw） */
+	/** AuxPump 第一次漏电（不管 Leashed / Raw，序章也算） */
 	FirstLeakage UMETA(DisplayName = "第一次漏电 / First Leakage"),
-	/** 第一次漏电，且当时是 Leashed */
+	/** 第一次漏电，且当时是 Leashed。序章不算 */
 	FirstLeakageLeashed UMETA(DisplayName = "第一次漏电·Leashed"),
-	/** 第一次漏电，且当时是 Raw */
+	/** 第一次漏电，且当时是 Raw。序章不算 */
 	FirstLeakageRaw UMETA(DisplayName = "第一次漏电·Raw"),
 	/** 第一次完美闪避 */
 	FirstPerfectDodge UMETA(DisplayName = "第一次完美闪避 / First Perfect Dodge"),
@@ -55,6 +55,10 @@ enum class EVTGTutorialTrigger : uint8
 	FirstEnemyAppears UMETA(DisplayName = "第一次有敌人出现 / First Enemy Appears"),
 	/** 接在另一条教程后面：那一条弹过、并且已经关掉以后 */
 	AfterTutorial UMETA(DisplayName = "接在另一条后面 / After Tutorial"),
+	/** 第一次漏电，且这张图是序章（BPLM 勾了 Always Leashed Here）。那时不能提 Leashed / Raw */
+	FirstLeakagePrologue UMETA(DisplayName = "第一次漏电·序章 / First Leakage (Prologue)"),
+	/** 附近第一次有敌人举手格挡。只有人类敌人会 */
+	FirstEnemyGuard UMETA(DisplayName = "第一次敌人格挡 / First Enemy Guard"),
 };
 
 /**
@@ -361,6 +365,8 @@ private:
 
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Tutorial", meta = (DisplayName = "已打开 / Open"))
 	bool bOpen = false;
+	/** This map's BPLM has Always Leashed Here on. Read once in Open: some BPLMs destroy themselves later. */
+	bool bPrologue = false;
 
 	TArray<FName> Pending;
 	/** Triggered, still counting down its Delay (game seconds). */

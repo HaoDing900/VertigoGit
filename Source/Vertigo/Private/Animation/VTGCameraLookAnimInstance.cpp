@@ -7,6 +7,8 @@
 #include "GameFramework/PlayerController.h"
 #include "UObject/UnrealType.h"
 #include "Combat/VTGFistWindComponent.h"
+#include "Characters/VTGSaPace.h"
+#include "GameFramework/Character.h"
 #include "EngineUtils.h"
 #include "LevelSequenceActor.h"
 #include "LevelSequencePlayer.h"
@@ -62,6 +64,11 @@ void UVTGCameraLookAnimInstance::NativeUpdateAnimation(float Dt)
     Super::NativeUpdateAnimation(Dt);
     auto *Pawn = TryGetPawnOwner();
     auto *Mesh = GetSkelMeshComponent();
+    const auto* Walker = Cast<ACharacter>(Pawn);
+    const auto* Pace = Walker && Walker->GetWorld() ? Walker->GetWorld()->GetSubsystem<UVTGSaPaceSubsystem>() : nullptr;
+    // Crouching has its own speed, which the multiplier does not touch.
+    LocomotionPace = Pace && !Walker->bIsCrouched ? Pace->AppliedTo(Walker) : 1.f;
+    LocomotionPlayRate = Walker ? FMath::Lerp(1.f, LocomotionPace, FMath::Clamp(float(Walker->GetVelocity().Size2D()) / 100.f, 0.f, 1.f)) : 1.f;
     HammerSpineRotation = FRotator(0,0,HammerSpineXDegrees);
     // Reuse the existing final bone controller for every combat stance, independent of weapon type.
     // Keep serialized HammerSpine property names so ABP_Sa's existing pins remain compatible.

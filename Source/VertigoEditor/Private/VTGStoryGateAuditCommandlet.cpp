@@ -667,12 +667,12 @@ int32 UseFreemoveNode(const FString& Package)
     return CompileAndSave(Blueprint) ? 1 : -1;
 }
 
-/** Freemove lines no longer cap the player's speed: every "Set NoRunning!SlowDownWalk = true" becomes false. */
+/** Freemove lines no longer cap the player's speed: every "Set Unused_NoRunning!SlowDownWalk = true" becomes false. */
 int32 FreemoveNoSlowdown(const FString& Package)
 {
     auto* Blueprint = LoadObject<UBlueprint>(nullptr, *Package);
     check(Blueprint);
-    const TCHAR* Flag = TEXT("NoRunning!SlowDownWalk");
+    const TCHAR* Flag = TEXT("Unused_NoRunning!SlowDownWalk");
     int32 Changed = 0, Total = 0;
     TArray<UEdGraph*> Pages;
     Pages.Append(Blueprint->UbergraphPages);

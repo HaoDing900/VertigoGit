@@ -240,6 +240,14 @@ class VERTIGO_API UVTGPlayerHearts : public UUserWidget
      */
     float Charge = 0, ChargeMax = 100;
     bool bLeaking = false;
+    /** Sits over the left end of the bar and shows whenever the bar does. Null: the bar alone. */
+    UPROPERTY() TObjectPtr<UTexture2D> PumpIcon;
+    /** Metal rim and dark track of the bar. Null: a plain dark track. */
+    UPROPERTY() TObjectPtr<UMaterialInterface> PumpTrim;
+    /** Water light laid over the blue. Null: flat blue. */
+    UPROPERTY() TObjectPtr<UMaterialInterface> PumpCaustic;
+    /** Opacity of the name under the bar. The presentation component fades it out. */
+    float PumpNameAlpha = 1.f;
     /**
      * Lock-on reticle, in this widget's local space. A size of zero means there is nothing to mark.
      *
@@ -257,6 +265,8 @@ class VERTIGO_API UVTGPlayerHearts : public UUserWidget
     float GetHeartFill(int32 Index) const;
 
   protected:
+    /** The pump, its bar and its name, below the hearts. */
+    void PaintAuxPump(const FGeometry &Geo, FSlateWindowElementList &Out, int32 Layer, double Time) const;
     virtual int32 NativePaint(const FPaintArgs &, const FGeometry &, const FSlateRect &, FSlateWindowElementList &,
                               int32, const FWidgetStyle &, bool) const override;
 };
@@ -331,7 +341,7 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
      * which she has to wait for an enemy to give her, where RAW only needs her next landed hit.
      */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat|AuxPump", meta = (ClampMin = "0"))
-    float LeashedLeakageDecayPerSecond = 5.6f;
+    float LeashedLeakageDecayPerSecond = 3.92f;
     /** The drain for her drug state right now: LeashedLeakageDecayPerSecond or LeakageDecayPerSecond. */
     UFUNCTION(BlueprintPure, Category = "Combat|AuxPump") float GetLeakageDecayPerSecond() const;
     /** Played on her when the pump starts leaking, and stopped the moment it stops. Empty: silence. */
@@ -763,6 +773,14 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     UPROPERTY(EditAnywhere, Category = "HUD") TObjectPtr<UTexture2D> HeartHurt;
     /** The rusted form of a heart, for the ones RAW has shut. Defaults to UI_SaHealth_Rust. */
     UPROPERTY(EditAnywhere, Category = "HUD") TObjectPtr<UTexture2D> HeartRusty;
+    /** The pump drawn at the left end of the charge bar. Defaults to CombatUI_AuxPump. */
+    UPROPERTY(EditAnywhere, Category = "HUD") TObjectPtr<UTexture2D> AuxPumpIcon;
+    /** The metal rim of the charge bar. Clear it for a plain dark track. */
+    UPROPERTY(EditAnywhere, Category = "HUD") TObjectPtr<UMaterialInterface> AuxPumpTrim;
+    /** The water light over the blue of the charge bar. Clear it for flat blue. */
+    UPROPERTY(EditAnywhere, Category = "HUD") TObjectPtr<UMaterialInterface> AuxPumpCaustic;
+    /** How long the name "AuxPump" stays under the bar the first time the bar shows in a fight, before it fades. 0: never shown. */
+    UPROPERTY(EditAnywhere, Category = "HUD", meta = (ClampMin = "0", ForceUnits = "s")) float AuxPumpNameSeconds = 2.5f;
     /** Full-screen picture flashed when she is hit (fades out with the hit flash). Empty: a plain red flash. */
     UPROPERTY(EditAnywhere, Category = "HUD") TSoftObjectPtr<UTexture2D> HitOverlay =
         TSoftObjectPtr<UTexture2D>(FSoftObjectPath(TEXT("/Game/Blueprints/Widget/Texture/InjuredOverlay.InjuredOverlay")));
@@ -906,6 +924,8 @@ class VERTIGO_API UVTGPlayerPresentationComponent : public UActorComponent
     TArray<TWeakObjectPtr<USceneComponent>> LeakageKept;
     /** InCombat as of the last frame, so the end of a fight can empty the pump exactly once. */
     bool bAuxPumpWasInCombat = false;
+    /** Seconds the charge bar has been on screen this fight. */
+    float AuxPumpNameAge = 0.f;
     /** Drain while leaking, and empty the pump when the fight or the life it belongs to ends. */
     void UpdateAuxPump(float Dt);
     void BeginLeakage();

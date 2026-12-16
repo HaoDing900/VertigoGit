@@ -93,18 +93,17 @@ bool VTGTestSewerAudio(UBlueprint *BP)
     for (auto Sound : Audio->ArmorRunStartSounds)
         Expect(Sound && Sound->GetDuration() > .50f && Sound->GetDuration() < .56f,
                TEXT("armor segment is a short non-looping one-shot"));
-    for (bool Restricted : {false, true})
+    for (bool Again : {false, true})
     {
-        Set(TEXT("NoRunning!SlowDownWalk"), Restricted);
         Set(TEXT("IsSprinting"), false);
-        Player->GetCharacterMovement()->MaxWalkSpeed = Restricted ? 273.f : 250.f;
+        Player->GetCharacterMovement()->MaxWalkSpeed = 255.f;
         Expect(!Audio->ConsumeArmorRunStart(), TEXT("walking does not trigger armor"));
-        Set(TEXT("IsSprinting"), !Restricted);
-        Player->GetCharacterMovement()->MaxWalkSpeed = Restricted ? 340.f : 479.f;
+        Set(TEXT("IsSprinting"), true);
+        Player->GetCharacterMovement()->MaxWalkSpeed = 488.6f;
         Player->GetCharacterMovement()->Velocity = FVector::ZeroVector;
         Expect(!Audio->ConsumeArmorRunStart(), TEXT("sprint held while stationary is silent"));
         Player->GetCharacterMovement()->Velocity = FVector(150, 0, 0);
-        Expect(Audio->ConsumeArmorRunStart(), TEXT("normal/restricted run starts exactly once"));
+        Expect(Audio->ConsumeArmorRunStart(), TEXT("run starts exactly once"));
         Expect(!Audio->ConsumeArmorRunStart(), TEXT("sustained run does not retrigger"));
         Player->GetCharacterMovement()->Velocity = FVector::ZeroVector;
         Audio->ConsumeArmorRunStart();
@@ -118,7 +117,6 @@ bool VTGTestSewerAudio(UBlueprint *BP)
         Player->GetCharacterMovement()->Velocity = FVector(150, 0, 0);
         Expect(Audio->ConsumeArmorRunStart(), TEXT("stopping then restarting permits another jingle"));
     }
-    Set(TEXT("NoRunning!SlowDownWalk"), false);
     Set(TEXT("IsSprinting"), false);
     Audio->ConsumeArmorRunStart();
     Expect(Audio->CanPlayFootstep(), TEXT("normal walking permits animation-timed steps"));
@@ -167,7 +165,7 @@ bool VTGTestSewerAudio(UBlueprint *BP)
     int32 Plants = 0, Missing = 0, Old = 0;
     TSet<UAnimSequence *> Checked;
     for (const TCHAR *Path :
-         {TEXT("/Game/Characters/Sa/BlendSpace_Sa_Loco"), TEXT("/Game/Characters/Sa/Anm/BS_Sa_NoRunning"),
+         {TEXT("/Game/Characters/Sa/BlendSpace_Sa_Loco"),
           TEXT("/Game/Characters/Sa/BlendSpace_Sa_Hammer"), TEXT("/Game/Characters/Sa/Anm/BS_Sa_Crouch")})
     {
         auto *BS = LoadObject<UBlendSpace>(nullptr, Path);

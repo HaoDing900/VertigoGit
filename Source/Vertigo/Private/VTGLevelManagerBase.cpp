@@ -16,6 +16,7 @@
 #include "VTGMailReadingComponent.h"
 #include "NarrativeComponent.h"
 #include "VTGSubStageStart.h"
+#include "Characters/VTGSaPace.h"
 #include "Story/VTGEdition.h"
 #include "VTGPIEStart.h"
 #include "Components/CapsuleComponent.h"
@@ -121,8 +122,31 @@ FName AVTGLevelManagerBase::GetResumeCheckpoint() const
 	return Save ? Save->GetResumeCheckpoint() : NAME_None;
 }
 
+#if WITH_EDITOR
+void AVTGLevelManagerBase::PostEditChangeProperty(FPropertyChangedEvent& Event)
+{
+	Super::PostEditChangeProperty(Event);
+	if (Event.GetPropertyName() == GET_MEMBER_NAME_CHECKED(AVTGLevelManagerBase, SaSpeedMultiplier) && HasActorBegunPlay())
+		if (auto* Pace = GetWorld()->GetSubsystem<UVTGSaPaceSubsystem>()) Pace->SetLevelMultiplier(SaSpeedMultiplier, this);
+}
+#endif
+
+void AVTGLevelManagerBase::ApplyAlwaysLeashed()
+{
+	if (!bAlwaysLeashed) return;
+	UGameInstance* GI = GetGameInstance();
+	const FName FlagName = GetDefault<UVTGPlayerPresentationComponent>()->LeashedFlagName;
+	if (auto* Flag = GI ? FindFProperty<FBoolProperty>(GI->GetClass(), FlagName) : nullptr)
+		Flag->SetPropertyValue_InContainer(GI, true);
+	else
+		UE_LOG(LogTemp, Warning, TEXT("%s: Always Leashed Here is on, but the GameInstance has no bool named %s"), *GetName(), *FlagName.ToString());
+}
+
 void AVTGLevelManagerBase::BeginPlay()
 {
+	ApplyAlwaysLeashed();
+	// Handed over now, not read later: some BPLMs destroy themselves once their opening has played.
+	if (auto* Pace = GetWorld()->GetSubsystem<UVTGSaPaceSubsystem>()) Pace->SetLevelMultiplier(SaSpeedMultiplier, this);
  // Restore before Blueprint ReceiveBeginPlay and OnStageBegin can start narrative.
  bool bRestoreInFlight = false;
  if (UGameInstance* GI = GetGameInstance())
@@ -235,6 +259,8 @@ void AVTGLevelManagerBase::FireLevelReady(bool bFromLoad)
 {
  if (bLevelReadyFired) return;
  bLevelReadyFired = true;
+ // Again: a save restored since BeginPlay has put its own Leashed? back.
+ ApplyAlwaysLeashed();
  // Readable from the event itself, so one-time beats can branch without the caller passing a pin.
  // A toolbar sub-stage counts as a load: that is what it stands in for.
  bEnteredFromLoad = bFromLoad || bPIESubStageJump;

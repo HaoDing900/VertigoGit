@@ -211,6 +211,12 @@ public:
 	static void ApplyKeyPromptFor(const ULocalPlayer* LocalPlayer, UImage* Icon, UTextBlock* Text, const UInputAction* Action, const FKey& Override);
 
 	/**
+	 * Loads a card or hint picture with its real size known. In the editor a texture first shows as a square stand-in
+	 * while it builds, so sizing a widget from GetSizeX/Y right after a load squashes it; packaged games never do this.
+	 */
+	static UTexture2D* LoadPicture(const TSoftObjectPtr<UTexture2D>& Picture);
+
+	/**
 	 * CommonInput's key brushes come back 0 wide (ImageSize X=0, Y=32), so an icon draws nothing. Give the brush
 	 * its texture's own proportions at this height. Every place that shows a key icon calls this.
 	 */

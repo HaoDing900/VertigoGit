@@ -1,6 +1,6 @@
 """The pill choice in SaApartment: ONE card with two pages, made for that moment only.
   LeashOrRaw -> page 1 Tutorial.Apartment.Story   (what Leashed / Raw means in the story)
-             -> page 2 Tutorial.Apartment.Combat  (that it also changes how she fights)
+             -> page 2 Tutorial.Apartment.Combat  (that it also changes how he fights)
 Asked for by the SaApartment dialogue (NPC_22), VTG Show Tutorial, Timing = When Replies Appear.
 The wording below is PLACEHOLDER, only used to create the two pages. Once they exist the table is the truth:
 running this again leaves the two pages and the tutorial row (its switches) alone.
@@ -58,7 +58,7 @@ def page(name, title, body, dismiss):
 pages = upsert("/Game/Widget/InfoPage/DT_InfoPages", PAGE_COLS, [
     page("Tutorial.Apartment.Story", "Leashed or Raw",
          "Take the pill and Sa is Leashed: calm, steady, easier for others to deal with.\n"
-         "Skip it and she is Raw: on edge, honest, harder to hold back.\n"
+         "Skip it and he is Raw: on edge, honest, harder to hold back.\n"
          "Your choice can change how the story unfolds.",
          "Continue"),
     page("Tutorial.Apartment.Combat", "It changes how you fight, too",
